@@ -1,0 +1,101 @@
+{
+  "canonical_leads": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "complete": true,
+  "configuration": {
+    "canonical_leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "epsilon": 1e-08,
+    "filtering": "none",
+    "format_version": 1,
+    "normalization": "per_lead_zscore",
+    "numpy_version": "1.21.2",
+    "padding": "none",
+    "resampling": "scipy.signal.resample_poly_default_zero_padding",
+    "sampling_rate": 500,
+    "scipy_version": "1.6.1",
+    "statistical_weighting": "all_valid_training_timepoints_equal",
+    "unit": "mV"
+  },
+  "dtype": "float32",
+  "format_version": 1,
+  "input_id": "99eacf2ce07f938e88fe7ab9b2f3f5b400b05a244a74e0901e036e213b54d5e5",
+  "layout": "time,lead",
+  "n_records": 10338,
+  "normalized_moments": {
+    "mean": [
+      -0.008320045134357917,
+      -0.00542663571839469,
+      0.004115077287694295,
+      0.008774486755881248,
+      -0.007986667476042101,
+      -0.0007229731091578574,
+      -0.018493811749607823,
+      -0.009249549018966635,
+      -0.004907158554085248,
+      -0.006631403635938379,
+      -0.006446453100835259,
+      -0.008081732412233516
+    ],
+    "std": [
+      0.8139186457003224,
+      1.0635908960227807,
+      0.9481012334549481,
+      1.0153075552076027,
+      0.8963346112450428,
+      1.029003197665009,
+      0.9046141475664324,
+      0.8351360843259524,
+      0.8049802047668089,
+      0.8169014968148196,
+      0.7584320675757315,
+      0.8396267606532194
+    ],
+    "timepoints_per_lead": 51560000
+  },
+  "offsets_dtype": "int64",
+  "quarantine": {
+    "excluded_count": 6,
+    "original_count": 10344,
+    "plan_id": "40b02de7965699331f12e65b4cae51b8c69f2ca0768ff1d62d1b218707108236",
+    "usable_count": 10338
+  },
+  "role": "external_test_2",
+  "sampling_rate": 500,
+  "sha256": {
+    "offsets.npy": "bcd89d043236c3f608554d29373f2a110a10da8542f5e21eac41de84fa01a3f8",
+    "records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+    "signals.npy": "4ea5c63a76c3febab3e17b5449fc63fad4d694895fe1075d679793648e10dacc"
+  },
+  "shape": [
+    51560000,
+    12
+  ],
+  "split": "external2_georgia",
+  "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+  "total_timepoints": 51560000
+}

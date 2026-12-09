@@ -1,0 +1,48 @@
+{
+  "best_checkpoint_sha256": "1c9f04eba33436cabe211686431c36747396f03d98c67057e859e616951a4cc1",
+  "best_epoch": 5,
+  "best_train_loss": 0.544819410931348,
+  "best_validation_macro_f1": 0.47760315790087654,
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "checkpoint_tie_rule": "earlier epoch",
+  "completed_at_utc": "2026-12-07T18:07:51.372078+00:00",
+  "early_stopping": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "early_stopping_rule": "strict new global maximum validation Macro-F1; initial best=-1.0; ties retain earlier epoch; no delta threshold",
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "loss_definitions": {
+      "test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.",
+      "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.",
+      "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.",
+      "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."
+    },
+    "purpose": "observation_only",
+    "test_cohort": "PTB-XL fold 10",
+    "test_split": "test",
+    "test_used_for_early_stopping": false,
+    "test_used_for_selection": false,
+    "train_eval": true
+  },
+  "epochs_completed": 17,
+  "final_model_restored_from_best": true,
+  "model_id": "main_v2",
+  "restore_final_best_checkpoint_sha256": "1c9f04eba33436cabe211686431c36747396f03d98c67057e859e616951a4cc1",
+  "restore_final_best_epoch": 5,
+  "run_fingerprint": "d43f3c213b592558150ecb3391ebd0644b7a4db9e9aabae8be995f0b98d1ccc4",
+  "seed": 42,
+  "selected_validation_loss": 1.0254642637868667,
+  "selected_validation_macro_f1": 0.47760315790087654,
+  "selection_data": "PTB-XL fold 9 only",
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "stopping_reason": "patience",
+  "test_access": true,
+  "test_used_for_early_stopping": false,
+  "test_used_for_selection": false
+}

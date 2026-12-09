@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "at_utc": "2026-12-09T03:42:48.462691+00:00",
+  "scope": "selected main candidate; metadata, CPU synthetic, normalization, full V2 archive integrity/portability; no full experiment training",
+  "resources": "1 CPU per Slurm step, 0 GPUs",
+  "candidate_job": "3649318.34",
+  "archive_job": "3649318.35",
+  "package_job": "3649318.33",
+  "source_commit_before_import": "59bd74b85d76241be71a82eababf0b9c689be485",
+  "main_parent": "dd15eee30d706f57182971867c557ccf932e5dc1",
+  "candidate_audit": {
+    "files": 602,
+    "findings": [],
+    "command": "ECG_PROJECT_ROOT=<candidate> ECG_PYTHON=<reference-python> bash provenance/audit_repository.sh --checks runtime",
+    "note": "Subsequent edits only improve documentation and add validation receipts; training source and synthetic tests unchanged"
+  },
+  "checks": [
+    {
+      "log": "provenance/logs/publication_metadata.log",
+      "sha256": "85a78c8040a0f7a98a8578295d6dcbbcb80debfd6eab463f7ba7cff2f5fbc3c2",
+      "status": "passed",
+      "tests": 131,
+      "skips": 53
+    },
+    {
+      "log": "provenance/logs/publication_synthetic.log",
+      "sha256": "b02b276beed798cfdc99320bab2d86a5113af0ae4e2b71f606abcec82753fc35",
+      "status": "passed",
+      "tests": 131,
+      "skips": 12
+    },
+    {
+      "log": "provenance/logs/publication_normalization.log",
+      "sha256": "aba51dafdc58906a3e5f9214fb259fe0f9ef418bbcd1998de71a3271f0f1457b",
+      "status": "passed",
+      "tests": 25,
+      "skips": 0
+    },
+    {
+      "log": "provenance/logs/publication_archive.log",
+      "sha256": "40f43b6e53c64f32b9050ddef21fc68677595ab13dc6942bd831ae76d8da914d",
+      "status": "passed",
+      "tests": 10,
+      "skips": 0
+    },
+    {
+      "log": "provenance/logs/publication_dependencies.log",
+      "sha256": "87a1f16b0d1def1d8dd07277cb400324eab6a90b4f8f248b81af62d2c9c4eaa6",
+      "status": "passed",
+      "tests": null,
+      "skips": 0
+    }
+  ],
+  "dependencies": "All nine requirements pins present on PyPI; full clean reporting-environment install and full GPU training not performed",
+  "package": {
+    "status": "packed_and_all_members_verified",
+    "at_utc": "2026-12-09T03:35:46.678161+00:00",
+    "asset": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/publish_scope/release_assets/main_v2_valf1_43_runs.tar.gz",
+    "bytes": 518518695,
+    "sha256": "cfba38c42cd6740247d356c7f462e53e1632d8dae759c1c927adc239903608ce",
+    "file_count": 1201,
+    "expanded_bytes": 569255356,
+    "source_manifest_sha256": "a3868cc225cb270b2ccebf8d65a42ef60d4a6b7e8662dadedbd6d336f5038f68"
+  },
+  "limitations": [
+    "12 archival checks explicitly skipped by default CPU suite: 10 V2 checks separately passed with complete archive, 2 older d256 audits require omitted historical artifacts.",
+    "Default metadata additionally skips 41 Torch tests; those execute in CPU synthetic suite.",
+    "Original dataset processing, GPU fitting, baseline bootstrap and attribution/subgroup full-data replay not performed."
+  ],
+  "prior_attempts": [
+    "Local metadata run hit sandbox /dev/fd restriction; retained failed log and successful retry outside candidate.",
+    "Initial auditor patch context miss was corrected before any candidate validation."
+  ]
+}

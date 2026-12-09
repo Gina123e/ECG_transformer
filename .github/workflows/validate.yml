@@ -1,0 +1,72 @@
+name: Repository protocol validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ECG_TORCH_TESTS: '0'
+      ECG_ARTIFACT_TESTS: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate source contracts and synthetic scheduler behavior
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p validation-logs
+          (
+            trap 'status=$?; printf "END_UTC=%s EXIT_STATUS=%s\n" "$(date -u +%FT%TZ)" "$status"' EXIT
+            date -u +START_UTC=%FT%TZ
+            git rev-parse HEAD
+            python --version
+            printf 'COMMAND=python -m unittest discover -s tests -v\n'
+            python -m unittest discover -s tests -v
+          ) 2>&1 | tee validation-logs/metadata.log
+      - name: Validate published Bash entry points
+        shell: bash
+        run: |
+          set -o pipefail
+          while IFS= read -r -d '' script; do
+            printf 'bash -n %s\n' "$script"
+            bash -n "$script"
+          done < <(git ls-files -z '*.sh' '*.slurm') 2>&1 | tee validation-logs/bash-syntax.log
+      - name: Preserve metadata validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-validation-logs
+          path: validation-logs/
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ECG_ARTIFACT_TESTS: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install CPU training dependencies
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.5 scipy==1.15.3 scikit-learn==1.9.1 PyYAML==6.0.3
+      - name: Run synthetic training and architecture regressions on one CPU
+        shell: bash
+        run: ECG_PYTHON="$(command -v python)" bash tests/validate.slurm
+      - name: Preserve synthetic validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-validation-logs
+          path: model/reports/validation/

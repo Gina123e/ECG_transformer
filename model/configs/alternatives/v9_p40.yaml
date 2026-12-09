@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "model_id": "v9_p40",
+  "architecture": {
+    "module": "model.architectures.patch_transformer_v9",
+    "factory": "build_model",
+    "kwargs": {
+      "patch_points": 40
+    }
+  },
+  "protocol_id": "historical_design_v9_p40",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+    "device": "cuda",
+    "drop_last": false,
+    "epochs": 100,
+    "grad_clip": null,
+    "initialization": "from scratch; no warm start",
+    "loss_weights": null,
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "unweighted cross entropy",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.01,
+    "workers": 0,
+    "eps": 1e-08,
+    "early_stopping": true,
+    "loss": "unweighted cross entropy",
+    "selection": "highest validation Macro-F1, earlier on ties"
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "source_run_id": "patch40_v9_seed42",
+  "source_config": "model/runs/v9_p40/patch40_v9_seed42/legacy/config.json",
+  "source_config_sha256": "2cb02913066d6ca318a37c893b32a8556fc8055cf4ada7bbdb57b995d9d3bcb6",
+  "migration_note": "New training with this config is a new run. Historic scores remain bound to unchanged source/config/checkpoint; identical bits are not promised.",
+  "execution_requirements": [
+    "Architecture module present",
+    "Trainer supports this declared precision/augmentation; unsupported settings must fail, never silently change"
+  ]
+}

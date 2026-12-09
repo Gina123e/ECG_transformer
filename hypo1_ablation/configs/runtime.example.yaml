@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "usage": "Documentation template only. Current train.py reads explicit CLI flags and train.slurm reads ECG_* environment variables; it does not auto-load this file.",
+  "paths": {
+    "project_root": "/absolute/path/to/ML_code",
+    "data_dir": "/absolute/path/to/data_normalized_500hz",
+    "label_dir": "/absolute/path/to/benchmd_labels",
+    "output_root": "model/runs"
+  },
+  "cli_equivalents": {
+    "data_dir": "--data-dir",
+    "label_dir": "--label-dir",
+    "output_root": "--output-root"
+  },
+  "environment": {
+    "ECG_PROJECT_ROOT": "/absolute/path/to/ML_code",
+    "ECG_PYTHON": "/absolute/path/to/environment/bin/python",
+    "ECG_ACCOUNT": "YOUR_ALLOCATION_ACCOUNT",
+    "ECG_PARTITION": "YOUR_GPU_PARTITION",
+    "ECG_DATA_DIR": "/absolute/path/to/data_normalized_500hz",
+    "ECG_LABEL_DIR": "/absolute/path/to/benchmd_labels"
+  },
+  "compute": {
+    "gpu_count": 1,
+    "required_precision": "bf16",
+    "reference_gpu": "NVIDIA A100-PCIE-40GB",
+    "cpus_per_task": 8,
+    "workers": 0,
+    "time_limit": "12:00:00",
+    "gpu_request_note": "Pass the site-supported GPU reservation flags to sbatch; partition names/accounts are not portable."
+  },
+  "reference_training_environment": {
+    "python": "3.11.18",
+    "torch": "2.8.0+cu126",
+    "numpy": "2.2.5",
+    "scikit_learn": "1.9.1",
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "note": "These values come from recorded historical environment metadata. Installation/availability and present environment verification are reported separately; do not infer they were recreated from this template."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "architecture": {
+    "factory": "build_model",
+    "kwargs": {
+      "dropout": 0.2,
+      "feedforward": 2048,
+      "window_patches": 2
+    },
+    "module": "model.architectures.main_model_v2_search"
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "purpose": "observation_only",
+    "test_split": "test",
+    "train_eval": true
+  },
+  "loss_weighting": {
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "ratio_baseline": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "weights": [
+      1.0,
+      2.0,
+      5.674233128834356,
+      2.0
+    ]
+  },
+  "model_id": "main_v2",
+  "protocol_id": "main_v2_strict_valf1_search_v1",
+  "schema_version": 1,
+  "search": {
+    "campaign": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search",
+    "class_weight_list_sha256": "a48b73f5dd71059f4c5173d55d1d48ba6e03da6e1b1d6c24b75f87e718f2e05e",
+    "hyperparameters": {
+      "dropout": 0.2,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "task_key": "trial_0f825e575988ccaac902",
+    "validation_only": true
+  },
+  "seed": 42,
+  "seeds": [
+    42
+  ],
+  "source_note": "Fresh adaptive V2 HPO; strict validation-F1 stopping and checkpoint selection. Per-epoch PTB test loss is observation only; never used for ranking, stopping or selection.",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch per candidate and seed; no warm start or imported result",
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.674233128834356,
+      2.0
+    ],
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  },
+  "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+}

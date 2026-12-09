@@ -1,0 +1,15 @@
+# Direct Python dependencies for the ECG subtasks, including analysis/figures.
+# Exact versions observed in provenance/logs/remote_environment_packages.txt.
+# PyPI-compatible torch pin; this file does not choose a CUDA build.
+# Linux/CUDA reference: install -r requirements.lock -r requirements.txt together.
+# This is not a transitive lock; fresh-environment installation is not verified.
+# See provenance/ENVIRONMENT.md for Python, GPU, Slurm, fonts and renderer needs.
+numpy==2.2.5
+scipy==1.15.3
+torch==2.8.0
+scikit-learn==1.9.1
+PyYAML==6.0.3
+matplotlib==3.11.2
+pandas==2.3.3
+Pillow==12.1.1
+reportlab==5.1.0

@@ -1,0 +1,148 @@
+{
+  "architecture": {
+    "factory": "build_model",
+    "kwargs": {
+      "name": "bilstm"
+    },
+    "module": "model.architectures.ptbxl_official"
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "purpose": "observation_only",
+    "test_split": "test",
+    "train_eval": true
+  },
+  "loss_weighting": {
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "ratio_baseline": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ]
+  },
+  "model_id": "bilstm",
+  "protocol_id": "matched_best_hyperpara_valf1",
+  "schema_version": 1,
+  "seed": 44,
+  "seeds": [
+    44
+  ],
+  "source_note": "Fresh official PTB-XL baseline, four-class task adaptation. Copy all common training/data/epoch-loss/weight/seed fields from the user-designated V2 best. Official architecture/head dropout is retained; V2 FFN/dropout is not copied. Supplemental source snapshot under protocol .sources binds vendor dependencies beyond the trainer flat snapshot.",
+  "source_selected_config": "model/configs/best_hyperpara.yaml",
+  "source_selected_config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 44,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  },
+  "upstream_source_sha256": {
+    "model/architectures/ptbxl_official.py": "50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382",
+    "model/architectures/vendor/fastai_v1/LICENSE": "f586cb64edd3544ca004eddb59ad56c00e769025cdee871fb234c4282741edcc",
+    "model/architectures/vendor/fastai_v1/fastai/core.py": "0ddeeb2d92175829d4e924a238b2dfa807cf9644d91528b24c32c5d19c936acf",
+    "model/architectures/vendor/fastai_v1/fastai/layers.py": "516bf0c5dccd98e136f259afc5eb0dcab2546d1d949fb05ff8d2dd8a28a37cec",
+    "model/architectures/vendor/ptbxl_benchmarking/LICENSE": "e6578626d3157e87fe844beb4ac72eb7703b075a6d9cbfaf968a61cade89d803",
+    "model/architectures/vendor/ptbxl_benchmarking/code/configs/fastai_configs.py": "d85026c7c7f8a7be7faa3dd967d06bc11e37cce49495297716b003cb219cf8ac",
+    "model/architectures/vendor/ptbxl_benchmarking/code/models/basic_conv1d.py": "c802ee9aedf00ae7f4f2395d60ad8b5177fde5647d976538c49b7936275561ef",
+    "model/architectures/vendor/ptbxl_benchmarking/code/models/fastai_model.py": "134ac943236d07ada5cebab649dfe125c7f45b497e6278915a1fbcc1757f2420",
+    "model/architectures/vendor/ptbxl_benchmarking/code/models/resnet1d.py": "f7daf632caed66a7d2f4ebcf5773828a3b92fbc2701d57a685c04d8eac21e659",
+    "model/architectures/vendor/ptbxl_benchmarking/code/models/rnn1d.py": "a2cf77b43db17155c8f595616e8952d6d182da632099fd3e602a2e20d08518a9",
+    "model/architectures/vendor/source_manifest.json": "f3a0841e870b2b3f69c04be9ad011386051bb765b50d523c3858be7b94f26b4c"
+  }
+}

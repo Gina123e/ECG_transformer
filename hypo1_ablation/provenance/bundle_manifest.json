@@ -1,0 +1,1906 @@
+{
+  "schema_version": 1,
+  "bundle_name": "hypo1_ablation",
+  "stage": "validated delivery",
+  "created_utc": "2026-12-07T23:38:38.107074+00:00",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "a1f54b29866701ca215eb1c9a759fae28224509f17b4a70bf356f50538a2e59b",
+      "size_bytes": 218,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "README.md",
+      "sha256": "c2a48777115bf25bc5d6ebb2075ba405e28e14299690253a90fbbd56e8432272",
+      "size_bytes": 11509,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "baseline_bench/README.md",
+      "sha256": "be69cb9358dfc773270046ce483de31b5f8bd7589b83dbd8965b24679c935557",
+      "size_bytes": 1082,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "baseline_bench/benchmark.py",
+      "sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+      "size_bytes": 36733,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.py"
+    },
+    {
+      "path": "baseline_bench/benchmark.slurm",
+      "sha256": "e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782",
+      "size_bytes": 2075,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.slurm"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md",
+      "sha256": "c81ce0c7676727bfa5045fb3ebb983f474cfd4cbd619abe273cef00d67d8eb2e",
+      "size_bytes": 4990,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/cohort_alignment.json",
+      "sha256": "f8d9ddf1a0f8b190eea27c6947487be3dda120ce8c250e875e1c1fa6d073f582",
+      "size_bytes": 2056,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/cohort_alignment.json"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/command.sh",
+      "sha256": "bf5f3a8d84c745138938b41bbbe8fe920c77dd2dd3211489620e6f470bd70137",
+      "size_bytes": 629,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/command.sh"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/environment.json",
+      "sha256": "d16db3d1495027aa9cf562cf5057694e5fb995b1bdb239db68bb8a483e637f8e",
+      "size_bytes": 307,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/environment.json"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/logs/statistics_20261207T225340.973413Z.log",
+      "sha256": "a3cd3df2ddfb359aa735fe778972a9d2e232bc0240c95482b4b7660bbf1433c3",
+      "size_bytes": 13286,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/logs/statistics_20261207T225340.973413Z.log"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/manifest.json",
+      "sha256": "d705ceedec4a6f3b1a0ac02b91ff42afc92831e14ec2c8ad548494fbd1af9d14",
+      "size_bytes": 18220,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/manifest.json"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/protocol.resolved.yaml",
+      "sha256": "da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e",
+      "size_bytes": 5845,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/protocol.resolved.yaml"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/README.md",
+      "sha256": "aec34e2dd0f0f19de189ff1f747df717e5266c385ceb3e2a08b7d49f064e548c",
+      "size_bytes": 6847,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/README.md"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/confusion_matrices.json",
+      "sha256": "1bca9bab0a1b57faef22f3588b6732b075aa06765af69aaedc15fdc0a61d3760",
+      "size_bytes": 5859,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/confusion_matrices.json"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv",
+      "sha256": "8c9b4fc07d494b9e3cd29d30987938893fbc983babd5dbc83fae6a02dab75104",
+      "size_bytes": 156762,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/paired_differences.csv",
+      "sha256": "0cef947198dcf6af485a0f814f85bb0c65fb27b42c5711ad2929b1824df3c17e",
+      "size_bytes": 244828,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/paired_differences.csv"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/primary_metrics.csv",
+      "sha256": "cd4404a2f718f823d83b8630be5a6f7f230750c8fdd44276a7db1c0308e3d650",
+      "size_bytes": 24638,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/reports/primary_metrics.csv"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/run_refs.json",
+      "sha256": "ca00066e2329d10e618587a86f53972cdc68814ce2edef9eec89252d96ed5f98",
+      "size_bytes": 25374,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/run_refs.json"
+    },
+    {
+      "path": "baseline_bench/comparisons/main_v2_ablation_v1/source_snapshot/benchmark.py",
+      "sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+      "size_bytes": 36733,
+      "role": "complete frozen comparison result",
+      "source_path": "baseline_bench/comparisons/main_v2_ablation_v1/source_snapshot/benchmark.py"
+    },
+    {
+      "path": "baseline_bench/logs/main_v2_ablation_2026-12-07.log",
+      "sha256": "ba022582e41dcd452f87fabe292a36567441a278cbd96ec68f8b5bbde4257702",
+      "size_bytes": 471,
+      "role": "original execution/audit log",
+      "source_path": "baseline_bench/logs/main_v2_ablation_2026-12-07.log"
+    },
+    {
+      "path": "baseline_bench/logs/main_v2_ablation_independent_audit_2026-12-07.log",
+      "sha256": "5704e9aaea16f793298661e2e3c99a2fc7d56ce74ee0684177104ff639e06166",
+      "size_bytes": 27040,
+      "role": "original execution/audit log",
+      "source_path": "baseline_bench/logs/main_v2_ablation_independent_audit_2026-12-07.log"
+    },
+    {
+      "path": "baseline_bench/logs/main_v2_ablation_local_preparation_2026-12-07.log",
+      "sha256": "a7a72b979e7e76115f1d36028abc433e37812f98c3442d9b79f9c47e45ed44b2",
+      "size_bytes": 897,
+      "role": "original execution/audit log",
+      "source_path": "baseline_bench/logs/main_v2_ablation_local_preparation_2026-12-07.log"
+    },
+    {
+      "path": "baseline_bench/logs/main_v2_ablation_remote_execution_2026-12-07.log",
+      "sha256": "49e9ad0c1930e7a11a36c9cb32c19e2f90fa85a98bd468b4a7e14b046e828559",
+      "size_bytes": 23803,
+      "role": "original execution/audit log",
+      "source_path": "baseline_bench/logs/main_v2_ablation_remote_execution_2026-12-07.log"
+    },
+    {
+      "path": "baseline_bench/logs/main_v2_ablation_statistics_audit_2026-12-07.log",
+      "sha256": "7ff2c1ca29a5f2cd60d00549b9f9176a05b7f0a91107b6241d6bb22a945220cd",
+      "size_bytes": 12501,
+      "role": "original execution/audit log",
+      "source_path": "baseline_bench/logs/main_v2_ablation_statistics_audit_2026-12-07.log"
+    },
+    {
+      "path": "baseline_bench/logs/statistics_20261207T233333Z_12791.log",
+      "sha256": "278f16d87b9b7274a762ac337fac7c7c144cc71dfd5bdcdfb2d9941dc05f006d",
+      "size_bytes": 14571,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "baseline_bench/logs/statistics_20261207T233623Z_13411.log",
+      "sha256": "e379d19c4c5428d87cf2c4d3085a76f87d388108c4736fc67770a319f4bbbf9f",
+      "size_bytes": 14571,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.completion_audit.json",
+      "sha256": "8b60b2ce84db655b7c89221b841cd6cf262b8f8b1e26f9f23d86d963c5a02826",
+      "size_bytes": 64612,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.completion_audit.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.latest_status.json",
+      "sha256": "a5208d08c2196caefcc4fede08a8a3bd1f08632004d115bafe5bc71cd098ab74",
+      "size_bytes": 6178,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.latest_status.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_cnn_fusion.submission.json",
+      "sha256": "2dd9b1a0523fc9b4f574818040778426abca3fd25aa0031223987763d7683c8e",
+      "size_bytes": 2571,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_cnn_fusion.submission.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_cnn_fusion.submission.outcome.json",
+      "sha256": "5e4353677334c9ea552a7d926595edbada7dc6e38b7a4a1ccb697d19437d83f7",
+      "size_bytes": 3440,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_cnn_fusion.submission.outcome.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_positional.submission.json",
+      "sha256": "934813c8d354204299fc14cf949f5a6160433196faf8df052881ca9215a94fa2",
+      "size_bytes": 2571,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_positional.submission.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_positional.submission.outcome.json",
+      "sha256": "31f20d01818122d73a3ebfc1161615d582bb0ec9ec81a63ae827289c58e91711",
+      "size_bytes": 3440,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_positional.submission.outcome.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_transformer_fusion.submission.json",
+      "sha256": "460d7535c427bb38346d778ff3a9711f27a7685127b0e62616d253080b488ec7",
+      "size_bytes": 2603,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_transformer_fusion.submission.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.no_transformer_fusion.submission.outcome.json",
+      "sha256": "e9cc3f4793e21236f158039d8c6ef73b28479fe5148fb57b5cf21aea44798d11",
+      "size_bytes": 3488,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.no_transformer_fusion.submission.outcome.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.request.json",
+      "sha256": "401d3ce58f095ca732ece89d6358679eb4489221644ee37df6389fcf32e7c716",
+      "size_bytes": 19487,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.request.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.slurm_completion.txt",
+      "sha256": "5290da49cd9cc274650bc5200a4abb92a4be7cadb65509f25832bdd4107747e3",
+      "size_bytes": 225,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.slurm_completion.txt"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.py",
+      "sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+      "size_bytes": 36733,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.slurm",
+      "sha256": "e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782",
+      "size_bytes": 2075,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.slurm"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/run_main_v2_ablation.sh",
+      "sha256": "7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406",
+      "size_bytes": 21254,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/run_main_v2_ablation.sh"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/common/protocol.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.slurm"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/requirements.lock",
+      "sha256": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae",
+      "size_bytes": 416,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/requirements.lock"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/test_main_v2_ablation.py",
+      "sha256": "67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716",
+      "size_bytes": 10966,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/test_main_v2_ablation.py"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/validate.slurm",
+      "sha256": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383",
+      "size_bytes": 4818,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/validate.slurm"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.statistics_audit.json",
+      "sha256": "152dc82c688d902af7c4f55804e4cfcbb60ef9cca8c48ff5f5c12bce3fd78970",
+      "size_bytes": 31702,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.statistics_audit.json"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.statistics_slurm_completion.txt",
+      "sha256": "de4cb29bdef153452591153a41f29b9b37ab681df021f0e6d2a231016d2590ab",
+      "size_bytes": 120,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.statistics_slurm_completion.txt"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1.yaml",
+      "sha256": "da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e",
+      "size_bytes": 5845,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.yaml"
+    },
+    {
+      "path": "baseline_bench/protocols/main_v2_ablation_v1_runs.json",
+      "sha256": "b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7",
+      "size_bytes": 1965,
+      "role": "preserved original",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1_runs.json"
+    },
+    {
+      "path": "baseline_bench/run_main_v2_ablation.sh",
+      "sha256": "7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406",
+      "size_bytes": 21254,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/run_main_v2_ablation.sh"
+    },
+    {
+      "path": "configs/runtime.example.yaml",
+      "sha256": "bbe41ec55b96cd50a2834cd4312537d7646112ef97d2c15204f8a2965267062a",
+      "size_bytes": 1611,
+      "role": "dependency or environment provenance",
+      "source_path": "configs/runtime.example.yaml"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "21ea325e7d4ba7e9d641291d43f3563a0b3b5d211448377edec581f38731a180",
+      "size_bytes": 4523,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "data/manifests/frozen_data_protocol.json",
+      "sha256": "2074bcb76818afb5f9cc03929ec4107ae37cbee8b7018bc11e3b3444999d1e8e",
+      "size_bytes": 4450,
+      "role": "frozen data protocol",
+      "source_path": "data/manifests/frozen_data_protocol.json"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/3_export_training_npz.py",
+      "sha256": "e8a50b42c48fbe93939511b67a61b1c740ad4e91dab7d20a83aee7e1cb604b9f",
+      "size_bytes": 20631,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/3_export_training_npz.py"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/3_export_training_npz.slurm",
+      "sha256": "5dc88567002c025370113c2f8c71336a09ed93101f014e0cf0a024ed7ba3787e",
+      "size_bytes": 3900,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/3_export_training_npz.slurm"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv",
+      "sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+      "size_bytes": 957465,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv",
+      "sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+      "size_bytes": 811585,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/README.md",
+      "sha256": "a354dc88b88e47bcd6c4a5643fa2445b3b5147a015fff748fd55588a3ac180c1",
+      "size_bytes": 3604,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/README.md"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json",
+      "sha256": "f9b1a79866f3d8a0c0303d121fad2364d5d083bc1706186f5a228b42c232ba33",
+      "size_bytes": 12953,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json"
+    },
+    {
+      "path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv",
+      "sha256": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9",
+      "size_bytes": 1737930,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/README.md",
+      "sha256": "4225fb16315eff51c757c858f736d919813c3f7d2d0e931414fac4084498e083",
+      "size_bytes": 21459,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/README.md"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json",
+      "sha256": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a",
+      "size_bytes": 2424,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl",
+      "sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+      "size_bytes": 29823227,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/external2_georgia/manifest.json",
+      "sha256": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1",
+      "size_bytes": 2423,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/external2_georgia/manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl",
+      "sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+      "size_bytes": 5696495,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/licenses/challenge2021_georgia.txt",
+      "sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+      "size_bytes": 14842,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/licenses/challenge2021_georgia.txt"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/licenses/ecg_arrhythmia.txt",
+      "sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+      "size_bytes": 14842,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/licenses/ecg_arrhythmia.txt"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/licenses/ptbxl.txt",
+      "sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+      "size_bytes": 14842,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/licenses/ptbxl.txt"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/manifest.json",
+      "sha256": "c16f9dd6e6d85cc0525685d5d1aee285e29391241a424472edd084c342bc3aec",
+      "size_bytes": 5743,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/normalization_stats.json",
+      "sha256": "27aa936136ff664fdeb9154af7ad5916cf228c4157535daf2c775ba2972bc18f",
+      "size_bytes": 1672,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/normalization_stats.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/quality_report.json",
+      "sha256": "76d0f7bc1ae69798cc70571898d97de5ce22a317ab1129dbc0581d3eee83e999",
+      "size_bytes": 7643,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/quality_report.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/test.npz.manifest.json",
+      "sha256": "efbab0cec2602f422d03daa0d3faaf73b0ddcca066b091798df65d7506f86515",
+      "size_bytes": 2229,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/test.npz.manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/train.npz.manifest.json",
+      "sha256": "cb36f868ff1edb2f77f799e72a5f50b48896c909a75352c7308d61e62206ce32",
+      "size_bytes": 2236,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/train.npz.manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/training_npz_exclusions.csv",
+      "sha256": "cc6351b0da2ca30495f91db108ee4b1f81058bd6b5a9d606ea183c743809b6ca",
+      "size_bytes": 282465,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/training_npz_exclusions.csv"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/training_npz_manifest.json",
+      "sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "size_bytes": 9043,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/training_npz_manifest.json"
+    },
+    {
+      "path": "data/manifests/original/data_normalized_500hz/validation.npz.manifest.json",
+      "sha256": "c65b9ec038abcc94aa1b01adf9ad022615be19d84fb3759175137841498f0424",
+      "size_bytes": 2235,
+      "role": "frozen data/label metadata and licenses; no waveform arrays",
+      "source_path": "data/manifests/original/data_normalized_500hz/validation.npz.manifest.json"
+    },
+    {
+      "path": "figures/README.md",
+      "sha256": "bfb1ec06a36f022a42b70c114bee657f0efd362dab0c40d285f4e6e388a51ea6",
+      "size_bytes": 5778,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/abnormal_recall_paired_difference.pdf",
+      "sha256": "04f7618e30b90a88eb27f283dd3177d1d7b807047dbb86b4b57533191bd85498",
+      "size_bytes": 38181,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/abnormal_recall_paired_difference.png",
+      "sha256": "4a8bcc3e2aaeda2e5bb56a53866c4d3fe84b7c26d1b8e525832f0a47e34a9464",
+      "size_bytes": 270389,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/macro_f1_paired_difference.pdf",
+      "sha256": "78065e105549c051a2aa7d0ea3798242468139372f604125e299509221e2e461",
+      "size_bytes": 33854,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/macro_f1_paired_difference.png",
+      "sha256": "cd322a94b9f3d760ffd3e0253fa390430e8261ca46a1180f0267061a26abb714",
+      "size_bytes": 210769,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_macro_f1_table.json",
+      "sha256": "320c26f839e2b31d4c4e82c110dcec1c42c12d49afeadd9193fb4c2fb58324e1",
+      "size_bytes": 5079,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_macro_f1_table.png",
+      "sha256": "a61e671a21804b97621ff9f83a58617abf91ffc51e9192a02aae1138e97dbd4e",
+      "size_bytes": 102363,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_macro_f1_table_source.md",
+      "sha256": "7c799ac0f1781333effad28afeb5c9088582960a1a1745bc932606115b07aef5",
+      "size_bytes": 781,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_recall_table.json",
+      "sha256": "7257637b0d6545798d6bc8165283378c4b3c59d5b6911fbc56533e88515e1c9e",
+      "size_bytes": 12778,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_recall_table.png",
+      "sha256": "d25f80b90d0d670198bc4195fa8d420b234d78263100fefb4f37e5c26b39fdb0",
+      "size_bytes": 270023,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/original/model_ablation_recall_table_source.md",
+      "sha256": "10887e4a757d0f6a86e737704721495a9bf592c9e8c5b4beb15b1a101f0b2343",
+      "size_bytes": 1472,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/plot_manifest.json",
+      "sha256": "7bade89b9a1f5f717491ee2f22d060206371be08f31f4212e72930c5bd76eb1f",
+      "size_bytes": 3223,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/plot_results.py",
+      "sha256": "9cfc20720756794c447150d4ed4c68aca63c7540ac2833e31165eb599de8a05d",
+      "size_bytes": 11657,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/plotted_contrasts.csv",
+      "sha256": "8cf49e638909751acc9b8f0e70cbcb9cd1414cd68c2708d10cb962cd3e865065",
+      "size_bytes": 16702,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/preparation_20261207.log",
+      "sha256": "e0ea36719ab1b4432b1f8e0fb39afd96e5fd4d9d976bb5d87409abe7f7d16e1a",
+      "size_bytes": 2093,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/render.sh",
+      "sha256": "d13e6969b73601f751c5ad18b553a60bc498bf31fa2918c17d867b626ab00cbd",
+      "size_bytes": 1250,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "figures/render_20261207T233252Z_3649318_9.log",
+      "sha256": "1354421bfa89eedc38fd9dbbf9eec0ae071b2b452d646637186264a55ccd2ce4",
+      "size_bytes": 3693,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "model/README.md",
+      "sha256": "bee401a5ddd3962d2f67917d2bd532143579411d816d42f2082b21257663bbeb",
+      "size_bytes": 1371,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "model/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "role": "dependency or environment provenance",
+      "source_path": "model/__init__.py"
+    },
+    {
+      "path": "model/architectures/REFERENCE_LICENSES.txt",
+      "sha256": "8aad64eac37a205578eac09c5fde7473285730d51c93ac7a45ebee5c6ae0c2ca",
+      "size_bytes": 36269,
+      "role": "dependency or environment provenance",
+      "source_path": "model/architectures/REFERENCE_LICENSES.txt"
+    },
+    {
+      "path": "model/architectures/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "role": "dependency or environment provenance",
+      "source_path": "model/architectures/__init__.py"
+    },
+    {
+      "path": "model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "frozen protocol/reference",
+      "source_path": "model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "frozen protocol/reference",
+      "source_path": "model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "frozen protocol/reference",
+      "source_path": "model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/common/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "role": "dependency or environment provenance",
+      "source_path": "model/common/__init__.py"
+    },
+    {
+      "path": "model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "frozen protocol/reference",
+      "source_path": "model/common/protocol.py"
+    },
+    {
+      "path": "model/configs/ablations/main_v2_no_cnn_fusion.yaml",
+      "sha256": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+      "size_bytes": 4260,
+      "role": "frozen protocol/reference",
+      "source_path": "model/configs/ablations/main_v2_no_cnn_fusion.yaml"
+    },
+    {
+      "path": "model/configs/ablations/main_v2_no_positional.yaml",
+      "sha256": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+      "size_bytes": 4224,
+      "role": "frozen protocol/reference",
+      "source_path": "model/configs/ablations/main_v2_no_positional.yaml"
+    },
+    {
+      "path": "model/configs/ablations/main_v2_no_transformer_fusion.yaml",
+      "sha256": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+      "size_bytes": 4348,
+      "role": "frozen protocol/reference",
+      "source_path": "model/configs/ablations/main_v2_no_transformer_fusion.yaml"
+    },
+    {
+      "path": "model/configs/best_hyperpara.selection.json",
+      "sha256": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653",
+      "size_bytes": 3908,
+      "role": "frozen protocol/reference",
+      "source_path": "model/configs/best_hyperpara.selection.json"
+    },
+    {
+      "path": "model/configs/best_hyperpara.yaml",
+      "sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "size_bytes": 4698,
+      "role": "frozen protocol/reference",
+      "source_path": "model/configs/best_hyperpara.yaml"
+    },
+    {
+      "path": "model/configs/main_v2_valf1_earlystop.yaml",
+      "sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "size_bytes": 4698,
+      "role": "dependency or environment provenance",
+      "source_path": "model/configs/main_v2_valf1_earlystop.yaml"
+    },
+    {
+      "path": "model/hyper_best_checkpoint.pt",
+      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "size_bytes": 13122265,
+      "role": "frozen protocol/reference",
+      "source_path": "model/hyper_best_checkpoint.pt"
+    },
+    {
+      "path": "model/logs/compute_3646472_27_20261207T224604Z_697862.log",
+      "sha256": "76af52a225067a914312cc583bab0e4441022f7951032312d6b7f662fcd60761",
+      "size_bytes": 28981,
+      "role": "original training/controller log",
+      "source_path": "model/logs/compute_3646472_27_20261207T224604Z_697862.log"
+    },
+    {
+      "path": "model/logs/compute_3648681_26_20261207T171145Z_2613213.log",
+      "sha256": "56e2059cfc8d8ca7dfe176b54ebdb9ad28a71528e91ff7939cc30ac1f38f0f2d",
+      "size_bytes": 25787,
+      "role": "original training/controller log",
+      "source_path": "model/logs/compute_3648681_26_20261207T171145Z_2613213.log"
+    },
+    {
+      "path": "model/logs/compute_3648681_30_20261207T224606Z_2617895.log",
+      "sha256": "8269f78bb0894c698b7b5e1c91a8341512f86c9611216a06d2fc837334f6bdef",
+      "size_bytes": 26593,
+      "role": "original training/controller log",
+      "source_path": "model/logs/compute_3648681_30_20261207T224606Z_2617895.log"
+    },
+    {
+      "path": "model/logs/compute_3649318_8_20261207T224608Z_2657472.log",
+      "sha256": "614aee6cae998e07edb5ecf26ad3a7662e4ef49ba15b3f1ad9e73b18337d6c1c",
+      "size_bytes": 24115,
+      "role": "original training/controller log",
+      "source_path": "model/logs/compute_3649318_8_20261207T224608Z_2657472.log"
+    },
+    {
+      "path": "model/logs/main_v2_ablation_2026-12-07.log",
+      "sha256": "3f7fbb6e4026f40455546907ac80e41920af222954ebf8366f9dda16797064af",
+      "size_bytes": 97459,
+      "role": "original training/controller log",
+      "source_path": "model/logs/main_v2_ablation_2026-12-07.log"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/main_v2_no_cnn_fusion_check.json",
+      "sha256": "a62b5599fd09940b345ff06912f58bf188329a3cd812082bf73458cbdcb9cef0",
+      "size_bytes": 7874,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/main_v2_no_cnn_fusion_check.json"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_cnn_fusion_20261207T224850Z_2617912/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/main_v2_no_positional_check.json",
+      "sha256": "5fb10c256c2eb550e7014310933f0f1cede6d1e786ea69136b9a49ccf8de7f3e",
+      "size_bytes": 7836,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/main_v2_no_positional_check.json"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_positional_20261207T224727Z_697879/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/main_v2_no_transformer_fusion_check.json",
+      "sha256": "6e3d61bff2c16f1f035f04ecbddb60f73c858c41eff9405357290adef1ab4db4",
+      "size_bytes": 7968,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/main_v2_no_transformer_fusion_check.json"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "original GPU preflight evidence",
+      "source_path": "model/reports/preflight/main_v2_no_transformer_fusion_20261207T224850Z_2657489/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/reports/validation/main_v2_ablation_cpu_submission.log",
+      "sha256": "2840a8d76f35de5b48389fbd7c1da9ffd03c71c4e0f0dc3b7ed149c8f5039168",
+      "size_bytes": 12771,
+      "role": "original synthetic validation evidence",
+      "source_path": "model/reports/validation/main_v2_ablation_cpu_submission.log"
+    },
+    {
+      "path": "model/reports/validation/main_v2_ablation_validation.json",
+      "sha256": "d40d992c7c50848bf63b05f766d86ee0ff3b6007b84aefdc75ae481a934cd8a8",
+      "size_bytes": 1961,
+      "role": "original synthetic validation evidence",
+      "source_path": "model/reports/validation/main_v2_ablation_validation.json"
+    },
+    {
+      "path": "model/reports/validation/synthetic_20261207T224310Z_3646472_26_697740.log",
+      "sha256": "c4a44c94da343fb9cf27f820c77479d0d4dcb8e1764ade122d7b323ed01e8c54",
+      "size_bytes": 12135,
+      "role": "original synthetic validation evidence",
+      "source_path": "model/reports/validation/synthetic_20261207T224310Z_3646472_26_697740.log"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "size_bytes": 13122265,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/command.sh",
+      "sha256": "a8b81b63e2ad2ea4008315c5e9e8f7261e7ffe2d271ced30fd6fd470f283e48e",
+      "size_bytes": 539,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/command.sh"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml",
+      "sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "size_bytes": 4698,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/environment.json",
+      "sha256": "4bacdcac9bda1316739264bfb758455864ceb373f026069dd6c9fc38a2b21864",
+      "size_bytes": 2055,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/environment.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json",
+      "sha256": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+      "size_bytes": 9792157,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json",
+      "sha256": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2",
+      "size_bytes": 7139,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/georgia_cohort.json",
+      "sha256": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+      "size_bytes": 3553510,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/georgia_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json",
+      "sha256": "14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b",
+      "size_bytes": 1267,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json",
+      "sha256": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d",
+      "size_bytes": 860,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz",
+      "sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+      "size_bytes": 195802,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json",
+      "sha256": "d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f",
+      "size_bytes": 1005,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz",
+      "sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+      "size_bytes": 182181,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz",
+      "sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+      "size_bytes": 42215,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv",
+      "sha256": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+      "size_bytes": 8943,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/initialization.json",
+      "sha256": "5995f8e528a96772d7c80381b40eedc7361886786429cfe08b373b784cdc6d06",
+      "size_bytes": 71,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/initialization.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/attempt.json",
+      "sha256": "017758b6285eb1b6c5f0e74d6dd0f7a951d4c579813eac3d8f8dc085596b0008",
+      "size_bytes": 678,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/attempt.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/train.log",
+      "sha256": "b45fe5fdc341b320498b3e69f83e878f7c315a0ae414afd8a7a735e8a437b911",
+      "size_bytes": 22561,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/train.log"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json",
+      "sha256": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+      "size_bytes": 4005,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/progress.json",
+      "sha256": "5bfb45be5983a9291a2ae8d3208700b6bd962594f2d5042af2d9c05f3a5080b8",
+      "size_bytes": 1010,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/progress.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+      "sha256": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+      "size_bytes": 2281,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+      "size_bytes": 11213495,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/last.pt",
+      "sha256": "aaaec42d1e19baec4726af78ee3f65d907c34e54f6c4d544d3903c7e51c0d23b",
+      "size_bytes": 44692823,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/last.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/command.sh",
+      "sha256": "752a5eb0e07932946fefa1a29f5e8d5c60f89179dc3ea22c169074509fd07190",
+      "size_bytes": 557,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/command.sh"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml",
+      "sha256": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+      "size_bytes": 4260,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/environment.json",
+      "sha256": "a9d1f14aa0bb0aaaa29767b61fa595ed7f59f3aae14c4dd9f902c9569294d911",
+      "size_bytes": 2055,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/environment.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json",
+      "sha256": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+      "size_bytes": 9792157,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json",
+      "sha256": "35356e0070d3d6cbffe1c742073952ad7e424ed61577134fae343cf960b1a013",
+      "size_bytes": 6804,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json",
+      "sha256": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+      "size_bytes": 3553510,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json",
+      "sha256": "63681be207a9fdb6eeb6c6f9e2c0abbf06cabd8d2d87406e575916d42ecd5d14",
+      "size_bytes": 1278,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json",
+      "sha256": "d18c094a1b3d55a81c57ceb2d8d20a0c33f2cb6c1473a9576dd96bdf5b04b05d",
+      "size_bytes": 861,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz",
+      "sha256": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63",
+      "size_bytes": 195890,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json",
+      "sha256": "8bc1357f4863b7f3d17a82348160413b7d300455c5a87a5f6c71f9bf8ca58abc",
+      "size_bytes": 1005,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz",
+      "sha256": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474",
+      "size_bytes": 181785,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz",
+      "sha256": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418",
+      "size_bytes": 42224,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/history.csv",
+      "sha256": "9d8c7f76e5341ca27493d475921d355655716716eb4bef4f4e5eeba9c3dac361",
+      "size_bytes": 8943,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/history.csv"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/initialization.json",
+      "sha256": "85f63e0794556e316fc5fa98f95f849d437b2bc5709612f71d44093397c86a46",
+      "size_bytes": 71,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/initialization.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/attempt.json",
+      "sha256": "e0e8cb80dbd9686e4772dbb74316e4a022e940115d49aabcedeb8131df9a1d7a",
+      "size_bytes": 696,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/attempt.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/train.log",
+      "sha256": "0c761cff552ab9966b3afa4a104848d54c0103494300cf7af4eedd7b36c8c90d",
+      "size_bytes": 23316,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/train.log"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/manifest.json",
+      "sha256": "23e3df665222095e5ac1b05853d9684fbda17f8581301a188c1fb3a583e74eae",
+      "size_bytes": 4139,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/progress.json",
+      "sha256": "7a3d3d0b8c56684f1a9be6a26c1cebbf1c0fad0c66afe386dd768d586e805800",
+      "size_bytes": 1013,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/progress.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json",
+      "sha256": "0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb",
+      "size_bytes": 2297,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "sha256": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+      "size_bytes": 13019231,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/last.pt",
+      "sha256": "7718ec58b3590b3882d7718837178c9b37827e338a9a20bb49d252a109b30e92",
+      "size_bytes": 52120851,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/last.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/command.sh",
+      "sha256": "18a95109b7028cb26ab8a2391005611545bc8dcc82d02bfbb07579f79602b91f",
+      "size_bytes": 557,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/command.sh"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml",
+      "sha256": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+      "size_bytes": 4224,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/environment.json",
+      "sha256": "0c58a6da92aa1a6d41e68de1f140f899a9172f10b7f52fe57222e02330cb5690",
+      "size_bytes": 2054,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/environment.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json",
+      "sha256": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+      "size_bytes": 9792157,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json",
+      "sha256": "7a47e9197af978c56c8ec6897e84c3797126f9b4ac1902610b785433f7ad2711",
+      "size_bytes": 6768,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json",
+      "sha256": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+      "size_bytes": 3553510,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json",
+      "sha256": "030214934998e64a6e8b91a999fca9996fc9628db1df58c93bc42aa83adf4e53",
+      "size_bytes": 1280,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json",
+      "sha256": "d6b9ec66e5e2abcdddf54375760360682a3a30d05c2db274ab1a1ed50b55057a",
+      "size_bytes": 863,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz",
+      "sha256": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f",
+      "size_bytes": 197094,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json",
+      "sha256": "c538b14da623422fe6c970ceb4bb6e22cb30f0e7168cc9ef01c42eadebb337b5",
+      "size_bytes": 1005,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz",
+      "sha256": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231",
+      "size_bytes": 183163,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz",
+      "sha256": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368",
+      "size_bytes": 42410,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/history.csv",
+      "sha256": "90f32f58bb2f00ee489006f74cf7952ba8e2946c8f11d76b6dace63bfcbec42f",
+      "size_bytes": 10815,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/history.csv"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/initialization.json",
+      "sha256": "0717b518a80e02e2c97a578843cc7d352176f932b107799d4846a441947d7f49",
+      "size_bytes": 71,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/initialization.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/attempt.json",
+      "sha256": "de82f53018d97868ccc454d16a87cbd393d1a99806c2a52114a27f6f0fcd915f",
+      "size_bytes": 696,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/attempt.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/train.log",
+      "sha256": "a2a8c7445369a38a80bc8a675731819276da67bb6984837a7d836062e18923df",
+      "size_bytes": 25704,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/train.log"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/manifest.json",
+      "sha256": "bac18e2db1aac388af24aa0dddcf5ae5ab97f9cda07f668eebf657f8d49ff615",
+      "size_bytes": 4139,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/progress.json",
+      "sha256": "2229d1e03c1c9cc106aea3868a066f6d32bba785994746394f36988a23a2ab43",
+      "size_bytes": 1013,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/progress.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json",
+      "sha256": "152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7",
+      "size_bytes": 2297,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+      "size_bytes": 2594209,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/last.pt",
+      "sha256": "bc95858e2504584e108ae1c8ad66a55b7106554e4f437783a31e8bca73f8cd18",
+      "size_bytes": 10201269,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/last.pt"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/command.sh",
+      "sha256": "224271502786d4b94eb7016f743effac57f775ca42070b78790efe81dfe3aa4a",
+      "size_bytes": 573,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/command.sh"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml",
+      "sha256": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+      "size_bytes": 4348,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/environment.json",
+      "sha256": "29b29c65e89a9b89a4516bfa3c7139afef4b9df0cf53b61dcdf8b57db1cb39b0",
+      "size_bytes": 2053,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/environment.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json",
+      "sha256": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+      "size_bytes": 9792157,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json",
+      "sha256": "c0445178ee33fb9431589e7d31dd095d46acc64a3b12d3dbb0db929eada20f0b",
+      "size_bytes": 6892,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json",
+      "sha256": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+      "size_bytes": 3553510,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json",
+      "sha256": "0f0ba58d11de22a0cb3360fdb8d4daa7f0fb3fbc378e6982b883345084198c8e",
+      "size_bytes": 1285,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json",
+      "sha256": "de6f83d06deaac4329f043f893685df393e2a65c88ab11e1ce092149f2d4e4e0",
+      "size_bytes": 860,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz",
+      "sha256": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291",
+      "size_bytes": 195009,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json",
+      "sha256": "d00a7a4b618f34458b395eaedc65fdd5e9eebe85615303a537ba7ffddff79080",
+      "size_bytes": 1005,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz",
+      "sha256": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0",
+      "size_bytes": 181043,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz",
+      "sha256": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8",
+      "size_bytes": 42030,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/history.csv",
+      "sha256": "97828fa4c8432a1f011f5f8a0489807123ec60282d6b235de7f085b03f1917da",
+      "size_bytes": 7132,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/history.csv"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/initialization.json",
+      "sha256": "e912e9caf2b808a0d2d2ebfe24e8db323e7deb3ebd7c23a83b9e0bf501b1f8fc",
+      "size_bytes": 70,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/initialization.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/attempt.json",
+      "sha256": "9773d6e70afb1fdd5a57995df60f94baad41a8a2503ee9658f7d5bdef0b9793b",
+      "size_bytes": 711,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/attempt.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/train.log",
+      "sha256": "89741a285b81f7f4db688e49de33bf37533953c8f4be596a819d37d3537e3863",
+      "size_bytes": 21288,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/train.log"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/manifest.json",
+      "sha256": "2add6c8e94fb16462d03e16174c1a4db4679f8c951a7fed3cd7d1bcfeabc84f8",
+      "size_bytes": 4162,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/manifest.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/progress.json",
+      "sha256": "bdd7311a3aa1c55cb2f31b61129726afebaf56a7a445cb35fef5999b2fb6b30a",
+      "size_bytes": 1012,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/progress.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json",
+      "sha256": "467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094",
+      "size_bytes": 2304,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py",
+      "sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "size_bytes": 4901,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py",
+      "sha256": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+      "size_bytes": 2925,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py",
+      "sha256": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "size_bytes": 3130,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "size_bytes": 16697,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py",
+      "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "size_bytes": 30199,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py"
+    },
+    {
+      "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "complete frozen training/evaluation run",
+      "source_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm"
+    },
+    {
+      "path": "model/train.py",
+      "sha256": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "size_bytes": 38594,
+      "role": "frozen protocol/reference",
+      "source_path": "model/train.py"
+    },
+    {
+      "path": "model/train.slurm",
+      "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+      "size_bytes": 4604,
+      "role": "frozen protocol/reference",
+      "source_path": "model/train.slurm"
+    },
+    {
+      "path": "provenance/import_manifest.json",
+      "sha256": "b5480d5aae5d74e5255521f28b2661db171760571562cff9f7172583db6250c7",
+      "size_bytes": 92946,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "provenance/logs/remote_environment_packages.txt",
+      "sha256": "f1adcc5e395a750859faa4275c53a289bd8b55d7d46937fe49ce57953fdb7b8d",
+      "size_bytes": 5497,
+      "role": "dependency or environment provenance",
+      "source_path": "provenance/logs/remote_environment_packages.txt"
+    },
+    {
+      "path": "provenance/packaging_slurm_completion.txt",
+      "sha256": "c25f0d33ae10567125bdfde9e3b1574079489f04d05c9fe44455c91f9b28ce26",
+      "size_bytes": 208,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "provenance/packaging_validation.json",
+      "sha256": "a9f01a63c01a46141e617b4dbcd6f6267876ca579fe464f3c0b96eb1538aac71",
+      "size_bytes": 13021,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "provenance/run_index.csv",
+      "sha256": "2878a870e0b6e57fa86c0a03d00e579b8a90f45dc79683faa07419792eefae59",
+      "size_bytes": 2810,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37",
+      "size_bytes": 23543,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "reproduce.sh",
+      "sha256": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560",
+      "size_bytes": 2544,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "requirements-figures.txt",
+      "sha256": "d8f3c92d3557c0a1dfd8e523ed447ca272d86632033d8cb7a0c4137e0f6817b4",
+      "size_bytes": 46,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "requirements-report.txt",
+      "sha256": "320a618e4c28faa9bcc602fd215d61f7e336e41d873a1681e30ad17d3752bf80",
+      "size_bytes": 74,
+      "role": "portable package code/documentation/figures/acceptance evidence",
+      "source_path": null
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae",
+      "size_bytes": 416,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/requirements.lock"
+    },
+    {
+      "path": "tests/test_main_v2_ablation.py",
+      "sha256": "67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716",
+      "size_bytes": 10966,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/test_main_v2_ablation.py"
+    },
+    {
+      "path": "tests/validate.slurm",
+      "sha256": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383",
+      "size_bytes": 4818,
+      "role": "frozen executable source",
+      "source_path": "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/validate.slurm"
+    }
+  ],
+  "excluded_mutable_paths": [
+    "logs/",
+    "reproduced/"
+  ],
+  "manifest_self_excluded": true,
+  "scope": "Full V2 and3completedablations; cancelledpatch-embeddingexperiment excluded; waveforms external,all20filehashesverified",
+  "acceptance": "provenance/packaging_validation.json",
+  "source_project_preserved": true
+}
