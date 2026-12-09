@@ -1,34 +1,34 @@
-# 当前 V2 的三个模块消融
+# Three Module Ablations of the Current V2
 
-本次 Git 发布保留消融源码、配置、实验协议、测试、完整性清单和归因分析入口；**不是原始完整 270 文件复现包**。原包中的 checkpoint、预测缓存、数据元信息、历史日志、报告和部分冻结快照仍需从 TACC 外部归档恢复，目前没有随本次 HPO Release 发布。
+This Git release retains ablation source code, configurations, experimental protocols, tests, integrity inventories, and attribution-analysis entry points. **It is not the original complete 270-file reproducibility bundle.** Checkpoints, prediction caches, data metadata, historical logs, reports, and some frozen snapshots from that bundle must still be restored from the external TACC archive; they are not included in this HPO Release.
 
-精选结果集中在仓库顶层：[消融汇总](../baseline_bench/comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md) 和 [统计报告](../baseline_bench/comparisons/main_v2_ablation_v1/reports/README.md)。Git 内不重复发布原包全部运行目录和图片；原方法文档中提到的运行路径属于外部 artifacts。
+Selected results are collected at the repository's top level: the [ablation summary](../baseline_bench/comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md) and [statistical reports](../baseline_bench/comparisons/main_v2_ablation_v1/reports/README.md). Git does not duplicate every run directory and image from the original bundle. Run paths mentioned in the original method documentation refer to external artifacts.
 
-## 实验定义
+## Experimental definitions
 
-参考模型为 `model/configs/best_hyperpara.yaml`，seed44，最佳 epoch11、停止 epoch23。三个消融均从头训练，参考完整模型复用既有运行：
+The reference model uses `model/configs/best_hyperpara.yaml`, seed44, best epoch11, and stopping epoch23. All three ablations are trained from scratch, while the full-model reference reuses an existing run:
 
-| 模型 | 消融范围 | 参数量 |
+| Model | Ablation scope | Parameters |
 |---|---|---:|
-| Full V2 | 完整模型 | 3,250,853 |
-| no_positional | 移除显式 sinusoidal 位置编码及其可学习缩放 | 3,250,852 |
-| no_cnn_fusion | 移除完整 Conv1d / BN / GELU / SE fusion，保留独立 patch encoder | 2,774,917 |
-| no_transformer_fusion | 移除两层 Transformer encoder，包括 attention 和 FFN | 620,709 |
+| Full V2 | Complete model | 3,250,853 |
+| no_positional | Removes explicit sinusoidal positional encoding and its learnable scale | 3,250,852 |
+| no_cnn_fusion | Removes the complete Conv1d / BN / GELU / SE fusion module while retaining the independent patch encoder | 2,774,917 |
+| no_transformer_fusion | Removes the two-layer Transformer encoder, including attention and FFN | 620,709 |
 
-最后一种保留 CLS+Max 头；CLS 是不随样本改变的可训练常量，ECG 信息来自 patch max pooling。去位置编码不消除 CNN 边界和 W2 分组隐含的位置结构。保留参数的初始化一致，后续随机训练轨迹不保证一致。
+The last variant retains the CLS+Max head. CLS is a trainable constant that does not vary across samples; ECG information comes from patch max pooling. Removing positional encoding does not eliminate the positional structure implicit in CNN boundaries and W2 grouping. Retained parameters have matching initialization, but subsequent stochastic training trajectories are not guaranteed to match.
 
-共同设置为 seed44、AdamW、lr0.0003、weight decay0.001、batch64、dropout0.3、FFN2048（存在时）、类别权重 `[1,2,5,2]`、BF16、8 CPU。fold9 Macro-F1 严格改善触发保存和 patience12 重置，最多100 epochs，结束恢复 best。数据固定为 PTB-XL folds1–8/9/10，以及 Chapman/Georgia 原主分析。
+Shared settings are seed44, AdamW, lr0.0003, weight decay0.001, batch64, dropout0.3, FFN2048 (where present), class weights `[1,2,5,2]`, BF16, and 8 CPUs. Strict improvement in fold9 Macro-F1 triggers checkpoint saving and resets patience12. Training runs for at most 100 epochs and restores the best checkpoint at completion. Data are fixed to PTB-XL folds1–8/9/10 and the original Chapman/Georgia primary analyses.
 
-统计采用 1,000 次配对 cluster bootstrap。9 组 Macro-F1 差值 CI 均包含0，类别 Recall 有改善也有下降；不据此声称完整模型全面优于消融。CI 不包含训练 seed 差异，测试集此前已被查看。
+Statistics use 1,000 paired cluster bootstrap samples. All 9 Macro-F1 difference CIs include 0, while class-specific Recall both improves and declines. These results do not support a claim that the full model is uniformly superior to the ablations. The CIs do not include training-seed variability, and the test sets had previously been inspected.
 
-## 完整包入口与 Git 的区别
+## Complete-bundle entry points versus Git contents
 
-`reproduce.py` 在 **verify、test、reports、figures、verify-data、train 每个子命令之前**，都核验 `provenance/bundle_manifest.json` 绑定的全部270文件及原始 request/report 指纹。Git 中只有清单和部分文件，因此直接执行 `bash reproduce.sh verify` 应报告缺失文件，不能视作已完成包验证。
+Before **every verify, test, reports, figures, verify-data, and train subcommand**, `reproduce.py` checks all 270 files bound by `provenance/bundle_manifest.json` and the original request/report fingerprints. Git contains only the manifest and a subset of those files. Running `bash reproduce.sh verify` directly should therefore report missing files; it does not constitute completed bundle verification.
 
-原冻结清单还绑定原 README 等文档的字节。本发布说明与原包不同：应将原始完整包恢复到**独立目录**，保留其中全部原文件，再从该目录运行；仅补几个权重或删改 manifest 都不能复现原包验收。
+The original frozen manifest also binds the exact bytes of documents such as the original README. This release description differs from that bundle. Restore the complete original bundle into a **separate directory**, preserve every original file, and run from there. Restoring only a few weights or modifying the manifest cannot reproduce the original bundle acceptance checks.
 
 ```bash
-# 仅用于已完整恢复、逐字节保留的原始 hypo1_ablation 包
+# Use only with the fully restored, byte-preserved original hypo1_ablation bundle
 cd /absolute/path/to/restored/hypo1_ablation
 export HYPO1_PYTHON=/absolute/path/to/python
 bash reproduce.sh verify
@@ -37,16 +37,16 @@ bash reproduce.sh reports
 bash reproduce.sh figures
 ```
 
-`reports` 从12份预测缓存重算统计并核对原报告，`figures` 从原冻结 CSV 重绘；新产物进入 `reproduced/`，日志进入 `logs/`。重训还需约15.43GB冻结波形、原标签及 GPU，参考原包 `data/README.md` 和 `bash reproduce.sh train --help`。本次发布没有重新训练这些模型。
+`reports` recalculates statistics from 12 prediction caches and checks them against the original reports; `figures` redraws plots from the original frozen CSV files. New outputs go to `reproduced/` and logs to `logs/`. Retraining also requires approximately 15.43GB of frozen waveforms, the original labels, and a GPU. See the original bundle's `data/README.md` and `bash reproduce.sh train --help`. These models were not retrained for this release.
 
-## 归因源码与输入
+## Attribution source code and inputs
 
-`attribution_overlap/analyze.py` / `run.slurm` 保存 IG overlap 和 full-input IG 的实现；`gradcam/gradcam.py` / `run.slurm` 保存 Grad-CAM，`plotting.py` 是绘图模块。数值测试可用纯合成数据，不要求 ECG：
+`attribution_overlap/analyze.py` / `run.slurm` contain the IG overlap and full-input IG implementations. `gradcam/gradcam.py` / `run.slurm` contain Grad-CAM, and `plotting.py` is the plotting module. Numerical tests can use entirely synthetic data without ECG recordings:
 
 ```bash
-# 从本 Git 仓库根目录执行，需相应 Python 数值依赖
+# Run from this Git repository's root with the required Python numerical dependencies
 HYPO1_PYTHON=/absolute/path/to/python \
   bash hypo1_ablation/attribution_overlap/run.slurm test --device cpu --threads 1
 ```
 
-实际归因、报告重放或重绘需要原模型、波形或已保存数组及 manifest；部分入口也校验完整冻结包。相关 `runs/`、逐记录表、图、失败/重试日志都在外部归档。未发布的本地 `IG/`、attention 补充目录不属于此 Git 交付范围。
+Actual attribution, report replay, and plot regeneration require the original model, waveforms, or saved arrays and manifests. Some entry points also verify the complete frozen bundle. Related `runs/`, record-level tables, figures, and failure/retry logs are stored in the external archive. The unpublished local `IG/` and supplementary attention directories are outside the scope of this Git delivery.

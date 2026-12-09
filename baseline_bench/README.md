@@ -1,21 +1,21 @@
-# 匹配训练对照与消融统计
+# Matched Training Comparisons and Ablation Statistics
 
-Git checkout 包含统计程序、提交入口、冻结协议、运行索引和两组精选聚合报告；预测缓存、checkpoint、完整 evaluation 目录、历史日志和所有图表未随 Git 完整发布。可直接阅读汇总；重算需要先恢复协议引用的 artifacts。
+This Git checkout includes statistical programs, submission entry points, frozen protocols, run indices, and two sets of selected aggregate reports. Prediction caches, checkpoints, complete evaluation directories, historical logs, and the full collection of figures are not included in Git. The summaries can be read directly; recalculation requires restoring the artifacts referenced by each protocol.
 
-- [V2 / BiLSTM / ResNet 匹配对照](comparisons/matched_best_hyperpara_valf1/reports/README.md)：采用当前指定 V2 的训练条件，每模型 seed44。
-- [完整 V2 与三个模块消融](comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md)：完整模型、去位置编码、去 CNN fusion、去 Transformer fusion，每模型 seed44。
+- [Matched V2 / BiLSTM / ResNet comparison](comparisons/matched_best_hyperpara_valf1/reports/README.md): uses the training conditions of the currently designated V2, with seed44 for each model.
+- [Full V2 and three module ablations](comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md): full model, no positional encoding, no CNN fusion, and no Transformer fusion, with seed44 for each model.
 
-对应目录的 `reports/` 保留 `metrics.csv`、`primary_metrics.csv`、`paired_differences.csv` 和混淆矩阵。其他历史 protocol/启动器保留原命名；旧 train-loss-stopping、早期 matched protocol 和 patch-size 实验不能混入上述当前比较。
+The corresponding `reports/` directories retain `metrics.csv`, `primary_metrics.csv`, `paired_differences.csv`, and confusion matrices. Other historical protocols and launchers retain their original names. Older train-loss-stopping runs, early matched protocols, and patch-size experiments must not be mixed into these current comparisons.
 
-## 指标与解释
+## Metrics and interpretation
 
-固定输入为 12 导联、500 Hz、前五秒，Normal/CD/STTC/HYP 四类；PTB-XL fold10、Chapman 和 Georgia 使用原主分析定义。模型通过 argmax 预测，不在 test 上调阈值；AUC/AP 使用连续概率。
+Fixed inputs contain 12 leads at 500 Hz, cropped to the first five seconds, with Normal/CD/STTC/HYP as the four classes. PTB-XL fold10, Chapman, and Georgia use the original primary-analysis definitions. Models predict by argmax, without tuning thresholds on the test sets; AUC/AP use continuous probabilities.
 
-95% CI 来自 1,000 次共享抽样的配对 cluster bootstrap，seed42；PTB-XL/Chapman 按患者，Georgia 按记录抽样。当前比较每模型只有 seed44，CI 表达固定已训练模型的测试样本不确定性，不包括训练 seed 不确定性。测试集此前已被查看；未做多重比较校正。保留报告中的原始数值与科学限制。
+The 95% CIs use 1,000 paired cluster bootstrap samples with shared resampling and seed42. PTB-XL and Chapman are sampled by patient, and Georgia by recording. Each model in the current comparison has only seed44. The CIs describe test-sample uncertainty for fixed trained models, not uncertainty across training seeds. The test sets had previously been inspected, and no multiple-comparison correction was applied. Retain the original numerical results and scientific limitations in the reports.
 
-## 恢复输入后重算
+## Recalculation after restoring inputs
 
-`benchmark.py` 是统计主程序；`benchmark.slurm` 是 CPU/Bash 入口。从仓库根目录执行，输出目录必须是新目录：
+`benchmark.py` is the main statistical program; `benchmark.slurm` is its CPU/Bash entry point. Run from the repository root and use a new output directory:
 
 ```bash
 export ECG_PROJECT_ROOT="$PWD"
@@ -26,8 +26,8 @@ PYTHON_BIN=python3 bash baseline_bench/benchmark.slurm \
   --bootstrap-repetitions 1000 --bootstrap-seed 42
 ```
 
-需要按 `*_runs.json` 中的相对路径恢复每个模型的 checkpoint、selection、resolved config、evaluation manifest/metrics 与三个 prediction NPZ；程序检查模型、数据和运行身份，不只是读取已发布汇总 CSV。消融重算使用 `main_v2_ablation_v1_runs.json` 与 `main_v2_ablation_v1.yaml`，并保持其原统计协议。资源为 1 CPU、NumPy、无 GPU，日志保存到 `baseline_bench/logs/` 及新比较目录。
+Restore each model's checkpoint, selection record, resolved config, evaluation manifest/metrics, and three prediction NPZ files at the relative paths in `*_runs.json`. The program checks model, data, and run identities; it does not merely read the published summary CSV files. For ablation recalculation, use `main_v2_ablation_v1_runs.json` and `main_v2_ablation_v1.yaml` while retaining their original statistical protocol. Resources are 1 CPU and NumPy, with no GPU. Logs are saved in `baseline_bench/logs/` and the new comparison directory.
 
-这些对照/消融预测 artifacts 目前保留在原 TACC 项目归档，未作为本次 43 次 HPO Release 的内容发布。恢复 HPO checkpoint 不能替代 baseline 的预测缓存。缺少输入时，已有汇总可供审阅，但不能宣称新 checkout 已重算通过。
+These comparison and ablation prediction artifacts remain in the original TACC project archive and are not part of this 43-run HPO Release. Restoring HPO checkpoints cannot replace the baseline prediction caches. If inputs are missing, the existing summaries remain available for review, but a new checkout cannot be described as having successfully recalculated the results.
 
-训练请使用 [model 的统一入口](../model/README.md) 和对应配置、全新 run ID。`run_*.sh` 是原实验编排记录，部分引用历史 allocation、主机路径和完成标记，迁移前需检查参数，不应把它们当成自动补齐缺失 artifacts 的命令。`confusion_report.py`、`patch_sensitivity.py` 等附加报告程序同样依赖各自完整输入。
+For training, use the [unified model entry point](../model/README.md), the corresponding configuration, and a new run ID. The `run_*.sh` files document the original experiment orchestration. Some reference historical allocations, host paths, and completion markers; inspect their arguments before migration. They are not commands for automatically restoring missing artifacts. Additional reporting programs such as `confusion_report.py` and `patch_sensitivity.py` likewise require their own complete inputs.

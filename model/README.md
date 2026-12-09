@@ -1,20 +1,20 @@
-# ECG 模型训练与评估
+# ECG Model Training and Evaluation
 
-Git checkout 包含训练/评估主程序、模型实现、配置、选择记录和精选运行元数据。波形、预测缓存、完整历史运行与大部分权重不在 Git 中；元数据文件存在不代表模型已经可加载。数据恢复见 [data/README.md](../data/README.md)，环境安装见 [根目录说明](../README.md)。
+This Git checkout includes the main training/evaluation program, model implementations, configurations, selection records, and selected run metadata. Waveforms, prediction caches, complete historical runs, and most weights are not included in Git. The presence of metadata does not mean that a model can already be loaded. See [data/README.md](../data/README.md) for data restoration and the [root README](../README.md) for environment installation.
 
-`train.py` 是统一入口，`train.slurm` 保存命令、环境、输入/源码指纹、进度与退出状态。`architectures/` 保存 V2、消融及对照架构；来源和许可证见 [REFERENCE_LICENSES.txt](architectures/REFERENCE_LICENSES.txt)。
+`train.py` is the unified entry point. `train.slurm` records commands, environment, input/source fingerprints, progress, and exit status. `architectures/` contains V2, ablation, and baseline architectures; see [REFERENCE_LICENSES.txt](architectures/REFERENCE_LICENSES.txt) for sources and licenses.
 
-## 当前模型与数据协议
+## Current model and data protocol
 
-当前指定模型是 [best_hyperpara.yaml](configs/best_hyperpara.yaml) 对应的 V2 seed44，最佳 epoch 11、停止 epoch 23，fold9 Macro-F1 为 0.4954673944381526。结构为独立 25 点 patch 编码、256 维表示、位置编码、CNN fusion、两层四头 W2 Transformer 和 CLS+Max 分类头。
+The currently designated model is V2 seed44 from [best_hyperpara.yaml](configs/best_hyperpara.yaml), with best epoch 11, stopping epoch 23, and fold9 Macro-F1 of 0.4954673944381526. Its architecture comprises independent 25-sample patch encoding, 256-dimensional representations, positional encoding, CNN fusion, a two-layer four-head W2 Transformer, and a CLS+Max classification head.
 
-训练使用 AdamW、lr 0.0003、weight decay 0.001、batch 64、dropout 0.3、FFN 2048，类别权重为 `[1,2,5,2]`。fold9 Macro-F1 严格提升才保存 checkpoint 并重置 patience 12；平分保留更早 epoch，最多 100 epochs，结束恢复最佳权重。历史配置保留各自协议，不能混作同一实验。
+Training uses AdamW, lr 0.0003, weight decay 0.001, batch 64, dropout 0.3, FFN 2048, and class weights `[1,2,5,2]`. A checkpoint is saved and patience 12 is reset only when fold9 Macro-F1 strictly improves. Ties retain the earlier epoch; training runs for at most 100 epochs and restores the best weights at completion. Historical configurations retain their own protocols and must not be treated as the same experiment.
 
-输入为 12 导联、500 Hz、前五秒，固定 Normal/CD/STTC/HYP 四类。PTB-XL folds 1–8/9/10 分别用于训练/选择/测试；Chapman 与 Georgia 为外部测试。每 epoch 的 test loss 只作观察，不参与选择；测试集曾在开发中被查看，不能描述为未触及的最终盲测集。
+Inputs contain 12 leads at 500 Hz, cropped to the first five seconds, with fixed Normal/CD/STTC/HYP classes. PTB-XL folds 1–8/9/10 are used for training/selection/testing, respectively; Chapman and Georgia are external test sets. Test loss at each epoch is observational and does not participate in selection. The test sets were inspected during development and cannot be described as untouched final blind test sets.
 
-## 入口与输出
+## Entry points and outputs
 
-从仓库根目录运行。合成 CPU 架构检查不需要真实 ECG：
+Run from the repository root. Synthetic CPU architecture checks do not require real ECG data:
 
 ```bash
 export ECG_PROJECT_ROOT="$PWD"
@@ -22,7 +22,7 @@ export ECG_PYTHON=/absolute/path/to/python
 bash model/train.slurm check --config model/configs/best_hyperpara.yaml --device cpu
 ```
 
-恢复冻结波形和标签后，使用新的 run ID 进行训练；账户、分区和 GPU 请求按所在集群设置：
+After restoring the frozen waveforms and labels, train with a new run ID. Set the account, partition, and GPU request for the host cluster:
 
 ```bash
 export ECG_DATA_DIR=/absolute/path/to/data_normalized_500hz
@@ -33,12 +33,12 @@ sbatch --account=YOUR_ACCOUNT --partition=YOUR_GPU_PARTITION \
   --data-dir "$ECG_DATA_DIR" --label-dir "$ECG_LABEL_DIR" --evaluate-after
 ```
 
-原训练环境为 Linux/A100、Python 3.11、Torch 2.8.0+cu126；参考资源为一张 GPU、8 CPU。跨硬件重训练不保证逐位一致。新输出写入 `model/runs/<model>/<run_id>/`，wrapper 日志写入 `model/logs/`；不要使用原运行 ID 覆盖冻结结果。
+The original training environment was Linux/A100, Python 3.11, and Torch 2.8.0+cu126. Reference resources are one GPU and 8 CPUs. Retraining across hardware does not guarantee bitwise agreement. New outputs are written to `model/runs/<model>/<run_id>/`, and wrapper logs to `model/logs/`. Do not overwrite frozen results by reusing original run IDs.
 
-`evaluate` 需要匹配的 config、checkpoint、原训练 selection、波形和标签。参数见 `python model/train.py --help`；`--run-dir` 与新的 `--evaluation-id` 控制评估输出。预测缓存绑定记录 ID、标签、主分析掩码和权重哈希，统计报告由 [baseline_bench](../baseline_bench/README.md) 统一计算。
+`evaluate` requires the matching config, checkpoint, original training selection record, waveforms, and labels. See `python model/train.py --help` for arguments. `--run-dir` and a new `--evaluation-id` control evaluation outputs. Prediction caches bind recording IDs, labels, primary-analysis masks, and weight hashes; statistical reports are calculated centrally by [baseline_bench](../baseline_bench/README.md).
 
-## 权重与归档边界
+## Weights and archive scope
 
-完整 43 次 V2 归档使用 [v2-artifacts-20261208 Release](https://github.com/Gina123e/ECG_transformer/releases/tag/v2-artifacts-20261208) 的 `main_v2_valf1_43_runs.tar.gz`，恢复到仓库相同相对路径，具体步骤见 [HPO 说明](../hypersearch_bench/README.md)。private 仓库附件需要有权限的浏览器登录或已认证 `gh release download`。其中 `run_043` 是本模型的原始兼容训练；该归档不包含其他 baseline/ablation 的全部评估缓存或原始 ECG。发布的 `model/hyper_best_checkpoint.pt` 等兼容别名使用同字节普通文件，身份仍由 [selection](configs/best_hyperpara.selection.json) 中的哈希确定，不能替代缺失的预测缓存和数据。
+The complete 43-run V2 archive is provided as `main_v2_valf1_43_runs.tar.gz` in the [v2-artifacts-20261208 Release](https://github.com/Gina123e/ECG_transformer/releases/tag/v2-artifacts-20261208). Restore it at the same relative path in the repository; see the [HPO instructions](../hypersearch_bench/README.md) for details. Attachments in the private repository require an authorized browser login or authenticated `gh release download`. Its `run_043` is the original compatible training run for this model. The archive does not contain all evaluation caches for other baseline/ablation models or raw ECG data. Published compatibility aliases such as `model/hyper_best_checkpoint.pt` are ordinary files with identical bytes. Their identity is still determined by the hashes in the [selection record](configs/best_hyperpara.selection.json); they do not replace missing prediction caches or data.
 
-Git 中的原运行 manifest 和 selection 是身份记录；缺失 payload 时不要改写这些哈希。消融定义和汇总见 [hypo1_ablation](../hypo1_ablation/README.md)，匹配对照汇总见 [baseline_bench](../baseline_bench/README.md)。
+Original run manifests and selection records in Git document artifact identity. Do not rewrite these hashes when payloads are missing. See [hypo1_ablation](../hypo1_ablation/README.md) for ablation definitions and summaries, and [baseline_bench](../baseline_bench/README.md) for matched-comparison summaries.

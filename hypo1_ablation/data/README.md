@@ -1,6 +1,6 @@
 # Frozen inputs for hypo1_ablation
 
-> 发布说明：本文保留原实验的方法、数值和结论。标注为外部 artifact 的文件未随 Git 发布；历史“已完成”状态不表示新 checkout 已包含这些产物。运行或重绘前须恢复相应输入，见 [复现与恢复范围](../../provenance/REPRODUCIBILITY.md)。
+> Release note: This document preserves the original experiment methods, values, and conclusions. Files marked as external artifacts are not included in the Git release; historical "Completed" statuses do not mean that a fresh checkout contains those artifacts. Restore the required inputs before running or redrawing results; see [Reproduction and restoration scope](../../provenance/REPRODUCIBILITY.md).
 
 The package includes exact labels, split/normalization metadata, manifests, licenses and all saved model prediction caches. It does **not** include normalized ECG waveform arrays. Statistics and figures can be reproduced without those arrays; retraining or new checkpoint inference needs the frozen arrays below.
 
@@ -14,7 +14,7 @@ The package includes exact labels, split/normalization metadata, manifests, lice
 
 The approximate waveform payload is 15.43 GB. The owner-controlled source is `/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz` on TACC. Access to that store, or a separately supplied byte-identical archive, is needed for a fresh training run. No credentials are stored in this package.
 
-Packaging validation actually hashed all20 required data/metadata/label files at that store on2026-12-07, using oneCPU in Slurm step3649318.10. Every SHA256 matched the bundled frozen manifests. The full file list and recorded commands are linked from packaging_validation.json（外部 artifact，未随 Git 发布：`hypo1_ablation/provenance/packaging_validation.json`）. The arrays remain external; no waveform copy is implied by this check.
+Packaging validation actually hashed all20 required data/metadata/label files at that store on2026-12-07, using oneCPU in Slurm step3649318.10. Every SHA256 matched the bundled frozen manifests. The full file list and recorded commands are linked from packaging_validation.json (external artifact, not included in the Git release: `hypo1_ablation/provenance/packaging_validation.json`). The arrays remain external; no waveform copy is implied by this check.
 
 Restore from an authorized account, starting in the package root. This is an example for the data owner/recipient to execute; packaging did not perform this large transfer. The Bash block logs the transfer, failures and subsequent checksum validation:
 

@@ -1,42 +1,42 @@
-# ECG normalization：方法、运行入口与产物
+# ECG normalization: methods, entry points, and outputs
 
-项目：`/work/11260/jiafeng24/ML.course/transformer.EEG`
+Project: `/work/11260/jiafeng24/ML.course/transformer.EEG`
 
-Data check 两个职责的总览见项目 `1_data_check/README.md`：`1_extract_ptbxl.py` 导出按 fold 划分的未标准化 NPZ，`2_normalize_ecg.py` 是本标准化程序的编号入口（符号链接，复用同一份代码）。已完成的本次标准化直接读取原始 WFDB，并没有读取后来补齐的 NPZ。
+See `1_data_check/README.md` for the two data-check responsibilities: `1_extract_ptbxl.py` exports unnormalized NPZ files by fold; `2_normalize_ecg.py` is the numbered symbolic-link entry for this normalization code. The completed normalization read original WFDB files directly, not the NPZ exports added later.
 
-独立输出目录：`/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/`
+Dedicated output directory: `/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/`
 
-**当前状态：已完成并通过验收。最终全量作业 `3636120` 为 `COMPLETED`，退出码 `0:0`，耗时 9 分 21 秒；五个集合共 77,192 条可用记录已经标准化，另 103 条按用户批准的方案列入 quarantine，原始文件保留。计算节点上的读取验收作业 `3636126` 也已通过。**
+**Status: completed and verified. Final full-cohort job `3636120` was `COMPLETED`, with exit code `0:0` and duration 9 minutes 21 seconds. Across five sets, 77,192 usable records were normalized; another 103 were quarantined under the user-approved plan, with originals retained. Compute-node reading-verification job `3636126` also passed.**
 
-只有根目录 `manifest.json` 的 `complete` 为 `true`，且最终作业与结果复核通过，才可认定本次五个集合全部完成。各集合自己的 `manifest.json` 记录完成状态、样本数和文件校验值。
+All five sets are considered complete only when `complete` is `true` in the root `manifest.json` and the final job/results checks pass. Each set also has a `manifest.json` recording completion, sample counts, and file checksums.
 
-## 数据范围与 quarantine 决定
+## Data scope and quarantine decision
 
-| 输出子目录 | 用途 | 原始记录数 | 标准化可用记录数 | Quarantine 记录数 |
+| Output subdirectory | Role | Original records | Usable normalized records | Quarantined records |
 | --- | --- | ---: | ---: | ---: |
-| `ptbxl_train/` | PTB-XL fold 1–8，训练 | 17,418 | 17,418 | 0 |
-| `ptbxl_validation/` | PTB-XL fold 9，验证 | 2,183 | 2,183 | 0 |
-| `ptbxl_test/` | PTB-XL fold 10，内部测试 | 2,198 | 2,198 | 0 |
-| `external1_ecg_arrhythmia/` | ECG-arrhythmia v1.0.0，外部测试 1 | 45,152 | 45,055 | 97 |
-| `external2_georgia/` | Challenge 2021 Georgia / G12EC，外部测试 2 | 10,344 | 10,338 | 6 |
-| **合计** | | **77,295** | **77,192** | **103** |
+| `ptbxl_train/` | PTB-XL folds 1–8, training | 17,418 | 17,418 | 0 |
+| `ptbxl_validation/` | PTB-XL fold 9, validation | 2,183 | 2,183 | 0 |
+| `ptbxl_test/` | PTB-XL fold 10, internal testing | 2,198 | 2,198 | 0 |
+| `external1_ecg_arrhythmia/` | ECG-arrhythmia v1.0.0, external test 1 | 45,152 | 45,055 | 97 |
+| `external2_georgia/` | Challenge 2021 Georgia / G12EC, external test 2 | 10,344 | 10,338 | 6 |
+| **Total** | | **77,295** | **77,192** | **103** |
 
-这 103 条记录含数字值 `-32768`，即 WFDB 缺失样本编码。采用用户批准的**整条记录 quarantine**：不插值、不填补、不用部分片段替代，也不把缺失编码当作真实电压参与标准化。PTB-XL 三个集合没有排除记录，训练统计量不受该决定影响。
+These 103 records contain the digital value `-32768`, the WFDB missing-sample code. The user approved **whole-record quarantine**: no interpolation, imputation, partial-segment substitution, or interpretation of missing codes as real voltages during normalization. No PTB-XL records were excluded, so training statistics are unaffected.
 
-Quarantine 将这些记录从可用标准化数组中排除；原始波形及头文件仍保留在原来的 `data/` 路径，不移动、不删除。输出 `quarantine/` 中的 `plan.json` 保存明确批准的清单和审计依据，`records.jsonl` 保留原始 ID、来源、标签、元数据、排除原因、缺失样本数及源文件校验和，`manifest.json` 保存清单指纹和数量。该目录不含标准化波形。每个集合及总计均需满足 `原始数 = 可用数 + 排除数`。
+Quarantine excludes these records from usable normalized arrays. Original waveforms and headers remain at their original `data/` paths and are not moved or deleted. In output `quarantine/`, `plan.json` stores the explicitly approved list and audit evidence; `records.jsonl` preserves original IDs, sources, labels, metadata, exclusion reasons, missing-sample counts, and source checksums; `manifest.json` stores the list fingerprint and counts. This directory contains no normalized waveforms. For each set and the total, `original count = usable count + excluded count`.
 
-没有显式传入 `--quarantine-plan` 时，程序仍对缺失编码报错；训练记录或未证实存在该缺失编码的外部记录不能被排除。
+Without an explicit `--quarantine-plan`, the program still rejects missing-sample codes. Training records and external records without confirmed missing codes cannot be excluded.
 
-## 后续训练读取方式
+## Loading data for subsequent training
 
-每个可用集合子目录包含：
+Each usable-set subdirectory contains:
 
-- `signals.npy`：已标准化 float32 波形，形状为 `[所有记录的时间点总数, 12]`。
-- `offsets.npy`：int64 边界数组，长度为 `样本数 + 1`。第 i 条记录为 `signals[offsets[i]:offsets[i+1]]`。
-- `records.jsonl`：与数组顺序一一对应的 ID、来源、原始标签和元数据。
-- `manifest.json`：布局、统计量指纹、文件 SHA256、完成状态；受 quarantine 影响的集合另记录数量变化。
+- `signals.npy`: normalized float32 waveforms shaped `[total time points across records, 12]`.
+- `offsets.npy`: int64 boundaries of length `record count + 1`. Record i is `signals[offsets[i]:offsets[i+1]]`.
+- `records.jsonl`: IDs, sources, original labels, and metadata in the exact array order.
+- `manifest.json`: layout, statistics fingerprint, file SHA256 values, and completion status; quarantined sets additionally record count changes.
 
-记录保留有效长度，不裁剪、不补零、不做随机增强；通过 memory mapping 读取。根目录 `metadata/` 保存标签代码说明和来源审计依据，`licenses/` 保存来源许可证。
+Records retain their valid lengths, without cropping, zero padding, or random augmentation, and are read through memory mapping. Root `metadata/` stores label-code descriptions and source-audit evidence; `licenses/` stores source licenses.
 
 ```python
 from load_normalized import NormalizedECGDataset
@@ -49,100 +49,100 @@ validation = NormalizedECGDataset(
 signal, metadata = train[0]  # signal.shape == (12, timepoints)
 ```
 
-把输出目录或项目 `scripts/normalization/` 加入 Python 搜索路径即可导入。波形是只读视图；训练增强前可 `signal.copy()`。不同长度记录组 batch 时，在训练代码中自行裁剪或 padding 并保留 mask。原始诊断标签尚未转换成特定分类任务的目标向量。
+Add the output directory or `scripts/normalization/` to the Python search path to import the reader. Waveforms are read-only views; use `signal.copy()` before training augmentation. When batching variable-length records, crop or pad within the training code and retain masks. Original diagnostic labels have not yet been converted to task-specific targets.
 
-训练及完整集合读取应在 Slurm 计算节点运行。外部测试集 1 的数组约 10.8 GB；memory mapping 不会一次加载全部波形到物理内存，但需要足够的虚拟地址空间。登录节点的地址空间额度曾使读取检查报 `Errno 12`，同一份数据和读取代码在计算节点重试后通过。
+Run training and complete-set loading on Slurm compute nodes. The external test 1 array occupies approximately 10.8 GB. Memory mapping does not load all waveforms into physical memory at once, but sufficient virtual address space is required. A login-node address-space limit previously caused `Errno 12`; the same data and reader passed after retrying on a compute node.
 
-**这些波形已经做过 normalization，后续训练和测试不要重复标准化。**
+**These waveforms are already normalized. Do not normalize them again during subsequent training or testing.**
 
-## 统计方法与固定参数
+## Statistical method and fixed parameters
 
-每个 lead 独立采用 `z = (x - train_mean) / train_std`。统计量仅从 PTB-XL train（fold 1–8）的全部有效时间点估计；五个集合复用同一组 12 个均值和标准差。
+Each lead independently uses `z = (x - train_mean) / train_std`. Statistics are estimated only from all valid time points in PTB-XL train (folds 1–8); all five sets reuse the same 12 means and standard deviations.
 
-| 参数 | 本次设置 |
+| Parameter | Setting |
 | --- | --- |
-| 统计聚合 | 跨训练记录和时间，保留 lead 维度；每个有效时间点权重相同 |
-| 统计精度 / 标准差 | float64 累计，总体标准差 `ddof=0` |
-| 输入物理单位 | 按头文件 gain、baseline 和单位转换到 mV |
-| 采样率 | 500 Hz；PTB-XL 使用原生 `records500` |
-| 其他采样率转换 | `scipy.signal.resample_poly` 默认设置 |
-| 导联顺序 | `I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6` |
-| 额外处理 | 无额外滤波、裁剪、padding、随机增强或缺失值填补 |
-| 方差保护 | `epsilon=1e-8`；零或近零训练标准差会报错 |
-| 保存精度 | float32 |
-| 外部测试 2 | 用户指定 Georgia；不混入 PTB-XL、Chapman-Shaoxing 或 Ningbo |
+| Aggregation | Across training records and time, retaining the lead dimension; equal weight per valid time point |
+| Statistical precision / standard deviation | Float64 accumulation; population standard deviation `ddof=0` |
+| Physical input units | Converted to mV using header gain, baseline, and units |
+| Sampling rate | 500 Hz; native PTB-XL `records500` |
+| Other sampling-rate conversion | Default `scipy.signal.resample_poly` settings |
+| Lead order | `I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6` |
+| Additional processing | No additional filtering, cropping, padding, random augmentation, or missing-value imputation |
+| Variance guard | `epsilon=1e-8`; zero or near-zero training standard deviation raises an error |
+| Saved precision | float32 |
+| External test 2 | User-specified Georgia only; no PTB-XL, Chapman-Shaoxing, or Ningbo additions |
 
-已保存并继续复用的训练统计量在 `normalization_stats.json` 中，其 `stats_id` 为：
+Saved training statistics are reused from `normalization_stats.json`, with this `stats_id`:
 
 ```text
 3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5
 ```
 
-五个集合必须引用同一 `stats_id`。PTB-XL 患者划分检查不重叠；保存后的 train 每个 lead 均值约 0、标准差约 1。验证和测试分布不要求满足这两个数值，也不会用它们重新拟合统计量。不支持的格式、缺失 lead、NaN/Inf 或未被批准处理的缺失编码会报错。
+All five sets must reference the same `stats_id`. PTB-XL patient partitions are disjoint. Saved training data have a mean of approximately 0 and a standard deviation of approximately 1 per lead. Validation and test distributions need not satisfy those values and are never used to refit statistics. Unsupported formats, missing leads, NaN/Inf values, or unapproved missing-sample codes raise errors.
 
-参考：[PTB-XL 官方划分](https://physionet.org/content/ptb-xl/1.0.3/)、[ECG-arrhythmia](https://physionet.org/content/ecg-arrhythmia/1.0.0/)、[Challenge 2021 数据来源](https://physionet.org/content/challenge-2021/1.0.3/)、[WFDB 头文件格式](https://wfdb.io/spec/header-files.html)。
+References: [official PTB-XL partitions](https://physionet.org/content/ptb-xl/1.0.3/), [ECG-arrhythmia](https://physionet.org/content/ecg-arrhythmia/1.0.0/), [Challenge 2021 data sources](https://physionet.org/content/challenge-2021/1.0.3/), [WFDB header format](https://wfdb.io/spec/header-files.html).
 
-## 任务结构与唯一生产入口
+## Task structure and single production entry
 
-本任务沿用现有目录：实现放在项目 `scripts/normalization/`，审计和日志放在 `1_data_check/normalization_input_audit/`，结果放在 `data_normalized_500hz/`。后续修改或重跑前，先检查已有目录、完成状态、参数和日志，再继续使用现有入口。
+The task reuses existing locations: implementation in `scripts/normalization/`, audits/logs in `1_data_check/normalization_input_audit/`, and outputs in `data_normalized_500hz/`. Before modifying or rerunning, inspect existing directories, completion status, parameters, and logs, then reuse the existing entry points.
 
-生产流程保持**一个主要程序 `normalize_ecg.py`，一个 Bash 提交脚本 `run_normalization.slurm`**。Bash 文件带有 Slurm 指令，负责固定路径和参数、检查或复用来源审计、调用主程序及整理复现材料。PI 或后续 AI 从本 README 和该 Bash 入口开始查看即可。
+The production workflow has **one main program, `normalize_ecg.py`, and one Bash submission script, `run_normalization.slurm`**. The Bash file includes Slurm directives, fixes paths and parameters, checks or reuses source audits, runs the main program, and organizes reproduction materials. The PI or a subsequent AI can start from this README and Bash entry.
 
-以下辅助文件来自前期来源修复、读取接口和验证工作，保留用于说明出处和复现，不是额外生产提交入口：
+The following helpers come from earlier source repair, data loading, and validation work. They are retained for provenance and reproduction, not additional production submission entries:
 
-| 已有文件 | 作用 |
+| Existing file | Purpose |
 | --- | --- |
-| `prepare_sources.py` | 官方 SHA256 审计、缺失下载及损坏文件修复；由生产 Bash 在需要时调用 |
-| `audit_waveform_values.py` | 前期一次性扫描外部波形缺失值，产生 `waveform_quality_audit.json` 和批准隔离清单的依据 |
-| `load_normalized.py` | 后续训练的数据读取接口，无 PyTorch 依赖 |
-| `test_normalize_ecg.py` | 人工合成数据回归测试；标准化验收时 15 项通过，覆盖统计隔离、校准、header 修复、quarantine、标签和缓存；后来增加的 4 项 NPZ 提取检查见 `1_data_check/README.md` |
+| `prepare_sources.py` | Official SHA256 audit, missing downloads, and corrupted-file repair; invoked by production Bash when needed |
+| `audit_waveform_values.py` | Earlier one-time scan of missing external waveform values, producing `waveform_quality_audit.json` and the evidence for the approved quarantine list |
+| `load_normalized.py` | Data reader for subsequent training; no PyTorch dependency |
+| `test_normalize_ecg.py` | Synthetic-data regression tests; 15 passed at normalization acceptance, covering statistic isolation, calibration, header repair, quarantine, labels, and caches; see `1_data_check/README.md` for 4 subsequently added NPZ extraction checks |
 
-环境使用服务器现有 Python 3.9.7、NumPy 1.21.2、SciPy 1.6.1；读取已生成数组只需要 NumPy。实际依赖版本、采样率及预处理参数记录在 `normalization_stats.json` 和 `manifest.json` 的 `configuration` 中。15 项人工数据测试的日志保存在 `scripts/normalization/synthetic_tests.log`。
+Uses the existing server environment: Python 3.9.7, NumPy 1.21.2, SciPy 1.6.1. Loading generated arrays requires only NumPy. Actual dependency versions, sampling rate, and preprocessing parameters are recorded in `normalization_stats.json` and the `configuration` field in `manifest.json`. Logs for the 15 synthetic-data tests are in `scripts/normalization/synthetic_tests.log`.
 
-在项目根目录提交：
+Submit from the project root:
 
 ```bash
 sbatch scripts/normalization/run_normalization.slurm
 ```
 
-本次来源已经完成全量校验，生产 Bash 默认复用已验证且采样率、来源选择一致的审计报告，并显式传入批准的 quarantine 清单；主程序读取可用波形时仍检查官方 SHA256。需要重新进行来源审计时，可用 `sbatch --export=ALL,ECG_REUSE_VERIFIED_AUDIT=0 scripts/normalization/run_normalization.slurm`。
+The sources passed a complete audit. By default, production Bash reuses the verified audit when sampling rate and source selection agree, and explicitly passes the approved quarantine list. The main program still checks official SHA256 values when reading usable waveforms. To repeat the source audit, use `sbatch --export=ALL,ECG_REUSE_VERIFIED_AUDIT=0 scripts/normalization/run_normalization.slurm`.
 
-新集合先写临时目录，检查通过后才成为正式输出。重跑只复用输入和统计量指纹一致、通过完整性检查的已有结果，不覆盖不兼容数据。本次 quarantine 继续复用已完成的三个 PTB-XL 集合及固定训练统计量。
+New sets are written to temporary directories and promoted only after checks pass. Reruns reuse existing results only when input/statistics fingerprints agree and integrity checks pass; incompatible data are not overwritten. This quarantine processing reused the three completed PTB-XL sets and fixed training statistics.
 
-## PI / AI 复现日志与来源处理记录
+## Reproduction logs and source-processing records for the PI / AI
 
-日志完整路径前缀：
+Full log-directory prefix:
 
 `/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/`
 
-| 作业 | 日志文件（相对上述目录） | 已知结果 |
+| Job | Log files (relative to the directory above) | Recorded result |
 | --- | --- | --- |
-| `3635999` | `normalization_3635999.log`、`normalization_3635999.err` | 154,598 个来源文件全量 SHA256 审计通过；后续旧 header parser 停止，不能认定标准化完成 |
-| `3636020` | `normalization_3636020.log`、`normalization_3636020.err` | header 修复后三个 PTB-XL 集合完成；外部缺失编码阻止继续完成 |
-| `3636104` | `waveform_quality_3636104.log`、`waveform_quality_3636104.err` | 波形质量审计完成，发现 103 条外部异常记录；返回码 1 表示发现异常，扫描报告本身已完成 |
-| **最终全量作业 `3636120`** | `normalization_3636120.log`、`normalization_3636120.err` | **COMPLETED，退出码 0:0，耗时 00:09:21**；节点 `c304-005`，脚本于 2026-12-03 10:53:28 UTC 开始、11:02:47 UTC 结束 |
-| 读取验收 `3636126` | `delivery_verification_3636120.log` | 五个集合各抽查首、中、末记录，全部可读、float32、12 导联且只读；日志同时保留此前登录节点地址空间不足的失败记录 |
+| `3635999` | `normalization_3635999.log`, `normalization_3635999.err` | All 154,598 source files passed SHA256 checks; the old header parser subsequently stopped, so normalization was not complete |
+| `3636020` | `normalization_3636020.log`, `normalization_3636020.err` | After header repair, all three PTB-XL sets completed; external missing-sample codes prevented full completion |
+| `3636104` | `waveform_quality_3636104.log`, `waveform_quality_3636104.err` | Waveform-quality scan completed and identified 103 abnormal external records; return code 1 denotes detected anomalies, not an incomplete scan report |
+| **Final full-cohort job `3636120`** | `normalization_3636120.log`, `normalization_3636120.err` | **COMPLETED, exit code 0:0, duration 00:09:21**; node `c304-005`; script started 2026-12-03 10:53:28 UTC and ended 11:02:47 UTC |
+| Reading verification `3636126` | `delivery_verification_3636120.log` | First/middle/last records from all five sets were readable, float32, 12-lead, and read-only; the log also retains the earlier login-node address-space failure |
 
-生产 Bash 日志记录作业编号、开始/结束 UTC 时间、节点与资源、完整 shell 命令、代码和参数文件 SHA256、Python/依赖环境，并保留主程序进度和错误。来源审计 `report.json`、官方校验清单、header 修复依据和 quarantine 清单保留在同一审计目录。批准的 quarantine 文件为该目录下的 `quarantine_plan.json`，按逐记录源文件指纹匹配。
+Production Bash logs record job IDs, UTC start/end times, node/resources, complete shell commands, code/parameter-file SHA256, Python/dependency versions, program progress, and errors. Source-audit `report.json`, official checksum lists, header-repair evidence, and the quarantine plan remain in the same audit directory. The approved `quarantine_plan.json` matches records by source-file fingerprints.
 
-Slurm 记账显示最终作业分配 1 个节点、128 个 CPU；Bash 请求单任务 4 CPU，数值库线程数固定为 1。Slurm 分配起点为 10:53:26 UTC，比脚本首行日志早 2 秒。最终日志、读取验收日志和合成测试日志同时复制到输出的 `metadata/`，机器可读验收汇总为 `metadata/run_summary.json`。
+Slurm accounting reports 1 node and 128 allocated CPUs. Bash requested one task with 4 CPUs and fixed numerical-library threads to 1. Allocation started at 10:53:26 UTC, 2 seconds before the first script log. Final logs, loading-verification logs, and synthetic-test logs were also copied to output `metadata/`; the machine-readable summary is `metadata/run_summary.json`.
 
-作业 `3636120` 启动时记录的代码 SHA256：
+Code SHA256 values recorded at the start of job `3636120`:
 
-| 文件 | SHA256 |
+| File | SHA256 |
 | --- | --- |
 | `scripts/normalization/normalize_ecg.py` | `99916abf5886a415b19f68fe3a2b46108dc0e3f90860ec06afbcecdb501b81df` |
 | `scripts/normalization/run_normalization.slurm` | `dbbb44fe636fed2687424c3a058a723e7e7792c1d19ba752fe822cd2a53363e0` |
 
-本次实际代码、测试、配置和官方校验清单已归档至审计目录 `normalization_code_3636120.tar.gz`，SHA256 为 `e9b2cb51f6b041c98c62ea6149b65c3e86b93b7e3d3bcfcbfe5b94ceda55ae36`。后续修改生产代码时保留这个快照；它可恢复本次日志对应的实现。
+The actual code, tests, configuration, and official checksum lists were archived as `normalization_code_3636120.tar.gz` in the audit directory, with SHA256 `e9b2cb51f6b041c98c62ea6149b65c3e86b93b7e3d3bcfcbfe5b94ceda55ae36`. Preserve this snapshot when modifying production code; it restores the implementation corresponding to these logs.
 
-ECG-arrhythmia 中两份头文件与官方校验和一致，但格式损坏。一份利用 Challenge 2021 同一条记录的完整官方头文件恢复技术字段，对应 `.mat` SHA256 完全相同；另一份只补上缺失换行，全部字段保持不变。修正仅对指定校验和生效，原始文件、ID 和诊断标签保留；依据位于审计目录 `header_repairs/`，并复制到输出 `metadata/header_repairs/`。重复来源仅用于核对格式，不加入 Georgia 外部测试集。
+Two ECG-arrhythmia headers matched official checksums but had malformed formats. One was repaired using technical fields from the complete official Challenge 2021 header for the identical record, whose `.mat` SHA256 matched exactly. The other required only a missing newline, retaining all fields. Repairs apply only to specified checksums; original files, IDs, and diagnostic labels are preserved. Evidence is in audit `header_repairs/` and output `metadata/header_repairs/`. The duplicate source was used only to verify formatting and was not added to the Georgia external test set.
 
-前期补齐的源文件必须校验通过；如损坏源文件被替换，替换前备份位于审计目录 `replaced_originals/`。输出 `metadata/source_integrity_report.json` 保存来源审计报告，`quarantine/` 说明缺失编码记录的明确处理决定。
+Previously missing source files must pass checksum verification. Backups of replaced corrupted files are in audit `replaced_originals/`. Output `metadata/source_integrity_report.json` preserves the source audit, and `quarantine/` records the explicit handling decision for missing-sample records.
 
-结果验收同时查看根目录 `manifest.json`、`quality_report.json`、`normalization_stats.json` 和 `quarantine/manifest.json`：确认完成状态、上表数量、同一统计量指纹、所有可用值有限、train 逐 lead 统计及公式抽查通过。`complete` 的范围是“全部原始记录均有交代，可用记录已标准化，批准 quarantine 的记录保留原始文件”，不表示 103 条异常记录也生成了标准化波形。
+Acceptance checks jointly inspect root `manifest.json`, `quality_report.json`, `normalization_stats.json`, and `quarantine/manifest.json`: completion, counts above, shared statistics fingerprint, finite usable values, per-lead training statistics, and formula spot-checks. Here `complete` means every original record is accounted for, usable records are normalized, and approved quarantined records retain their originals. It does not mean normalized waveforms were generated for the 103 abnormal records.
 
-已有完整数据的独立复核使用同一主程序和同样参数：
+Independent verification of existing complete data uses the same main program and parameters:
 
 ```bash
 /opt/apps/intel19/python3/3.9.7/bin/python3 scripts/normalization/normalize_ecg.py \
@@ -155,6 +155,6 @@ ECG-arrhythmia 中两份头文件与官方校验和一致，但格式损坏。�
   --verify
 ```
 
-`--verify` 检查已有产物，不重新拟合或改写标准化数组；请在计算节点执行。
+`--verify` checks existing outputs without refitting statistics or modifying normalized arrays; run it on a compute node.
 
-最终验收确认根目录和五个集合的完成标记、统计量指纹、记录数量与 quarantine 数量一致；所有已保存波形均为有限值。训练集 12 个 lead 中最大绝对均值为 `4.4214439701664206e-10`，标准差与 1 的最大偏差为 `1.4125647318508072e-09`，均低于 `1e-5` 容差。主程序完成 15 条原始波形到固定公式的精确比对，读取接口另完成 15 条记录抽查；15 项合成数据测试通过。详细汇总见输出 `metadata/run_summary.json`，执行与失败重试记录见审计目录 `delivery_verification_3636120.log`。
+Final verification confirmed consistent completion flags, statistics fingerprints, record counts, and quarantine counts across the root and five sets. All saved waveforms were finite. Across 12 training leads, the maximum absolute mean was `4.4214439701664206e-10`, and the maximum standard-deviation deviation from 1 was `1.4125647318508072e-09`, both below the `1e-5` tolerance. The main program completed 15 exact original-waveform/fixed-formula comparisons; the reader separately checked 15 records; all 15 synthetic tests passed. Details are in output `metadata/run_summary.json`; execution, failures, and retries are in audit `delivery_verification_3636120.log`.

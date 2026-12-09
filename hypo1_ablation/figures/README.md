@@ -1,6 +1,6 @@
 # Hypothesis 1: module-ablation figures
 
-> 发布说明：本文保留原实验的方法、数值和结论。标注为外部 artifact 的文件未随 Git 发布；历史“已完成”状态不表示新 checkout 已包含这些产物。运行或重绘前须恢复相应输入，见 [复现与恢复范围](../../provenance/REPRODUCIBILITY.md)。
+> Release note: This document preserves the original experiment methods, values, and conclusions. Files marked as external artifacts are not included in the Git release; historical "Completed" statuses do not mean that a fresh checkout contains those artifacts. Restore the required inputs before running or redrawing results; see [Reproduction and restoration scope](../../provenance/REPRODUCIBILITY.md).
 
 These figures cover the full best V2 (seed44) and the three completed ablations only. The cancelled patch-embedding experiment is not included. Figure generation reads the frozen report; it does not train, infer, or rerun bootstrap statistics.
 
@@ -8,10 +8,10 @@ These figures cover the full best V2 (seed44) and the three completed ablations 
 
 | Artifact | Content | Difference direction |
 |---|---|---|
-| Macro-F1 forest plot（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/macro_f1_paired_difference.png`）, vector PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/macro_f1_paired_difference.pdf`） | 9 paired contrasts across 3 datasets; all 95% CIs include zero | **Full V2 minus ablation**, raw Macro-F1 units |
-| Abnormal recall forest plot（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/abnormal_recall_paired_difference.png`）, vector PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/abnormal_recall_paired_difference.pdf`） | 27 paired contrasts, CD / STTC / HYP × 3 datasets × 3 ablations | **Full V2 minus ablation**, percentage points |
-| Original Macro-F1 table（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/original/model_ablation_macro_f1_table.png`） | 12 point estimates, unchanged from the earlier presentation | No differences shown |
-| Original recall table（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/original/model_ablation_recall_table.png`） | 36 recall percentages and 27 changes, unchanged from the earlier presentation | **Ablation minus full V2**, percentage points |
+| Macro-F1 forest plot (external artifact, not included in the Git release: `hypo1_ablation/figures/macro_f1_paired_difference.png`), vector PDF (external artifact, not included in the Git release: `hypo1_ablation/figures/macro_f1_paired_difference.pdf`) | 9 paired contrasts across 3 datasets; all 95% CIs include zero | **Full V2 minus ablation**, raw Macro-F1 units |
+| Abnormal recall forest plot (external artifact, not included in the Git release: `hypo1_ablation/figures/abnormal_recall_paired_difference.png`), vector PDF (external artifact, not included in the Git release: `hypo1_ablation/figures/abnormal_recall_paired_difference.pdf`) | 27 paired contrasts, CD / STTC / HYP × 3 datasets × 3 ablations | **Full V2 minus ablation**, percentage points |
+| Original Macro-F1 table (external artifact, not included in the Git release: `hypo1_ablation/figures/original/model_ablation_macro_f1_table.png`) | 12 point estimates, unchanged from the earlier presentation | No differences shown |
+| Original recall table (external artifact, not included in the Git release: `hypo1_ablation/figures/original/model_ablation_recall_table.png`) | 36 recall percentages and 27 changes, unchanged from the earlier presentation | **Ablation minus full V2**, percentage points |
 
 The forest plots deliberately follow the statistics engine's full-minus-ablation convention. Positive values favor full V2; negative values favor the ablation. **Signs in the original recall table are the reverse of signs in the new forest plots.** Macro-F1 is not multiplied by 100; recall differences are multiplied by 100 to express percentage points.
 
@@ -44,7 +44,7 @@ srun --jobid=ACTIVE_ALLOCATION --partition=gpu-a100-small --account=MCB25081 \
 
 Actual rendering used Python **3.11.18**, Matplotlib **3.11.2**, NumPy **2.2.5**, the bundled DejaVu Sans font, 1 CPU, no GPU. Completed Slurm step **3649318.9**, exit **0:0**, 2026-12-07 23:32:52–23:33:02 UTC. PNGs are 300 dpi (3780×1410 and 3780×2640); PDFs contain vector plotting elements and embedded fonts.
 
-Inputs are `../baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv` and `paired_differences.csv`. The report fingerprint is `db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a`. The script validates each plotted contrast against unrounded point estimates and exports the exact 36 input rows to plotted_contrasts.csv（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/plotted_contrasts.csv`）. The plot manifest（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/plot_manifest.json`） records all input/output hashes, environment versions, program hash, command, times, and validation counts.
+Inputs are `../baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv` and `paired_differences.csv`. The report fingerprint is `db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a`. The script validates each plotted contrast against unrounded point estimates and exports the exact 36 input rows to plotted_contrasts.csv (external artifact, not included in the Git release: `hypo1_ablation/figures/plotted_contrasts.csv`). The plot manifest (external artifact, not included in the Git release: `hypo1_ablation/figures/plot_manifest.json`) records all input/output hashes, environment versions, program hash, command, times, and validation counts.
 
 ## Archived tables and verification
 
@@ -52,4 +52,4 @@ Inputs are `../baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.cs
 
 The historical table renderer used Pillow 13.0.0 and macOS Times New Roman fonts. The archived images can be used directly; the portable new forest plots use Matplotlib's bundled font and do not depend on those macOS fonts. Exact recreation of archival table pixels requires the historical renderer and font versions recorded in the JSON; the numerical contents and new forest figures are reproducible using this folder's code and CSV inputs.
 
-Both new PNGs and both original tables were inspected visually at completion: text is readable, no clipping or overlap is present, every interval is inside the plotting range, and dataset/class/experiment alignment matches the source rows. render log（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/render_20261207T233252Z_3649318_9.log`） preserves the successful command; preparation log（外部 artifact，未随 Git 发布：`hypo1_ablation/figures/preparation_20261207.log`） also preserves the harmless dependency probe and two pre-compute submission retries (missing required TACC queue/time arguments). No training or inference was performed during figure preparation.
+Both new PNGs and both original tables were inspected visually at completion: text is readable, no clipping or overlap is present, every interval is inside the plotting range, and dataset/class/experiment alignment matches the source rows. render log (external artifact, not included in the Git release: `hypo1_ablation/figures/render_20261207T233252Z_3649318_9.log`) preserves the successful command; preparation log (external artifact, not included in the Git release: `hypo1_ablation/figures/preparation_20261207.log`) also preserves the harmless dependency probe and two pre-compute submission retries (missing required TACC queue/time arguments). No training or inference was performed during figure preparation.
