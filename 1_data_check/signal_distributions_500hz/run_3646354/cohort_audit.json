@@ -1,0 +1,135 @@
+{
+  "ptbxl_train": {
+    "selected": 14204,
+    "usable": 17418,
+    "class_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "selection": "existing NPZ metadata"
+  },
+  "ptbxl_validation": {
+    "selected": 1787,
+    "usable": 2183,
+    "class_counts": {
+      "CD": 173,
+      "HYP": 260,
+      "Normal": 1130,
+      "STTC": 224
+    },
+    "selection": "existing NPZ metadata"
+  },
+  "ptbxl_test": {
+    "selected": 1798,
+    "usable": 2198,
+    "class_counts": {
+      "CD": 176,
+      "HYP": 257,
+      "Normal": 1139,
+      "STTC": 226
+    },
+    "selection": "existing NPZ metadata"
+  },
+  "external1_ecg_arrhythmia": {
+    "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+    "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+    "class_counts": {
+      "0": 5616,
+      "1": 1145,
+      "2": 1239,
+      "3": 795
+    },
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "crop": "first_2500_samples",
+    "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+    "excluded_records": 36260,
+    "exclusion_counts": {
+      "no_frozen_benchmd_reference": 34808,
+      "source_label_outside_0_1_3_6": 1452
+    },
+    "frozen_label_sensitivity_records": 8795,
+    "matched_reference_records": 10247,
+    "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+    "primary_class_counts": {
+      "CD": 1145,
+      "HYP": 795,
+      "Normal": 5616,
+      "STTC": 1239
+    },
+    "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+    "primary_records": 8795,
+    "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+    "reference_partition": "all",
+    "reference_without_usable_record": 0,
+    "selected_all_indicators_zero": 0,
+    "selected_length_counts": {
+      "5000": 8795
+    },
+    "selected_multilabel": 3917,
+    "selected_multiple_target_indicators": 3341,
+    "selected_records": 8795,
+    "selected_target_and_outside_indicators": 1247,
+    "split": "external1_ecg_arrhythmia",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "usable_records": 45055,
+    "analysis_selected": 8795,
+    "analysis_excluded": 36260
+  },
+  "external2_georgia": {
+    "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+    "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+    "class_counts": {
+      "0": 3657,
+      "1": 1154,
+      "2": 2235,
+      "3": 1498
+    },
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "crop": "first_2500_samples",
+    "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+    "excluded_records": 1794,
+    "exclusion_counts": {
+      "source_label_outside_0_1_3_6": 1794
+    },
+    "frozen_label_sensitivity_records": 8544,
+    "matched_reference_records": 10338,
+    "patient_basis_url": null,
+    "primary_class_counts": {
+      "CD": 1137,
+      "HYP": 1483,
+      "Normal": 3641,
+      "STTC": 2225
+    },
+    "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+    "primary_records": 8486,
+    "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+    "reference_partition": "all",
+    "reference_without_usable_record": 6,
+    "selected_all_indicators_zero": 58,
+    "selected_length_counts": {
+      "2500": 49,
+      "5000": 8495
+    },
+    "selected_multilabel": 4249,
+    "selected_multiple_target_indicators": 3501,
+    "selected_records": 8544,
+    "selected_target_and_outside_indicators": 1885,
+    "split": "external2_georgia",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "usable_records": 10338,
+    "analysis_selected": 8486,
+    "analysis_excluded": 1852
+  }
+}

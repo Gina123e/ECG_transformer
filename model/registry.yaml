@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "current_main_model_id": "d256_w2",
+  "selected_config_id": "weights_5a508720514921fd",
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "models": [
+    {
+      "model_id": "d256_w2",
+      "description": "Current selected D256/W2 single-scale CNN Transformer",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v10",
+        "factory": "build_model",
+        "kwargs": {
+          "window": 2
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v10.py",
+      "source_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "configs": [
+        "model/configs/main_d256_w2.yaml",
+        "model/configs/alternatives/v10_unweighted_w2.yaml",
+        "model/configs/alternatives/v10_frequency_weighted_w2.yaml"
+      ],
+      "historical_run_ids": [
+        "cfg_0001889c5faff33d_seed42",
+        "cfg_070397437a4852c6_seed42",
+        "cfg_18ca73bdd1124d02_seed42",
+        "cfg_1b7757e643a8da21_seed42",
+        "cfg_2ba4dec1c2cdb3bb_seed42",
+        "cfg_46768416a352e011_seed42",
+        "cfg_5d2f90f38f0205cb_seed42",
+        "cfg_5d69aec3a5765897_seed42",
+        "cfg_6235ae681436d78b_seed42",
+        "cfg_7d92c6e20a03a038_seed42",
+        "cfg_8297a439ab5f4435_seed42",
+        "cfg_8297a439ab5f4435_seed43",
+        "cfg_8297a439ab5f4435_seed44",
+        "cfg_90d228f2a98e462e_seed42",
+        "cfg_a0f2128be4fbc2ee_seed42",
+        "cfg_a5be217e74f4f281_seed42",
+        "cfg_afff05395cea14c7_seed42",
+        "cfg_afff05395cea14c7_seed43",
+        "cfg_afff05395cea14c7_seed44",
+        "cfg_c113a09539d6c0e3_seed42",
+        "cfg_ded915165ac8c627_seed42",
+        "cfg_e090e0f2fa1d0874_seed42",
+        "cfg_f550bc21e54dbc56_seed42",
+        "weights_026d840bfb303811_seed42",
+        "weights_11cfeb7d1a36a092_seed42",
+        "weights_243f4e6fcd6fe10c_seed42",
+        "weights_2a5332cd173b3587_seed42",
+        "weights_5a508720514921fd_seed42",
+        "weights_5a508720514921fd_seed43",
+        "weights_5a508720514921fd_seed44",
+        "weights_60f2a6a420be4352_seed42",
+        "weights_7a2a15fe40507c28_seed42",
+        "weights_825d0237e53c6c14_seed42",
+        "weights_86851292e07192dd_seed42",
+        "weights_8a8372b4f118ac6e_seed42",
+        "weights_9b136c77ada30866_seed42",
+        "weights_9f63eaae9141743d_seed42",
+        "weights_b536e371f600d218_seed42",
+        "weights_c688691138e03db3_seed42",
+        "weights_e229d384ba748416_seed42",
+        "weights_ea93111845c8a35b_seed42",
+        "weights_fd163e581ca5f05d_seed42",
+        "v10_unweighted_w2_seed42",
+        "v10_frequency_weighted_w2_seed42"
+      ],
+      "local_checkpoint_count": 8,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "main_v2",
+      "description": "Main model V2: independent D256 patch encoding; early PE; CNN then W2 Transformer fusion; seed42 trained and evaluated on three test sets",
+      "architecture": {
+        "module": "model.architectures.main_model_v2",
+        "factory": "build_model",
+        "kwargs": {
+          "window_patches": 2
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/main_model_v2.py",
+      "source_sha256": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "configs": [
+        "model/configs/main_v2.yaml",
+        "model/configs/main_v2_best.yaml",
+        "model/configs/main_v2_loss_earlystop.yaml",
+        "model/configs/best_hyperpara.yaml"
+      ],
+      "historical_run_ids": [
+        "main_v2_user_v1_seed42"
+      ],
+      "local_checkpoint_count": 2,
+      "historical_result_status": "training_and_evaluation_completed; fixed validation-selected epoch12 evaluated on PTB-XL test, Chapman-Shaoxing and Georgia",
+      "historical_comparison_scope": "V2 architecture with user-defined main_v2_user_v1 settings; one seed42 run; not a matched_main_v1 architecture-only comparison",
+      "training_authorization": "User explicitly requested stopping both BiLSTM training steps and running main model V2; seed42 full-model training completed",
+      "completed_training": {
+        "run_id": "main_v2_user_v1_seed42",
+        "run_directory": "model/runs/main_v2/main_v2_user_v1_seed42",
+        "selection_path": "model/runs/main_v2/main_v2_user_v1_seed42/selection.json",
+        "seed": 42,
+        "epochs_completed": 24,
+        "best_epoch": 12,
+        "best_validation_macro_f1": 0.45997960653656467,
+        "selection_data": "PTB-XL fold 9 only",
+        "test_access": false,
+        "job_id": "3648681",
+        "step_id": "5",
+        "best_checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3"
+      },
+      "completed_evaluation": {
+        "evaluation_id": "frozen_test",
+        "evaluation_directory": "model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test",
+        "metrics_path": "model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/metrics.json",
+        "seed": 42,
+        "checkpoint_epoch": 12,
+        "checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+        "cohorts": {
+          "chapman_shaoxing": {
+            "accuracy": 0.557134735645253,
+            "balanced_accuracy": 0.438294599228069,
+            "macro_f1": 0.40346245428312716,
+            "n_records": 8795,
+            "prediction_sha256": "2089c1d62af353daaed3a5d51ce88e4c44fe5809d05cbae9f2465ee84eecc1c5"
+          },
+          "georgia": {
+            "accuracy": 0.4901013433891115,
+            "balanced_accuracy": 0.484493567824375,
+            "macro_f1": 0.4565819777129636,
+            "n_records": 8486,
+            "prediction_sha256": "554933805fe60911972c0fef348b1278e87b873278b6fddb6245cdb4940d81ed"
+          },
+          "test": {
+            "accuracy": 0.5700778642936596,
+            "balanced_accuracy": 0.498133593604039,
+            "macro_f1": 0.45260596005009884,
+            "n_records": 1798,
+            "prediction_sha256": "74b72f3f77be724de14e65c0d06696ef878941ed099883d36e889f34023bfb4a"
+          }
+        },
+        "job_id": "3648681",
+        "step_id": "6",
+        "completed_at_utc": "2026-12-07T06:09:24.366733+00:00",
+        "selection_policy": "hyperparameters/early stopping/checkpoint selection use validation; final performance uses three test sets"
+      },
+      "historical_best_config": "model/configs/main_v2_best.yaml",
+      "historical_best_seed": 44,
+      "historical_best_run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44",
+      "active_config": "model/configs/best_hyperpara.yaml",
+      "best_status": "User-designated verified validation-F1 best: seed44, F1=0.4954673944381526, epoch11 restored after patience stopping at23; 2026-12-07",
+      "best_selection": "model/configs/best_hyperpara.selection.json",
+      "best_checkpoint": "model/hyper_best_checkpoint.pt",
+      "best_run_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+      "best_seed": 44,
+      "best_validation_macro_f1": 0.4954673944381526,
+      "best_epoch": 11
+    },
+    {
+      "model_id": "v0_reference_pe",
+      "description": "V0 D160 overlapped-patch CNN Transformer with PE",
+      "architecture": {
+        "module": "model.architectures.reference_transformer",
+        "factory": "build_model",
+        "kwargs": {
+          "input_shape": [
+            12,
+            2500
+          ],
+          "num_classes": 4
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/reference_transformer.py",
+      "source_sha256": "c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9",
+      "configs": [
+        "model/configs/alternatives/v0_reference_pe.yaml"
+      ],
+      "historical_run_ids": [
+        "v0_reference_pe_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v0_nope",
+      "description": "V0 without explicit positional encoding",
+      "architecture": {
+        "module": "model.architectures.cnn_transformer_nope",
+        "factory": "build_model",
+        "kwargs": {
+          "input_shape": [
+            12,
+            2500
+          ],
+          "num_classes": 4
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/cnn_transformer_nope.py",
+      "source_sha256": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29",
+      "configs": [
+        "model/configs/alternatives/v0_nope.yaml"
+      ],
+      "historical_run_ids": [
+        "cnn_transformer_nope_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v1_cls_mean",
+      "description": "V1 D128 non-overlapping 25-sample patches; CLS+mean",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer.py",
+      "source_sha256": "f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540",
+      "configs": [
+        "model/configs/alternatives/v1_cls_mean.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v2_cls_attention",
+      "description": "V2 internal CLS attention weighted patch pooling",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v2",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v2.py",
+      "source_sha256": "1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d",
+      "configs": [
+        "model/configs/alternatives/v2_cls_attention.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v2_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v3_nope",
+      "description": "V3 V1 without explicit positional encoding",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v3",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v3.py",
+      "source_sha256": "cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5",
+      "configs": [
+        "model/configs/alternatives/v3_nope.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v3_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v4_d160",
+      "description": "V4 V2 widened to D160",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v4",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v4.py",
+      "source_sha256": "0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3",
+      "configs": [
+        "model/configs/alternatives/v4_d160.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v4_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v5_four_layers",
+      "description": "V5 V2 with four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v5",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v5.py",
+      "source_sha256": "94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9",
+      "configs": [
+        "model/configs/alternatives/v5_four_layers.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v5_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v6_patch_fusion",
+      "description": "V6 V1 second convolution kernel7",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v6",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v6.py",
+      "source_sha256": "694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484",
+      "configs": [
+        "model/configs/alternatives/v6_patch_fusion.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v6_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v7_cls_max",
+      "description": "V7 overlapped CNN, D128, global attention, CLS+max",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v7",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v7.py",
+      "source_sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a",
+      "configs": [
+        "model/configs/alternatives/v7_cls_max.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v7_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v7_gaussian",
+      "description": "V7 training-only IID Gaussian noise std0.05",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v7",
+        "factory": "build_model",
+        "kwargs": {}
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v7.py",
+      "source_sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a",
+      "configs": [
+        "model/configs/alternatives/v7_gaussian.yaml"
+      ],
+      "historical_run_ids": [
+        "patch25_v7_gaussian_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v8_p15",
+      "description": "V8 15-sample stride, D128, four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch_transformer_v8",
+        "factory": "build_model",
+        "kwargs": {
+          "patch_points": 15
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch_transformer_v8.py",
+      "source_sha256": "78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518",
+      "configs": [
+        "model/configs/alternatives/v8_p15.yaml"
+      ],
+      "historical_run_ids": [
+        "patch15_v8_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v8_p20",
+      "description": "V8 20-sample stride, D128, four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch_transformer_v8",
+        "factory": "build_model",
+        "kwargs": {
+          "patch_points": 20
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch_transformer_v8.py",
+      "source_sha256": "78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518",
+      "configs": [
+        "model/configs/alternatives/v8_p20.yaml"
+      ],
+      "historical_run_ids": [
+        "patch20_v8_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v9_p30",
+      "description": "V9 30-sample stride, D128, four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch_transformer_v9",
+        "factory": "build_model",
+        "kwargs": {
+          "patch_points": 30
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch_transformer_v9.py",
+      "source_sha256": "3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8",
+      "configs": [
+        "model/configs/alternatives/v9_p30.yaml"
+      ],
+      "historical_run_ids": [
+        "patch30_v9_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v9_p40",
+      "description": "V9 40-sample stride, D128, four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch_transformer_v9",
+        "factory": "build_model",
+        "kwargs": {
+          "patch_points": 40
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch_transformer_v9.py",
+      "source_sha256": "3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8",
+      "configs": [
+        "model/configs/alternatives/v9_p40.yaml"
+      ],
+      "historical_run_ids": [
+        "patch40_v9_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "v9_p50",
+      "description": "V9 50-sample stride, D128, four encoder layers",
+      "architecture": {
+        "module": "model.architectures.patch_transformer_v9",
+        "factory": "build_model",
+        "kwargs": {
+          "patch_points": 50
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch_transformer_v9.py",
+      "source_sha256": "3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8",
+      "configs": [
+        "model/configs/alternatives/v9_p50.yaml"
+      ],
+      "historical_run_ids": [
+        "patch50_v9_seed42"
+      ],
+      "local_checkpoint_count": 0,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "d256_w1",
+      "description": "V10 D256 single-scale W1, unweighted CE",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v10",
+        "factory": "build_model",
+        "kwargs": {
+          "window": 1
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v10.py",
+      "source_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "configs": [
+        "model/configs/alternatives/d256_w1.yaml"
+      ],
+      "historical_run_ids": [
+        "v10_unweighted_w1_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "d256_w5",
+      "description": "V10 D256 single-scale W5, unweighted CE",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v10",
+        "factory": "build_model",
+        "kwargs": {
+          "window": 5
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v10.py",
+      "source_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "configs": [
+        "model/configs/alternatives/d256_w5.yaml"
+      ],
+      "historical_run_ids": [
+        "v10_unweighted_w5_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "d256_w10",
+      "description": "V10 D256 single-scale W10, unweighted CE",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v10",
+        "factory": "build_model",
+        "kwargs": {
+          "window": 10
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v10.py",
+      "source_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "configs": [
+        "model/configs/alternatives/d256_w10.yaml"
+      ],
+      "historical_run_ids": [
+        "v10_unweighted_w10_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "d256_global",
+      "description": "V10 D256 global patch attention, one-way CLS",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v10",
+        "factory": "build_model",
+        "kwargs": {
+          "window": "global"
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v10.py",
+      "source_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "configs": [
+        "model/configs/alternatives/d256_global.yaml"
+      ],
+      "historical_run_ids": [
+        "v10_unweighted_global_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "d128_w2_cap5",
+      "description": "V11 D128/W2, class weights capped at5",
+      "architecture": {
+        "module": "model.architectures.patch25_transformer_v11",
+        "factory": "build_model",
+        "kwargs": {
+          "window": 2
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/patch25_transformer_v11.py",
+      "source_sha256": "d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60",
+      "configs": [
+        "model/configs/alternatives/d128_w2_cap5.yaml"
+      ],
+      "historical_run_ids": [
+        "v11_w2_cap5_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "multiscale_d128_mean",
+      "description": "500-token D128 parallel5/10/20 branches; mean readout",
+      "architecture": {
+        "module": "model.architectures.token_scale_transformer",
+        "factory": "TokenScaleTransformer",
+        "kwargs": {
+          "readout": "mean"
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/token_scale_transformer.py",
+      "source_sha256": "28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030",
+      "configs": [
+        "model/configs/alternatives/multiscale_d128_mean.yaml"
+      ],
+      "historical_run_ids": [
+        "token_scale_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "multiscale_d128_cls",
+      "description": "500-token D128 parallel5/10/20 branches; CLS attention readout",
+      "architecture": {
+        "module": "model.architectures.token_scale_transformer",
+        "factory": "TokenScaleTransformer",
+        "kwargs": {
+          "readout": "cls"
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/token_scale_transformer.py",
+      "source_sha256": "28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030",
+      "configs": [
+        "model/configs/alternatives/multiscale_d128_cls.yaml"
+      ],
+      "historical_run_ids": [
+        "token_scale_cls_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "bilstm",
+      "description": "Original BiLSTM architecture; new matched-main protocol",
+      "architecture": {
+        "module": "model.architectures.baselines",
+        "factory": "build_model",
+        "kwargs": {
+          "name": "bilstm"
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/baselines.py",
+      "source_sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+      "configs": [
+        "model/configs/baselines/bilstm.yaml"
+      ],
+      "historical_run_ids": [
+        "historical_bilstm_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "resnet",
+      "description": "Original ResNet1dWang architecture; new matched-main protocol",
+      "architecture": {
+        "module": "model.architectures.baselines",
+        "factory": "build_model",
+        "kwargs": {
+          "name": "resnet"
+        }
+      },
+      "implementation_status": "local",
+      "source_path": "model/architectures/baselines.py",
+      "source_sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+      "configs": [
+        "model/configs/baselines/resnet.yaml"
+      ],
+      "historical_run_ids": [
+        "historical_resnet_seed42"
+      ],
+      "local_checkpoint_count": 1,
+      "historical_result_status": "metadata_and_available_predictions_imported",
+      "historical_comparison_scope": "exploratory; historic protocols differ; not a controlled new ablation",
+      "training_authorization": "six matched baseline runs approved; no other retraining implied"
+    },
+    {
+      "model_id": "planned_d256_multiscale",
+      "description": "Future parallel multi-scale D256 design",
+      "implementation_status": "not_implemented",
+      "configs": [],
+      "historical_run_ids": [],
+      "training_authorization": "not authorized by this migration; no fabricated model or scores"
+    }
+  ],
+  "current_main_v2_model_id": "main_v2",
+  "current_main_v2_best": "model/configs/best_hyperpara.selection.json",
+  "superseded_main_v2_best": "model/configs/main_v2_best.selection.json",
+  "current_main_v2_config": "model/configs/best_hyperpara.yaml",
+  "current_main_v2_best_status": "User-designated verified validation-F1 best: seed44, F1=0.4954673944381526, epoch11 restored after patience stopping at23; 2026-12-07",
+  "current_main_v2_checkpoint": "model/hyper_best_checkpoint.pt"
+}

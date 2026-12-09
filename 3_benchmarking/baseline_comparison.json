@@ -1,0 +1,115 @@
+{
+  "cohorts": {
+    "chapman_shaoxing": {
+      "bilstm_macro_f1": 0.4188111619748921,
+      "delta_macro_f1": 0.005318528054160387,
+      "paired_bootstrap_95ci": {
+        "all_records_of_sampled_group_retained": true,
+        "confidence": 0.95,
+        "groups": 8795,
+        "intervals": {
+          "accuracy": [
+            -0.01944570778851625,
+            -0.0034110289937464566
+          ],
+          "balanced_accuracy": [
+            -0.017613362027742083,
+            0.007447126033083477
+          ],
+          "macro_f1": [
+            -0.007922713666971054,
+            0.018001223729453026
+          ],
+          "macro_precision": [
+            -0.02391766663977357,
+            0.006731066399597961
+          ],
+          "macro_recall": [
+            -0.017613362027742083,
+            0.007447126033083477
+          ]
+        },
+        "method": "paired cluster percentile bootstrap; second minus first",
+        "repetitions": 1000,
+        "seed": 10043,
+        "unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)"
+      },
+      "resnet_macro_f1": 0.4134926339207317
+    },
+    "georgia": {
+      "bilstm_macro_f1": 0.40702206394496543,
+      "delta_macro_f1": -0.0016718282011821128,
+      "paired_bootstrap_95ci": {
+        "all_records_of_sampled_group_retained": true,
+        "confidence": 0.95,
+        "groups": 8486,
+        "intervals": {
+          "accuracy": [
+            -0.021918453924110237,
+            -0.0035322884751354698
+          ],
+          "balanced_accuracy": [
+            -0.007558601735353889,
+            0.014366884206210137
+          ],
+          "macro_f1": [
+            -0.013637334477368795,
+            0.010613650653094374
+          ],
+          "macro_precision": [
+            -0.02352979528898083,
+            0.005979630156505078
+          ],
+          "macro_recall": [
+            -0.007558601735353889,
+            0.014366884206210137
+          ]
+        },
+        "method": "paired cluster percentile bootstrap; second minus first",
+        "repetitions": 1000,
+        "seed": 10044,
+        "unit": "record; patient identity unavailable, NOT patient-level CI"
+      },
+      "resnet_macro_f1": 0.40869389214614754
+    },
+    "test": {
+      "bilstm_macro_f1": 0.41793770871623614,
+      "delta_macro_f1": -0.02091047397333351,
+      "paired_bootstrap_95ci": {
+        "all_records_of_sampled_group_retained": true,
+        "confidence": 0.95,
+        "groups": 1604,
+        "intervals": {
+          "accuracy": [
+            -0.0369446270495493,
+            0.001128227021831547
+          ],
+          "balanced_accuracy": [
+            -0.05532757502280068,
+            0.0014347026728996845
+          ],
+          "macro_f1": [
+            -0.0500679406866804,
+            0.010731492718175408
+          ],
+          "macro_precision": [
+            -0.06531230536650788,
+            0.00452847945827746
+          ],
+          "macro_recall": [
+            -0.05532757502280068,
+            0.0014347026728996845
+          ]
+        },
+        "method": "paired cluster percentile bootstrap; second minus first",
+        "repetitions": 1000,
+        "seed": 10042,
+        "unit": "patient (official PTB-XL patient_id)"
+      },
+      "resnet_macro_f1": 0.43884818268956965
+    }
+  },
+  "complete": true,
+  "difference": "BiLSTM minus ResNet",
+  "seed": 42
+}

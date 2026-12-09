@@ -1,0 +1,215 @@
+{
+  "new_task_keys": [
+    "trial_f49b03317404e30819b6",
+    "trial_3f374e09afad9093d4ba",
+    "trial_ef7899a0ae4c0ce1c96a",
+    "trial_ae4d91322f2b12a81537"
+  ],
+  "parent_selection": "stages/r2_dropout_selection.json",
+  "parent_selection_sha256": "98d83a0a610c9e5f4eb2115201860c02f0bffbf9c3f03c7a56e07babd263a6a1",
+  "plan_sha256": "dab0d617af4c85e3679ca24e1034d77d7a681c02196100f1209773fac691df3b",
+  "stage": "r3_feedforward",
+  "task_keys": [
+    "trial_f49b03317404e30819b6",
+    "trial_3f374e09afad9093d4ba",
+    "trial_87fc5eaf831b7ef63303",
+    "trial_ef7899a0ae4c0ce1c96a",
+    "trial_ae4d91322f2b12a81537",
+    "trial_e2f5b696244b2fbe5ba7"
+  ],
+  "tasks": [
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_f49b03317404e30819b6.yaml",
+      "config_sha256": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea",
+      "hp_sha256": "85580d0bdc617ebfc0e634a08d6454ec0e8012b22657f4199614026657eeb29b",
+      "hyperparameters": {
+        "dropout": 0.2,
+        "feedforward": 512,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "new_sequential_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_f49b03317404e30819b6_seed42",
+      "seed": 42,
+      "task_key": "trial_f49b03317404e30819b6",
+      "training_index": 15,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 3
+    },
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_3f374e09afad9093d4ba.yaml",
+      "config_sha256": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b",
+      "hp_sha256": "ce87de11e83082ce35bf72ff00032c2144d233ccd0a20ab60f45090734583975",
+      "hyperparameters": {
+        "dropout": 0.2,
+        "feedforward": 1024,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "new_sequential_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_3f374e09afad9093d4ba_seed42",
+      "seed": 42,
+      "task_key": "trial_3f374e09afad9093d4ba",
+      "training_index": 16,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 4
+    },
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_87fc5eaf831b7ef63303.yaml",
+      "config_sha256": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053",
+      "hp_sha256": "7d389baae5b4a56015646e46f074fe631be93acaf176fa00c85c359fb587d497",
+      "hyperparameters": {
+        "dropout": 0.2,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "new_sequential_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_87fc5eaf831b7ef63303_seed42",
+      "seed": 42,
+      "task_key": "trial_87fc5eaf831b7ef63303",
+      "training_index": 10,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 4
+    },
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_ef7899a0ae4c0ce1c96a.yaml",
+      "config_sha256": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261",
+      "hp_sha256": "ed4cdbe13d376149e63103b877571ad62abdf27b71e2ae6517de8a01a60ebf76",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 512,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "new_sequential_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_ef7899a0ae4c0ce1c96a_seed42",
+      "seed": 42,
+      "task_key": "trial_ef7899a0ae4c0ce1c96a",
+      "training_index": 17,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 5
+    },
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_ae4d91322f2b12a81537.yaml",
+      "config_sha256": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c",
+      "hp_sha256": "76dac9ddb22b901c3c699f71ecde3e872ec87e9849d9b0a86b8be0fec930659e",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 1024,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "new_sequential_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_ae4d91322f2b12a81537_seed42",
+      "seed": 42,
+      "task_key": "trial_ae4d91322f2b12a81537",
+      "training_index": 18,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 0
+    },
+    {
+      "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_e2f5b696244b2fbe5ba7.yaml",
+      "config_sha256": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62",
+      "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "fresh_R1_fit",
+      "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_e2f5b696244b2fbe5ba7_seed42",
+      "seed": 42,
+      "task_key": "trial_e2f5b696244b2fbe5ba7",
+      "training_index": 3,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": 3
+    }
+  ],
+  "validation_only": true
+}

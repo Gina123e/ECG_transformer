@@ -1,0 +1,144 @@
+{
+  "checkpoint_sha256": "4a3416c30e5b29df26df7a20f163da261245447c3b63ed82a2ab1220d79b73e2",
+  "config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "name": "resnet1d_wang"
+      },
+      "module": "model.architectures.baselines"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "model_id": "resnet",
+    "protocol_id": "matched_main_v2_trainloss_best",
+    "schema_version": 1,
+    "seed": 44,
+    "seeds": [
+      44
+    ],
+    "source_note": "Single validation-selected HP/weight/seed; common training and data copied exactly. Native baseline architecture/dropout retained; Transformer FFN/dropout do not apply.",
+    "source_selected_config": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_640073218b9217635774.yaml",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_monitor": {
+        "mode": "max",
+        "monitor": "validation_macro_f1"
+      },
+      "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+      "device": "cuda",
+      "drop_last": false,
+      "early_stopping": {
+        "mode": "min",
+        "monitor": "train_loss"
+      },
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "loss_weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      "lr": 0.0003,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 44,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.001,
+      "workers": 0
+    }
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "evaluation": {
+    "batch_size": 64,
+    "cohorts": [
+      "test",
+      "chapman_shaoxing",
+      "georgia"
+    ],
+    "precision": "bf16"
+  },
+  "run_fingerprint": "46ceaa7203c3115b85bf9a63e2ac77d6ca8da458a72e51db3b29fa103e7c8391",
+  "selection_sha256": "6f0b2151368b5d9d8a2dc211bba6a8caa50294b72fcd6bb6be72d0041b743c14",
+  "sources": {
+    "model/architectures/baselines.py": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  }
+}

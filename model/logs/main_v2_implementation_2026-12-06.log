@@ -1,0 +1,1187 @@
+START_UTC=2026-12-07T05:48:31.063516+00:00
+USER_AUTHORIZATION=implement main model V2; independent256dim patch encoding; PE before Conv2; toggle CNN fusion for future ablation; verify implementation; no full training requested
+INSPECTION=existing directories, AGENTS, root/model README, main architecture, registry/config, trainer, wrappers and existing tests/logs reviewed; preserve historical source/checkpoints
+DESIGN=100 disjoint25point patches;Conv1 12to256 k25s25p0;patchwiseLN256+GELU;PE256;optionalConv2 256to256 k7s1p3;existingTransformer/CLS+Max/head
+PENDING_OPTIONAL=whether ablation bypasses SE too (recommended direct Transformer); question submitted; independent work continues
+DELEGATION=tests/test_main_model_v2.py; configuration/registry/inventory; root owns architecture/docs/verification
+ENVIRONMENT=macOS-26.7.3-arm64-arm-64bit
+GIT_STATUS=existing project largely untracked; no cleanup/staging/commit actions
+JOB_ID=not yet assigned; no training submitted
+BASELINE_SHA256=368423b02a3dedfdff12923a6096b529441197d88ccbb56960118a2ab86b1c4a FILE=AGENTS.md
+BASELINE_SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+BASELINE_SHA256=4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1 FILE=model/train.py
+BASELINE_SHA256=472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90 FILE=model/train.slurm
+BASELINE_SHA256=f982e3cb12d353bcd619575991250ff210f135e382730f075dda5d3b0fe92155 FILE=tests/validate.slurm
+BASELINE_SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+BASELINE_SHA256=e446eec54dab62cda2610fb09a9cd503da7e2c5d091690fbf410b57c33864b29 FILE=tests/test_training.py
+BASELINE_SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+BASELINE_SHA256=800ec799ad1f9f851783e4a0fad8b2053f0f7adbf74b99fa239551d9a339e6ec FILE=model/registry.yaml
+
+LOCAL_STATIC_CHECK_UTC=2026-12-07T05:49:54.624635+00:00
+SHA256=af524499b5cae31b55464ad5c595c16909ac39860337442f9cd9517835a8f66d FILE=model/architectures/main_model_v2.py
+SHA256=c0d5fe154b34601304e91b6619a274bf2f829e0a19d34905b7f22ae23d9414f5 FILE=tests/test_main_model_v2.py
+SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+SHA256=07f8dba4a6e0c41dc534d43837bacf4f798af3f2b091d5279db111101e2107e5 FILE=model/configs/main_v2.yaml
+SHA256=da79999efcab3f30a1fb0c3cdf5c0268feef09185fdb2a3d93360384f2854566 FILE=model/configs/alternatives/main_v2_no_cnn_fusion.yaml
+STATIC_STATUS=PASS; optional SE choice unanswered; direct-Transformer default bypasses complete Conv2/BN/GELU/SE block
+REMOTE_INITIAL_INSPECTION=login1.ls6.tacc.utexas.edu; GPU allocations3646472 and3648681 running;3646472.11 busy,3648681 onlybatch idle; protected trainer/slurm/V10 hashes match local
+LOCAL_RUNTIME=Python3.12.14 bundled;torch/sklearn unavailable;use existing remote reference environment
+UTC=2026-12-07T05:50:14.459750+00:00 COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=15 TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && sha256sum tests/validate.slurm model/registry.yaml'
+f982e3cb12d353bcd619575991250ff210f135e382730f075dda5d3b0fe92155  tests/validate.slurm
+800ec799ad1f9f851783e4a0fad8b2053f0f7adbf74b99fa239551d9a339e6ec  model/registry.yaml
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:50:15.660331+00:00 COMMAND=rsync -av --relative model/architectures/main_model_v2.py model/configs/main_v2.yaml model/configs/alternatives/main_v2_no_cnn_fusion.yaml tests/test_main_model_v2.py tests/validate.slurm model/registry.yaml model/reports/model_inventory.csv TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 31 files
+model/
+model/registry.yaml
+model/architectures/
+model/architectures/main_model_v2.py
+model/configs/
+model/configs/main_v2.yaml
+model/configs/alternatives/
+model/configs/alternatives/main_v2_no_cnn_fusion.yaml
+model/reports/
+model/reports/model_inventory.csv
+tests/
+tests/test_main_model_v2.py
+tests/validate.slurm
+
+sent 32493 bytes  received 528 bytes  302667 bytes/sec
+total size is 63444  speedup is 1.92
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:50:17.010935+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && sha256sum model/architectures/main_model_v2.py model/configs/main_v2.yaml model/configs/alternatives/main_v2_no_cnn_fusion.yaml tests/test_main_model_v2.py tests/validate.slurm model/registry.yaml model/reports/model_inventory.csv'
+af524499b5cae31b55464ad5c595c16909ac39860337442f9cd9517835a8f66d  model/architectures/main_model_v2.py
+07f8dba4a6e0c41dc534d43837bacf4f798af3f2b091d5279db111101e2107e5  model/configs/main_v2.yaml
+da79999efcab3f30a1fb0c3cdf5c0268feef09185fdb2a3d93360384f2854566  model/configs/alternatives/main_v2_no_cnn_fusion.yaml
+c0d5fe154b34601304e91b6619a274bf2f829e0a19d34905b7f22ae23d9414f5  tests/test_main_model_v2.py
+f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383  tests/validate.slurm
+0115b4844cc88f31b7b0e989f673fe07d25ff7bc5a25432cf127cd389a6addd7  model/registry.yaml
+01bf78d3d78729de93b613d82f29ab4cb955e4d36f8ac54ed35f328773b76b9b  model/reports/model_inventory.csv
+
+EXIT_STATUS=0
+
+USER_SCOPE_UPDATE_UTC=2026-12-07T05:51:11.652449+00:00
+USER_SAID=ablation is later; do not handle it now
+ACTION=remove newly drafted ablation variant/config and toggle; retain completeMainV2,256diminterfaces,originalSE; skip any ablation compute
+UTC=2026-12-07T05:51:44.086394+00:00 COMMAND=rsync -av --relative model/architectures/main_model_v2.py model/configs/main_v2.yaml model/registry.yaml model/reports/model_inventory.csv tests/test_main_model_v2.py tests/validate.slurm TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 24 files
+model/registry.yaml
+model/architectures/main_model_v2.py
+model/configs/main_v2.yaml
+model/reports/model_inventory.csv
+tests/test_main_model_v2.py
+
+sent 12650 bytes  received 622 bytes  80387 bytes/sec
+total size is 57037  speedup is 4.30
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:51:45.508633+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'"'"'REMOTE_PY'"'"'
+from pathlib import Path
+import hashlib
+p=Path('"'"'model/configs/alternatives/main_v2_no_cnn_fusion.yaml'"'"')
+if p.exists():
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == '"'"'da79999efcab3f30a1fb0c3cdf5c0268feef09185fdb2a3d93360384f2854566'"'"', '"'"'Concurrent modification; preserve file'"'"'
+    p.unlink()
+    print('"'"'Removed only newly drafted untrained ablation config per user scope correction'"'"')
+REMOTE_PY'
+Removed only newly drafted untrained ablation config per user scope correction
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:51:46.888159+00:00 COMMAND=ssh -o BatchMode=yes TACC 'bash -lc '"'"'set -euo pipefail
+cd /work/11260/jiafeng24/ML.course/transformer.EEG
+active_steps="$(squeue --steps -h -j 3648681 -o '"'"'"'"'"'"'"'"'%i|%j'"'"'"'"'"'"'"'"' | awk -F'"'"'"'"'"'"'"'"'|'"'"'"'"'"'"'"'"' '"'"'"'"'"'"'"'"'$1 ~ /[.][0-9]+$/ {print}'"'"'"'"'"'"'"'"')"
+[[ -z "$active_steps" ]] || { echo "Busy allocation: $active_steps"; exit 2; }
+flock -n model/logs/allocation_3648681.lock srun --jobid=3648681 --nodelist=v330-004 --nodes=1 --ntasks=1 --cpus-per-task=1 --exact --time=00:09:00 --job-name=main_v2_tests --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash tests/validate.slurm
+'"'"''
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+--> Submission error: all jobs must have a queue name specified with "-p"
+
+
+EXIT_STATUS=1
+
+RETRY_UTC=2026-12-07T05:52:07.181107+00:00 REASON=TACC requires explicit partition even for existing allocation
+COMMAND=ssh -o BatchMode=yes TACC 'bash -lc '"'"'set -euo pipefail
+cd /work/11260/jiafeng24/ML.course/transformer.EEG
+active_steps="$(squeue --steps -h -j 3648681 -o '"'"'"'"'"'"'"'"'%i|%j'"'"'"'"'"'"'"'"' | awk -F'"'"'"'"'"'"'"'"'|'"'"'"'"'"'"'"'"' '"'"'"'"'"'"'"'"'$1 ~ /[.][0-9]+$/ {print}'"'"'"'"'"'"'"'"')"
+[[ -z "$active_steps" ]] || { echo "Busy allocation: $active_steps"; exit 2; }
+flock -n model/logs/allocation_3648681.lock srun --jobid=3648681 --nodelist=v330-004 --account=MCB25081 --partition=gpu-a100-small --nodes=1 --ntasks=1 --cpus-per-task=1 --exact --time=00:09:00 --job-name=main_v2_tests --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash tests/validate.slurm
+'"'"''
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.52% allocated...OK
+START_UTC=2026-12-07T05:52:09Z HOST=v330-004.ls6.tacc.utexas.edu JOB_ID=3648681 STEP_ID=2
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T055209Z_3648681_2_2602925.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm 
+ENVIRONMENT={"cpu_threads": 1, "cuda_available": false, "cuda_runtime": "12.6", "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "resources": {"CUDA_VISIBLE_DEVICES": "-1", "ECG_TEST_DEVICE": "cpu", "ECG_TEST_THREADS": "1", "OMP_NUM_THREADS": "1", "SLURM_CPUS_PER_TASK": "1", "SLURM_JOB_ID": "3648681", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_NODELIST": "v330-004", "SLURM_STEP_ID": "2"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126"}
+GIT_REVISION=unavailable; file SHA256 below is authoritative
+SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+SHA256=4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1 FILE=model/train.py
+SHA256=26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e FILE=model/common/protocol.py
+SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 FILE=hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/source_snapshot/search_patch25_v10_w2_weighted.py
+SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 FILE=model/architectures/__init__.py
+SHA256=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd FILE=model/architectures/baselines.py
+SHA256=7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29 FILE=model/architectures/cnn_transformer_nope.py
+SHA256=ed032b0ab7bb6a300d1fe89a82f6103eea75ad4da7861de0c882a5947f623c26 FILE=model/architectures/d256_configurable.py
+SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+SHA256=f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540 FILE=model/architectures/patch25_transformer.py
+SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+SHA256=d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60 FILE=model/architectures/patch25_transformer_v11.py
+SHA256=1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d FILE=model/architectures/patch25_transformer_v2.py
+SHA256=cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5 FILE=model/architectures/patch25_transformer_v3.py
+SHA256=0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3 FILE=model/architectures/patch25_transformer_v4.py
+SHA256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9 FILE=model/architectures/patch25_transformer_v5.py
+SHA256=694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484 FILE=model/architectures/patch25_transformer_v6.py
+SHA256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a FILE=model/architectures/patch25_transformer_v7.py
+SHA256=78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518 FILE=model/architectures/patch_transformer_v8.py
+SHA256=3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8 FILE=model/architectures/patch_transformer_v9.py
+SHA256=c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9 FILE=model/architectures/reference_transformer.py
+SHA256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 FILE=model/architectures/token_scale_transformer.py
+SHA256=4bf30ffd0212b2fe25f3b0ba079c44bb7dc64c13ab4d4e4af4760f2f43b4f4c5 FILE=model/configs/alternatives/d128_w2_cap5.yaml
+SHA256=ca8e90e3c8bfee347351847c1e577a0bb790f5be03f68df3eea4437f718f6f42 FILE=model/configs/alternatives/d256_global.yaml
+SHA256=da9c8580f80c1b90a43fe8ebdc7565d3744f7c83a7adb12b5d0506c6698b29c8 FILE=model/configs/alternatives/d256_w1.yaml
+SHA256=d40bdc08e4f914655fa2971cbd57ba31cbada7203dc57518e0eceaf0d8c41fa8 FILE=model/configs/alternatives/d256_w10.yaml
+SHA256=f928aa126c663895a766d16c020d05cdb75334c8edb09bb22ff28cf409261672 FILE=model/configs/alternatives/d256_w5.yaml
+SHA256=9f66827184dfd90a800bcd4127547f5e5aa1dddaf153398899168b16b5faf3d3 FILE=model/configs/alternatives/multiscale_d128_cls.yaml
+SHA256=124724089b1513660baef503b5e9788d82cc44fec7889e73fe2f3d268474e6f1 FILE=model/configs/alternatives/multiscale_d128_mean.yaml
+SHA256=ded8ec53abaebb530e3b6056b9425e7dbb851833ab5b450ba4c7463a4bc0178f FILE=model/configs/alternatives/v0_nope.yaml
+SHA256=511fda5e774c923e73e0d0e427d334c841c4c2150f5739600e49192ec243712c FILE=model/configs/alternatives/v0_reference_pe.yaml
+SHA256=b648cf82c375c6fad126195a299be0b629450603b990e196b14ef2c598dc3fe1 FILE=model/configs/alternatives/v10_frequency_weighted_w2.yaml
+SHA256=54e5d63ba28d0ea166824ea7769297d379491b8f350cfeb1687454d4f1c51dfa FILE=model/configs/alternatives/v10_unweighted_w2.yaml
+SHA256=2d0033f36f0d289c33c035300619a189370ecb8bb89aae5421ebb4bc04fa6a82 FILE=model/configs/alternatives/v1_cls_mean.yaml
+SHA256=647ac4a946d4e9182ac822696f2ed1d1a07e9c7219532f5905620948171d36cc FILE=model/configs/alternatives/v2_cls_attention.yaml
+SHA256=b123688919c0c24d5ad66fff3e936e7fa55daf88ed3155c5448f696fd8ebf8aa FILE=model/configs/alternatives/v3_nope.yaml
+SHA256=c718228665bc82f5a8c71563bfb94dbb4ef3d3ffb06e0f7b22faef7e72deaa05 FILE=model/configs/alternatives/v4_d160.yaml
+SHA256=55ffa1707d74993688a116ad08ab55d0cc7b9fd223deade5200094aea5909bdc FILE=model/configs/alternatives/v5_four_layers.yaml
+SHA256=1e90283eb475d59be94d1a30bce921814ac56b2bc62ace589aa00e6b4a498d7f FILE=model/configs/alternatives/v6_patch_fusion.yaml
+SHA256=c5f775716009ffe192ee2ae65b688550a4858778bd7afe27ec19041d6636612c FILE=model/configs/alternatives/v7_cls_max.yaml
+SHA256=e30f54244dcc5e082b1d18f0f3ee0b026e5def2322dc46555ccf06a21ca1758d FILE=model/configs/alternatives/v7_gaussian.yaml
+SHA256=f568ced55edce5a5414c2d33ec133ddf92fb4819f02eb39edbd253297c3ff74f FILE=model/configs/alternatives/v8_p15.yaml
+SHA256=425979f4a691100844f938f6e1e6f29f35006fd19d0fe4fcf5f9a58947fd0516 FILE=model/configs/alternatives/v8_p20.yaml
+SHA256=9f8eac1f0f1d98194fc3425f355dfe67cd9826f67fbdbcad801f3231207ba98c FILE=model/configs/alternatives/v9_p30.yaml
+SHA256=21dff844daea688efde6eebf27dbd49dd40de9cab08df135de36a963f4e0483a FILE=model/configs/alternatives/v9_p40.yaml
+SHA256=6fd367298ac3e1b7b5da3ee433daf9feb0017dfb344de372cf42c5f1475a7735 FILE=model/configs/alternatives/v9_p50.yaml
+SHA256=3203d5e910dfface069f536b14d61b9f156a316be488aaeed4f6c1a599cb0e10 FILE=model/configs/baselines/bilstm.yaml
+SHA256=cc2ba9965a1c735938b0473fcbf41093c1908df3d5deb579931e27cf4b800b21 FILE=model/configs/baselines/resnet.yaml
+SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+SHA256=bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf FILE=model/configs/main_v2.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=e446eec54dab62cda2610fb09a9cd503da7e2c5d091690fbf410b57c33864b29 FILE=tests/test_training.py
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_\*.py -v 
+test_encoding_equals_shared_projection_of_explicit_disjoint_patches (test_main_model_v2.MainModelV2Contracts.test_encoding_equals_shared_projection_of_explicit_disjoint_patches)
+All 100 positions, including both endpoints, use exactly 12 x 25 inputs. ... ok
+test_fixed_two_patch_attention_cannot_broadcast_cls_context (test_main_model_v2.MainModelV2Contracts.test_fixed_two_patch_attention_cannot_broadcast_cls_context) ... ok
+test_full_model_supports_finite_training_gradients (test_main_model_v2.MainModelV2Contracts.test_full_model_supports_finite_training_gradients) ... ok
+test_input_contract_rejects_silent_crop_padding_or_dimension_changes (test_main_model_v2.MainModelV2Contracts.test_input_contract_rejects_silent_crop_padding_or_dimension_changes) ... ok
+test_patch_and_sample_independence_before_and_after_positions (test_main_model_v2.MainModelV2Contracts.test_patch_and_sample_independence_before_and_after_positions)
+Training normalization must not leak another patch or another sample. ... ok
+test_patch_gradient_support_covers_only_its_25_raw_timepoints (test_main_model_v2.MainModelV2Contracts.test_patch_gradient_support_covers_only_its_25_raw_timepoints)
+Detect overlap, padding, skipped endpoints, and batch-coupled normalization. ... ok
+test_positions_are_applied_once_before_neighbor_convolution (test_main_model_v2.MainModelV2Contracts.test_positions_are_applied_once_before_neighbor_convolution) ... ok
+test_positions_distinguish_identical_patches_and_start_at_zero (test_main_model_v2.MainModelV2Contracts.test_positions_distinguish_identical_patches_and_start_at_zero) ... ok
+test_readout_concatenates_cls_and_patch_only_maximum (test_main_model_v2.MainModelV2Contracts.test_readout_concatenates_cls_and_patch_only_maximum) ... ok
+test_data_manifest_is_original_frozen_input (test_repository.RepositoryContracts.test_data_manifest_is_original_frozen_input) ... ok
+test_matched_settings_are_original_main_settings (test_repository.RepositoryContracts.test_matched_settings_are_original_main_settings) ... ok
+test_registry_factories_and_architecture_sources_exist (test_repository.RepositoryContracts.test_registry_factories_and_architecture_sources_exist) ... ok
+test_selected_history_and_checkpoint_selection (test_repository.RepositoryContracts.test_selected_history_and_checkpoint_selection) ... ok
+test_all_implemented_config_factories_forward (test_training.SyntheticTrainingContracts.test_all_implemented_config_factories_forward) ... /work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[W1206 23:52:41.173336796 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:52:41.264449773 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:52:41.352194444 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:52:41.441732360 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:52:42.536978823 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+ok
+test_gaussian_noise_has_replayable_dedicated_rng (test_training.SyntheticTrainingContracts.test_gaussian_noise_has_replayable_dedicated_rng) ... ok
+test_interrupted_checkpoint_resume_matches_uninterrupted_training (test_training.SyntheticTrainingContracts.test_interrupted_checkpoint_resume_matches_uninterrupted_training)
+Exercise the real fit loop on five synthetic ECG-shaped records. ... ok
+test_main_initial_tensors_equal_frozen_search_constructor (test_training.SyntheticTrainingContracts.test_main_initial_tensors_equal_frozen_search_constructor)
+Execute only the original factory AST, never its search/main script. ... ok
+test_weighted_epoch_preserves_frozen_native_precision_path (test_training.SyntheticTrainingContracts.test_weighted_epoch_preserves_frozen_native_precision_path)
+An added logits.float() would change historical BF16 CE semantics. ... ok
+test_weighted_objective_and_updates_against_logsumexp_oracle (test_training.SyntheticTrainingContracts.test_weighted_objective_and_updates_against_logsumexp_oracle)
+Check unequal class weights and an incomplete final batch independently. ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 27.224s
+
+OK
+END_UTC=2026-12-07T05:52:54Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=2
+
+EXIT_STATUS=0
+
+GPU_PREFLIGHT_START_UTC=2026-12-07T05:53:07.564799+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small bash model/train.slurm --launch-on-allocation 3648681 check --config model/configs/main_v2.yaml --seed 42 --device cuda'
+
+FETCH_CPU_REPORT_UTC=2026-12-07T05:53:24.191373+00:00
+COMMAND=rsync -av --relative TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/reports/validation/synthetic_20261207T055209Z_3648681_2_2602925.log ./
+Transfer starting: 4 files
+model/reports/validation/
+model/reports/validation/synthetic_20261207T055209Z_3648681_2_2602925.log
+
+sent 44 bytes  received 12422 bytes  124660000 bytes/sec
+total size is 12165  speedup is 0.98
+
+EXIT_STATUS=0
+START_UTC=2026-12-07T05:53:08Z HOST=login1.ls6.tacc.utexas.edu MODE=--launch-on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --launch-on-allocation 3648681 check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+SRUN=srun --jobid=3648681 --nodelist=v330-004 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --time=12:00:00 --job-name=ecg_matched --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG --account=MCB25081 --partition=gpu-a100-small bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.52% allocated...OK
+START_UTC=2026-12-07T05:53:09Z HOST=v330-004.ls6.tacc.utexas.edu MODE=compute
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-07 05:53:34,730Z INFO PREFLIGHT_PASS model=main_v2 batch=64 precision=bf16 parameters=3250853 seconds=2.98
+END_UTC=2026-12-07T05:53:35Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=3
+END_UTC=2026-12-07T05:53:35Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+
+EXIT_STATUS=0
+
+FETCH_GPU_REPORT_UTC=2026-12-07T05:53:52.573887+00:00
+COMMAND=rsync -av --relative 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/reports/preflight/main_v2_*' 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/compute_3648681_3_20261207T0553*.log' 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3648681_nostep_20261207T0553*.log' ./
+Transfer starting: 17 files
+model/logs/
+model/logs/compute_3648681_3_20261207T055309Z_2602955.log
+model/logs/launch-on-allocation_3648681_nostep_20261207T055308Z_1746272.log
+model/reports/preflight/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/main_v2_check.json
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/train.py
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/train.slurm
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/architectures/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/architectures/main_model_v2.py
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/architectures/patch25_transformer_v10.py
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/common/
+model/reports/preflight/main_v2_20261207T055334Z_2602972/source_snapshot/model/common/protocol.py
+
+sent 234 bytes  received 95109 bytes  953430000 bytes/sec
+total size is 94106  speedup is 0.99
+
+EXIT_STATUS=0
+
+FINAL_AUDIT_ATTEMPT_UTC=2026-12-07T05:54:41.857977+00:00 EXIT_STATUS=1
+ERROR=AssertionError comparing source config with trainer resolved preflight config; source hashes and inherited settings checks passed; inspecting runtime-only resolution before retry
+
+FINAL_LOCAL_AUDIT_UTC=2026-12-07T05:55:08.427279+00:00
+AUDIT_RETRY=PASS source config plus explicit CLI seed42 equals trainer-resolved preflight config; no source changes or runtime test retry needed
+INDEPENDENT_REVIEW=final fullV2 architecture/source/README/plan consistent; no substantive issue
+CONFIG_AUDIT=PASS training/data/seeds/protocol identical to original selected main; full-only V2 registry/source hash verified
+CPU=19/19PASS;9V2+4repository+6existingtraining;JOB_ID=3648681;STEP_ID=2
+GPU=PASS A100 batch64 BF16 forward/backward/AdamW/eval;parameters3250853;JOB_ID=3648681;STEP_ID=3
+SCOPE=fullMainV2only;ablationdesignandtrainingdeferred;no real ECG loaded;no historical score/checkpoint mutation
+FINAL_SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+FINAL_SHA256=bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf FILE=model/configs/main_v2.yaml
+FINAL_SHA256=94547e3a4c63f80e54fd51daf821d59e3dbf10b78f7c6dd5cb6e0f2282b7faf6 FILE=model/registry.yaml
+FINAL_SHA256=b4eaa63b6a3e87716a40da6a4ac2dfde3ad6414e13ea20060114d046805002ff FILE=model/reports/model_inventory.csv
+FINAL_SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+FINAL_SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+FINAL_SHA256=729b179fbad310104bd44c6f99f29384338a02d3891bdd305df68e1210fdef83 FILE=model/README.md
+FINAL_SHA256=1e022bc2ae57b1169b0c15895756172c2feaa12332838037584d15dd4874c680 FILE=README.md
+FINAL_SHA256=2bbcf75a3e0dc505b7b0bdd5d61090463c911139e2080d5b29274683217b3ff7 FILE=model/reports/patch25_independent_early_pe_plan.md
+FINAL_SHA256=dd9bfa0035aefc01ebeb055509cfc69ce8d58559c4fbc7db87c94aa92fbb4cbd FILE=model/reports/preflight/main_v2_20261207T055334Z_2602972/main_v2_check.json
+FINAL_SHA256=ca9c09d02fbceb996ba72f7a6b643eb19292d07700d70c1d3af334df26e8b1ce FILE=model/reports/validation/synthetic_20261207T055209Z_3648681_2_2602925.log
+RESULT=IMPLEMENTED_AND_VERIFIED_NOT_TRAINED;EXIT_STATUS=0
+
+UTC=2026-12-07T05:55:35.973416+00:00 COMMAND=ssh -o BatchMode=yes TACC 'python3 - <<'"'"'V2_DOC_SYNC'"'"'
+from pathlib import Path
+import base64,json,hashlib
+payload=json.loads(base64.b64decode('"'"'eyJtb2RlbF9zZWN0aW9uIjogIiMjIE1haW4gbW9kZWwgVjI6IGluZGVwZW5kZW50IEQyNTYgcGF0Y2hlcyBhbmQgdHdvIGZ1c2lvbiBzdGFnZXNcblxuVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIFx1MjE5MiBQRSBcdTIxOTIgQ05OIGZ1c2lvbiBcdTIxOTIgU0UgXHUyMTkyIFRyYW5zZm9ybWVyIGZ1c2lvbiBcdTIxOTIgQ0xTK01heCBcdTIxOTIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1Nlx1MjE5MjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS5cblxuU3RhdHVzOiAqKmltcGxlbWVudGVkIGFuZCB2ZXJpZmllZCwgbm90IHRyYWluZWQqKi4gT25seSB0aGUgZnVsbCBWMiBpcyBpbmNsdWRlZDsgYWJsYXRpb24gY2hvaWNlcyBhbmQgcnVucyBhcmUgZGVmZXJyZWQgYXQgdGhlIHVzZXIncyByZXF1ZXN0LiBUaGUgaGlzdG9yaWNhbCBzZWxlY3RlZCBEMjU2L1cyIHNvdXJjZSwgY2hlY2twb2ludHMgYW5kIGJlbmNobWFyayByZXN1bHRzIHJlbWFpbiB1bmNoYW5nZWQuIFJlZ2lzdHJ5IGBjdXJyZW50X21haW5fdjJfbW9kZWxfaWQ9bWFpbl92MmAgaWRlbnRpZmllcyB0aGUgbmV3IHZlcnNpb24sIHdoaWxlIGBjdXJyZW50X21haW5fbW9kZWxfaWQ9ZDI1Nl93MmAgcmV0YWlucyB0aGUgZnJvemVuIHNlbGVjdGVkIGV4cGVyaW1lbnQuIFNlZSBbaW1wbGVtZW50YXRpb24gYW5kIHZlcmlmaWNhdGlvbiBkZXRhaWxzXShyZXBvcnRzL3BhdGNoMjVfaW5kZXBlbmRlbnRfZWFybHlfcGVfcGxhbi5tZCkgYW5kIFtleGVjdXRpb24gbG9nXShsb2dzL21haW5fdjJfaW1wbGVtZW50YXRpb25fMjAyNi0xMi0wNi5sb2cpLlxuXG5Vc2UgdGhlIGV4aXN0aW5nIGB0ZXN0cy92YWxpZGF0ZS5zbHVybWAgZm9yIENQVSBzeW50aGV0aWMgY2hlY2tzIChvbmVDUFUsIG5vR1BVKSBhbmQgYG1vZGVsL3RyYWluLnNsdXJtIGNoZWNrIC0tY29uZmlnIG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIC0tc2VlZCA0MiAtLWRldmljZSBjdWRhYCBvbiBhbGxvY2F0ZWRHUFUgcmVzb3VyY2VzIGZvciB0aGUgYmF0Y2g2NEJGMTYgcHJlZmxpZ2h0LiBBbGwgcmVhbCB0cmFpbmluZyB1c2VzIHRoZSBleGlzdGluZyBjb21tb24gdHJhaW5lciwgZnJlc2ggaW5pdGlhbGl6YXRpb24gYW5kIGEgbmV3IHJ1biBJRC4gU2V0dGluZ3MgYW5kIGRhdGEgc3BsaXRzIG1hdGNoIHRoZSBtYWluLXNlbGVjdGVkIHByb3RvY29sOyB0aGVpciBwZXJmb3JtYW5jZSBoYXMgbm90IGJlZW4gZXN0YWJsaXNoZWQgZm9yIFYyLiBUaGUgQ05OIHN0YWdlIGluY2x1ZGVzIGdsb2JhbFNFIGdhdGluZywgc28gaXRzIGZ1bGwgb3V0cHV0IGlzIG5vdCBzdHJpY3RseSBsaW1pdGVkIHRvIHRoZTduZWlnaGJvcmluZyByYXcgcGF0Y2hlcy4gVmVyaWZpY2F0aW9uIHBhc3NlZDoxOXRlc3RzICg5VjIgY29udHJhY3RzIHBsdXMxMGV4aXN0aW5nIHJlZ3Jlc3Npb25zKSwgYW5kIEExMDAgYmF0Y2g2NC9CRjE2IGZvcndhcmQvYmFja3dhcmQvQWRhbVcgdXBkYXRlLiBWMiBoYXMzLDI1MCw4NTNwYXJhbWV0ZXJzLiBFdmlkZW5jZTogW0NQVSBsb2ddKHJlcG9ydHMvdmFsaWRhdGlvbi9zeW50aGV0aWNfMjAyNjEyMDdUMDU1MjA5Wl8zNjQ4NjgxXzJfMjYwMjkyNS5sb2cpIGFuZCBbR1BVIHByZWZsaWdodF0ocmVwb3J0cy9wcmVmbGlnaHQvbWFpbl92Ml8yMDI2MTIwN1QwNTUzMzRaXzI2MDI5NzIvbWFpbl92Ml9jaGVjay5qc29uKS5cblxuIiwgInJvb3RfcGFyYWdyYXBoIjogIlRoZSBuZXcgKiptYWluIG1vZGVsIFYyKiogaW1wbGVtZW50cyBpbmRlcGVuZGVudDI1LXBvaW50IHBhdGNoIGVuY29kaW5nIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9ucywgcG9zaXRpb25hbCBlbmNvZGluZywyNTZcdTIxOTIyNTYgQ05OIGZ1c2lvbiwgdGhlbiB0aGUgZXhpc3RpbmcgVHJhbnNmb3JtZXIgYW5kIGZvdXItY2xhc3MgaGVhZC4gSXRzIGNvbmZpZyBpcyBgbW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWxgOyBpbXBsZW1lbnRhdGlvbi92YWxpZGF0aW9uIHN0YXR1cyBpcyBkb2N1bWVudGVkIGluIFttb2RlbC9SRUFETUUubWRdKG1vZGVsL1JFQURNRS5tZCkuIEl0IGhhcyBubyB0cmFpbmVkIGNoZWNrcG9pbnQgb3IgcGVyZm9ybWFuY2UgcmVzdWx0IHlldDsgZXhpc3Rpbmcgc2VsZWN0ZWQtbWFpbiBzY29yZXMgc3RpbGwgcmVmZXIgdG8gdGhlIGhpc3RvcmljYWwgRDI1Ni9XMiBtb2RlbC4ifQ=='"'"'))
+root=Path('"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"')
+p=root/'"'"'model/README.md'"'"';s=p.read_text()
+head='"'"'## Main model V2:'"'"' if '"'"'## Main model V2:'"'"' in s else '"'"'## Proposed independent patch encoding and earlier positional encoding'"'"'
+a=s.index(head);b=s.index('"'"'## Entry points and layout'"'"',a)
+p.write_text(s[:a]+payload['"'"'model_section'"'"']+s[b:])
+p=root/'"'"'README.md'"'"';s=p.read_text();marker='"'"'The original `models/`, `3_benchmarking/` and `2_transformer_implementation/` remain preserved.'"'"'
+assert s.count(marker)==1
+if '"'"'The new **main model V2**'"'"' in s:
+    a=s.index('"'"'The new **main model V2**'"'"');b=s.index(marker,a)
+    s=s[:a]+payload['"'"'root_paragraph'"'"']+'"'"'\n\n'"'"'+s[b:]
+else:
+    s=s.replace(marker,payload['"'"'root_paragraph'"'"']+'"'"'\n\n'"'"'+marker)
+p.write_text(s)
+expected={'"'"'model/architectures/main_model_v2.py'"'"':'"'"'3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8'"'"','"'"'model/configs/main_v2.yaml'"'"':'"'"'bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf'"'"','"'"'model/architectures/patch25_transformer_v10.py'"'"':'"'"'4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6'"'"'}
+for fn,sha in expected.items():
+    actual=hashlib.sha256((root/fn).read_bytes()).hexdigest()
+    assert actual==sha,fn
+    print('"'"'REMOTE_SHA256='"'"'+actual+'"'"' FILE='"'"'+fn)
+assert not (root/'"'"'model/configs/alternatives/main_v2_no_cnn_fusion.yaml'"'"').exists()
+reg=json.loads((root/'"'"'model/registry.yaml'"'"').read_text());assert reg['"'"'current_main_v2_model_id'"'"']=='"'"'main_v2'"'"'
+assert all(m['"'"'model_id'"'"']!='"'"'main_v2_no_cnn_fusion'"'"' for m in reg['"'"'models'"'"'])
+print('"'"'REMOTE_DOCUMENTATION_AND_IDENTITY=PASS;FULL_V2_ONLY;NOT_TRAINED'"'"')
+
+V2_DOC_SYNC'
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+ValueError: substring not found
+
+EXIT_STATUS=1
+
+DOC_SYNC_RETRY_REASON=remote README had no earlier local-only plan section; read remote headings and insert V2 before existing Entry points, preserving unrelated sections
+UTC=2026-12-07T05:56:21.846833+00:00 COMMAND=ssh -o BatchMode=yes TACC 'python3 - <<'"'"'V2_DOC_SYNC'"'"'
+from pathlib import Path
+import base64,json,hashlib
+payload=json.loads(base64.b64decode('"'"'eyJtb2RlbF9zZWN0aW9uIjogIiMjIE1haW4gbW9kZWwgVjI6IGluZGVwZW5kZW50IEQyNTYgcGF0Y2hlcyBhbmQgdHdvIGZ1c2lvbiBzdGFnZXNcblxuVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIFx1MjE5MiBQRSBcdTIxOTIgQ05OIGZ1c2lvbiBcdTIxOTIgU0UgXHUyMTkyIFRyYW5zZm9ybWVyIGZ1c2lvbiBcdTIxOTIgQ0xTK01heCBcdTIxOTIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1Nlx1MjE5MjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS5cblxuU3RhdHVzOiAqKmltcGxlbWVudGVkIGFuZCB2ZXJpZmllZCwgbm90IHRyYWluZWQqKi4gT25seSB0aGUgZnVsbCBWMiBpcyBpbmNsdWRlZDsgYWJsYXRpb24gY2hvaWNlcyBhbmQgcnVucyBhcmUgZGVmZXJyZWQgYXQgdGhlIHVzZXIncyByZXF1ZXN0LiBUaGUgaGlzdG9yaWNhbCBzZWxlY3RlZCBEMjU2L1cyIHNvdXJjZSwgY2hlY2twb2ludHMgYW5kIGJlbmNobWFyayByZXN1bHRzIHJlbWFpbiB1bmNoYW5nZWQuIFJlZ2lzdHJ5IGBjdXJyZW50X21haW5fdjJfbW9kZWxfaWQ9bWFpbl92MmAgaWRlbnRpZmllcyB0aGUgbmV3IHZlcnNpb24sIHdoaWxlIGBjdXJyZW50X21haW5fbW9kZWxfaWQ9ZDI1Nl93MmAgcmV0YWlucyB0aGUgZnJvemVuIHNlbGVjdGVkIGV4cGVyaW1lbnQuIFNlZSBbaW1wbGVtZW50YXRpb24gYW5kIHZlcmlmaWNhdGlvbiBkZXRhaWxzXShyZXBvcnRzL3BhdGNoMjVfaW5kZXBlbmRlbnRfZWFybHlfcGVfcGxhbi5tZCkgYW5kIFtleGVjdXRpb24gbG9nXShsb2dzL21haW5fdjJfaW1wbGVtZW50YXRpb25fMjAyNi0xMi0wNi5sb2cpLlxuXG5Vc2UgdGhlIGV4aXN0aW5nIGB0ZXN0cy92YWxpZGF0ZS5zbHVybWAgZm9yIENQVSBzeW50aGV0aWMgY2hlY2tzIChvbmVDUFUsIG5vR1BVKSBhbmQgYG1vZGVsL3RyYWluLnNsdXJtIGNoZWNrIC0tY29uZmlnIG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIC0tc2VlZCA0MiAtLWRldmljZSBjdWRhYCBvbiBhbGxvY2F0ZWRHUFUgcmVzb3VyY2VzIGZvciB0aGUgYmF0Y2g2NEJGMTYgcHJlZmxpZ2h0LiBBbGwgcmVhbCB0cmFpbmluZyB1c2VzIHRoZSBleGlzdGluZyBjb21tb24gdHJhaW5lciwgZnJlc2ggaW5pdGlhbGl6YXRpb24gYW5kIGEgbmV3IHJ1biBJRC4gU2V0dGluZ3MgYW5kIGRhdGEgc3BsaXRzIG1hdGNoIHRoZSBtYWluLXNlbGVjdGVkIHByb3RvY29sOyB0aGVpciBwZXJmb3JtYW5jZSBoYXMgbm90IGJlZW4gZXN0YWJsaXNoZWQgZm9yIFYyLiBUaGUgQ05OIHN0YWdlIGluY2x1ZGVzIGdsb2JhbFNFIGdhdGluZywgc28gaXRzIGZ1bGwgb3V0cHV0IGlzIG5vdCBzdHJpY3RseSBsaW1pdGVkIHRvIHRoZTduZWlnaGJvcmluZyByYXcgcGF0Y2hlcy4gVmVyaWZpY2F0aW9uIHBhc3NlZDoxOXRlc3RzICg5VjIgY29udHJhY3RzIHBsdXMxMGV4aXN0aW5nIHJlZ3Jlc3Npb25zKSwgYW5kIEExMDAgYmF0Y2g2NC9CRjE2IGZvcndhcmQvYmFja3dhcmQvQWRhbVcgdXBkYXRlLiBWMiBoYXMzLDI1MCw4NTNwYXJhbWV0ZXJzLiBFdmlkZW5jZTogW0NQVSBsb2ddKHJlcG9ydHMvdmFsaWRhdGlvbi9zeW50aGV0aWNfMjAyNjEyMDdUMDU1MjA5Wl8zNjQ4NjgxXzJfMjYwMjkyNS5sb2cpIGFuZCBbR1BVIHByZWZsaWdodF0ocmVwb3J0cy9wcmVmbGlnaHQvbWFpbl92Ml8yMDI2MTIwN1QwNTUzMzRaXzI2MDI5NzIvbWFpbl92Ml9jaGVjay5qc29uKS5cblxuIiwgInJvb3RfcGFyYWdyYXBoIjogIlRoZSBuZXcgKiptYWluIG1vZGVsIFYyKiogaW1wbGVtZW50cyBpbmRlcGVuZGVudDI1LXBvaW50IHBhdGNoIGVuY29kaW5nIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9ucywgcG9zaXRpb25hbCBlbmNvZGluZywyNTZcdTIxOTIyNTYgQ05OIGZ1c2lvbiwgdGhlbiB0aGUgZXhpc3RpbmcgVHJhbnNmb3JtZXIgYW5kIGZvdXItY2xhc3MgaGVhZC4gSXRzIGNvbmZpZyBpcyBgbW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWxgOyBpbXBsZW1lbnRhdGlvbi92YWxpZGF0aW9uIHN0YXR1cyBpcyBkb2N1bWVudGVkIGluIFttb2RlbC9SRUFETUUubWRdKG1vZGVsL1JFQURNRS5tZCkuIEl0IGhhcyBubyB0cmFpbmVkIGNoZWNrcG9pbnQgb3IgcGVyZm9ybWFuY2UgcmVzdWx0IHlldDsgZXhpc3Rpbmcgc2VsZWN0ZWQtbWFpbiBzY29yZXMgc3RpbGwgcmVmZXIgdG8gdGhlIGhpc3RvcmljYWwgRDI1Ni9XMiBtb2RlbC4ifQ=='"'"'))
+root=Path('"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"')
+p=root/'"'"'model/README.md'"'"';s=p.read_text();b=s.index('"'"'## Entry points and layout'"'"')
+heads=[s.index(h) for h in ('"'"'## Main model V2:'"'"', '"'"'## Proposed independent patch encoding and earlier positional encoding'"'"') if h in s]
+a=min(heads) if heads else b
+p.write_text(s[:a]+payload['"'"'model_section'"'"']+s[b:])
+p=root/'"'"'README.md'"'"';s=p.read_text();marker='"'"'The original `models/`, `3_benchmarking/` and `2_transformer_implementation/` remain preserved.'"'"'
+assert s.count(marker)==1
+if '"'"'The new **main model V2**'"'"' in s:
+    a=s.index('"'"'The new **main model V2**'"'"');b=s.index(marker,a);s=s[:a]+payload['"'"'root_paragraph'"'"']+'"'"'\n\n'"'"'+s[b:]
+else:s=s.replace(marker,payload['"'"'root_paragraph'"'"']+'"'"'\n\n'"'"'+marker)
+p.write_text(s)
+for fn,sha in {'"'"'model/architectures/main_model_v2.py'"'"':'"'"'3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8'"'"','"'"'model/configs/main_v2.yaml'"'"':'"'"'bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf'"'"','"'"'model/architectures/patch25_transformer_v10.py'"'"':'"'"'4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6'"'"'}.items():
+    actual=hashlib.sha256((root/fn).read_bytes()).hexdigest();assert actual==sha,fn;print('"'"'REMOTE_SHA256='"'"'+actual+'"'"' FILE='"'"'+fn)
+assert not (root/'"'"'model/configs/alternatives/main_v2_no_cnn_fusion.yaml'"'"').exists()
+reg=json.loads((root/'"'"'model/registry.yaml'"'"').read_text());assert reg['"'"'current_main_v2_model_id'"'"']=='"'"'main_v2'"'"'
+assert all(m['"'"'model_id'"'"']!='"'"'main_v2_no_cnn_fusion'"'"' for m in reg['"'"'models'"'"'])
+print('"'"'REMOTE_DOCUMENTATION_AND_IDENTITY=PASS;FULL_V2_ONLY;NOT_TRAINED'"'"')
+
+V2_DOC_SYNC'
+REMOTE_SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+REMOTE_SHA256=bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf FILE=model/configs/main_v2.yaml
+REMOTE_SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+REMOTE_DOCUMENTATION_AND_IDENTITY=PASS;FULL_V2_ONLY;NOT_TRAINED
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:56:23.204478+00:00 COMMAND=rsync -av --relative model/reports/patch25_independent_early_pe_plan.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 5 files
+model/reports/patch25_independent_early_pe_plan.md
+
+sent 9970 bytes  received 42 bytes  135114 bytes/sec
+total size is 9662  speedup is 0.97
+
+EXIT_STATUS=0
+END_UTC=2026-12-07T05:56:24.538354+00:00 STATUS=COMPLETE_IMPLEMENTATION_AND_VERIFICATION_ONLY EXIT_STATUS=0
+
+V2_TRAINING_PARAMETER_UPDATE_START_UTC=2026-12-07T05:57:28.682992+00:00
+USER_PARAMETERS=seed42;lr0.001;patience12;batch128;min_delta0.0001;maxepochs100;AdamW;Normal_relative_inverse_class_frequency_weights
+SCOPE=config update, documentation, requested-batch synthetic verification;no formaltraining submission requested in parameter message
+INSPECTION=existingAGENTS/mainV2config/README/report/registry/trainer/frozenmanifest reviewed
+MANIFEST_SHA256=63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9
+TRAIN_CLASS_COUNTS={"Normal": 9249, "CD": 1383, "STTC": 1630, "HYP": 1942}
+LOSS_WEIGHTS=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208]
+EARLY_STOP=fold9MacroF1;12consecutiveepochs without improvement greaterthan0.0001;keep highestF1checkpoint
+UNCHANGED_DEFAULTS=weight_decay0.01;betas0.9,0.999;eps1e-8;BF16;noLRscheduler;noaugmentation;no clipping;8CPUthreads
+OLD_CONFIG_SHA256=bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf
+NEW_CONFIG_SHA256=9f00d7bc9da75d599c34e942e95caffeb74ef2e2ec61eec6e688b2d96359f612
+STATUS=configwritten;batch128preflightpending
+UTC=2026-12-07T05:57:49.858153+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'"'"'VERIFY'"'"'
+from pathlib import Path
+import hashlib
+p=Path('"'"'model/configs/main_v2.yaml'"'"')
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='"'"'bbb7b846e5896a833c606c1a0886d783d189cabcb43f69fecb3b7cc0b47eabbf'"'"', '"'"'Concurrent config change; preserve'"'"'
+print('"'"'Remote previous config identity verified'"'"')
+VERIFY'
+Remote previous config identity verified
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:57:51.327764+00:00 COMMAND=rsync -av --relative model/configs/main_v2.yaml TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 5 files
+model/configs/main_v2.yaml
+
+sent 3170 bytes  received 72 bytes  44350 bytes/sec
+total size is 3578  speedup is 1.10
+
+EXIT_STATUS=0
+UTC=2026-12-07T05:57:52.615626+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small bash model/train.slurm --launch-on-allocation 3648681 check --config model/configs/main_v2.yaml --seed 42 --device cuda'
+START_UTC=2026-12-07T05:57:53Z HOST=login1.ls6.tacc.utexas.edu MODE=--launch-on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --launch-on-allocation 3648681 check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+Allocation has active steps: 3648681.4|ecg_matched
+END_UTC=2026-12-07T05:57:53Z EXIT_STATUS=2 JOB_ID=unset STEP_ID=unset
+
+EXIT_STATUS=2
+
+PARAMETER_STATIC_AUDIT_UTC=2026-12-07T05:59:06.467058+00:00
+PARAMETERS_AND_WEIGHTS=PASS;architecture and oldmain config hashes unchanged
+INDEPENDENT_REVIEW=counts/formula/earlystopping semantics independently confirmed
+RESOURCE_CHECK=3648681.4 runs baselinebilstmseed44;3646472.11 busy;preserved existing jobs;noGPUcheckorformaltrainingperformed
+COMMAND=/Library/Developer/CommandLineTools/usr/bin/python3 -B -m unittest discover -s tests -p test_repository.py -v
+test_data_manifest_is_original_frozen_input (test_repository.RepositoryContracts) ... ok
+test_matched_settings_are_original_main_settings (test_repository.RepositoryContracts) ... ok
+test_registry_factories_and_architecture_sources_exist (test_repository.RepositoryContracts) ... ok
+test_selected_history_and_checkpoint_selection (test_repository.RepositoryContracts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.033s
+
+OK
+
+EXIT_STATUS=0
+CURRENT_CONFIG_SHA256=9f00d7bc9da75d599c34e942e95caffeb74ef2e2ec61eec6e688b2d96359f612
+STATUS=PARAMETERS_CONFIGURED;GPU128_NOT_RUN_RESOURCE_BUSY;FORMAL_TRAINING_NOT_STARTED
+
+UTC=2026-12-07T05:59:31.398813+00:00 COMMAND=ssh -o BatchMode=yes TACC 'python3 - <<'"'"'PARAM_SYNC'"'"'
+from pathlib import Path
+import json,base64,hashlib
+root=Path('"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"');payload=json.loads(base64.b64decode('"'"'eyJzZWN0aW9uIjogIiMjIE1haW4gbW9kZWwgVjI6IGluZGVwZW5kZW50IEQyNTYgcGF0Y2hlcyBhbmQgdHdvIGZ1c2lvbiBzdGFnZXNcblxuVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIFx1MjE5MiBQRSBcdTIxOTIgQ05OIGZ1c2lvbiBcdTIxOTIgU0UgXHUyMTkyIFRyYW5zZm9ybWVyIGZ1c2lvbiBcdTIxOTIgQ0xTK01heCBcdTIxOTIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1Nlx1MjE5MjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS5cblxuU3RhdHVzOiAqKmltcGxlbWVudGVkIGFuZCB2ZXJpZmllZCwgbm90IHRyYWluZWQqKi4gT25seSB0aGUgZnVsbCBWMiBpcyBpbmNsdWRlZDsgYWJsYXRpb24gY2hvaWNlcyBhbmQgcnVucyBhcmUgZGVmZXJyZWQgYXQgdGhlIHVzZXIncyByZXF1ZXN0LiBUaGUgaGlzdG9yaWNhbCBzZWxlY3RlZCBEMjU2L1cyIHNvdXJjZSwgY2hlY2twb2ludHMgYW5kIGJlbmNobWFyayByZXN1bHRzIHJlbWFpbiB1bmNoYW5nZWQuIFJlZ2lzdHJ5IGBjdXJyZW50X21haW5fdjJfbW9kZWxfaWQ9bWFpbl92MmAgaWRlbnRpZmllcyB0aGUgbmV3IHZlcnNpb24sIHdoaWxlIGBjdXJyZW50X21haW5fbW9kZWxfaWQ9ZDI1Nl93MmAgcmV0YWlucyB0aGUgZnJvemVuIHNlbGVjdGVkIGV4cGVyaW1lbnQuIFNlZSBbaW1wbGVtZW50YXRpb24gYW5kIHZlcmlmaWNhdGlvbiBkZXRhaWxzXShyZXBvcnRzL3BhdGNoMjVfaW5kZXBlbmRlbnRfZWFybHlfcGVfcGxhbi5tZCkgYW5kIFtleGVjdXRpb24gbG9nXShsb2dzL21haW5fdjJfaW1wbGVtZW50YXRpb25fMjAyNi0xMi0wNi5sb2cpLlxuXG5Vc2UgdGhlIGV4aXN0aW5nIGB0ZXN0cy92YWxpZGF0ZS5zbHVybWAgZm9yIENQVSBzeW50aGV0aWMgY2hlY2tzIChvbmVDUFUsIG5vR1BVKSBhbmQgYG1vZGVsL3RyYWluLnNsdXJtIGNoZWNrIC0tY29uZmlnIG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIC0tc2VlZCA0MiAtLWRldmljZSBjdWRhYCBvbiBhbGxvY2F0ZWRHUFUgcmVzb3VyY2VzIGZvciB0aGUgY29uZmlndXJlZCBiYXRjaDEyOEJGMTYgcHJlZmxpZ2h0LiBBbGwgcmVhbCB0cmFpbmluZyB1c2VzIHRoZSBleGlzdGluZyBjb21tb24gdHJhaW5lciwgZnJlc2ggaW5pdGlhbGl6YXRpb24gYW5kIGEgbmV3IHJ1biBJRC4gVjIgbm93IHVzZXMgdGhlIHVzZXItZGVmaW5lZCBtYWluX3YyX3VzZXJfdjEgdHJhaW5pbmcgcHJvdG9jb2wgYmVsb3c7IGRhdGEgc3BsaXRzIHJlbWFpbiB1bmNoYW5nZWQgYW5kIFYyIGhhcyBubyBtZWFzdXJlZCBjbGFzc2lmaWNhdGlvbiBwZXJmb3JtYW5jZS4gVGhlIENOTiBzdGFnZSBpbmNsdWRlcyBnbG9iYWxTRSBnYXRpbmcsIHNvIGl0cyBmdWxsIG91dHB1dCBpcyBub3Qgc3RyaWN0bHkgbGltaXRlZCB0byB0aGU3bmVpZ2hib3JpbmcgcmF3IHBhdGNoZXMuIEluaXRpYWwgaW1wbGVtZW50YXRpb24gdmVyaWZpY2F0aW9uIHBhc3NlZDoxOXRlc3RzICg5VjIgY29udHJhY3RzIHBsdXMxMGV4aXN0aW5nIHJlZ3Jlc3Npb25zKSwgYW5kIGFuIEExMDAgYmF0Y2g2NC9CRjE2IGZvcndhcmQvYmFja3dhcmQvQWRhbVcgdXBkYXRlIGJlZm9yZSB0aGUgdHJhaW5pbmctcGFyYW1ldGVyIHJldmlzaW9uLiBWMiBoYXMzLDI1MCw4NTNwYXJhbWV0ZXJzLiBFdmlkZW5jZTogW0NQVSBsb2ddKHJlcG9ydHMvdmFsaWRhdGlvbi9zeW50aGV0aWNfMjAyNjEyMDdUMDU1MjA5Wl8zNjQ4NjgxXzJfMjYwMjkyNS5sb2cpIGFuZCBbR1BVIHByZWZsaWdodF0ocmVwb3J0cy9wcmVmbGlnaHQvbWFpbl92Ml8yMDI2MTIwN1QwNTUzMzRaXzI2MDI5NzIvbWFpbl92Ml9jaGVjay5qc29uKS5cblxuXG5DdXJyZW50IFYyIHRyYWluaW5nIHBhcmFtZXRlcnM6ICoqc2VlZDQyLEFkYW1XLGxyMC4wMDEsYmF0Y2gxMjgsbWF4MTAwZXBvY2hzLHBhdGllbmNlMTIsbWluX2RlbHRhMC4wMDAxKiouIEVhcmx5IHN0b3BwaW5nIG1vbml0b3JzIGZvbGQ5TWFjcm8tRjEuIExvc3Mgd2VpZ2h0cyBpbiBOb3JtYWwvQ0QvU1RUQy9IWVAgb3JkZXIgYXJlICoqWzEsOTI0OS8xMzgzLDkyNDkvMTYzMCw5MjQ5LzE5NDJdKiogPSBbMSw2LjY4NzYzNTU3NDgzNzMxLDUuNjc0MjMzMTI4ODM0MzU2LDQuNzYyNjE1ODU5OTM4MjA4XSwgZnJvbTE0MjA0dHJhaW5pbmcgcmVjb3JkcyBvbmx5LiBObyBmb2xkLWNvdW50IG11bHRpcGxpZXIgb3IgY2FwIGlzIGFwcGxpZWQuIFVuc3BlY2lmaWVkIHNldHRpbmdzIHJldGFpbiB3ZWlnaHRfZGVjYXkwLjAxLGJldGFzMC45LzAuOTk5LGVwczFlLTgsQkYxNiBhbmQgdGhlIGV4aXN0aW5nIGRhdGEgcHJvdG9jb2wuIFRoZSBiYXRjaDEyOEdQVSBwcmVmbGlnaHQgaGFzIG5vdCBydW4gYmVjYXVzZSB0aGUgZXhpc3RpbmcgYWxsb2NhdGlvbnMgYXJlIGJ1c3k7IHRoZSBsYXVuY2hlciByZWZ1c2VkIHRvIG92ZXJsYXAgYW5vdGhlciBiYXNlbGluZSBqb2IuIFN0YXRpYyBjb25maWd1cmF0aW9uL3dlaWdodCBjaGVja3MgcGFzc2VkLiBUaGlzIHBhcmFtZXRlciB1cGRhdGUgZG9lcyBub3Qgc3VibWl0IGZvcm1hbCB0cmFpbmluZy5cblxuIiwgInNjb3BlIjogIm5ldyBWMiBhcmNoaXRlY3R1cmUgd2l0aCB1c2VyLWRlZmluZWQgbWFpbl92Ml91c2VyX3YxIHNldHRpbmdzOyBubyBuZXcgdHJhaW5pbmcgcmVzdWx0IGV4aXN0cyJ9'"'"'))
+p=root/'"'"'model/configs/main_v2.yaml'"'"';assert hashlib.sha256(p.read_bytes()).hexdigest()=='"'"'9f00d7bc9da75d599c34e942e95caffeb74ef2e2ec61eec6e688b2d96359f612'"'"'
+c=json.loads(p.read_text());print('"'"'REMOTE_CONFIG='"'"'+json.dumps({k:c['"'"'training'"'"'][k] for k in ['"'"'seed'"'"','"'"'lr'"'"','"'"'batch_size'"'"','"'"'epochs'"'"','"'"'patience'"'"','"'"'min_delta'"'"','"'"'optimizer'"'"','"'"'loss_weights'"'"','"'"'weight_decay'"'"']}))
+p=root/'"'"'model/README.md'"'"';s=p.read_text();a=s.index('"'"'## Main model V2:'"'"');b=s.index('"'"'## Entry points and layout'"'"',a);p.write_text(s[:a]+payload['"'"'section'"'"']+s[b:])
+p=root/'"'"'model/registry.yaml'"'"';reg=json.loads(p.read_text());item=next(x for x in reg['"'"'models'"'"'] if x['"'"'model_id'"'"']=='"'"'main_v2'"'"');item['"'"'historical_comparison_scope'"'"']=payload['"'"'scope'"'"'];p.write_text(json.dumps(reg,indent=2)+'"'"'\n'"'"')
+print('"'"'REMOTE_PARAMETER_AND_DOC_SYNC=PASS;formaltrainingnotstarted;GPU128checknotrun'"'"')
+
+PARAM_SYNC'
+REMOTE_CONFIG={"seed": 42, "lr": 0.001, "batch_size": 128, "epochs": 100, "patience": 12, "min_delta": 0.0001, "optimizer": "AdamW", "loss_weights": [1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208], "weight_decay": 0.01}
+REMOTE_PARAMETER_AND_DOC_SYNC=PASS;formaltrainingnotstarted;GPU128checknotrun
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T05:59:32.753060+00:00 COMMAND=rsync -av --relative model/reports/patch25_independent_early_pe_plan.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 5 files
+model/reports/patch25_independent_early_pe_plan.md
+
+sent 5696 bytes  received 126 bytes  46169 bytes/sec
+total size is 12206  speedup is 2.10
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T05:59:34.086842+00:00 COMMAND=rsync -av --relative 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3648681_nostep_20261207T055753Z_*.log' ./
+Transfer starting: 3 files
+model/logs/
+model/logs/launch-on-allocation_3648681_nostep_20261207T055753Z_1796530.log
+
+sent 44 bytes  received 633 bytes  6770000 bytes/sec
+total size is 389  speedup is 0.57
+
+EXIT_STATUS=0
+PARAMETER_UPDATE_END_UTC=2026-12-07T05:59:35.447193+00:00 STATUS=CONFIGURED_AND_STATICALLY_VALIDATED;GPU128_NOT_RUN_RESOURCE_BUSY;TRAINING_NOT_STARTED;EXIT_STATUS=0
+
+BATCH64_CORRECTION_START_UTC=2026-12-07T06:01:26.212516+00:00
+USER_REQUEST=BS64; check both GPU allocations
+COMMAND=apply_patch model/configs/main_v2.yaml batch_size 128 to 64 and source_note; update current documentation hash
+STATIC_PARAMETERS={"batch_size": 64, "epochs": 100, "lr": 0.001, "min_delta": 0.0001, "optimizer": "AdamW", "patience": 12, "seed": 42}
+LOSS_WEIGHTS=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208]
+STATIC_VALIDATION=PASS; config parsed; exact user parameters and training-frequency weights checked; no compute job started
+LOCAL_PYTHON=3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+CONFIG_SHA256=02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:01:46.590771+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path; import hashlib; p=Path('"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"'); actual=hashlib.sha256(p.read_bytes()).hexdigest(); assert actual=='"'"'"'"'"'"'"'"'9f00d7bc9da75d599c34e942e95caffeb74ef2e2ec61eec6e688b2d96359f612'"'"'"'"'"'"'"'"', actual; print('"'"'"'"'"'"'"'"'REMOTE_PRE_SYNC_SHA256'"'"'"'"'"'"'"'"',actual)'"'"''
+REMOTE_PRE_SYNC_SHA256 9f00d7bc9da75d599c34e942e95caffeb74ef2e2ec61eec6e688b2d96359f612
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:01:48.290837+00:00 COMMAND=rsync -av --relative model/configs/main_v2.yaml model/reports/patch25_independent_early_pe_plan.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 10 files
+model/configs/main_v2.yaml
+model/reports/patch25_independent_early_pe_plan.md
+
+sent 4673 bytes  received 208 bytes  67697 bytes/sec
+total size is 16332  speedup is 3.35
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:01:49.644808+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path; import base64; p=Path('"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"'); s=p.read_text(); a=s.index('"'"'"'"'"'"'"'"'## Main model V2:'"'"'"'"'"'"'"'"'); b=s.index('"'"'"'"'"'"'"'"'## Entry points and layout'"'"'"'"'"'"'"'"',a); p.write_text(s[:a]+base64.b64decode('"'"'"'"'"'"'"'"'IyMgTWFpbiBtb2RlbCBWMjogaW5kZXBlbmRlbnQgRDI1NiBwYXRjaGVzIGFuZCB0d28gZnVzaW9uIHN0YWdlcwoKVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIOKGkiBQRSDihpIgQ05OIGZ1c2lvbiDihpIgU0Ug4oaSIFRyYW5zZm9ybWVyIGZ1c2lvbiDihpIgQ0xTK01heCDihpIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1NuKGkjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS4KClN0YXR1czogKippbXBsZW1lbnRlZCBhbmQgdmVyaWZpZWQsIG5vdCB0cmFpbmVkKiouIE9ubHkgdGhlIGZ1bGwgVjIgaXMgaW5jbHVkZWQ7IGFibGF0aW9uIGNob2ljZXMgYW5kIHJ1bnMgYXJlIGRlZmVycmVkIGF0IHRoZSB1c2VyJ3MgcmVxdWVzdC4gVGhlIGhpc3RvcmljYWwgc2VsZWN0ZWQgRDI1Ni9XMiBzb3VyY2UsIGNoZWNrcG9pbnRzIGFuZCBiZW5jaG1hcmsgcmVzdWx0cyByZW1haW4gdW5jaGFuZ2VkLiBSZWdpc3RyeSBgY3VycmVudF9tYWluX3YyX21vZGVsX2lkPW1haW5fdjJgIGlkZW50aWZpZXMgdGhlIG5ldyB2ZXJzaW9uLCB3aGlsZSBgY3VycmVudF9tYWluX21vZGVsX2lkPWQyNTZfdzJgIHJldGFpbnMgdGhlIGZyb3plbiBzZWxlY3RlZCBleHBlcmltZW50LiBTZWUgW2ltcGxlbWVudGF0aW9uIGFuZCB2ZXJpZmljYXRpb24gZGV0YWlsc10ocmVwb3J0cy9wYXRjaDI1X2luZGVwZW5kZW50X2Vhcmx5X3BlX3BsYW4ubWQpIGFuZCBbZXhlY3V0aW9uIGxvZ10obG9ncy9tYWluX3YyX2ltcGxlbWVudGF0aW9uXzIwMjYtMTItMDYubG9nKS4KClVzZSB0aGUgZXhpc3RpbmcgYHRlc3RzL3ZhbGlkYXRlLnNsdXJtYCBmb3IgQ1BVIHN5bnRoZXRpYyBjaGVja3MgKG9uZUNQVSwgbm9HUFUpIGFuZCBgbW9kZWwvdHJhaW4uc2x1cm0gY2hlY2sgLS1jb25maWcgbW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWwgLS1zZWVkIDQyIC0tZGV2aWNlIGN1ZGFgIG9uIGFsbG9jYXRlZEdQVSByZXNvdXJjZXMgZm9yIHRoZSBjb25maWd1cmVkIGJhdGNoNjRCRjE2IHByZWZsaWdodC4gQWxsIHJlYWwgdHJhaW5pbmcgdXNlcyB0aGUgZXhpc3RpbmcgY29tbW9uIHRyYWluZXIsIGZyZXNoIGluaXRpYWxpemF0aW9uIGFuZCBhIG5ldyBydW4gSUQuIFYyIG5vdyB1c2VzIHRoZSB1c2VyLWRlZmluZWQgbWFpbl92Ml91c2VyX3YxIHRyYWluaW5nIHByb3RvY29sIGJlbG93OyBkYXRhIHNwbGl0cyByZW1haW4gdW5jaGFuZ2VkIGFuZCBWMiBoYXMgbm8gbWVhc3VyZWQgY2xhc3NpZmljYXRpb24gcGVyZm9ybWFuY2UuIFRoZSBDTk4gc3RhZ2UgaW5jbHVkZXMgZ2xvYmFsU0UgZ2F0aW5nLCBzbyBpdHMgZnVsbCBvdXRwdXQgaXMgbm90IHN0cmljdGx5IGxpbWl0ZWQgdG8gdGhlN25laWdoYm9yaW5nIHJhdyBwYXRjaGVzLiBJbml0aWFsIGltcGxlbWVudGF0aW9uIHZlcmlmaWNhdGlvbiBwYXNzZWQ6MTl0ZXN0cyAoOVYyIGNvbnRyYWN0cyBwbHVzMTBleGlzdGluZyByZWdyZXNzaW9ucyksIGFuZCBhbiBBMTAwIGJhdGNoNjQvQkYxNiBmb3J3YXJkL2JhY2t3YXJkL0FkYW1XIHVwZGF0ZSBiZWZvcmUgdGhlIHRyYWluaW5nLXBhcmFtZXRlciByZXZpc2lvbi4gVGhhdCBpbml0aWFsIEdQVSBjaGVjayB1c2VkIGRpZmZlcmVudCBsZWFybmluZy1yYXRlIGFuZCBsb3NzLXdlaWdodCBzZXR0aW5nczsgaXQgZG9lcyBub3QgdmFsaWRhdGUgdGhlIGN1cnJlbnQgY29uZmlndXJhdGlvbi4gVjIgaGFzMywyNTAsODUzcGFyYW1ldGVycy4gRXZpZGVuY2U6IFtDUFUgbG9nXShyZXBvcnRzL3ZhbGlkYXRpb24vc3ludGhldGljXzIwMjYxMjA3VDA1NTIwOVpfMzY0ODY4MV8yXzI2MDI5MjUubG9nKSBhbmQgW0dQVSBwcmVmbGlnaHRdKHJlcG9ydHMvcHJlZmxpZ2h0L21haW5fdjJfMjAyNjEyMDdUMDU1MzM0Wl8yNjAyOTcyL21haW5fdjJfY2hlY2suanNvbikuCgoKQ3VycmVudCBWMiB0cmFpbmluZyBwYXJhbWV0ZXJzOiAqKnNlZWQ0MixBZGFtVyxscjAuMDAxLGJhdGNoNjQsbWF4MTAwZXBvY2hzLHBhdGllbmNlMTIsbWluX2RlbHRhMC4wMDAxKiouIEVhcmx5IHN0b3BwaW5nIG1vbml0b3JzIGZvbGQ5TWFjcm8tRjEuIExvc3Mgd2VpZ2h0cyBpbiBOb3JtYWwvQ0QvU1RUQy9IWVAgb3JkZXIgYXJlICoqWzEsOTI0OS8xMzgzLDkyNDkvMTYzMCw5MjQ5LzE5NDJdKiogPSBbMSw2LjY4NzYzNTU3NDgzNzMxLDUuNjc0MjMzMTI4ODM0MzU2LDQuNzYyNjE1ODU5OTM4MjA4XSwgZnJvbTE0MjA0dHJhaW5pbmcgcmVjb3JkcyBvbmx5LiBObyBmb2xkLWNvdW50IG11bHRpcGxpZXIgb3IgY2FwIGlzIGFwcGxpZWQuIFVuc3BlY2lmaWVkIHNldHRpbmdzIHJldGFpbiB3ZWlnaHRfZGVjYXkwLjAxLGJldGFzMC45LzAuOTk5LGVwczFlLTgsQkYxNiBhbmQgdGhlIGV4aXN0aW5nIGRhdGEgcHJvdG9jb2wuIFRoZSB1c2VyIGNoYW5nZWQgdGhlIHJlcXVlc3RlZCBiYXRjaCBzaXplIGZyb20xMjh0bzY0OyB0aGUgZWFybGllciBiYXRjaDEyOEdQVSBwcmVmbGlnaHQgbmV2ZXIgZXhlY3V0ZWQgYmVjYXVzZSBpdHMgbGF1bmNoZXIgcmVmdXNlZCB0byBvdmVybGFwIGFuIGFjdGl2ZSBiYXNlbGluZSBqb2IuIFRoYXQgYmxvY2tlZCBhdHRlbXB0IHJlbWFpbnMgaW4gdGhlIGxvZ3MuIEdQVSB2ZXJpZmljYXRpb24gb2YgdGhlIGN1cnJlbnQgYmF0Y2g2NC9scjAuMDAxL2ludmVyc2UtZnJlcXVlbmN5LXdlaWdodCBjb25maWd1cmF0aW9uIGlzIHN0aWxsIHBlbmRpbmcuIFRoaXMgcGFyYW1ldGVyIHVwZGF0ZSBkb2VzIG5vdCBzdWJtaXQgZm9ybWFsIHRyYWluaW5nLgoK'"'"'"'"'"'"'"'"').decode()+s[b:]); print('"'"'"'"'"'"'"'"'REMOTE_V2_README_SECTION_UPDATED'"'"'"'"'"'"'"'"')'"'"''
+REMOTE_V2_README_SECTION_UPDATED
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:01:51.017325+00:00 COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && date -u && squeue -u jiafeng24 -o "%.18i %.16P %.28j %.10T %.12M %.12l %.16N" && squeue --steps -u jiafeng24 -o "%.20i %.28j %.12M %.16N" && python3 -c '"'"'from pathlib import Path
+import hashlib,json
+p=Path('"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"'); actual=hashlib.sha256(p.read_bytes()).hexdigest()
+assert actual=='"'"'"'"'"'"'"'"'02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721'"'"'"'"'"'"'"'"',actual
+print('"'"'"'"'"'"'"'"'REMOTE_CONFIG_VERIFIED'"'"'"'"'"'"'"'"',actual,json.loads(p.read_text())['"'"'"'"'"'"'"'"'training'"'"'"'"'"'"'"'"']['"'"'"'"'"'"'"'"'batch_size'"'"'"'"'"'"'"'"'])
+for allocation in ('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"'):
+ logs=sorted(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+allocation+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime,reverse=True)
+ if logs:
+  print('"'"'"'"'"'"'"'"'ACTIVE_LOG'"'"'"'"'"'"'"'"',logs[0])
+  lines=logs[0].read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()
+  commands=[s for s in lines if s.startswith('"'"'"'"'"'"'"'"'PYTHON_COMMAND='"'"'"'"'"'"'"'"')]
+  epochs=[s for s in lines if '"'"'"'"'"'"'"'"' INFO EPOCH '"'"'"'"'"'"'"'"' in s or '"'"'"'"'"'"'"'"' INFO TRAIN_END '"'"'"'"'"'"'"'"' in s]
+  print('"'"'"'"'"'"'"'"'
+'"'"'"'"'"'"'"'"'.join(commands[-1:]+epochs[-2:]))
+'"'"''
+Mon Dec  7 06:01:52 UTC 2026
+             JOBID        PARTITION                         NAME      STATE         TIME   TIME_LIMIT         NODELIST
+           3646472   gpu-a100-small            ecg_idev_extra48h    RUNNING   1-05:40:11   2-00:00:00         v330-001
+           3648681   gpu-a100-small           ecg_idev_48h_dec06    RUNNING      4:30:14   2-00:00:00         v330-004
+              STEPID                         NAME         TIME         NODELIST
+          3646472.12                  ecg_matched         0:52         v330-001
+       3646472.batch                        batch   1-05:40:11         v330-001
+           3648681.4                  ecg_matched         4:20         v330-004
+       3648681.batch                        batch      4:30:14         v330-004
+  File "<string>", line 13
+    print('
+           ^
+SyntaxError: EOL while scanning string literal
+
+EXIT_STATUS=1
+
+UTC=2026-12-07T06:02:05.821724+00:00 RETRY=verification-only; prior sync succeeded but remote verification snippet had a newline quoting error; no computation launched
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import hashlib,json
+p=Path('"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"'); actual=hashlib.sha256(p.read_bytes()).hexdigest()
+assert actual=='"'"'"'"'"'"'"'"'02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721'"'"'"'"'"'"'"'"',actual
+print('"'"'"'"'"'"'"'"'REMOTE_CONFIG_VERIFIED'"'"'"'"'"'"'"'"',actual,json.loads(p.read_text())['"'"'"'"'"'"'"'"'training'"'"'"'"'"'"'"'"']['"'"'"'"'"'"'"'"'batch_size'"'"'"'"'"'"'"'"'])
+for allocation in ('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"'):
+ logs=sorted(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+allocation+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime,reverse=True)
+ if logs:
+  print('"'"'"'"'"'"'"'"'ACTIVE_LOG'"'"'"'"'"'"'"'"',logs[0])
+  lines=logs[0].read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()
+  commands=[s for s in lines if s.startswith('"'"'"'"'"'"'"'"'PYTHON_COMMAND='"'"'"'"'"'"'"'"')]
+  epochs=[s for s in lines if '"'"'"'"'"'"'"'"' INFO EPOCH '"'"'"'"'"'"'"'"' in s or '"'"'"'"'"'"'"'"' INFO TRAIN_END '"'"'"'"'"'"'"'"' in s]
+  print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(commands[-1:]+epochs[-2:]))
+'"'"''
+REMOTE_CONFIG_VERIFIED 02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721 64
+ACTIVE_LOG model/logs/compute_3646472_12_20261207T060100Z_683563.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 43 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after --resume 
+ACTIVE_LOG model/logs/compute_3648681_4_20261207T055733Z_2603100.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after 
+2026-12-07 06:00:31,412Z INFO EPOCH model=bilstm seed=44 epoch=3 train_loss=1.448277 validation_loss=1.057354 validation_macro_f1=0.398075 seconds=49.1 best_epoch=3 patience=0/12
+2026-12-07 06:01:20,515Z INFO EPOCH model=bilstm seed=44 epoch=4 train_loss=1.348353 validation_loss=1.073406 validation_macro_f1=0.412644 seconds=48.9 best_epoch=4 patience=0/12
+
+EXIT_STATUS=0
+BATCH64_CORRECTION_END_UTC=2026-12-07T06:02:07.172753+00:00 STATUS=LOCAL_AND_REMOTE_CONFIG_VERIFIED;BOTH_ALLOCATIONS_HAVE_BASELINE_STEPS;CURRENT_GPU_PREFLIGHT_PENDING;V2_TRAINING_NOT_STARTED;EXIT_STATUS=0
+
+GPU_STATUS_UTC=2026-12-07T06:02:34.559743+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && squeue -u jiafeng24 -o "%.18i %.16P %.28j %.10T %.12M %.12l %.16N" && squeue --steps -u jiafeng24 -o "%.20i %.28j %.12M %.16N" && python3 -c '"'"'from pathlib import Path
+from datetime import datetime,timezone
+import json
+print('"'"'"'"'"'"'"'"'CHECKED_UTC'"'"'"'"'"'"'"'"',datetime.now(timezone.utc).isoformat())
+for a in ('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"'):
+ logs=sorted(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+a+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime,reverse=True)
+ print('"'"'"'"'"'"'"'"'ALLOCATION'"'"'"'"'"'"'"'"',a)
+ for p in logs[:2]:
+  print('"'"'"'"'"'"'"'"'LOG'"'"'"'"'"'"'"'"',p)
+  lines=p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()
+  commands=[s for s in lines if s.startswith('"'"'"'"'"'"'"'"'PYTHON_COMMAND='"'"'"'"'"'"'"'"')]
+  states=[s for s in lines if any(k in s for k in ('"'"'"'"'"'"'"'"' INFO EPOCH '"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'TRAIN_START'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'TRAIN_END'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EARLY_STOP'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EVAL_START'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EVAL_END'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'RESUME'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EXIT_STATUS'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'ERROR'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'Traceback'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'RUN_DIR'"'"'"'"'"'"'"'"'))]
+  print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(commands[-1:]+states[-8:]))
+'"'"''
+             JOBID        PARTITION                         NAME      STATE         TIME   TIME_LIMIT         NODELIST
+           3646472   gpu-a100-small            ecg_idev_extra48h    RUNNING   1-05:40:53   2-00:00:00         v330-001
+           3648681   gpu-a100-small           ecg_idev_48h_dec06    RUNNING      4:30:56   2-00:00:00         v330-004
+              STEPID                         NAME         TIME         NODELIST
+          3646472.12                  ecg_matched         1:34         v330-001
+       3646472.batch                        batch   1-05:40:53         v330-001
+           3648681.4                  ecg_matched         5:02         v330-004
+       3648681.batch                        batch      4:30:56         v330-004
+CHECKED_UTC 2026-12-07T06:02:34.635309+00:00
+ALLOCATION 3646472
+LOG model/logs/compute_3646472_12_20261207T060100Z_683563.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 43 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after --resume 
+2026-12-07 06:01:26,995Z INFO TRAIN_START model=bilstm seed=43 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_selection":"strictly highest fold-9 Macro-F1; keep earlier epoch on ties","device":"cuda","drop_last":false,"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,5.0,2.0,4.762615859938208],"lr":0.0003,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","min_delta":0.0001,"optimizer":"AdamW","patience":12,"patience_rule":"reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":43,"shuffle":true,"threads":8,"training_loss":"per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector","validation_loss":"ordinary unweighted CE","weight_decay":0.01,"workers":0}
+2026-12-07 06:02:19,820Z INFO EPOCH model=bilstm seed=43 epoch=2 train_loss=1.530981 validation_loss=1.174086 validation_macro_f1=0.400212 seconds=52.5 best_epoch=2 patience=0/12
+LOG model/logs/compute_3646472_11_20261207T053425Z_683180.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seeds 42 43 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after 
+2026-12-07 05:51:54,688Z INFO EPOCH model=bilstm seed=42 epoch=19 train_loss=1.021894 validation_loss=1.034343 validation_macro_f1=0.454265 seconds=52.9 best_epoch=12 patience=7/12
+2026-12-07 05:52:47,753Z INFO EPOCH model=bilstm seed=42 epoch=20 train_loss=1.035265 validation_loss=1.032182 validation_macro_f1=0.410395 seconds=52.9 best_epoch=12 patience=8/12
+2026-12-07 05:53:40,950Z INFO EPOCH model=bilstm seed=42 epoch=21 train_loss=1.024723 validation_loss=1.132962 validation_macro_f1=0.424745 seconds=52.8 best_epoch=12 patience=9/12
+2026-12-07 05:54:34,171Z INFO EPOCH model=bilstm seed=42 epoch=22 train_loss=1.008908 validation_loss=0.964101 validation_macro_f1=0.396636 seconds=53.0 best_epoch=12 patience=10/12
+2026-12-07 05:55:27,331Z INFO EPOCH model=bilstm seed=42 epoch=23 train_loss=1.003263 validation_loss=0.977070 validation_macro_f1=0.451123 seconds=52.9 best_epoch=12 patience=11/12
+2026-12-07 05:56:20,164Z INFO EPOCH model=bilstm seed=42 epoch=24 train_loss=0.990760 validation_loss=0.951183 validation_macro_f1=0.409525 seconds=52.6 best_epoch=12 patience=12/12
+2026-12-07 05:58:58,938Z INFO TRAIN_START model=bilstm seed=43 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_selection":"strictly highest fold-9 Macro-F1; keep earlier epoch on ties","device":"cuda","drop_last":false,"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,5.0,2.0,4.762615859938208],"lr":0.0003,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","min_delta":0.0001,"optimizer":"AdamW","patience":12,"patience_rule":"reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":43,"shuffle":true,"threads":8,"training_loss":"per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector","validation_loss":"ordinary unweighted CE","weight_decay":0.01,"workers":0}
+2026-12-07 05:59:51,929Z INFO EPOCH model=bilstm seed=43 epoch=1 train_loss=1.855558 validation_loss=1.170788 validation_macro_f1=0.388665 seconds=52.7 best_epoch=1 patience=0/12
+ALLOCATION 3648681
+LOG model/logs/compute_3648681_4_20261207T055733Z_2603100.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after 
+2026-12-07 05:58:02,989Z INFO TRAIN_START model=bilstm seed=44 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_selection":"strictly highest fold-9 Macro-F1; keep earlier epoch on ties","device":"cuda","drop_last":false,"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,5.0,2.0,4.762615859938208],"lr":0.0003,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","min_delta":0.0001,"optimizer":"AdamW","patience":12,"patience_rule":"reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":44,"shuffle":true,"threads":8,"training_loss":"per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector","validation_loss":"ordinary unweighted CE","weight_decay":0.01,"workers":0}
+2026-12-07 05:58:52,582Z INFO EPOCH model=bilstm seed=44 epoch=1 train_loss=1.896321 validation_loss=1.294545 validation_macro_f1=0.380558 seconds=49.3 best_epoch=1 patience=0/12
+2026-12-07 05:59:41,909Z INFO EPOCH model=bilstm seed=44 epoch=2 train_loss=1.576799 validation_loss=1.222716 validation_macro_f1=0.360011 seconds=49.1 best_epoch=1 patience=1/12
+2026-12-07 06:00:31,412Z INFO EPOCH model=bilstm seed=44 epoch=3 train_loss=1.448277 validation_loss=1.057354 validation_macro_f1=0.398075 seconds=49.1 best_epoch=3 patience=0/12
+2026-12-07 06:01:20,515Z INFO EPOCH model=bilstm seed=44 epoch=4 train_loss=1.348353 validation_loss=1.073406 validation_macro_f1=0.412644 seconds=48.9 best_epoch=4 patience=0/12
+2026-12-07 06:02:10,367Z INFO EPOCH model=bilstm seed=44 epoch=5 train_loss=1.261058 validation_loss=1.081986 validation_macro_f1=0.396293 seconds=49.6 best_epoch=4 patience=1/12
+LOG model/logs/compute_3648681_3_20261207T055309Z_2602955.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py check --config model/configs/main_v2.yaml --seed 42 --device cuda 
+END_UTC=2026-12-07T05:53:35Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=3
+
+EXIT_STATUS=0
+
+GPU_ETA_REVIEW_UTC=2026-12-07T06:02:49.684438+00:00 LOCAL_CHICAGO=2026-12-07T00:02:49.684438-06:00
+METHOD=Use observed same-model seed42 stop at epoch24 as illustrative scenario, not guaranteed prediction; allow ~2-3min evaluation/loading. Maximum-epoch scenario assumes current throughput and no interruption.
+seed=43 observed_epoch=2 seconds_per_epoch=52.5 illustrative_epoch24_remaining_min=21.9 full100_remaining_min=88.4
+seed=44 observed_epoch=5 seconds_per_epoch=49.2 illustrative_epoch24_remaining_min=18.2 full100_remaining_min=80.6
+STATUS=ESTIMATE_ONLY; no jobs submitted/stopped; future early-stop time unknown; EXIT_STATUS=0
+
+V2_TRAINING_SWITCH_START_UTC=2026-12-07T06:03:41.369382+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+from datetime import datetime,timezone
+import subprocess
+print('"'"'"'"'"'"'"'"'STOP_REQUEST_UTC'"'"'"'"'"'"'"'"',datetime.now(timezone.utc).isoformat(),'"'"'"'"'"'"'"'"'USER_AUTHORIZED=stop both BiLSTM tasks and run main V2'"'"'"'"'"'"'"'"',flush=True)
+active=subprocess.check_output(['"'"'"'"'"'"'"'"'squeue'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'--steps'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-h'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-u'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'jiafeng24'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-o'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'%i|%j'"'"'"'"'"'"'"'"'],text=True)
+print(active,flush=True)
+for allocation,step,seed in [('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3646472.12'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'43'"'"'"'"'"'"'"'"'),('"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681.4'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'44'"'"'"'"'"'"'"'"')]:
+ assert step+'"'"'"'"'"'"'"'"'|'"'"'"'"'"'"'"'"' in active,'"'"'"'"'"'"'"'"'Target step changed: '"'"'"'"'"'"'"'"'+step
+ logs=sorted(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+allocation+'"'"'"'"'"'"'"'"'_'"'"'"'"'"'"'"'"'+step.split('"'"'"'"'"'"'"'"'.'"'"'"'"'"'"'"'"')[1]+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime)
+ p=logs[-1]
+ commands=[x for x in p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines() if x.startswith('"'"'"'"'"'"'"'"'PYTHON_COMMAND='"'"'"'"'"'"'"'"')]
+ assert len(commands)==1 and '"'"'"'"'"'"'"'"'--config model/configs/baselines/bilstm.yaml'"'"'"'"'"'"'"'"' in commands[0] and '"'"'"'"'"'"'"'"'--seed '"'"'"'"'"'"'"'"'+seed+'"'"'"'"'"'"'"'"' '"'"'"'"'"'"'"'"' in commands[0],commands
+ print('"'"'"'"'"'"'"'"'VERIFIED_TARGET'"'"'"'"'"'"'"'"',step,commands[0],flush=True)
+ for cp in sorted(Path('"'"'"'"'"'"'"'"'model/runs/bilstm'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'matched_main_v1_seed'"'"'"'"'"'"'"'"'+seed+'"'"'"'"'"'"'"'"'/checkpoints/*.pt'"'"'"'"'"'"'"'"')):
+  print('"'"'"'"'"'"'"'"'PRESERVED_CHECKPOINT'"'"'"'"'"'"'"'"',cp,'"'"'"'"'"'"'"'"'BYTES'"'"'"'"'"'"'"'"',cp.stat().st_size,'"'"'"'"'"'"'"'"'MTIME'"'"'"'"'"'"'"'"',datetime.fromtimestamp(cp.stat().st_mtime,timezone.utc).isoformat(),flush=True)
+print('"'"'"'"'"'"'"'"'COMMAND scancel 3646472.12 3648681.4'"'"'"'"'"'"'"'"',flush=True)
+r=subprocess.run(['"'"'"'"'"'"'"'"'scancel'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3646472.12'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681.4'"'"'"'"'"'"'"'"'])
+print('"'"'"'"'"'"'"'"'STOP_COMMAND_EXIT_STATUS'"'"'"'"'"'"'"'"',r.returncode,flush=True)
+raise SystemExit(r.returncode)
+'"'"''
+STOP_REQUEST_UTC 2026-12-07T06:03:42.828734+00:00 USER_AUTHORIZED=stop both BiLSTM tasks and run main V2
+3646472.12|ecg_matched
+3646472.batch|batch
+3648681.4|ecg_matched
+3648681.batch|batch
+
+VERIFIED_TARGET 3646472.12 PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 43 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after --resume 
+PRESERVED_CHECKPOINT model/runs/bilstm/matched_main_v1_seed43/checkpoints/best.pt BYTES 9344265 MTIME 2026-12-07T06:03:12+00:00
+PRESERVED_CHECKPOINT model/runs/bilstm/matched_main_v1_seed43/checkpoints/last.pt BYTES 37371215 MTIME 2026-12-07T06:03:12+00:00
+VERIFIED_TARGET 3648681.4 PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after 
+PRESERVED_CHECKPOINT model/runs/bilstm/matched_main_v1_seed44/checkpoints/best.pt BYTES 9344265 MTIME 2026-12-07T06:02:59+00:00
+PRESERVED_CHECKPOINT model/runs/bilstm/matched_main_v1_seed44/checkpoints/last.pt BYTES 37372751 MTIME 2026-12-07T06:02:59+00:00
+COMMAND scancel 3646472.12 3648681.4
+STOP_COMMAND_EXIT_STATUS 0
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:04:02.322016+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import hashlib,subprocess
+root=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"'"'"'"'"'"'"')
+expected={'"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'model/architectures/main_model_v2.py'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'model/train.py'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'model/train.slurm'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90'"'"'"'"'"'"'"'"'}
+for f,h in expected.items():
+ a=hashlib.sha256((root/f).read_bytes()).hexdigest(); assert a==h,(f,a); print('"'"'"'"'"'"'"'"'VERIFIED_SHA256'"'"'"'"'"'"'"'"',f,a,flush=True)
+active=subprocess.check_output(['"'"'"'"'"'"'"'"'squeue'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'--steps'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-h'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-u'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'jiafeng24'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-o'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'%i|%j'"'"'"'"'"'"'"'"'],text=True)
+print('"'"'"'"'"'"'"'"'STEPS_AFTER_STOP\n'"'"'"'"'"'"'"'"'+active,flush=True)
+for a in ('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"'):
+ assert not any(s.split('"'"'"'"'"'"'"'"'|'"'"'"'"'"'"'"'"')[0].startswith(a+'"'"'"'"'"'"'"'"'.'"'"'"'"'"'"'"'"') and s.split('"'"'"'"'"'"'"'"'|'"'"'"'"'"'"'"'"')[0].split('"'"'"'"'"'"'"'"'.'"'"'"'"'"'"'"'"')[-1].isdigit() for s in active.splitlines()),'"'"'"'"'"'"'"'"'Allocation still has compute step '"'"'"'"'"'"'"'"'+a
+ p=max((root/'"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+a+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime)
+ print('"'"'"'"'"'"'"'"'CANCELLED_LOG_TAIL'"'"'"'"'"'"'"'"',p,flush=True); print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()[-6:]),flush=True)
+run=root/'"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"'
+assert not run.exists(),'"'"'"'"'"'"'"'"'Existing V2 run requires inspection: '"'"'"'"'"'"'"'"'+str(run)
+print('"'"'"'"'"'"'"'"'NEW_RUN_DIRECTORY'"'"'"'"'"'"'"'"',run,flush=True)
+'"'"' && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small bash model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1'
+VERIFIED_SHA256 model/configs/main_v2.yaml 02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721
+VERIFIED_SHA256 model/architectures/main_model_v2.py 3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8
+VERIFIED_SHA256 model/train.py 4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1
+VERIFIED_SHA256 model/train.slurm 472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90
+STEPS_AFTER_STOP
+3646472.batch|batch
+3648681.batch|batch
+
+CANCELLED_LOG_TAIL /work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3646472_12_20261207T060100Z_683563.log
+2026-12-07 06:02:19,820Z INFO EPOCH model=bilstm seed=43 epoch=2 train_loss=1.530981 validation_loss=1.174086 validation_macro_f1=0.400212 seconds=52.5 best_epoch=2 patience=0/12
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-07 06:03:12,520Z INFO EPOCH model=bilstm seed=43 epoch=3 train_loss=1.399092 validation_loss=1.086805 validation_macro_f1=0.411906 seconds=52.3 best_epoch=3 patience=0/12
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+CANCELLED_LOG_TAIL /work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3648681_4_20261207T055733Z_2603100.log
+2026-12-07 06:02:10,367Z INFO EPOCH model=bilstm seed=44 epoch=5 train_loss=1.261058 validation_loss=1.081986 validation_macro_f1=0.396293 seconds=49.6 best_epoch=4 patience=1/12
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-07 06:02:59,748Z INFO EPOCH model=bilstm seed=44 epoch=6 train_loss=1.195347 validation_loss=1.026127 validation_macro_f1=0.419155 seconds=49.1 best_epoch=6 patience=0/12
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+NEW_RUN_DIRECTORY /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_user_v1_seed42
+START_UTC=2026-12-07T06:04:03Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1 
+QUEUED_UTC=2026-12-07T06:04:03Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004
+END_UTC=2026-12-07T06:04:03Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:04:22.786204+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && squeue --steps -u jiafeng24 -o "%.20i %.28j %.12M %.16N" && python3 -c '"'"'from pathlib import Path
+from datetime import datetime,timezone
+import json
+print('"'"'"'"'"'"'"'"'UTC'"'"'"'"'"'"'"'"',datetime.now(timezone.utc).isoformat())
+for a in ('"'"'"'"'"'"'"'"'3646472'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"'):
+ p=max(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_'"'"'"'"'"'"'"'"'+a+'"'"'"'"'"'"'"'"'_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime)
+ print('"'"'"'"'"'"'"'"'LATEST_COMPUTE'"'"'"'"'"'"'"'"',p)
+ if a=='"'"'"'"'"'"'"'"'3648681'"'"'"'"'"'"'"'"': print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()[-16:]))
+r=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"')
+print('"'"'"'"'"'"'"'"'RUN_EXISTS'"'"'"'"'"'"'"'"',r.exists())
+if r.exists():
+ print('"'"'"'"'"'"'"'"'RUN_FILES'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(str(p) for p in r.rglob('"'"'"'"'"'"'"'"'*'"'"'"'"'"'"'"'"') if p.is_file() and '"'"'"'"'"'"'"'"'source_snapshot'"'"'"'"'"'"'"'"' not in str(p)))
+for p in sorted(Path('"'"'"'"'"'"'"'"'model/reports/preflight'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'main_v2_*/*check.json'"'"'"'"'"'"'"'"'))[-2:]:
+ c=json.loads(p.read_text()); print('"'"'"'"'"'"'"'"'PREFLIGHT'"'"'"'"'"'"'"'"',p); print(json.dumps({k:v for k,v in c.items() if k not in ['"'"'"'"'"'"'"'"'config'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'source_snapshot'"'"'"'"'"'"'"'"']},default=str)[:7000])
+'"'"''
+              STEPID                         NAME         TIME         NODELIST
+       3646472.batch                        batch   1-05:42:41         v330-001
+           3648681.5                  ecg_matched         0:18         v330-004
+       3648681.batch                        batch      4:32:44         v330-004
+UTC 2026-12-07T06:04:22.823279+00:00
+LATEST_COMPUTE model/logs/compute_3646472_12_20261207T060100Z_683563.log
+LATEST_COMPUTE model/logs/compute_3648681_5_20261207T060404Z_2603194.log
+START_UTC=2026-12-07T06:04:04Z HOST=v330-004.ls6.tacc.utexas.edu MODE=compute
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1 
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1 
+RUN_EXISTS False
+PREFLIGHT model/reports/preflight/main_v2_20261207T055334Z_2602972/main_v2_check.json
+{"batch_size": 64, "environment": {"cpu_count": 32, "cuda_runtime": "12.6", "cudnn": 91002, "device": "cuda", "gpu": "NVIDIA A100-PCIE-40GB", "gpu_bytes": 42406903808, "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18", "resources": {"OMP_NUM_THREADS": "8", "SLURM_COMMAND": "srun", "SLURM_CONF": "/etc/slurm/slurm.conf", "SLURM_CPUS_ON_NODE": "8", "SLURM_CPUS_PER_TASK": "8", "SLURM_DISTRIBUTION": "cyclic", "SLURM_GTIDS": "0", "SLURM_JOBID": "3648681", "SLURM_JOB_CPUS_PER_NODE": "32", "SLURM_JOB_END_TIME": "1796779898", "SLURM_JOB_GID": "828562", "SLURM_JOB_ID": "3648681", "SLURM_JOB_NAME": "ecg_matched", "SLURM_JOB_NODELIST": "v330-004", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_JOB_START_TIME": "1796607098", "SLURM_JOB_UID": "906882", "SLURM_JOB_USER": "jiafeng24", "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81", "SLURM_LOCALID": "0", "SLURM_NNODES": "1", "SLURM_NODEID": "0", "SLURM_NODELIST": "v330-004", "SLURM_NPROCS": "1", "SLURM_NTASKS": "1", "SLURM_PRIO_PROCESS": "0", "SLURM_PROCID": "0", "SLURM_QUEUE": "gpu-a100-small", "SLURM_SRUN_COMM_HOST": "129.114.40.81", "SLURM_SRUN_COMM_PORT": "39189", "SLURM_STEPID": "3", "SLURM_STEP_ID": "3", "SLURM_STEP_LAUNCHER_PORT": "39189", "SLURM_STEP_NODELIST": "v330-004", "SLURM_STEP_NUM_NODES": "1", "SLURM_STEP_NUM_TASKS": "1", "SLURM_STEP_TASKS_PER_NODE": "1", "SLURM_TACC_ACCOUNT": "MCB25081", "SLURM_TACC_CORES": "1", "SLURM_TACC_JOBNAME": "ecg_matched", "SLURM_TACC_NCORES_SET": "1", "SLURM_TACC_NNODES_SET": "1", "SLURM_TACC_NODES": "1", "SLURM_TACC_RUNLIMIT_MINS": "720", "SLURM_TASKS_PER_NODE": "1", "SLURM_TASK_PID": "2602955", "SLURM_TOPOLOGY_ADDR": "v330-004", "SLURM_TOPOLOGY_ADDR_PATTERN": "node", "SLURM_TRES_PER_TASK": "cpu:8", "SLURM_UMASK": "0077"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126", "torch_threads": 8}, "finished_at_utc": "2026-12-07T05:53:34.628914+00:00", "gpu_peak_bytes": 417758720, "logits_dtype": "torch.bfloat16", "loss": 1.3561660051345825, "model_id": "main_v2", "parameters": 3250853, "passed": true, "precision": "bf16", "seconds": 2.9834934305399656, "source_sha256": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}, "synthetic_only": true}
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:04:40.766791+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import json,time
+p=Path('"'"'"'"'"'"'"'"'model/logs/compute_3648681_5_20261207T060404Z_2603194.log'"'"'"'"'"'"'"'"')
+for _ in range(7):
+ s=p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"')
+ if '"'"'"'"'"'"'"'"' INFO EPOCH '"'"'"'"'"'"'"'"' in s or '"'"'"'"'"'"'"'"'Traceback'"'"'"'"'"'"'"'"' in s or '"'"'"'"'"'"'"'"'EXIT_STATUS='"'"'"'"'"'"'"'"' in s: break
+ time.sleep(5)
+print('"'"'"'"'"'"'"'"'COMPUTE_TAIL\n'"'"'"'"'"'"'"'"'+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(s.splitlines()[-14:]))
+r=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"')
+print('"'"'"'"'"'"'"'"'RUN_FILES'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(str(x) for x in r.rglob('"'"'"'"'"'"'"'"'*'"'"'"'"'"'"'"'"') if x.is_file() and '"'"'"'"'"'"'"'"'source_snapshot'"'"'"'"'"'"'"'"' not in str(x)))
+for p in sorted(Path('"'"'"'"'"'"'"'"'model/reports/preflight'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'main_v2_*/*check.json'"'"'"'"'"'"'"'"'))[-1:]:
+ c=json.loads(p.read_text()); print('"'"'"'"'"'"'"'"'PREFLIGHT'"'"'"'"'"'"'"'"',p,json.dumps({k:c[k] for k in ['"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'batch_size'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'precision'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'loss'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'parameters'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'seconds'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'gpu_peak_bytes'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'finished_at_utc'"'"'"'"'"'"'"'"']}))
+ print('"'"'"'"'"'"'"'"'PREFLIGHT_CONFIG_MATCH'"'"'"'"'"'"'"'"',c['"'"'"'"'"'"'"'"'config'"'"'"'"'"'"'"'"']=={**json.loads(Path('"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"').read_text()),'"'"'"'"'"'"'"'"'seed'"'"'"'"'"'"'"'"':42})
+'"'"''
+COMPUTE_TAIL
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1 
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-07 06:04:27,486Z INFO PREFLIGHT_PASS model=main_v2 batch=64 precision=bf16 parameters=3250853 seconds=0.85
+2026-12-07 06:04:27,531Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz recorded_manifest_sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a; no waveform scan
+2026-12-07 06:04:28,992Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-07 06:04:28,992Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz recorded_manifest_sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a; no waveform scan
+2026-12-07 06:04:29,177Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+2026-12-07 06:04:29,207Z INFO ATTEMPT_START command=/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1 environment={"cpu_count":32,"cuda_runtime":"12.6","cudnn":91002,"device":"cuda","gpu":"NVIDIA A100-PCIE-40GB","gpu_bytes":42406903808,"numpy":"2.2.5","platform":"Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28","python":"3.11.18","resources":{"OMP_NUM_THREADS":"8","SLURM_COMMAND":"srun","SLURM_CONF":"/etc/slurm/slurm.conf","SLURM_CPUS_ON_NODE":"8","SLURM_CPUS_PER_TASK":"8","SLURM_DISTRIBUTION":"cyclic","SLURM_GTIDS":"0","SLURM_JOBID":"3648681","SLURM_JOB_CPUS_PER_NODE":"32","SLURM_JOB_END_TIME":"1796779898","SLURM_JOB_GID":"828562","SLURM_JOB_ID":"3648681","SLURM_JOB_NAME":"ecg_matched","SLURM_JOB_NODELIST":"v330-004","SLURM_JOB_PARTITION":"gpu-a100-small","SLURM_JOB_START_TIME":"1796607098","SLURM_JOB_UID":"906882","SLURM_JOB_USER":"jiafeng24","SLURM_LAUNCH_NODE_IPADDR":"129.114.40.81","SLURM_LOCALID":"0","SLURM_NNODES":"1","SLURM_NODEID":"0","SLURM_NODELIST":"v330-004","SLURM_NPROCS":"1","SLURM_NTASKS":"1","SLURM_PRIO_PROCESS":"19","SLURM_PROCID":"0","SLURM_QUEUE":"gpu-a100-small","SLURM_SRUN_COMM_HOST":"129.114.40.81","SLURM_SRUN_COMM_PORT":"35567","SLURM_STEPID":"5","SLURM_STEP_ID":"5","SLURM_STEP_LAUNCHER_PORT":"35567","SLURM_STEP_NODELIST":"v330-004","SLURM_STEP_NUM_NODES":"1","SLURM_STEP_NUM_TASKS":"1","SLURM_STEP_TASKS_PER_NODE":"1","SLURM_TACC_ACCOUNT":"MCB25081","SLURM_TACC_CORES":"1","SLURM_TACC_JOBNAME":"ecg_matched","SLURM_TACC_NCORES_SET":"1","SLURM_TACC_NNODES_SET":"1","SLURM_TACC_NODES":"1","SLURM_TACC_RUNLIMIT_MINS":"720","SLURM_TASKS_PER_NODE":"1","SLURM_TASK_PID":"2603194","SLURM_TOPOLOGY_ADDR":"v330-004","SLURM_TOPOLOGY_ADDR_PATTERN":"node","SLURM_TRES_PER_TASK":"cpu:8","SLURM_UMASK":"0077"},"sklearn":"1.9.1","torch":"2.8.0+cu126","torch_threads":8}
+2026-12-07 06:04:29,404Z INFO TRAIN_START model=main_v2 seed=42 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_selection":"strictly highest fold-9 Macro-F1; keep earlier epoch on ties","device":"cuda","drop_last":false,"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,6.68763557483731,5.674233128834356,4.762615859938208],"lr":0.001,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","min_delta":0.0001,"optimizer":"AdamW","patience":12,"patience_rule":"reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":42,"shuffle":true,"threads":8,"training_loss":"weighted CE mean: sum(w[y]*NLL)/sum(w[y]); w[c]=training_Normal_count/training_class_count[c], no cap","validation_loss":"ordinary unweighted CE","weight_decay":0.01,"workers":0}
+2026-12-07 06:04:33,449Z INFO EPOCH model=main_v2 seed=42 epoch=1 train_loss=1.315817 validation_loss=1.151516 validation_macro_f1=0.336364 seconds=3.7 best_epoch=1 patience=0/12
+2026-12-07 06:04:37,232Z INFO EPOCH model=main_v2 seed=42 epoch=2 train_loss=1.228130 validation_loss=1.133278 validation_macro_f1=0.415397 seconds=3.4 best_epoch=2 patience=0/12
+RUN_FILES model/runs/main_v2/main_v2_user_v1_seed42/.run.lock
+model/runs/main_v2/main_v2_user_v1_seed42/command.sh
+model/runs/main_v2/main_v2_user_v1_seed42/environment.json
+model/runs/main_v2/main_v2_user_v1_seed42/history.csv
+model/runs/main_v2/main_v2_user_v1_seed42/manifest.json
+model/runs/main_v2/main_v2_user_v1_seed42/progress.json
+model/runs/main_v2/main_v2_user_v1_seed42/initialization.json
+model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/last.pt
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/best.pt
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/last.pt.partial
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/attempt.json
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/train.log
+PREFLIGHT model/reports/preflight/main_v2_20261207T060427Z_2603211/main_v2_check.json {"passed": true, "batch_size": 64, "precision": "bf16", "loss": 1.379993200302124, "parameters": 3250853, "seconds": 0.8545616827905178, "gpu_peak_bytes": 417758720, "finished_at_utc": "2026-12-07T06:04:27.379050+00:00"}
+PREFLIGHT_CONFIG_MATCH False
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:05:39.466915+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && sacct -j 3646472.12,3648681.4 -o JobID,JobName,State,ExitCode,Start,End -P && tail -n 7 model/logs/launch-on-allocation_3646472_nostep_20261207T060100Z_*.log && tail -n 7 model/logs/launch-on-allocation_3648681_nostep_20261207T055733Z_*.log'
+JobID|JobName|State|ExitCode|Start|End
+3646472.12|ecg_matched|CANCELLED by 906882|0:9|2026-12-07T00:01:00|2026-12-07T00:03:42
+3648681.4|ecg_matched|CANCELLED by 906882|0:9|2026-12-06T23:57:32|2026-12-07T00:03:42
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+slurmstepd: error: *** STEP 3646472.12 ON v330-001 CANCELLED AT 2026-12-07T00:03:42 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: v330-001: task 0: Killed
+ERROR_UTC=2026-12-07T06:03:42Z LINE=59 COMMAND="${ECG_SRUN[@]}"
+END_UTC=2026-12-07T06:03:42Z EXIT_STATUS=137 JOB_ID=unset STEP_ID=unset
+tail: cannot open 'model/logs/launch-on-allocation_3648681_nostep_20261207T055733Z_*.log' for reading: No such file or directory
+
+EXIT_STATUS=1
+
+UTC=2026-12-07T06:05:45.118393+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import json,time
+run=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"')
+config=json.loads(Path('"'"'"'"'"'"'"'"'model/configs/main_v2.yaml'"'"'"'"'"'"'"'"').read_text())
+p=Path('"'"'"'"'"'"'"'"'model/reports/preflight/main_v2_20261207T060427Z_2603211/main_v2_check.json'"'"'"'"'"'"'"'"')
+report=json.loads(p.read_text()); assert report['"'"'"'"'"'"'"'"'passed'"'"'"'"'"'"'"'"'] and report['"'"'"'"'"'"'"'"'config'"'"'"'"'"'"'"'"']==config
+assert json.loads((run/'"'"'"'"'"'"'"'"'config.resolved.yaml'"'"'"'"'"'"'"'"').read_text())=={**config,'"'"'"'"'"'"'"'"'seed'"'"'"'"'"'"'"'"':42}
+print('"'"'"'"'"'"'"'"'PREFLIGHT_CONFIG_MATCH_PASS; RUN_CONFIG_MATCH_PASS'"'"'"'"'"'"'"'"',flush=True)
+for _ in range(6):
+ if (run/'"'"'"'"'"'"'"'"'selection.json'"'"'"'"'"'"'"'"').exists(): break
+ time.sleep(5)
+print('"'"'"'"'"'"'"'"'PROGRESS'"'"'"'"'"'"'"'"',(run/'"'"'"'"'"'"'"'"'progress.json'"'"'"'"'"'"'"'"').read_text(),flush=True)
+print('"'"'"'"'"'"'"'"'LOG_TAIL\n'"'"'"'"'"'"'"'"'+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(Path('"'"'"'"'"'"'"'"'model/logs/compute_3648681_5_20261207T060404Z_2603194.log'"'"'"'"'"'"'"'"').read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()[-4:]),flush=True)
+'"'"''
+PREFLIGHT_CONFIG_MATCH_PASS; RUN_CONFIG_MATCH_PASS
+PROGRESS {
+  "bad_epochs": 8,
+  "best_epoch": 12,
+  "best_validation_macro_f1": 0.45997960653656467,
+  "epoch": 20,
+  "status": "training",
+  "updated_at_utc": "2026-12-07T06:05:43.489721+00:00"
+}
+
+LOG_TAIL
+2026-12-07 06:05:32,610Z INFO EPOCH model=main_v2 seed=42 epoch=17 train_loss=0.927471 validation_loss=1.020854 validation_macro_f1=0.452846 seconds=3.3 best_epoch=12 patience=5/12
+2026-12-07 06:05:36,257Z INFO EPOCH model=main_v2 seed=42 epoch=18 train_loss=0.901982 validation_loss=1.041601 validation_macro_f1=0.456041 seconds=3.4 best_epoch=12 patience=6/12
+2026-12-07 06:05:39,885Z INFO EPOCH model=main_v2 seed=42 epoch=19 train_loss=0.884616 validation_loss=1.011942 validation_macro_f1=0.451986 seconds=3.3 best_epoch=12 patience=7/12
+2026-12-07 06:05:43,503Z INFO EPOCH model=main_v2 seed=42 epoch=20 train_loss=0.847231 validation_loss=1.095039 validation_macro_f1=0.424830 seconds=3.3 best_epoch=12 patience=8/12
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:05:55.514844+00:00 RETRY=discover exact cancelled launcher filename
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+p=Path('"'"'"'"'"'"'"'"'model/logs/launch-on-allocation_3648681_nostep_20261207T055732Z_1796285.log'"'"'"'"'"'"'"'"')
+logs=[x for x in Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'launch-on-allocation_3648681_*.log'"'"'"'"'"'"'"'"') if '"'"'"'"'"'"'"'"'STEP 3648681.4 '"'"'"'"'"'"'"'"' in x.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"')]
+assert len(logs)==1,logs
+print('"'"'"'"'"'"'"'"'CANCELLED_LAUNCHER_LOG'"'"'"'"'"'"'"'"',logs[0]);print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(logs[0].read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()[-7:]))
+'"'"''
+CANCELLED_LAUNCHER_LOG model/logs/launch-on-allocation_3648681_nostep_20261207T055732Z_1792778.log
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+slurmstepd: error: *** STEP 3648681.4 ON v330-004 CANCELLED AT 2026-12-07T00:03:42 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: v330-004: task 0: Killed
+ERROR_UTC=2026-12-07T06:03:42Z LINE=59 COMMAND="${ECG_SRUN[@]}"
+END_UTC=2026-12-07T06:03:42Z EXIT_STATUS=137 JOB_ID=unset STEP_ID=unset
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:06:10.701203+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import json,time,hashlib
+run=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"')
+log=Path('"'"'"'"'"'"'"'"'model/logs/compute_3648681_5_20261207T060404Z_2603194.log'"'"'"'"'"'"'"'"')
+for _ in range(8):
+ s=log.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"')
+ if '"'"'"'"'"'"'"'"'END_UTC='"'"'"'"'"'"'"'"' in s or '"'"'"'"'"'"'"'"'Traceback'"'"'"'"'"'"'"'"' in s: break
+ time.sleep(5)
+print('"'"'"'"'"'"'"'"'LOG_TAIL\n'"'"'"'"'"'"'"'"'+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(s.splitlines()[-7:]))
+if (run/'"'"'"'"'"'"'"'"'selection.json'"'"'"'"'"'"'"'"').exists():
+ selection=json.loads((run/'"'"'"'"'"'"'"'"'selection.json'"'"'"'"'"'"'"'"').read_text())
+ manifest=json.loads((run/'"'"'"'"'"'"'"'"'manifest.json'"'"'"'"'"'"'"'"').read_text())
+ assert selection['"'"'"'"'"'"'"'"'best_checkpoint_sha256'"'"'"'"'"'"'"'"']==hashlib.sha256((run/'"'"'"'"'"'"'"'"'checkpoints/best.pt'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()
+ assert manifest['"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'training_completed'"'"'"'"'"'"'"'"' and manifest['"'"'"'"'"'"'"'"'exit_code'"'"'"'"'"'"'"'"']==0
+ print('"'"'"'"'"'"'"'"'VERIFIED_SELECTION'"'"'"'"'"'"'"'"',json.dumps(selection,sort_keys=True))
+ print('"'"'"'"'"'"'"'"'MANIFEST'"'"'"'"'"'"'"'"',json.dumps({k:manifest.get(k) for k in ['"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'exit_code'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'training_ended_at_utc'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'run_fingerprint'"'"'"'"'"'"'"'"']},sort_keys=True))
+ for p in (run/'"'"'"'"'"'"'"'"'logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'*/attempt.json'"'"'"'"'"'"'"'"'): print('"'"'"'"'"'"'"'"'ATTEMPT'"'"'"'"'"'"'"'"',p,p.read_text())
+else: print('"'"'"'"'"'"'"'"'PROGRESS'"'"'"'"'"'"'"'"',(run/'"'"'"'"'"'"'"'"'progress.json'"'"'"'"'"'"'"'"').read_text())
+'"'"''
+LOG_TAIL
+2026-12-07 06:05:47,190Z INFO EPOCH model=main_v2 seed=42 epoch=21 train_loss=0.826948 validation_loss=1.071374 validation_macro_f1=0.429840 seconds=3.4 best_epoch=12 patience=9/12
+2026-12-07 06:05:50,970Z INFO EPOCH model=main_v2 seed=42 epoch=22 train_loss=0.802337 validation_loss=1.082619 validation_macro_f1=0.413011 seconds=3.4 best_epoch=12 patience=10/12
+2026-12-07 06:05:54,531Z INFO EPOCH model=main_v2 seed=42 epoch=23 train_loss=0.756140 validation_loss=1.090654 validation_macro_f1=0.423655 seconds=3.3 best_epoch=12 patience=11/12
+2026-12-07 06:05:58,217Z INFO EPOCH model=main_v2 seed=42 epoch=24 train_loss=0.740753 validation_loss=1.158051 validation_macro_f1=0.428757 seconds=3.4 best_epoch=12 patience=12/12
+2026-12-07 06:05:58,255Z INFO TRAIN_COMPLETE {"best_checkpoint_sha256":"f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3","best_epoch":12,"best_validation_macro_f1":0.45997960653656467,"completed_at_utc":"2026-12-07T06:05:58.230616+00:00","epochs_completed":24,"model_id":"main_v2","run_fingerprint":"5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405","seed":42,"selection_data":"PTB-XL fold 9 only","stopping_reason":"patience","test_access":false}
+2026-12-07 06:05:58,279Z INFO ATTEMPT_END exit_status=0
+END_UTC=2026-12-07T06:05:59Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=5
+VERIFIED_SELECTION {"best_checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3", "best_epoch": 12, "best_validation_macro_f1": 0.45997960653656467, "completed_at_utc": "2026-12-07T06:05:58.230616+00:00", "epochs_completed": 24, "model_id": "main_v2", "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405", "seed": 42, "selection_data": "PTB-XL fold 9 only", "stopping_reason": "patience", "test_access": false}
+MANIFEST {"exit_code": 0, "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405", "status": "training_completed", "training_ended_at_utc": "2026-12-07T06:05:58.243916+00:00"}
+ATTEMPT model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/attempt.json {
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-prefix main_v2_user_v1",
+  "ended_at_utc": "2026-12-07T06:05:58.263726+00:00",
+  "exit_code": 0,
+  "job_id": "3648681",
+  "mode": "train",
+  "started_at_utc": "2026-12-07T06:04:29.188454+00:00",
+  "status": "completed",
+  "step_id": "5"
+}
+
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:06:37.315540+00:00
+COMMAND=rsync -av --relative TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/runs/main_v2/main_v2_user_v1_seed42/ TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/reports/preflight/main_v2_20261207T060427Z_2603211/ TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/compute_3648681_5_20261207T060404Z_2603194.log 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3648681_nostep_20261207T060403Z_*.log' 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/on-allocation_3648681_nostep_20261207T060403Z_*.log' TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/compute_3646472_12_20261207T060100Z_683563.log TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/compute_3648681_4_20261207T055733Z_2603100.log 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3646472_nostep_20261207T060100Z_*.log' TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3648681_nostep_20261207T055732Z_1792778.log ./
+Transfer starting: 50 files
+model/logs/
+model/logs/compute_3646472_12_20261207T060100Z_683563.log
+model/logs/compute_3648681_4_20261207T055733Z_2603100.log
+model/logs/compute_3648681_5_20261207T060404Z_2603194.log
+model/logs/launch-on-allocation_3646472_nostep_20261207T060100Z_1847023.log
+model/logs/launch-on-allocation_3648681_nostep_20261207T055732Z_1792778.log
+model/logs/launch-on-allocation_3648681_nostep_20261207T060403Z_1880750.log
+model/logs/on-allocation_3648681_nostep_20261207T060403Z_1880411.log
+model/reports/preflight/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/main_v2_check.json
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/train.py
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/train.slurm
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/architectures/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/architectures/main_model_v2.py
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/architectures/patch25_transformer_v10.py
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/common/
+model/reports/preflight/main_v2_20261207T060427Z_2603211/source_snapshot/model/common/protocol.py
+model/runs/
+model/runs/main_v2/
+model/runs/main_v2/main_v2_user_v1_seed42/
+model/runs/main_v2/main_v2_user_v1_seed42/.run.lock
+model/runs/main_v2/main_v2_user_v1_seed42/command.sh
+model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml
+model/runs/main_v2/main_v2_user_v1_seed42/environment.json
+model/runs/main_v2/main_v2_user_v1_seed42/history.csv
+model/runs/main_v2/main_v2_user_v1_seed42/initialization.json
+model/runs/main_v2/main_v2_user_v1_seed42/manifest.json
+model/runs/main_v2/main_v2_user_v1_seed42/progress.json
+model/runs/main_v2/main_v2_user_v1_seed42/selection.json
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/best.pt
+model/runs/main_v2/main_v2_user_v1_seed42/checkpoints/last.pt
+model/runs/main_v2/main_v2_user_v1_seed42/logs/
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/attempt.json
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060429Z_2603211/train.log
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/train.py
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/train.slurm
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/architectures/
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/architectures/main_model_v2.py
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/architectures/patch25_transformer_v10.py
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/common/
+model/runs/main_v2/main_v2_user_v1_seed42/source_snapshot/model/common/protocol.py
+
+sent 800 bytes  received 65724129 bytes  657249290000 bytes/sec
+total size is 65705016  speedup is 1.00
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:06:55.508340+00:00 COMMAND=update root README and main_v2 registry/inventory entries from verified completed selection; preserve historical selected model
+EXIT_STATUS=0
+
+LOCAL_ARTIFACT_AUDIT_UTC=2026-12-07T06:07:16.430439+00:00
+COMMAND=python stdlib verification of completed run config/history/selection/manifest/attempt/checkpoint/source snapshots
+{"attempt_exit": 0, "best_checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3", "best_epoch": 12, "config_match": true, "epochs": 24, "fold9_macro_f1": 0.45997960653656467, "source_snapshot_match": true, "status": "PASS", "test_access": false}
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:07:53.362575+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import base64,csv,json
+payload=json.loads(base64.b64decode('"'"'"'"'"'"'"'"'eyJzZWN0aW9uIjogIiMjIE1haW4gbW9kZWwgVjI6IGluZGVwZW5kZW50IEQyNTYgcGF0Y2hlcyBhbmQgdHdvIGZ1c2lvbiBzdGFnZXNcblxuVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIFx1MjE5MiBQRSBcdTIxOTIgQ05OIGZ1c2lvbiBcdTIxOTIgU0UgXHUyMTkyIFRyYW5zZm9ybWVyIGZ1c2lvbiBcdTIxOTIgQ0xTK01heCBcdTIxOTIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1Nlx1MjE5MjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS5cblxuU3RhdHVzOiAqKmltcGxlbWVudGVkLCB2ZXJpZmllZCBhbmQgdHJhaW5lZCoqLiBWMnNlZWQ0MiBjb21wbGV0ZWQyNGVwb2NocyBhbmQgc3RvcHBlZCBieSBwYXRpZW5jZTEyIGF0MjAyNi0xMi0wN1QwNjowNTo1OFogb24gYWxsb2NhdGlvbjM2NDg2ODEsc3RlcDUsbm9kZXYzMzAtMDA0LiBUaGUgc2VsZWN0ZWQgY2hlY2twb2ludCBpcyBlcG9jaDEyLCB3aXRoICoqUFRCLVhMIGZvbGQ5IHZhbGlkYXRpb24gTWFjcm8tRjEgMC40NTk5Nzk2MDY1ICg0NS45OTglKSoqLiBUcmFpbmluZyBhbmQgd3JhcHBlciBleGl0ZWQwOyB0aGUgY2hlY2twb2ludCBoYXNoIG1hdGNoZXMgdGhlIHJlY29yZGVkIHNlbGVjdGlvbi4gTm8gdGVzdCBvciBleHRlcm5hbCBldmFsdWF0aW9uIHdhcyBydW4uIE9ubHkgdGhlIGZ1bGwgVjIgaXMgaW5jbHVkZWQ7IGFibGF0aW9uIGNob2ljZXMgYW5kIHJ1bnMgYXJlIGRlZmVycmVkIGF0IHRoZSB1c2VyJ3MgcmVxdWVzdC4gVGhlIGhpc3RvcmljYWwgc2VsZWN0ZWQgRDI1Ni9XMiBzb3VyY2UsIGNoZWNrcG9pbnRzIGFuZCBiZW5jaG1hcmsgcmVzdWx0cyByZW1haW4gdW5jaGFuZ2VkLiBSZWdpc3RyeSBgY3VycmVudF9tYWluX3YyX21vZGVsX2lkPW1haW5fdjJgIGlkZW50aWZpZXMgdGhlIG5ldyB2ZXJzaW9uLCB3aGlsZSBgY3VycmVudF9tYWluX21vZGVsX2lkPWQyNTZfdzJgIHJldGFpbnMgdGhlIGZyb3plbiBzZWxlY3RlZCBleHBlcmltZW50LiBTZWUgW3NlbGVjdGlvbl0ocnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvc2VsZWN0aW9uLmpzb24pLCBbYmVzdCBjaGVja3BvaW50XShydW5zL21haW5fdjIvbWFpbl92Ml91c2VyX3YxX3NlZWQ0Mi9jaGVja3BvaW50cy9iZXN0LnB0KSwgW2ltcGxlbWVudGF0aW9uIGFuZCB2ZXJpZmljYXRpb24gZGV0YWlsc10ocmVwb3J0cy9wYXRjaDI1X2luZGVwZW5kZW50X2Vhcmx5X3BlX3BsYW4ubWQpIGFuZCBbZXhlY3V0aW9uIGxvZ10obG9ncy9tYWluX3YyX2ltcGxlbWVudGF0aW9uXzIwMjYtMTItMDYubG9nKS5cblxuVXNlIHRoZSBleGlzdGluZyBgdGVzdHMvdmFsaWRhdGUuc2x1cm1gIGZvciBDUFUgc3ludGhldGljIGNoZWNrcyAob25lQ1BVLCBub0dQVSkgYW5kIGBtb2RlbC90cmFpbi5zbHVybSBjaGVjayAtLWNvbmZpZyBtb2RlbC9jb25maWdzL21haW5fdjIueWFtbCAtLXNlZWQgNDIgLS1kZXZpY2UgY3VkYWAgb24gYWxsb2NhdGVkR1BVIHJlc291cmNlcyBmb3IgdGhlIGNvbmZpZ3VyZWQgYmF0Y2g2NEJGMTYgcHJlZmxpZ2h0LiBBbGwgcmVhbCB0cmFpbmluZyB1c2VzIHRoZSBleGlzdGluZyBjb21tb24gdHJhaW5lciwgZnJlc2ggaW5pdGlhbGl6YXRpb24gYW5kIGEgbmV3IHJ1biBJRC4gVjIgdXNlcyB0aGUgdXNlci1kZWZpbmVkIG1haW5fdjJfdXNlcl92MSB0cmFpbmluZyBwcm90b2NvbCBiZWxvdzsgZGF0YSBzcGxpdHMgcmVtYWluIHVuY2hhbmdlZC4gSXRzIHJlcG9ydGVkIHBlcmZvcm1hbmNlIGlzIGZvbGQ5dmFsaWRhdGlvbiBvbmx5LCB3aXRoIG5vIG1lYXN1cmVkIHRlc3QvZXh0ZXJuYWwgcmVzdWx0LiBUaGUgQ05OIHN0YWdlIGluY2x1ZGVzIGdsb2JhbFNFIGdhdGluZywgc28gaXRzIGZ1bGwgb3V0cHV0IGlzIG5vdCBzdHJpY3RseSBsaW1pdGVkIHRvIHRoZTduZWlnaGJvcmluZyByYXcgcGF0Y2hlcy4gSW5pdGlhbCBpbXBsZW1lbnRhdGlvbiB2ZXJpZmljYXRpb24gcGFzc2VkOjE5dGVzdHMgKDlWMiBjb250cmFjdHMgcGx1czEwZXhpc3RpbmcgcmVncmVzc2lvbnMpLCBhbmQgYW4gQTEwMCBiYXRjaDY0L0JGMTYgZm9yd2FyZC9iYWNrd2FyZC9BZGFtVyB1cGRhdGUgYmVmb3JlIHRoZSB0cmFpbmluZy1wYXJhbWV0ZXIgcmV2aXNpb24uIFRoYXQgaW5pdGlhbCBHUFUgY2hlY2sgdXNlZCBkaWZmZXJlbnQgbGVhcm5pbmctcmF0ZSBhbmQgbG9zcy13ZWlnaHQgc2V0dGluZ3M7IHRoZSBsYXRlciBjdXJyZW50LWNvbmZpZ3VyYXRpb24gY2hlY2sgaXMgcmVjb3JkZWQgYmVsb3cuIFYyIGhhczMsMjUwLDg1M3BhcmFtZXRlcnMuIEluaXRpYWwgZXZpZGVuY2U6IFtDUFUgbG9nXShyZXBvcnRzL3ZhbGlkYXRpb24vc3ludGhldGljXzIwMjYxMjA3VDA1NTIwOVpfMzY0ODY4MV8yXzI2MDI5MjUubG9nKSBhbmQgW2luaXRpYWwgR1BVIHByZWZsaWdodF0ocmVwb3J0cy9wcmVmbGlnaHQvbWFpbl92Ml8yMDI2MTIwN1QwNTUzMzRaXzI2MDI5NzIvbWFpbl92Ml9jaGVjay5qc29uKS5cblxuXG5DdXJyZW50IFYyIHRyYWluaW5nIHBhcmFtZXRlcnM6ICoqc2VlZDQyLEFkYW1XLGxyMC4wMDEsYmF0Y2g2NCxtYXgxMDBlcG9jaHMscGF0aWVuY2UxMixtaW5fZGVsdGEwLjAwMDEqKi4gRWFybHkgc3RvcHBpbmcgbW9uaXRvcnMgZm9sZDlNYWNyby1GMS4gTG9zcyB3ZWlnaHRzIGluIE5vcm1hbC9DRC9TVFRDL0hZUCBvcmRlciBhcmUgKipbMSw5MjQ5LzEzODMsOTI0OS8xNjMwLDkyNDkvMTk0Ml0qKiA9IFsxLDYuNjg3NjM1NTc0ODM3MzEsNS42NzQyMzMxMjg4MzQzNTYsNC43NjI2MTU4NTk5MzgyMDhdLCBmcm9tMTQyMDR0cmFpbmluZyByZWNvcmRzIG9ubHkuIE5vIGZvbGQtY291bnQgbXVsdGlwbGllciBvciBjYXAgaXMgYXBwbGllZC4gVW5zcGVjaWZpZWQgc2V0dGluZ3MgcmV0YWluIHdlaWdodF9kZWNheTAuMDEsYmV0YXMwLjkvMC45OTksZXBzMWUtOCxCRjE2IGFuZCB0aGUgZXhpc3RpbmcgZGF0YSBwcm90b2NvbC4gVGhlIHVzZXIgY2hhbmdlZCB0aGUgcmVxdWVzdGVkIGJhdGNoIHNpemUgZnJvbTEyOHRvNjQ7IHRoZSBlYXJsaWVyIGJhdGNoMTI4R1BVIHByZWZsaWdodCBuZXZlciBleGVjdXRlZCBiZWNhdXNlIGl0cyBsYXVuY2hlciByZWZ1c2VkIHRvIG92ZXJsYXAgYW4gYWN0aXZlIGJhc2VsaW5lIGpvYi4gVGhhdCBibG9ja2VkIGF0dGVtcHQgcmVtYWlucyBpbiB0aGUgbG9ncy4gVGhlIGF1dGhvcml6ZWQgdHJhaW5pbmcgZW50cnkgcGFzc2VkIHRoZSBleGFjdCBjdXJyZW50LWNvbmZpZ3VyYXRpb24gYmF0Y2g2NC9CRjE2IEdQVSBjaGVjayBiZWZvcmUgb3BlbmluZyB0cmFpbmluZyBkYXRhOiBbY3VycmVudCBwcmVmbGlnaHRdKHJlcG9ydHMvcHJlZmxpZ2h0L21haW5fdjJfMjAyNjEyMDdUMDYwNDI3Wl8yNjAzMjExL21haW5fdjJfY2hlY2suanNvbiksMC44NXNlY29uZHMsNDE3NzU4NzIwYnl0ZXMgcGVhayBHUFUgbWVtb3J5LiBSdW50aW1lIHByb2dyZXNzIGlzIHJlY29yZGVkIGluIFt0aGUgY29tcHV0ZSBsb2ddKGxvZ3MvY29tcHV0ZV8zNjQ4NjgxXzVfMjAyNjEyMDdUMDYwNDA0Wl8yNjAzMTk0LmxvZykuXG5cbkF0MjAyNi0xMi0wN1QwNjowMzo0MlosIGZvbGxvd2luZyB0aGUgdXNlcidzIGluc3RydWN0aW9uLCBvbmx5IEJpTFNUTSBzdGVwczM2NDY0NzIuMTIoc2VlZDQzLGxhc3QgY29tcGxldGVkIGVwb2NoMykgYW5kMzY0ODY4MS40KHNlZWQ0NCxsYXN0IGNvbXBsZXRlZCBlcG9jaDYpIHdlcmUgY2FuY2VsbGVkLiBTY2hlZHVsZXIgcmVjb3JkcyBzaG93IGBDQU5DRUxMRUQgYnkgOTA2ODgyYCxleGl0MDo5LHdpdGggbGF1bmNoZXIgZXhpdDEzNzsgdGhlc2UgYXJlIHVzZXItcmVxdWVzdGVkIGludGVycnVwdGlvbnMuIFRoZWlyIGFsbG9jYXRpb25zLCBjaGVja3BvaW50cyBhbmQgbG9ncyB3ZXJlIHJldGFpbmVkLiBUaGUgVjIgbGF1bmNoIHVzZWQxR1BVLzhDUFVzIHdpdGggYTEyLWhvdXIgc3RlcCBsaW1pdCBhbmQgdGhlIGV4aXN0aW5nIG1vc2FpYyBlbnZpcm9ubWVudC4gSXRzIGV4YWN0IGxhdW5jaCB3YXM6XG5cbmBgYGJhc2hcbmNkIC93b3JrLzExMjYwL2ppYWZlbmcyNC9NTC5jb3Vyc2UvdHJhbnNmb3JtZXIuRUVHXG5lbnYgRUNHX1BST0pFQ1RfUk9PVD0vd29yay8xMTI2MC9qaWFmZW5nMjQvTUwuY291cnNlL3RyYW5zZm9ybWVyLkVFRyBcXFxuICBFQ0dfUFlUSE9OPS93b3JrLzExMjYwL2ppYWZlbmcyNC9taW5pY29uZGEzL2VudnMvbW9zYWljL2Jpbi9weXRob24gXFxcbiAgRUNHX0FDQ09VTlQ9TUNCMjUwODEgRUNHX1BBUlRJVElPTj1ncHUtYTEwMC1zbWFsbCBcXFxuICBiYXNoIG1vZGVsL3RyYWluLnNsdXJtIC0tb24tYWxsb2NhdGlvbiAzNjQ4NjgxIHRyYWluIFxcXG4gIC0tY29uZmlnIG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIC0tc2VlZCA0MiAtLWRldmljZSBjdWRhIFxcXG4gIC0tZGF0YS1kaXIgL3dvcmsvMTEyNjAvamlhZmVuZzI0L01MLmNvdXJzZS90cmFuc2Zvcm1lci5FRUcvZGF0YV9ub3JtYWxpemVkXzUwMGh6IFxcXG4gIC0tcnVuLXByZWZpeCBtYWluX3YyX3VzZXJfdjFcbmBgYFxuXG5UaGlzIHJlY29yZHMgdGhlIGNvbXBsZXRlZCBydW4ncyBjb21tYW5kOyB0aGUgcmVzdWx0aW5nIHJ1biBpcyBmcm96ZW4sIGFuZCBkZWxpYmVyYXRlIHJldHJhaW5pbmcgcmVxdWlyZXMgYSBuZXcgcnVuIElELiBJbnB1dCBpcyB0aGUgZnJvemVuIG5vcm1hbGl6ZWQgUFRCLVhMIGRhdGE7IG91dHB1dCBpcyBgbW9kZWwvcnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvYCwgd2l0aCB3cmFwcGVyIGxvZ3MgaW4gYG1vZGVsL2xvZ3MvYCBhbmQgdGhlIGF1dG9tYXRpYyBjaGVjayBpbiBgbW9kZWwvcmVwb3J0cy9wcmVmbGlnaHQvYC4gU3VibWl0dGVkIGNvbmZpZyBTSEEyNTYgaXMgYDAyMTA1YTExMGVkNDkyZGZmOGRhZTE4ZDhhMGM3YWQ3Y2E2MmRiMjYyYmRhNDJhMmNmOWJhZGEyMWRiMGM3MjFgLiBUaGUgZnJlc2ggcnVuIG9taXR0ZWQgYC0tcmVzdW1lYCBhbmQgYC0tZXZhbHVhdGUtYWZ0ZXJgOiBpdCB0cmFpbmVkL3NlbGVjdGVkIHVzaW5nIGZvbGRzMVx1MjAxMzgvOSBhbmQgZGlkIG5vdCBldmFsdWF0ZSBoZWxkLW91dCBvciBleHRlcm5hbCBjb2hvcnRzLiBUcmFpbmluZyB0b29rIGFwcHJveGltYXRlbHk4OXNlY29uZHM7IHRoZSB3cmFwcGVyIGNvbXBsZXRlZCBhdDA2OjA1OjU5VVRDIHdpdGggZXhpdDAuXG5cbiIsICJyb290X3BhcmFncmFwaCI6ICJUaGUgbmV3ICoqbWFpbiBtb2RlbCBWMioqIGltcGxlbWVudHMgaW5kZXBlbmRlbnQyNS1wb2ludCBwYXRjaCBlbmNvZGluZyBkaXJlY3RseSB0bzI1NmRpbWVuc2lvbnMsIHBvc2l0aW9uYWwgZW5jb2RpbmcsMjU2XHUyMTkyMjU2IENOTiBmdXNpb24sIHRoZW4gdGhlIGV4aXN0aW5nIFRyYW5zZm9ybWVyIGFuZCBmb3VyLWNsYXNzIGhlYWQuIEl0cyBjb25maWcgaXMgYG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sYDsgaW1wbGVtZW50YXRpb24sIHZhbGlkYXRpb24gYW5kIHRyYWluaW5nIHJlc3VsdHMgYXJlIGRvY3VtZW50ZWQgaW4gW21vZGVsL1JFQURNRS5tZF0obW9kZWwvUkVBRE1FLm1kKS4gVGhlIHVzZXItYXV0aG9yaXplZCBzZWVkNDIgcnVuIGNvbXBsZXRlZDI0ZXBvY2hzIHdpdGggZWFybHkgc3RvcHBpbmc7IGl0cyBiZXN0IGZvbGQ5IHZhbGlkYXRpb24gTWFjcm8tRjEgaXMwLjQ1OTk3OTYwNjUgYXQgZXBvY2gxMi4gSXRzIGNoZWNrcG9pbnRzIGFuZCBmdWxsIHJ1biByZWNvcmRzIGFyZSBpbiBgbW9kZWwvcnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvYC4gVGVzdC9leHRlcm5hbCBldmFsdWF0aW9uIGhhcyBub3QgYmVlbiBydW4gZm9yIFYyOyBleGlzdGluZyBzZWxlY3RlZC1tYWluIGJlbmNobWFyayBzY29yZXMgc3RpbGwgcmVmZXIgdG8gdGhlIGhpc3RvcmljYWwgRDI1Ni9XMiBtb2RlbC4iLCAicmVnaXN0cnkiOiB7Im1vZGVsX2lkIjogIm1haW5fdjIiLCAiZGVzY3JpcHRpb24iOiAiTWFpbiBtb2RlbCBWMjogaW5kZXBlbmRlbnQgRDI1NiBwYXRjaCBlbmNvZGluZzsgZWFybHkgUEU7IENOTiB0aGVuIFcyIFRyYW5zZm9ybWVyIGZ1c2lvbjsgc2VlZDQyIHRyYWluaW5nIGNvbXBsZXRlZCIsICJhcmNoaXRlY3R1cmUiOiB7Im1vZHVsZSI6ICJtb2RlbC5hcmNoaXRlY3R1cmVzLm1haW5fbW9kZWxfdjIiLCAiZmFjdG9yeSI6ICJidWlsZF9tb2RlbCIsICJrd2FyZ3MiOiB7IndpbmRvd19wYXRjaGVzIjogMn19LCAiaW1wbGVtZW50YXRpb25fc3RhdHVzIjogImxvY2FsIiwgInNvdXJjZV9wYXRoIjogIm1vZGVsL2FyY2hpdGVjdHVyZXMvbWFpbl9tb2RlbF92Mi5weSIsICJzb3VyY2Vfc2hhMjU2IjogIjNhY2Y4ZjU5ZDgyYjA3ZjczNjRkMmUzOTQzYzAzYWQzYjFmZDJiNjAyZTA1Y2Q3MmFlZDU4NTkyMzQ1ODAxYzgiLCAiY29uZmlncyI6IFsibW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWwiXSwgImhpc3RvcmljYWxfcnVuX2lkcyI6IFsibWFpbl92Ml91c2VyX3YxX3NlZWQ0MiJdLCAibG9jYWxfY2hlY2twb2ludF9jb3VudCI6IDIsICJoaXN0b3JpY2FsX3Jlc3VsdF9zdGF0dXMiOiAidHJhaW5pbmdfY29tcGxldGVkOyBmb2xkOSB2YWxpZGF0aW9uIHNlbGVjdGlvbiByZWNvcmRlZDsgbm8gdGVzdC9leHRlcm5hbCBldmFsdWF0aW9uIiwgImhpc3RvcmljYWxfY29tcGFyaXNvbl9zY29wZSI6ICJWMiBhcmNoaXRlY3R1cmUgd2l0aCB1c2VyLWRlZmluZWQgbWFpbl92Ml91c2VyX3YxIHNldHRpbmdzOyBvbmUgc2VlZDQyIHJ1bjsgbm90IGEgbWF0Y2hlZF9tYWluX3YxIGFyY2hpdGVjdHVyZS1vbmx5IGNvbXBhcmlzb24iLCAidHJhaW5pbmdfYXV0aG9yaXphdGlvbiI6ICJVc2VyIGV4cGxpY2l0bHkgcmVxdWVzdGVkIHN0b3BwaW5nIGJvdGggQmlMU1RNIHRyYWluaW5nIHN0ZXBzIGFuZCBydW5uaW5nIG1haW4gbW9kZWwgVjI7IHNlZWQ0MiBmdWxsLW1vZGVsIHRyYWluaW5nIGNvbXBsZXRlZCIsICJjb21wbGV0ZWRfdHJhaW5pbmciOiB7InJ1bl9pZCI6ICJtYWluX3YyX3VzZXJfdjFfc2VlZDQyIiwgInJ1bl9kaXJlY3RvcnkiOiAibW9kZWwvcnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIiLCAic2VsZWN0aW9uX3BhdGgiOiAibW9kZWwvcnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvc2VsZWN0aW9uLmpzb24iLCAic2VlZCI6IDQyLCAiZXBvY2hzX2NvbXBsZXRlZCI6IDI0LCAiYmVzdF9lcG9jaCI6IDEyLCAiYmVzdF92YWxpZGF0aW9uX21hY3JvX2YxIjogMC40NTk5Nzk2MDY1MzY1NjQ2NywgInNlbGVjdGlvbl9kYXRhIjogIlBUQi1YTCBmb2xkIDkgb25seSIsICJ0ZXN0X2FjY2VzcyI6IGZhbHNlLCAiam9iX2lkIjogIjM2NDg2ODEiLCAic3RlcF9pZCI6ICI1IiwgImJlc3RfY2hlY2twb2ludF9zaGEyNTYiOiAiZjc1YjYzYjQzMjVhMjRkZDVhYzI5ZDI3YzFhMTdiNWY5YjRlNjU2Mzc5MGE1N2Q1MDhjOGQwNjExNjNkNmJhMyJ9fSwgImludmVudG9yeSI6IHsibW9kZWxfaWQiOiAibWFpbl92MiIsICJkZXNjcmlwdGlvbiI6ICJNYWluIG1vZGVsIFYyOiBpbmRlcGVuZGVudCBEMjU2IHBhdGNoIGVuY29kaW5nOyBlYXJseSBQRTsgQ05OIHRoZW4gVzIgVHJhbnNmb3JtZXIgZnVzaW9uOyBzZWVkNDIgdHJhaW5pbmcgY29tcGxldGVkIiwgImltcGxlbWVudGF0aW9uIjogImxvY2FsIiwgImhpc3RvcmljYWxfcmVjb3JkcyI6ICIxIiwgImxvY2FsX2NoZWNrcG9pbnRzIjogIjIiLCAiY29uZmlncyI6ICJtb2RlbC9jb25maWdzL21haW5fdjIueWFtbCIsICJydW5faWRzIjogIm1haW5fdjJfdXNlcl92MV9zZWVkNDIifX0='"'"'"'"'"'"'"'"'))
+p=Path('"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"'); s=p.read_text(); a=s.index('"'"'"'"'"'"'"'"'## Main model V2:'"'"'"'"'"'"'"'"');b=s.index('"'"'"'"'"'"'"'"'## Entry points and layout'"'"'"'"'"'"'"'"',a)
+s=s[:a]+payload['"'"'"'"'"'"'"'"'section'"'"'"'"'"'"'"'"']+s[b:]
+old='"'"'"'"'"'"'"'"'The current approval authorizes six **new baseline** runs; it does not request rerunning these three existing main checkpoints or every historical design.'"'"'"'"'"'"'"'"'
+new='"'"'"'"'"'"'"'"'The earlier baseline approval authorized six **new baseline** runs; it did not request rerunning these three existing main checkpoints or every historical design. On2026-12-07 the user subsequently requested stopping the active BiLSTM seed43/44 tasks and running main V2; that completed switch is recorded above.'"'"'"'"'"'"'"'"'
+if old in s: s=s.replace(old,new,1)
+p.write_text(s)
+p=Path('"'"'"'"'"'"'"'"'README.md'"'"'"'"'"'"'"'"'); s=p.read_text(); paragraphs=s.split('"'"'"'"'"'"'"'"'\n\n'"'"'"'"'"'"'"'"'); matches=[i for i,v in enumerate(paragraphs) if v.startswith('"'"'"'"'"'"'"'"'The new **main model V2**'"'"'"'"'"'"'"'"')]; assert len(matches)==1,matches; paragraphs[matches[0]]=payload['"'"'"'"'"'"'"'"'root_paragraph'"'"'"'"'"'"'"'"'];p.write_text('"'"'"'"'"'"'"'"'\n\n'"'"'"'"'"'"'"'"'.join(paragraphs))
+p=Path('"'"'"'"'"'"'"'"'model/registry.yaml'"'"'"'"'"'"'"'"'); registry=json.loads(p.read_text()); matches=[i for i,v in enumerate(registry['"'"'"'"'"'"'"'"'models'"'"'"'"'"'"'"'"']) if v['"'"'"'"'"'"'"'"'model_id'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'main_v2'"'"'"'"'"'"'"'"']; assert len(matches)==1;registry['"'"'"'"'"'"'"'"'models'"'"'"'"'"'"'"'"'][matches[0]]=payload['"'"'"'"'"'"'"'"'registry'"'"'"'"'"'"'"'"'];p.write_text(json.dumps(registry,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+p=Path('"'"'"'"'"'"'"'"'model/reports/model_inventory.csv'"'"'"'"'"'"'"'"')
+with p.open(newline='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"') as f: reader=csv.DictReader(f); fields=reader.fieldnames; rows=list(reader)
+matches=[i for i,v in enumerate(rows) if v['"'"'"'"'"'"'"'"'model_id'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'main_v2'"'"'"'"'"'"'"'"']; assert len(matches)==1; rows[matches[0]]=payload['"'"'"'"'"'"'"'"'inventory'"'"'"'"'"'"'"'"']
+with p.open('"'"'"'"'"'"'"'"'w'"'"'"'"'"'"'"'"',newline='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"') as f: w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+print('"'"'"'"'"'"'"'"'UPDATED_REMOTE_V2_DOCS_AND_REGISTRY_ONLY; OTHER_MODELS_PRESERVED'"'"'"'"'"'"'"'"')
+'"'"''
+UPDATED_REMOTE_V2_DOCS_AND_REGISTRY_ONLY; OTHER_MODELS_PRESERVED
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:07:54.774308+00:00
+COMMAND=rsync -av --relative model/reports/patch25_independent_early_pe_plan.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+Transfer starting: 5 files
+model/reports/patch25_independent_early_pe_plan.md
+
+sent 10406 bytes  received 156 bytes  135236 bytes/sec
+total size is 16494  speedup is 1.56
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:07:56.134266+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'squeue --steps -u jiafeng24 -o "%.20i %.28j %.12M %.16N" && sacct -j 3648681.5 -o JobID,JobName,State,ExitCode,Start,End -P'
+              STEPID                         NAME         TIME         NODELIST
+       3646472.batch                        batch   1-05:46:16         v330-001
+       3648681.batch                        batch      4:36:19         v330-004
+JobID|JobName|State|ExitCode|Start|End
+3648681.5|ecg_matched|COMPLETED|0:0|2026-12-07T00:04:04|2026-12-07T00:05:59
+
+EXIT_STATUS=0
+
+FINAL_INDEPENDENT_AUDIT=PASS; configuration, all24historyrows, independently replayed min_delta/patience, best epoch12, checkpoint SHA, five current/training/preflight source hashes, manifest and attempt exit0 agree. Progress JSON retains last epoch training status; definitive completed records verified.
+FINAL_SCHEDULER_STATE=3648681.5 COMPLETED ExitCode0:0; stopped baseline steps remain CANCELLED; both allocations retained with no active numeric compute steps at final check.
+V2_TRAINING_SWITCH_END_UTC=2026-12-07T06:08:10.315275+00:00 STATUS=COMPLETED;BILSTM_SEEDS43_44_STOPPED_BY_USER;V2_SEED42_TRAINED_24EPOCHS;BEST_EPOCH12;FOLD9_MACRO_F1=0.45997960653656467;LOCAL_REMOTE_ARTIFACTS_VERIFIED;TEST_EXTERNAL_NOT_RUN;EXIT_STATUS=0
+
+V2_THREE_TEST_EVALUATION_START_UTC=2026-12-07T06:08:50.956148+00:00
+USER_REQUEST=final performance on three test sets; validation only for hyperparameters and checkpoint selection
+FIXED_SELECTION={
+  "best_checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+  "best_epoch": 12,
+  "best_validation_macro_f1": 0.45997960653656467,
+  "completed_at_utc": "2026-12-07T06:05:58.230616+00:00",
+  "epochs_completed": 24,
+  "model_id": "main_v2",
+  "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405",
+  "seed": 42,
+  "selection_data": "PTB-XL fold 9 only",
+  "stopping_reason": "patience",
+  "test_access": false
+}
+
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small bash model/train.slurm --on-allocation 3648681 evaluate --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix main_v2_user_v1 --evaluation-id frozen_test'
+START_UTC=2026-12-07T06:08:52Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 evaluate --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix main_v2_user_v1 --evaluation-id frozen_test 
+QUEUED_UTC=2026-12-07T06:08:52Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004
+END_UTC=2026-12-07T06:08:52Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:09:28.836730+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+from datetime import datetime,timezone
+import time,json
+run=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"'); e=run/'"'"'"'"'"'"'"'"'evaluations/frozen_test'"'"'"'"'"'"'"'"'
+for _ in range(7):
+ if (e/'"'"'"'"'"'"'"'"'metrics.json'"'"'"'"'"'"'"'"').exists():break
+ time.sleep(5)
+p=max(Path('"'"'"'"'"'"'"'"'model/logs'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'compute_3648681_*.log'"'"'"'"'"'"'"'"'),key=lambda p:p.stat().st_mtime)
+print('"'"'"'"'"'"'"'"'CHECKED_UTC'"'"'"'"'"'"'"'"',datetime.now(timezone.utc).isoformat(),'"'"'"'"'"'"'"'"'LOG'"'"'"'"'"'"'"'"',p)
+lines=p.read_text(errors='"'"'"'"'"'"'"'"'replace'"'"'"'"'"'"'"'"').splitlines()
+interesting=[s for s in lines if any(k in s for k in ('"'"'"'"'"'"'"'"'PYTHON_COMMAND='"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EVALUATION_RESULT'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'Loaded test'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'progress'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'Cache'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'ATTEMPT_END'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'EXIT_STATUS'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'Traceback'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'ERROR'"'"'"'"'"'"'"'"'))]
+print('"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'.join(interesting[-9:]))
+print('"'"'"'"'"'"'"'"'EVALUATION_FILES'"'"'"'"'"'"'"'"',[str(p) for p in e.glob('"'"'"'"'"'"'"'"'*'"'"'"'"'"'"'"'"')])
+if (e/'"'"'"'"'"'"'"'"'metrics.json'"'"'"'"'"'"'"'"').exists():print('"'"'"'"'"'"'"'"'METRICS'"'"'"'"'"'"'"'"',(e/'"'"'"'"'"'"'"'"'metrics.json'"'"'"'"'"'"'"'"').read_text())
+'"'"''
+CHECKED_UTC 2026-12-07T06:09:28.887396+00:00 LOG model/logs/compute_3648681_6_20261207T060852Z_2603349.log
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py evaluate --config model/configs/main_v2.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix main_v2_user_v1 --evaluation-id frozen_test 
+2026-12-07 06:09:08,108Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 06:09:09,132Z INFO EVALUATION_RESULT model=main_v2 seed=42 cohort=test metrics={"accuracy":0.5700778642936596,"balanced_accuracy":0.498133593604039,"macro_f1":0.45260596005009884,"n_records":1798,"prediction_sha256":"74b72f3f77be724de14e65c0d06696ef878941ed099883d36e889f34023bfb4a"}
+2026-12-07 06:09:16,903Z INFO EVALUATION_RESULT model=main_v2 seed=42 cohort=chapman_shaoxing metrics={"accuracy":0.557134735645253,"balanced_accuracy":0.438294599228069,"macro_f1":0.40346245428312716,"n_records":8795,"prediction_sha256":"2089c1d62af353daaed3a5d51ce88e4c44fe5809d05cbae9f2465ee84eecc1c5"}
+2026-12-07 06:09:24,355Z INFO EVALUATION_RESULT model=main_v2 seed=42 cohort=georgia metrics={"accuracy":0.4901013433891115,"balanced_accuracy":0.484493567824375,"macro_f1":0.4565819777129636,"n_records":8486,"prediction_sha256":"554933805fe60911972c0fef348b1278e87b873278b6fddb6245cdb4940d81ed"}
+2026-12-07 06:09:24,443Z INFO ATTEMPT_END exit_status=0
+END_UTC=2026-12-07T06:09:25Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=6
+EVALUATION_FILES ['model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/manifest.json', 'model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/chapman_shaoxing_cohort.json', 'model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/metrics.json', 'model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/georgia_cohort.json', 'model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions', 'model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/evaluation_plan.json']
+METRICS {
+  "cohorts": {
+    "chapman_shaoxing": {
+      "accuracy": 0.557134735645253,
+      "balanced_accuracy": 0.438294599228069,
+      "macro_f1": 0.40346245428312716,
+      "n_records": 8795,
+      "prediction_sha256": "2089c1d62af353daaed3a5d51ce88e4c44fe5809d05cbae9f2465ee84eecc1c5"
+    },
+    "georgia": {
+      "accuracy": 0.4901013433891115,
+      "balanced_accuracy": 0.484493567824375,
+      "macro_f1": 0.4565819777129636,
+      "n_records": 8486,
+      "prediction_sha256": "554933805fe60911972c0fef348b1278e87b873278b6fddb6245cdb4940d81ed"
+    },
+    "test": {
+      "accuracy": 0.5700778642936596,
+      "balanced_accuracy": 0.498133593604039,
+      "macro_f1": 0.45260596005009884,
+      "n_records": 1798,
+      "prediction_sha256": "74b72f3f77be724de14e65c0d06696ef878941ed099883d36e889f34023bfb4a"
+    }
+  },
+  "complete": true,
+  "seed": 42
+}
+
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:09:54.559360+00:00
+COMMAND=rsync -av --relative TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/runs/main_v2/main_v2_user_v1_seed42/ TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/compute_3648681_6_20261207T060852Z_2603349.log 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/launch-on-allocation_3648681_nostep_20261207T060852Z_*.log' 'TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/logs/on-allocation_3648681_nostep_20261207T060852Z_*.log' ./
+Transfer starting: 48 files
+model/logs/
+model/logs/compute_3648681_6_20261207T060852Z_2603349.log
+model/logs/launch-on-allocation_3648681_nostep_20261207T060852Z_1929410.log
+model/logs/on-allocation_3648681_nostep_20261207T060852Z_1929063.log
+model/runs/main_v2/main_v2_user_v1_seed42/
+model/runs/main_v2/main_v2_user_v1_seed42/manifest.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/chapman_shaoxing_cohort.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/evaluation_plan.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/georgia_cohort.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/manifest.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/metrics.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions/
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions/evaluation.json
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions/georgia_predictions.npz
+model/runs/main_v2/main_v2_user_v1_seed42/evaluations/frozen_test/predictions/test_predictions.npz
+model/runs/main_v2/main_v2_user_v1_seed42/logs/
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060905Z_2603366/
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060905Z_2603366/attempt.json
+model/runs/main_v2/main_v2_user_v1_seed42/logs/attempt_20261207T060905Z_2603366/evaluate.log
+
+sent 412 bytes  received 13809905 bytes  138103170000 bytes/sec
+total size is 79353413  speedup is 5.75
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:10:23.233508+00:00 COMMAND=verify evaluation manifest/selection/checkpoint hashes; update rootREADME and V2-only registry/inventory with three-test-set final performance
+VERIFICATION=PASS; fixed selection and best checkpoint unchanged
+COHORT_METRICS={"cohorts": {"chapman_shaoxing": {"accuracy": 0.557134735645253, "balanced_accuracy": 0.438294599228069, "macro_f1": 0.40346245428312716, "n_records": 8795, "prediction_sha256": "2089c1d62af353daaed3a5d51ce88e4c44fe5809d05cbae9f2465ee84eecc1c5"}, "georgia": {"accuracy": 0.4901013433891115, "balanced_accuracy": 0.484493567824375, "macro_f1": 0.4565819777129636, "n_records": 8486, "prediction_sha256": "554933805fe60911972c0fef348b1278e87b873278b6fddb6245cdb4940d81ed"}, "test": {"accuracy": 0.5700778642936596, "balanced_accuracy": 0.498133593604039, "macro_f1": 0.45260596005009884, "n_records": 1798, "prediction_sha256": "74b72f3f77be724de14e65c0d06696ef878941ed099883d36e889f34023bfb4a"}}, "complete": true, "seed": 42}
+EXIT_STATUS=0
+
+INDEPENDENT_THREE_TEST_AUDIT_UTC=2026-12-07T06:10:45.166679+00:00
+METHOD=existing NumPy runtime; read all three NPZ caches; apply primary mask; argmax probabilities; independently build 4x4 confusion matrices and recompute accuracy/macro-F1/balanced accuracy.
+RESULT=PASS; all metric differences exactly0; primary records1798/8795/8486; Georgia cache8544 with58excluded; prediction hashes, checkpoint hash and run fingerprint match; selection SHA256=e53abab7ef01f11187b117a9fe5e948b1958d1e11e543f6d1ef604a3742f9caa matches evaluation_plan; eval attempt/run manifest completedexit0.
+AUDIT_RUNTIME=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3; no model changes or additional metrics; EXIT_STATUS=0
+
+UTC=2026-12-07T06:10:58.410312+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import hashlib,json
+r=Path('"'"'"'"'"'"'"'"'model/runs/main_v2/main_v2_user_v1_seed42'"'"'"'"'"'"'"'"');e=r/'"'"'"'"'"'"'"'"'evaluations/frozen_test'"'"'"'"'"'"'"'"'
+s=json.loads((r/'"'"'"'"'"'"'"'"'selection.json'"'"'"'"'"'"'"'"').read_text());m=json.loads((e/'"'"'"'"'"'"'"'"'manifest.json'"'"'"'"'"'"'"'"').read_text());p=json.loads((e/'"'"'"'"'"'"'"'"'evaluation_plan.json'"'"'"'"'"'"'"'"').read_text())
+assert m['"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'completed'"'"'"'"'"'"'"'"'
+assert hashlib.sha256((r/'"'"'"'"'"'"'"'"'checkpoints/best.pt'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()==s['"'"'"'"'"'"'"'"'best_checkpoint_sha256'"'"'"'"'"'"'"'"']==m['"'"'"'"'"'"'"'"'checkpoint_sha256'"'"'"'"'"'"'"'"']
+assert hashlib.sha256((r/'"'"'"'"'"'"'"'"'selection.json'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()==p['"'"'"'"'"'"'"'"'selection_sha256'"'"'"'"'"'"'"'"']
+print('"'"'"'"'"'"'"'"'REMOTE_FINAL_EVALUATION_VERIFIED'"'"'"'"'"'"'"'"',m['"'"'"'"'"'"'"'"'completed_at_utc'"'"'"'"'"'"'"'"'],m['"'"'"'"'"'"'"'"'checkpoint_sha256'"'"'"'"'"'"'"'"'])
+'"'"' && sacct -j 3648681.6 -o JobID,JobName,State,ExitCode,Start,End -P && squeue --steps -u jiafeng24 -o "%.20i %.28j %.12M %.16N"'
+REMOTE_FINAL_EVALUATION_VERIFIED 2026-12-07T06:09:24.366733+00:00 f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3
+JobID|JobName|State|ExitCode|Start|End
+3648681.6|ecg_matched|COMPLETED|0:0|2026-12-07T00:08:52|2026-12-07T00:09:25
+              STEPID                         NAME         TIME         NODELIST
+       3646472.batch                        batch   1-05:49:17         v330-001
+       3648681.batch                        batch      4:39:20         v330-004
+
+EXIT_STATUS=0
+
+UTC=2026-12-07T06:11:29.678559+00:00
+COMMAND=ssh -o BatchMode=yes TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path
+import base64,csv,json
+payload=json.loads(base64.b64decode('"'"'"'"'"'"'"'"'eyJzZWN0aW9uIjogIiMjIE1haW4gbW9kZWwgVjI6IGluZGVwZW5kZW50IEQyNTYgcGF0Y2hlcyBhbmQgdHdvIGZ1c2lvbiBzdGFnZXNcblxuVGhlIHJlcXVlc3RlZCAqKm1haW4gbW9kZWwgVjIqKiBpcyBpbXBsZW1lbnRlZCBpbiBbbWFpbl9tb2RlbF92Mi5weV0oYXJjaGl0ZWN0dXJlcy9tYWluX21vZGVsX3YyLnB5KSwgd2l0aCBbbWFpbl92Mi55YW1sXShjb25maWdzL21haW5fdjIueWFtbCkuIEl0cyBmbG93IGlzIGluZGVwZW5kZW50IENvbnYxIHBhdGNoIGVuY29kaW5nIFx1MjE5MiBQRSBcdTIxOTIgQ05OIGZ1c2lvbiBcdTIxOTIgU0UgXHUyMTkyIFRyYW5zZm9ybWVyIGZ1c2lvbiBcdTIxOTIgQ0xTK01heCBcdTIxOTIgZm91ci1jbGFzcyBoZWFkLiBDb252MSBtYXBzIGVhY2ggZGlzam9pbnQyNS1wb2ludCwxMi1sZWFkIHBhdGNoIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9uczsgcGVyLXBhdGNoIExheWVyTm9ybS9HRUxVIHByZXNlcnZlcyB0cmFpbmluZy9ldmFsdWF0aW9uIGluZGVwZW5kZW5jZS4gQ29udjIgdXNlczI1Nlx1MjE5MjI1NiBjaGFubmVscyBhbmQgYTctdG9rZW4ga2VybmVsLiBFbWJlZGRpbmcsIFBFIGFuZCBUcmFuc2Zvcm1lciBpbnB1dCB0aGVyZWZvcmUgc2hhcmUgd2lkdGgyNTYuIFBFIGlzIGFkZGVkIG9uY2UgYmVmb3JlQ29udjI7IENMUyBpcyBwcmVwZW5kZWQgYWZ0ZXJTRS5cblxuU3RhdHVzOiAqKmltcGxlbWVudGVkLCB2ZXJpZmllZCwgdHJhaW5lZCBhbmQgZXZhbHVhdGVkIG9uIHRocmVlIHRlc3Qgc2V0cyoqLiBWMnNlZWQ0MiBjb21wbGV0ZWQyNGVwb2NocyBhbmQgc3RvcHBlZCBieSBwYXRpZW5jZTEyIGF0MjAyNi0xMi0wN1QwNjowNTo1OFogb24gYWxsb2NhdGlvbjM2NDg2ODEsc3RlcDUsbm9kZXYzMzAtMDA0LiBGb2xkOXZhbGlkYXRpb24gc2VsZWN0ZWQgZXBvY2gxMiAoTWFjcm8tRjEgMC40NTk5Nzk2MDY1KTsgdGhhdCB2YWxpZGF0aW9uIG1ldHJpYyBpcyBmb3IgbW9kZWwgc2VsZWN0aW9uLiBUaGUgc2FtZSBmcm96ZW4gZXBvY2gxMmNoZWNrcG9pbnQgd2FzIHN1YnNlcXVlbnRseSBldmFsdWF0ZWQgb24gYWxsIHRocmVlIHRlc3Qgc2V0cywgd2l0aCBubyByZXRyYWluaW5nLCBwYXJhbWV0ZXIgY2hhbmdlcyBvciB0ZXN0LWJhc2VkIGNoZWNrcG9pbnQgc2VsZWN0aW9uLiBUcmFpbmluZyBhbmQgZXZhbHVhdGlvbiBleGl0ZWQwLiBPbmx5IHRoZSBmdWxsIFYyIGlzIGluY2x1ZGVkOyBhYmxhdGlvbiBjaG9pY2VzIGFuZCBydW5zIGFyZSBkZWZlcnJlZCBhdCB0aGUgdXNlcidzIHJlcXVlc3QuIFRoZSBoaXN0b3JpY2FsIHNlbGVjdGVkIEQyNTYvVzIgc291cmNlLCBjaGVja3BvaW50cyBhbmQgYmVuY2htYXJrIHJlc3VsdHMgcmVtYWluIHVuY2hhbmdlZC4gUmVnaXN0cnkgYGN1cnJlbnRfbWFpbl92Ml9tb2RlbF9pZD1tYWluX3YyYCBpZGVudGlmaWVzIHRoZSBuZXcgdmVyc2lvbiwgd2hpbGUgYGN1cnJlbnRfbWFpbl9tb2RlbF9pZD1kMjU2X3cyYCByZXRhaW5zIHRoZSBmcm96ZW4gc2VsZWN0ZWQgZXhwZXJpbWVudC4gU2VlIFtzZWxlY3Rpb25dKHJ1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyL3NlbGVjdGlvbi5qc29uKSwgW2Jlc3QgY2hlY2twb2ludF0ocnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvY2hlY2twb2ludHMvYmVzdC5wdCksIFtpbXBsZW1lbnRhdGlvbiBhbmQgdmVyaWZpY2F0aW9uIGRldGFpbHNdKHJlcG9ydHMvcGF0Y2gyNV9pbmRlcGVuZGVudF9lYXJseV9wZV9wbGFuLm1kKSBhbmQgW2V4ZWN1dGlvbiBsb2ddKGxvZ3MvbWFpbl92Ml9pbXBsZW1lbnRhdGlvbl8yMDI2LTEyLTA2LmxvZykuXG5cbkZpbmFsIHRlc3QgcGVyZm9ybWFuY2UgZm9yIHRoZSBmcm96ZW4gc2VlZDQyL2Vwb2NoMTJjaGVja3BvaW50IChtZXRyaWNzIG9uIGEwXHUyMDEzMXNjYWxlKTpcblxufCBUZXN0IHNldCB8IFByaW1hcnkgcmVjb3JkcyB8IEFjY3VyYWN5IHwgQmFsYW5jZWQgYWNjdXJhY3kgfCBNYWNyby1GMSB8XG58IC0tLSB8IC0tLTogfCAtLS06IHwgLS0tOiB8IC0tLTogfFxufCBQVEItWEwgdGVzdCB8MTc5OHwwLjU3MDA3OHwwLjQ5ODEzNHwwLjQ1MjYwNnxcbnwgQ2hhcG1hblx1MjAxM1NoYW94aW5nIHw4Nzk1fDAuNTU3MTM1fDAuNDM4Mjk1fDAuNDAzNDYyfFxufCBHZW9yZ2lhIHw4NDg2fDAuNDkwMTAxfDAuNDg0NDk0fDAuNDU2NTgyfFxuXG5FdmlkZW5jZTogW2V4YWN0IG1ldHJpY3NdKHJ1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyL2V2YWx1YXRpb25zL2Zyb3plbl90ZXN0L21ldHJpY3MuanNvbikgYW5kIFtldmFsdWF0aW9uIG1hbmlmZXN0XShydW5zL21haW5fdjIvbWFpbl92Ml91c2VyX3YxX3NlZWQ0Mi9ldmFsdWF0aW9ucy9mcm96ZW5fdGVzdC9tYW5pZmVzdC5qc29uKS4gSW5kZXBlbmRlbnQgcmVjb21wdXRhdGlvbiBmcm9tIHRoZSBwcmVkaWN0aW9uIGNhY2hlcyBtYXRjaGVkIGFsbCByZXBvcnRlZCBtZXRyaWNzIGV4YWN0bHk7IHByZWRpY3Rpb24vY2hlY2twb2ludC9zZWxlY3Rpb24gaGFzaGVzIGFuZCB0aGUgcnVuIGZpbmdlcnByaW50IGFsc28gbWF0Y2hlZC4gR2VvcmdpYSdzIGNhY2hlIGNvbnRhaW5zODU0NHJlY29yZHM7IHRoZSBleGlzdGluZyBwcmltYXJ5LWNvaG9ydCBydWxlIGV4Y2x1ZGVzNThyZWNvcmRzIHdob3NlIHNldmVuIGNsYXNzIGluZGljYXRvcnMgYXJlIGFsbCB6ZXJvLiBObyBsYWJlbCBydWxlIHdhcyBjaGFuZ2VkLiBgc2VsZWN0aW9uLmpzb25gIHJldGFpbnMgYHRlc3RfYWNjZXNzPWZhbHNlYCBiZWNhdXNlIGNoZWNrcG9pbnQgc2VsZWN0aW9uIHVzZWQgZm9sZDlvbmx5OyB0aGUgc3Vic2VxdWVudCB0ZXN0IGV2YWx1YXRpb24gaXMgcmVjb3JkZWQgc2VwYXJhdGVseS5cblxuVXNlIHRoZSBleGlzdGluZyBgdGVzdHMvdmFsaWRhdGUuc2x1cm1gIGZvciBDUFUgc3ludGhldGljIGNoZWNrcyAob25lQ1BVLCBub0dQVSkgYW5kIGBtb2RlbC90cmFpbi5zbHVybSBjaGVjayAtLWNvbmZpZyBtb2RlbC9jb25maWdzL21haW5fdjIueWFtbCAtLXNlZWQgNDIgLS1kZXZpY2UgY3VkYWAgb24gYWxsb2NhdGVkR1BVIHJlc291cmNlcyBmb3IgdGhlIGNvbmZpZ3VyZWQgYmF0Y2g2NEJGMTYgcHJlZmxpZ2h0LiBBbGwgcmVhbCB0cmFpbmluZyB1c2VzIHRoZSBleGlzdGluZyBjb21tb24gdHJhaW5lciwgZnJlc2ggaW5pdGlhbGl6YXRpb24gYW5kIGEgbmV3IHJ1biBJRC4gVjIgdXNlcyB0aGUgdXNlci1kZWZpbmVkIG1haW5fdjJfdXNlcl92MSB0cmFpbmluZyBwcm90b2NvbCBiZWxvdzsgZGF0YSBzcGxpdHMgcmVtYWluIHVuY2hhbmdlZC4gVGhlIENOTiBzdGFnZSBpbmNsdWRlcyBnbG9iYWxTRSBnYXRpbmcsIHNvIGl0cyBmdWxsIG91dHB1dCBpcyBub3Qgc3RyaWN0bHkgbGltaXRlZCB0byB0aGU3bmVpZ2hib3JpbmcgcmF3IHBhdGNoZXMuIEluaXRpYWwgaW1wbGVtZW50YXRpb24gdmVyaWZpY2F0aW9uIHBhc3NlZDoxOXRlc3RzICg5VjIgY29udHJhY3RzIHBsdXMxMGV4aXN0aW5nIHJlZ3Jlc3Npb25zKSwgYW5kIGFuIEExMDAgYmF0Y2g2NC9CRjE2IGZvcndhcmQvYmFja3dhcmQvQWRhbVcgdXBkYXRlIGJlZm9yZSB0aGUgdHJhaW5pbmctcGFyYW1ldGVyIHJldmlzaW9uLiBUaGF0IGluaXRpYWwgR1BVIGNoZWNrIHVzZWQgZGlmZmVyZW50IGxlYXJuaW5nLXJhdGUgYW5kIGxvc3Mtd2VpZ2h0IHNldHRpbmdzOyB0aGUgbGF0ZXIgY3VycmVudC1jb25maWd1cmF0aW9uIGNoZWNrIGlzIHJlY29yZGVkIGJlbG93LiBWMiBoYXMzLDI1MCw4NTNwYXJhbWV0ZXJzLiBJbml0aWFsIGV2aWRlbmNlOiBbQ1BVIGxvZ10ocmVwb3J0cy92YWxpZGF0aW9uL3N5bnRoZXRpY18yMDI2MTIwN1QwNTUyMDlaXzM2NDg2ODFfMl8yNjAyOTI1LmxvZykgYW5kIFtpbml0aWFsIEdQVSBwcmVmbGlnaHRdKHJlcG9ydHMvcHJlZmxpZ2h0L21haW5fdjJfMjAyNjEyMDdUMDU1MzM0Wl8yNjAyOTcyL21haW5fdjJfY2hlY2suanNvbikuXG5cblxuQ3VycmVudCBWMiB0cmFpbmluZyBwYXJhbWV0ZXJzOiAqKnNlZWQ0MixBZGFtVyxscjAuMDAxLGJhdGNoNjQsbWF4MTAwZXBvY2hzLHBhdGllbmNlMTIsbWluX2RlbHRhMC4wMDAxKiouIEVhcmx5IHN0b3BwaW5nIG1vbml0b3JzIGZvbGQ5TWFjcm8tRjEuIExvc3Mgd2VpZ2h0cyBpbiBOb3JtYWwvQ0QvU1RUQy9IWVAgb3JkZXIgYXJlICoqWzEsOTI0OS8xMzgzLDkyNDkvMTYzMCw5MjQ5LzE5NDJdKiogPSBbMSw2LjY4NzYzNTU3NDgzNzMxLDUuNjc0MjMzMTI4ODM0MzU2LDQuNzYyNjE1ODU5OTM4MjA4XSwgZnJvbTE0MjA0dHJhaW5pbmcgcmVjb3JkcyBvbmx5LiBObyBmb2xkLWNvdW50IG11bHRpcGxpZXIgb3IgY2FwIGlzIGFwcGxpZWQuIFVuc3BlY2lmaWVkIHNldHRpbmdzIHJldGFpbiB3ZWlnaHRfZGVjYXkwLjAxLGJldGFzMC45LzAuOTk5LGVwczFlLTgsQkYxNiBhbmQgdGhlIGV4aXN0aW5nIGRhdGEgcHJvdG9jb2wuIFRoZSB1c2VyIGNoYW5nZWQgdGhlIHJlcXVlc3RlZCBiYXRjaCBzaXplIGZyb20xMjh0bzY0OyB0aGUgZWFybGllciBiYXRjaDEyOEdQVSBwcmVmbGlnaHQgbmV2ZXIgZXhlY3V0ZWQgYmVjYXVzZSBpdHMgbGF1bmNoZXIgcmVmdXNlZCB0byBvdmVybGFwIGFuIGFjdGl2ZSBiYXNlbGluZSBqb2IuIFRoYXQgYmxvY2tlZCBhdHRlbXB0IHJlbWFpbnMgaW4gdGhlIGxvZ3MuIFRoZSBhdXRob3JpemVkIHRyYWluaW5nIGVudHJ5IHBhc3NlZCB0aGUgZXhhY3QgY3VycmVudC1jb25maWd1cmF0aW9uIGJhdGNoNjQvQkYxNiBHUFUgY2hlY2sgYmVmb3JlIG9wZW5pbmcgdHJhaW5pbmcgZGF0YTogW2N1cnJlbnQgcHJlZmxpZ2h0XShyZXBvcnRzL3ByZWZsaWdodC9tYWluX3YyXzIwMjYxMjA3VDA2MDQyN1pfMjYwMzIxMS9tYWluX3YyX2NoZWNrLmpzb24pLDAuODVzZWNvbmRzLDQxNzc1ODcyMGJ5dGVzIHBlYWsgR1BVIG1lbW9yeS4gUnVudGltZSBwcm9ncmVzcyBpcyByZWNvcmRlZCBpbiBbdGhlIGNvbXB1dGUgbG9nXShsb2dzL2NvbXB1dGVfMzY0ODY4MV81XzIwMjYxMjA3VDA2MDQwNFpfMjYwMzE5NC5sb2cpLlxuXG5BdDIwMjYtMTItMDdUMDY6MDM6NDJaLCBmb2xsb3dpbmcgdGhlIHVzZXIncyBpbnN0cnVjdGlvbiwgb25seSBCaUxTVE0gc3RlcHMzNjQ2NDcyLjEyKHNlZWQ0MyxsYXN0IGNvbXBsZXRlZCBlcG9jaDMpIGFuZDM2NDg2ODEuNChzZWVkNDQsbGFzdCBjb21wbGV0ZWQgZXBvY2g2KSB3ZXJlIGNhbmNlbGxlZC4gU2NoZWR1bGVyIHJlY29yZHMgc2hvdyBgQ0FOQ0VMTEVEIGJ5IDkwNjg4MmAsZXhpdDA6OSx3aXRoIGxhdW5jaGVyIGV4aXQxMzc7IHRoZXNlIGFyZSB1c2VyLXJlcXVlc3RlZCBpbnRlcnJ1cHRpb25zLiBUaGVpciBhbGxvY2F0aW9ucywgY2hlY2twb2ludHMgYW5kIGxvZ3Mgd2VyZSByZXRhaW5lZC4gVGhlIFYyIGxhdW5jaCB1c2VkMUdQVS84Q1BVcyB3aXRoIGExMi1ob3VyIHN0ZXAgbGltaXQgYW5kIHRoZSBleGlzdGluZyBtb3NhaWMgZW52aXJvbm1lbnQuIEl0cyBleGFjdCBsYXVuY2ggd2FzOlxuXG5gYGBiYXNoXG5jZCAvd29yay8xMTI2MC9qaWFmZW5nMjQvTUwuY291cnNlL3RyYW5zZm9ybWVyLkVFR1xuZW52IEVDR19QUk9KRUNUX1JPT1Q9L3dvcmsvMTEyNjAvamlhZmVuZzI0L01MLmNvdXJzZS90cmFuc2Zvcm1lci5FRUcgXFxcbiAgRUNHX1BZVEhPTj0vd29yay8xMTI2MC9qaWFmZW5nMjQvbWluaWNvbmRhMy9lbnZzL21vc2FpYy9iaW4vcHl0aG9uIFxcXG4gIEVDR19BQ0NPVU5UPU1DQjI1MDgxIEVDR19QQVJUSVRJT049Z3B1LWExMDAtc21hbGwgXFxcbiAgYmFzaCBtb2RlbC90cmFpbi5zbHVybSAtLW9uLWFsbG9jYXRpb24gMzY0ODY4MSB0cmFpbiBcXFxuICAtLWNvbmZpZyBtb2RlbC9jb25maWdzL21haW5fdjIueWFtbCAtLXNlZWQgNDIgLS1kZXZpY2UgY3VkYSBcXFxuICAtLWRhdGEtZGlyIC93b3JrLzExMjYwL2ppYWZlbmcyNC9NTC5jb3Vyc2UvdHJhbnNmb3JtZXIuRUVHL2RhdGFfbm9ybWFsaXplZF81MDBoeiBcXFxuICAtLXJ1bi1wcmVmaXggbWFpbl92Ml91c2VyX3YxXG5gYGBcblxuVGhpcyByZWNvcmRzIHRoZSBjb21wbGV0ZWQgcnVuJ3MgY29tbWFuZDsgdGhlIHJlc3VsdGluZyBydW4gaXMgZnJvemVuLCBhbmQgZGVsaWJlcmF0ZSByZXRyYWluaW5nIHJlcXVpcmVzIGEgbmV3IHJ1biBJRC4gSW5wdXQgaXMgdGhlIGZyb3plbiBub3JtYWxpemVkIFBUQi1YTCBkYXRhOyBvdXRwdXQgaXMgYG1vZGVsL3J1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyL2AsIHdpdGggd3JhcHBlciBsb2dzIGluIGBtb2RlbC9sb2dzL2AgYW5kIHRoZSBhdXRvbWF0aWMgY2hlY2sgaW4gYG1vZGVsL3JlcG9ydHMvcHJlZmxpZ2h0L2AuIFN1Ym1pdHRlZCBjb25maWcgU0hBMjU2IGlzIGAwMjEwNWExMTBlZDQ5MmRmZjhkYWUxOGQ4YTBjN2FkN2NhNjJkYjI2MmJkYTQyYTJjZjliYWRhMjFkYjBjNzIxYC4gVGhlIGZyZXNoIHRyYWluaW5nIHJ1biBvbWl0dGVkIGAtLXJlc3VtZWAgYW5kIGAtLWV2YWx1YXRlLWFmdGVyYCwgc28gYXQgdHJhaW5pbmcgY29tcGxldGlvbiBpdCBoYWQgdXNlZCBmb2xkczFcdTIwMTM4Lzkgb25seS4gVHJhaW5pbmcgdG9vayBhcHByb3hpbWF0ZWx5ODlzZWNvbmRzOyB0aGUgd3JhcHBlciBjb21wbGV0ZWQgYXQwNjowNTo1OVVUQyB3aXRoIGV4aXQwLlxuXG5UaGUgc2VwYXJhdGVseSBhdXRob3JpemVkIHRocmVlLXRlc3QgZXZhbHVhdGlvbiB1c2VkIHRoZSBzYW1lMUdQVS84Q1BVIHdyYXBwZXIgYW5kIGVudmlyb25tZW50LCBsYXVuY2hlZCBhdDA2OjA4OjUyVVRDIG9uIHN0ZXAzNjQ4NjgxLjY6XG5cbmBgYGJhc2hcbmNkIC93b3JrLzExMjYwL2ppYWZlbmcyNC9NTC5jb3Vyc2UvdHJhbnNmb3JtZXIuRUVHXG5lbnYgRUNHX1BST0pFQ1RfUk9PVD0vd29yay8xMTI2MC9qaWFmZW5nMjQvTUwuY291cnNlL3RyYW5zZm9ybWVyLkVFRyBcXFxuICBFQ0dfUFlUSE9OPS93b3JrLzExMjYwL2ppYWZlbmcyNC9taW5pY29uZGEzL2VudnMvbW9zYWljL2Jpbi9weXRob24gXFxcbiAgRUNHX0FDQ09VTlQ9TUNCMjUwODEgRUNHX1BBUlRJVElPTj1ncHUtYTEwMC1zbWFsbCBcXFxuICBiYXNoIG1vZGVsL3RyYWluLnNsdXJtIC0tb24tYWxsb2NhdGlvbiAzNjQ4NjgxIGV2YWx1YXRlIFxcXG4gIC0tY29uZmlnIG1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIC0tc2VlZCA0MiAtLWRldmljZSBjdWRhIFxcXG4gIC0tZGF0YS1kaXIgL3dvcmsvMTEyNjAvamlhZmVuZzI0L01MLmNvdXJzZS90cmFuc2Zvcm1lci5FRUcvZGF0YV9ub3JtYWxpemVkXzUwMGh6IFxcXG4gIC0tbGFiZWwtZGlyIC93b3JrLzExMjYwL2ppYWZlbmcyNC9NTC5jb3Vyc2UvdHJhbnNmb3JtZXIuRUVHLzFfZGF0YV9jaGVjay9ub3JtYWxpemF0aW9uX2lucHV0X2F1ZGl0L2JlbmNobWRfbGFiZWxzIFxcXG4gIC0tcnVuLXByZWZpeCBtYWluX3YyX3VzZXJfdjEgLS1ldmFsdWF0aW9uLWlkIGZyb3plbl90ZXN0XG5gYGBcblxuRXZhbHVhdGlvbiBjb21wbGV0ZWQgYXQwNjowOToyNFVUQywgd2l0aCB3cmFwcGVyIGV4aXQwIGF0MDY6MDk6MjVVVEMuIEl0cyBvdXRwdXRzIGFyZSBgbW9kZWwvcnVucy9tYWluX3YyL21haW5fdjJfdXNlcl92MV9zZWVkNDIvZXZhbHVhdGlvbnMvZnJvemVuX3Rlc3QvYCwgaW5jbHVkaW5nIGV4YWN0IG1ldHJpY3MsIGNvaG9ydCByZWNvcmRzIGFuZCBjYWNoZWQgcHJlZGljdGlvbnMuIFRoZSBbZXZhbHVhdGlvbiBjb21wdXRlIGxvZ10obG9ncy9jb21wdXRlXzM2NDg2ODFfNl8yMDI2MTIwN1QwNjA4NTJaXzI2MDMzNDkubG9nKSByZWNvcmRzIHRoZSBjb21wbGV0ZWQgYXR0ZW1wdC4gVGhpcyBjb21tYW5kIGxvYWRzIHRoZSBleGlzdGluZyB2YWxpZGF0aW9uLXNlbGVjdGVkIGNoZWNrcG9pbnQ7IGl0IGRvZXMgbm90IHRyYWluIG9yIHJldmlzZSBzZWxlY3Rpb24vY29uZmlndXJhdGlvbi5cblxuIiwgInJvb3RfcGFyYWdyYXBoIjogIlRoZSBuZXcgKiptYWluIG1vZGVsIFYyKiogaW1wbGVtZW50cyBpbmRlcGVuZGVudDI1LXBvaW50IHBhdGNoIGVuY29kaW5nIGRpcmVjdGx5IHRvMjU2ZGltZW5zaW9ucywgcG9zaXRpb25hbCBlbmNvZGluZywyNTZcdTIxOTIyNTYgQ05OIGZ1c2lvbiwgdGhlbiB0aGUgZXhpc3RpbmcgVHJhbnNmb3JtZXIgYW5kIGZvdXItY2xhc3MgaGVhZC4gSXRzIGNvbmZpZyBpcyBgbW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWxgOyBpbXBsZW1lbnRhdGlvbiwgdmFsaWRhdGlvbiBhbmQgZmluYWwgdGhyZWUtdGVzdC1zZXQgcmVzdWx0cyBhcmUgZG9jdW1lbnRlZCBpbiBbbW9kZWwvUkVBRE1FLm1kXShtb2RlbC9SRUFETUUubWQpLiBUaGUgdXNlci1hdXRob3JpemVkIHNlZWQ0MiBydW4gY29tcGxldGVkMjRlcG9jaHMgd2l0aCBlYXJseSBzdG9wcGluZzsgZm9sZDkgdmFsaWRhdGlvbiBzZWxlY3RlZCBlcG9jaDEyLiBUaGF0IHNhbWUgZnJvemVuIGNoZWNrcG9pbnQgaGFzIG5vdyBiZWVuIGV2YWx1YXRlZCBvbiBQVEItWEwgdGVzdCwgQ2hhcG1hbi1TaGFveGluZyBhbmQgR2VvcmdpYS4gRmluYWwgcGVyZm9ybWFuY2UgaXMgcmVwb3J0ZWQgb24gdGhlc2UgdGhyZWUgdGVzdCBzZXRzOyB2YWxpZGF0aW9uIGlzIHVzZWQgZm9yIGh5cGVycGFyYW1ldGVycywgZWFybHkgc3RvcHBpbmcgYW5kIGNoZWNrcG9pbnQgc2VsZWN0aW9uLiBDaGVja3BvaW50cywgcHJlZGljdGlvbnMgYW5kIGZ1bGwgcnVuIHJlY29yZHMgYXJlIGluIGBtb2RlbC9ydW5zL21haW5fdjIvbWFpbl92Ml91c2VyX3YxX3NlZWQ0Mi9gLiBFeGlzdGluZyBzZWxlY3RlZC1tYWluIGJlbmNobWFyayBzY29yZXMgc3RpbGwgcmVmZXIgdG8gdGhlIGhpc3RvcmljYWwgRDI1Ni9XMiBtb2RlbC4iLCAicmVnaXN0cnkiOiB7Im1vZGVsX2lkIjogIm1haW5fdjIiLCAiZGVzY3JpcHRpb24iOiAiTWFpbiBtb2RlbCBWMjogaW5kZXBlbmRlbnQgRDI1NiBwYXRjaCBlbmNvZGluZzsgZWFybHkgUEU7IENOTiB0aGVuIFcyIFRyYW5zZm9ybWVyIGZ1c2lvbjsgc2VlZDQyIHRyYWluZWQgYW5kIGV2YWx1YXRlZCBvbiB0aHJlZSB0ZXN0IHNldHMiLCAiYXJjaGl0ZWN0dXJlIjogeyJtb2R1bGUiOiAibW9kZWwuYXJjaGl0ZWN0dXJlcy5tYWluX21vZGVsX3YyIiwgImZhY3RvcnkiOiAiYnVpbGRfbW9kZWwiLCAia3dhcmdzIjogeyJ3aW5kb3dfcGF0Y2hlcyI6IDJ9fSwgImltcGxlbWVudGF0aW9uX3N0YXR1cyI6ICJsb2NhbCIsICJzb3VyY2VfcGF0aCI6ICJtb2RlbC9hcmNoaXRlY3R1cmVzL21haW5fbW9kZWxfdjIucHkiLCAic291cmNlX3NoYTI1NiI6ICIzYWNmOGY1OWQ4MmIwN2Y3MzY0ZDJlMzk0M2MwM2FkM2IxZmQyYjYwMmUwNWNkNzJhZWQ1ODU5MjM0NTgwMWM4IiwgImNvbmZpZ3MiOiBbIm1vZGVsL2NvbmZpZ3MvbWFpbl92Mi55YW1sIl0sICJoaXN0b3JpY2FsX3J1bl9pZHMiOiBbIm1haW5fdjJfdXNlcl92MV9zZWVkNDIiXSwgImxvY2FsX2NoZWNrcG9pbnRfY291bnQiOiAyLCAiaGlzdG9yaWNhbF9yZXN1bHRfc3RhdHVzIjogInRyYWluaW5nX2FuZF9ldmFsdWF0aW9uX2NvbXBsZXRlZDsgZml4ZWQgdmFsaWRhdGlvbi1zZWxlY3RlZCBlcG9jaDEyIGV2YWx1YXRlZCBvbiBQVEItWEwgdGVzdCwgQ2hhcG1hbi1TaGFveGluZyBhbmQgR2VvcmdpYSIsICJoaXN0b3JpY2FsX2NvbXBhcmlzb25fc2NvcGUiOiAiVjIgYXJjaGl0ZWN0dXJlIHdpdGggdXNlci1kZWZpbmVkIG1haW5fdjJfdXNlcl92MSBzZXR0aW5nczsgb25lIHNlZWQ0MiBydW47IG5vdCBhIG1hdGNoZWRfbWFpbl92MSBhcmNoaXRlY3R1cmUtb25seSBjb21wYXJpc29uIiwgInRyYWluaW5nX2F1dGhvcml6YXRpb24iOiAiVXNlciBleHBsaWNpdGx5IHJlcXVlc3RlZCBzdG9wcGluZyBib3RoIEJpTFNUTSB0cmFpbmluZyBzdGVwcyBhbmQgcnVubmluZyBtYWluIG1vZGVsIFYyOyBzZWVkNDIgZnVsbC1tb2RlbCB0cmFpbmluZyBjb21wbGV0ZWQiLCAiY29tcGxldGVkX3RyYWluaW5nIjogeyJydW5faWQiOiAibWFpbl92Ml91c2VyX3YxX3NlZWQ0MiIsICJydW5fZGlyZWN0b3J5IjogIm1vZGVsL3J1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyIiwgInNlbGVjdGlvbl9wYXRoIjogIm1vZGVsL3J1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyL3NlbGVjdGlvbi5qc29uIiwgInNlZWQiOiA0MiwgImVwb2Noc19jb21wbGV0ZWQiOiAyNCwgImJlc3RfZXBvY2giOiAxMiwgImJlc3RfdmFsaWRhdGlvbl9tYWNyb19mMSI6IDAuNDU5OTc5NjA2NTM2NTY0NjcsICJzZWxlY3Rpb25fZGF0YSI6ICJQVEItWEwgZm9sZCA5IG9ubHkiLCAidGVzdF9hY2Nlc3MiOiBmYWxzZSwgImpvYl9pZCI6ICIzNjQ4NjgxIiwgInN0ZXBfaWQiOiAiNSIsICJiZXN0X2NoZWNrcG9pbnRfc2hhMjU2IjogImY3NWI2M2I0MzI1YTI0ZGQ1YWMyOWQyN2MxYTE3YjVmOWI0ZTY1NjM3OTBhNTdkNTA4YzhkMDYxMTYzZDZiYTMifSwgImNvbXBsZXRlZF9ldmFsdWF0aW9uIjogeyJldmFsdWF0aW9uX2lkIjogImZyb3plbl90ZXN0IiwgImV2YWx1YXRpb25fZGlyZWN0b3J5IjogIm1vZGVsL3J1bnMvbWFpbl92Mi9tYWluX3YyX3VzZXJfdjFfc2VlZDQyL2V2YWx1YXRpb25zL2Zyb3plbl90ZXN0IiwgIm1ldHJpY3NfcGF0aCI6ICJtb2RlbC9ydW5zL21haW5fdjIvbWFpbl92Ml91c2VyX3YxX3NlZWQ0Mi9ldmFsdWF0aW9ucy9mcm96ZW5fdGVzdC9tZXRyaWNzLmpzb24iLCAic2VlZCI6IDQyLCAiY2hlY2twb2ludF9lcG9jaCI6IDEyLCAiY2hlY2twb2ludF9zaGEyNTYiOiAiZjc1YjYzYjQzMjVhMjRkZDVhYzI5ZDI3YzFhMTdiNWY5YjRlNjU2Mzc5MGE1N2Q1MDhjOGQwNjExNjNkNmJhMyIsICJjb2hvcnRzIjogeyJjaGFwbWFuX3NoYW94aW5nIjogeyJhY2N1cmFjeSI6IDAuNTU3MTM0NzM1NjQ1MjUzLCAiYmFsYW5jZWRfYWNjdXJhY3kiOiAwLjQzODI5NDU5OTIyODA2OSwgIm1hY3JvX2YxIjogMC40MDM0NjI0NTQyODMxMjcxNiwgIm5fcmVjb3JkcyI6IDg3OTUsICJwcmVkaWN0aW9uX3NoYTI1NiI6ICIyMDg5YzFkNjJhZjM1M2RhYWVkM2E1ZDUxY2U4OGU0YzQ0ZmU1ODA5ZDA1Y2JhZTlmMjQ2NWVlODRlZWNjMWM1In0sICJnZW9yZ2lhIjogeyJhY2N1cmFjeSI6IDAuNDkwMTAxMzQzMzg5MTExNSwgImJhbGFuY2VkX2FjY3VyYWN5IjogMC40ODQ0OTM1Njc4MjQzNzUsICJtYWNyb19mMSI6IDAuNDU2NTgxOTc3NzEyOTYzNiwgIm5fcmVjb3JkcyI6IDg0ODYsICJwcmVkaWN0aW9uX3NoYTI1NiI6ICI1NTQ5MzM4MDVmZTYwOTExOTcyYzBmZWYzNDhiMTI3OGU4N2I4NzMyNzhiNmZkZGI2MjQ1Y2RiNDk0MGQ4MWVkIn0sICJ0ZXN0IjogeyJhY2N1cmFjeSI6IDAuNTcwMDc3ODY0MjkzNjU5NiwgImJhbGFuY2VkX2FjY3VyYWN5IjogMC40OTgxMzM1OTM2MDQwMzksICJtYWNyb19mMSI6IDAuNDUyNjA1OTYwMDUwMDk4ODQsICJuX3JlY29yZHMiOiAxNzk4LCAicHJlZGljdGlvbl9zaGEyNTYiOiAiNzRiNzJmM2Y3N2JlNzI0ZGUxNGU2NWMwZDA2Njk2ZWY4Nzg5NDFlZDA5OTg4M2QzNmU4ODlmMzQwMjNiZmI0YSJ9fSwgImpvYl9pZCI6ICIzNjQ4NjgxIiwgInN0ZXBfaWQiOiAiNiIsICJjb21wbGV0ZWRfYXRfdXRjIjogIjIwMjYtMTItMDdUMDY6MDk6MjQuMzY2NzMzKzAwOjAwIiwgInNlbGVjdGlvbl9wb2xpY3kiOiAiaHlwZXJwYXJhbWV0ZXJzL2Vhcmx5IHN0b3BwaW5nL2NoZWNrcG9pbnQgc2VsZWN0aW9uIHVzZSB2YWxpZGF0aW9uOyBmaW5hbCBwZXJmb3JtYW5jZSB1c2VzIHRocmVlIHRlc3Qgc2V0cyJ9fSwgImludmVudG9yeSI6IHsibW9kZWxfaWQiOiAibWFpbl92MiIsICJkZXNjcmlwdGlvbiI6ICJNYWluIG1vZGVsIFYyOiBpbmRlcGVuZGVudCBEMjU2IHBhdGNoIGVuY29kaW5nOyBlYXJseSBQRTsgQ05OIHRoZW4gVzIgVHJhbnNmb3JtZXIgZnVzaW9uOyBzZWVkNDIgdHJhaW5lZCBhbmQgZXZhbHVhdGVkIG9uIHRocmVlIHRlc3Qgc2V0cyIsICJpbXBsZW1lbnRhdGlvbiI6ICJsb2NhbCIsICJoaXN0b3JpY2FsX3JlY29yZHMiOiAiMSIsICJsb2NhbF9jaGVja3BvaW50cyI6ICIyIiwgImNvbmZpZ3MiOiAibW9kZWwvY29uZmlncy9tYWluX3YyLnlhbWwiLCAicnVuX2lkcyI6ICJtYWluX3YyX3VzZXJfdjFfc2VlZDQyIn19'"'"'"'"'"'"'"'"'))
+p=Path('"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"');s=p.read_text();a=s.index('"'"'"'"'"'"'"'"'## Main model V2:'"'"'"'"'"'"'"'"');b=s.index('"'"'"'"'"'"'"'"'## Entry points and layout'"'"'"'"'"'"'"'"',a);p.write_text(s[:a]+payload['"'"'"'"'"'"'"'"'section'"'"'"'"'"'"'"'"']+s[b:])
+p=Path('"'"'"'"'"'"'"'"'README.md'"'"'"'"'"'"'"'"');paragraphs=p.read_text().split('"'"'"'"'"'"'"'"'\n\n'"'"'"'"'"'"'"'"');matches=[i for i,v in enumerate(paragraphs) if v.startswith('"'"'"'"'"'"'"'"'The new **main model V2**'"'"'"'"'"'"'"'"')];assert len(matches)==1;paragraphs[matches[0]]=payload['"'"'"'"'"'"'"'"'root_paragraph'"'"'"'"'"'"'"'"'];p.write_text('"'"'"'"'"'"'"'"'\n\n'"'"'"'"'"'"'"'"'.join(paragraphs))
+p=Path('"'"'"'"'"'"'"'"'model/registry.yaml'"'"'"'"'"'"'"'"');registry=json.loads(p.read_text());matches=[i for i,v in enumerate(registry['"'"'"'"'"'"'"'"'models'"'"'"'"'"'"'"'"']) if v['"'"'"'"'"'"'"'"'model_id'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'main_v2'"'"'"'"'"'"'"'"'];assert len(matches)==1;registry['"'"'"'"'"'"'"'"'models'"'"'"'"'"'"'"'"'][matches[0]]=payload['"'"'"'"'"'"'"'"'registry'"'"'"'"'"'"'"'"'];p.write_text(json.dumps(registry,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+p=Path('"'"'"'"'"'"'"'"'model/reports/model_inventory.csv'"'"'"'"'"'"'"'"')
+with p.open(newline='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"') as f:reader=csv.DictReader(f);fields=reader.fieldnames;rows=list(reader)
+matches=[i for i,v in enumerate(rows) if v['"'"'"'"'"'"'"'"'model_id'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'main_v2'"'"'"'"'"'"'"'"'];assert len(matches)==1;rows[matches[0]]=payload['"'"'"'"'"'"'"'"'inventory'"'"'"'"'"'"'"'"']
+with p.open('"'"'"'"'"'"'"'"'w'"'"'"'"'"'"'"'"',newline='"'"'"'"'"'"'"'"''"'"'"'"'"'"'"'"') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+print('"'"'"'"'"'"'"'"'REMOTE_V2_FINAL_THREE_TEST_REPORTS_INDEXED; OTHER_MODELS_PRESERVED'"'"'"'"'"'"'"'"')
+'"'"''
+REMOTE_V2_FINAL_THREE_TEST_REPORTS_INDEXED; OTHER_MODELS_PRESERVED
+
+EXIT_STATUS=0
+V2_THREE_TEST_EVALUATION_END_UTC=2026-12-07T06:11:31.065806+00:00 STATUS=COMPLETED;FIXED_VALIDATION_SELECTED_EPOCH12;PTB_TEST_MACRO_F1=0.45260596005009884;CHAPMAN_MACRO_F1=0.40346245428312716;GEORGIA_MACRO_F1=0.4565819777129636;PREDICTIONS_INDEPENDENTLY_AUDITED;SLURM3648681.6_COMPLETED0:0;EXIT_STATUS=0

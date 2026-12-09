@@ -1,0 +1,105 @@
+{
+  "qa_completed_utc": "2026-12-08T08:58:41.828425+00:00",
+  "scope": "Visual inspection of all 9 production PNGs via tools.view_image; matching PDFs checked for existence and nonzero size, not separately rasterized.",
+  "source_path": "subgroup_analysis/analyze.py",
+  "source_sha256": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545",
+  "expected_production_source_sha256": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545",
+  "source_hash_matches_production": true,
+  "tools_used": [
+    "exec_command: ls -lh subgroup_analysis/figures",
+    "view_image: each of the 9 PNGs",
+    "exec_command: Python standard-library SHA256, PNG-header dimensions and JSON QA record"
+  ],
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "status": "PASS",
+  "blocking_findings": [],
+  "minor_findings": [],
+  "checks": [
+    {
+      "png": "subgroup_analysis/figures/01_cohort_confusion.png",
+      "sha256": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc",
+      "width": 3293,
+      "height": 1167,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "All three matrices, counts, row percentages, cohort Ns, class labels, colorbar, and footer are legible; no overlap or truncation."
+    },
+    {
+      "png": "subgroup_analysis/figures/02_age_error.png",
+      "sha256": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930",
+      "width": 3304,
+      "height": 1648,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "All age group labels, cohort sample sizes, Unknown rows, axis labels and privacy-code footer fit. Empty n=0 groups have no fabricated point."
+    },
+    {
+      "png": "subgroup_analysis/figures/03_age_recall.png",
+      "sha256": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c",
+      "width": 3304,
+      "height": 1648,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Class legend and four class estimates/CIs are separated; hollow sparse markers and missing-age rows are visible. No overlapping text."
+    },
+    {
+      "png": "subgroup_analysis/figures/04_sex_error.png",
+      "sha256": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da",
+      "width": 3304,
+      "height": 1190,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Sex labels, per-cohort Ns, Unknown n=0 rows, percentage axes and footer are legible."
+    },
+    {
+      "png": "subgroup_analysis/figures/05_sex_recall.png",
+      "sha256": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20",
+      "width": 3304,
+      "height": 1190,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Class legend, sex group labels and CIs remain distinct; absent Unknown estimates are not rendered as zero."
+    },
+    {
+      "png": "subgroup_analysis/figures/06_quality_annotations.png",
+      "sha256": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120",
+      "width": 2745,
+      "height": 2038,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Two performance panels and two count/row-percent matrices fit with no label overlap. No artifact annotation is explicitly not equated with clean signal; five-second input limitation is visible."
+    },
+    {
+      "png": "subgroup_analysis/figures/07_site.png",
+      "sha256": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f",
+      "width": 2844,
+      "height": 1213,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Three n>=100 groups have intact site codes, Ns, percentage axes and legend. Dashed inclusive-overall reference is clearly identified; sorting is by N."
+    },
+    {
+      "png": "subgroup_analysis/figures/08_device.png",
+      "sha256": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490",
+      "width": 2626,
+      "height": 1327,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Five n>=100 device labels and original internal spacing remain readable. Ns, class legend, sparse hollow marker, percentage axes and two-line footer fit without overlap."
+    },
+    {
+      "png": "subgroup_analysis/figures/09_label_multiplicity.png",
+      "sha256": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9",
+      "width": 3339,
+      "height": 1190,
+      "pdf_exists_nonempty": true,
+      "visual_status": "pass",
+      "finding": "Single/multiple/no target-label groups have intact labels and counts across all cohorts. Empty zero-target groups have no point. Footer fits."
+    }
+  ],
+  "limitations": "This checks presentation and visible annotation consistency. Numerical acceptance and scientific report review are performed independently by the root agent.",
+  "exit_status": 0
+}

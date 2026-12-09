@@ -1,0 +1,74 @@
+{
+  "created_at_utc": "2026-12-08T08:59:30.899473+00:00",
+  "status": "PASS",
+  "review_scope": "Final output consistency and narrative QA; no new production bootstrap, training, inference or waveform reads",
+  "counts": {
+    "groups": 94,
+    "scalar_metric_rows": 1880,
+    "confusion_rate_rows": 1504,
+    "difference_rows": 1320,
+    "label_summary_rows": 8,
+    "absent_class_recall_NA_rows": 75,
+    "empty_group_metric_NA_rows": 160
+  },
+  "checks": [
+    "independent overall confusion/errors/label ratio agreement",
+    "every subgroup confusion/support reconstructed from saved joined table",
+    "partition totals and class support",
+    "all metric point estimates independently recomputed",
+    "all reference difference point estimates",
+    "absent/empty NA behavior",
+    "CI valid-count masks",
+    "reported directional-error alternate-positive counts",
+    "no unseen nonmissing site/device claim",
+    "Georgia age-missing versus label-excluded disjointness",
+    "report limitations retained"
+  ],
+  "report_review": "No substantive false or misleading statistical claim found. Existing caveats distinguish observational effects, single-label evaluation, sparse support, record-level external CIs and post-hoc testing.",
+  "notes": [
+    "ci_status=stable means enough finite bootstrap draws, not evidence of adequate sparse-cell precision.",
+    "HYP lower training support is relative to Normal; report correctly does not claim class imbalance caused confusion."
+  ],
+  "directional_counts": {
+    "test": {
+      "Normal->STTC": {
+        "errors": 158,
+        "alternate_positive": 90
+      },
+      "HYP->STTC": {
+        "errors": 69,
+        "alternate_positive": 50
+      }
+    },
+    "chapman_shaoxing": {
+      "Normal->STTC": {
+        "errors": 885,
+        "alternate_positive": 404
+      },
+      "HYP->STTC": {
+        "errors": 288,
+        "alternate_positive": 175
+      }
+    },
+    "georgia": {
+      "Normal->STTC": {
+        "errors": 823,
+        "alternate_positive": 314
+      },
+      "HYP->STTC": {
+        "errors": 451,
+        "alternate_positive": 250
+      }
+    }
+  },
+  "source_hashes": {
+    "subgroup_analysis/REPORT.md": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+    "subgroup_analysis/results/subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "subgroup_analysis/results/subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "subgroup_analysis/results/confusion_matrices.json": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+    "subgroup_analysis/results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "subgroup_analysis/results/subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "subgroup_analysis/results/label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774"
+  }
+}

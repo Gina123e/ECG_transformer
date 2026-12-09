@@ -1,0 +1,254 @@
+{
+  "runs": [
+    {
+      "checkpoint": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test",
+      "model": "main_v2_patch5",
+      "seed": 44,
+      "selection": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/selection.json",
+      "training_config": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test",
+      "model": "main_v2",
+      "seed": 44,
+      "selection": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json",
+      "training_config": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml"
+    }
+  ],
+  "verified_runs": [
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833",
+      "evaluation_dir": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test",
+      "input_sha256": {
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/checkpoints/best.pt": "52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/config.resolved.yaml": "ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/evaluation_plan.json": "9b38c5617e0da7f8e339c4a56c114accc5eb3c622ab91eab2d26e7727a916afe",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/manifest.json": "94c32dd2bbeb753aadbadbee0cd91d2b5cf91f6cda5813927d24667893909e16",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/metrics.json": "ee2549e2a1236ad7520d2652baf5a8040559e35d4ff511312aff4a46ae04d74e",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1623add31d83680d5e2701e9fe23ff48d68bb3204187c4a57de2d2d94cc17cc2",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/evaluation.json": "57f2c313f29f072ae4b9975b348ff3df328488ab37bff25ea398449e06bfff72",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "07b155a3b287dfce08fd71e5e3c17123ed8ef0cb330db6b2ef4133ca30cf723b",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "d6fe99d0675f1d50d6b3e2c3ecc5b3a495e00fc235f8996c919f9b80ea5da5ec",
+        "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/selection.json": "e41a8926dc3a2a98a99215b5e80704ddaf5e8b602b1ae0de88fdcbc0c6eac9e1"
+      },
+      "model": "main_v2_patch5",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_monitor": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+          "device": "cuda",
+          "drop_last": false,
+          "early_stopping": {
+            "mode": "min",
+            "monitor": "train_loss"
+          },
+          "epochs": 100,
+          "eps": 1e-08,
+          "grad_clip": null,
+          "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+          "loss_weights": [
+            1.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "seed": 44,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.001,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "5e5e0684fd67c01c76cd2542f0ff44c6fd359fbd2b402b3347dcb010493d7b55",
+      "seed": 44,
+      "selection": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/selection.json",
+      "training_config": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+      "evaluation_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test",
+      "input_sha256": {
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/evaluation_plan.json": "c00256f756bcc9744138e9e3426d443cfabe9b4115d9f397ac311454343d91cf",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/manifest.json": "5ff9e636ad70cf36304eb9ecc3096f02e9aeebe9d450ba8e74dca95ca18c046a",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/metrics.json": "a82236b6c99d320588bd5be4fb21c1957469e2ab226d7cdd4ae0ca8f75a9c19a",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "a429510a767bd6a8d091b0f58baf6810c83e8a6a47f0f95083cc1e269904754b",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/evaluation.json": "ffbacab810f40e1a8bca61c87eb38287968f3a4d3846e309d47edd716586994e",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "bac7940fdbe66c364f032cf9db20ec561e7c57cb04440ce4fda9d3ab57946335",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8eaa56cc235624510112e19a072f5d49966f5ce0dd064840495a438bf43b13f6",
+        "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1"
+      },
+      "model": "main_v2",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_monitor": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+          "device": "cuda",
+          "drop_last": false,
+          "early_stopping": {
+            "mode": "min",
+            "monitor": "train_loss"
+          },
+          "epochs": 100,
+          "eps": 1e-08,
+          "grad_clip": null,
+          "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+          "loss_weights": [
+            1.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "seed": 44,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.001,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "4f2b79e043de900803fbef3d7c386a2af53b35f4e677b1a78059e11d25d08bf0",
+      "seed": 44,
+      "selection": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json",
+      "training_config": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+CLS design/code review — independent, read-only source review
+UTC recorded: 2026-12-06T00:28:25.077947+00:00
+Reviewed main: /Users/s441944/Documents/ChatGPT/ML_code/2_transformer_implementation/token_scale_transformer.py
+Reviewed main SHA256: 28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030
+Frozen original: /Users/s441944/Documents/ChatGPT/ML_code/2_transformer_implementation/results/token_scale_seed42/source_snapshot.py
+Frozen original SHA256: 6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3
+Status: no blocking findings in the reviewed model/readout/check changes.
+Scope: inspected current main against frozen original using diff; no model training or numerical test executed by this reviewer. Parent will run the maintained check mode on GPU.
+
+Findings:
+1. The original model already adds one fixed sinusoidal position vector to each of 500 patch embeddings. This remains unchanged; successive patch positions are now checked for finite distinct values.
+2. The CLS variant is CLS attention pooling after scale fusion. A single learned [1,1,128] query attends to all 500 fused patch tokens as K/V, followed by residual addition, dropout and LayerNorm. It is not a CLS token prepended into each local encoder. Documentation/experimental interpretation must preserve this distinction.
+3. Three independent single encoder branches and their nonoverlapping windows 5/10/20 remain unchanged. Patch scale gate remains [B,3,500], normalized over the three scales. Global pooling does not change local branch connectivity.
+4. CLS-specific parameters are 128 token + 66048 MHA + 256 LN = 66432; total model size is 485383 versus 418951 for original mean pooling. This comparison changes the readout and parameter count; it is not a new-position-encoding ablation.
+5. Maintained check mode covers parameter count, CLS and readout gradients, existing branch/gate gradients, attention shape [4,4,1,500] and normalization, influence of the first and last fused tokens, batch/window isolation, explicit fusion/readout agreement, checkpoint round trip and seeded initialization. These are meaningful checks of the new behavior.
+6. Runtime config stores readout-specific architecture and strict current source hash. Frozen tests require matching architecture/source/config/checkpoint/data. Old model source snapshot remains byte-identical and can execute its original checkpoint independently of the extended main program.
+7. No data-loading, split, normalization, loss, optimizer, selection or cohort protocol changes appear in the source diff. The evaluation manifest gains the selected readout and architecture.
+
+Validation limit: numerical GPU check outcome and training/evaluation outcomes are reported separately by the parent-run logs. This review does not claim those have passed.

@@ -1,0 +1,744 @@
+{
+  "cohorts": {
+    "chapman_shaoxing": {
+      "bf16_replay_max_abs_probability_difference": 0.0,
+      "bf16_replay_mean_abs_probability_difference": 0.0,
+      "bf16_replay_prediction_changes": 0,
+      "bootstrap_unit": "patient",
+      "fp32_changed_record_ids": [
+        "ecg-arrhythmia/01/019/JS01018",
+        "ecg-arrhythmia/03/032/JS02329",
+        "ecg-arrhythmia/04/040/JS03182",
+        "ecg-arrhythmia/04/044/JS03652",
+        "ecg-arrhythmia/05/055/JS04712",
+        "ecg-arrhythmia/05/055/JS04740",
+        "ecg-arrhythmia/06/060/JS05313",
+        "ecg-arrhythmia/06/065/JS05825",
+        "ecg-arrhythmia/07/070/JS06303",
+        "ecg-arrhythmia/08/083/JS07648",
+        "ecg-arrhythmia/09/093/JS08698"
+      ],
+      "fp32_max_abs_probability_difference": 0.012578785419464111,
+      "fp32_mean_abs_probability_difference": 0.0004707674088422209,
+      "fp32_prediction_changes": 11,
+      "n_examples": 8,
+      "n_records": 8795,
+      "prediction_cache_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+      "similarity": {
+        "cnn_vs_transformer": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.41733094511585267,
+                0.42787274302349176
+              ],
+              "mean": 0.4225162085511542,
+              "n_clusters": 8700,
+              "n_valid": 8700
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3041877569373073,
+                0.31273509763617674
+              ],
+              "mean": 0.30835046248715314,
+              "n_clusters": 7784,
+              "n_valid": 7784
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.4180583563751421,
+                0.4435459471230376
+              ],
+              "mean": 0.43068987617067744,
+              "n_clusters": 1043,
+              "n_valid": 1043
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.29172040423484125,
+                0.3141506256015399
+              ],
+              "mean": 0.3028873917228104,
+              "n_clusters": 1039,
+              "n_valid": 1039
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.5057853276097264,
+                0.5304114421477938
+              ],
+              "mean": 0.5185684306456445,
+              "n_clusters": 783,
+              "n_valid": 783
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.33868773946360153,
+                0.36564814814814806
+              ],
+              "mean": 0.352234993614304,
+              "n_clusters": 783,
+              "n_valid": 783
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.5201492362876123,
+                0.5315307943060287
+              ],
+              "mean": 0.5257217670298105,
+              "n_clusters": 4496,
+              "n_valid": 4496
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3267026726057906,
+                0.33790868596881957
+              ],
+              "mean": 0.33240534521158127,
+              "n_clusters": 4490,
+              "n_valid": 4490
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.18393870400268897,
+                0.20027053508612766
+              ],
+              "mean": 0.19217717737067144,
+              "n_clusters": 2378,
+              "n_valid": 2378
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.20713145380434783,
+                0.22466202445652175
+              ],
+              "mean": 0.2154891304347826,
+              "n_clusters": 1472,
+              "n_valid": 1472
+            }
+          }
+        },
+        "cnn_vs_transformer_input": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.45465633248592996,
+                0.46501394829546955
+              ],
+              "mean": 0.4595964462240024,
+              "n_clusters": 8706,
+              "n_valid": 8706
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3636270436880193,
+                0.37259447869203965
+              ],
+              "mean": 0.3681854730635218,
+              "n_clusters": 7462,
+              "n_valid": 7462
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.48955282709942055,
+                0.5123574452865578
+              ],
+              "mean": 0.5011840086339986,
+              "n_clusters": 1043,
+              "n_valid": 1043
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3457668269230769,
+                0.3675024038461538
+              ],
+              "mean": 0.35615384615384615,
+              "n_clusters": 1040,
+              "n_valid": 1040
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.594101999681786,
+                0.6160171010939254
+              ],
+              "mean": 0.6055379394950617,
+              "n_clusters": 783,
+              "n_valid": 783
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.41942774936061383,
+                0.44539961636828646
+              ],
+              "mean": 0.4323529411764706,
+              "n_clusters": 782,
+              "n_valid": 782
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.5533913508535088,
+                0.5643429311798352
+              ],
+              "mean": 0.5590423192112945,
+              "n_clusters": 4496,
+              "n_valid": 4496
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3848420758928571,
+                0.39582868303571433
+              ],
+              "mean": 0.39035714285714285,
+              "n_clusters": 4480,
+              "n_valid": 4480
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.19825781263947154,
+                0.21356627142959758
+              ],
+              "mean": 0.20592334984156513,
+              "n_clusters": 2384,
+              "n_valid": 2384
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.2394676724137931,
+                0.2608620689655173
+              ],
+              "mean": 0.25008620689655175,
+              "n_clusters": 1160,
+              "n_valid": 1160
+            }
+          }
+        }
+      },
+      "target_class_counts": [
+        4497,
+        1043,
+        2472,
+        783
+      ],
+      "zero_cam_count": {
+        "cnn": 5,
+        "transformer": 94,
+        "transformer_input": 87
+      }
+    },
+    "georgia": {
+      "bf16_replay_max_abs_probability_difference": 0.0,
+      "bf16_replay_mean_abs_probability_difference": 0.0,
+      "bf16_replay_prediction_changes": 0,
+      "bootstrap_unit": "record",
+      "fp32_changed_record_ids": [
+        "georgia/g1/E00022",
+        "georgia/g1/E00165",
+        "georgia/g1/E00637",
+        "georgia/g10/E09770",
+        "georgia/g2/E01091",
+        "georgia/g2/E01110",
+        "georgia/g2/E01664",
+        "georgia/g2/E01852",
+        "georgia/g3/E02150",
+        "georgia/g3/E02493",
+        "georgia/g3/E02710",
+        "georgia/g4/E03109",
+        "georgia/g4/E03806",
+        "georgia/g4/E03869",
+        "georgia/g5/E04222",
+        "georgia/g5/E04295",
+        "georgia/g5/E04911",
+        "georgia/g6/E05117",
+        "georgia/g6/E05302",
+        "georgia/g8/E07164",
+        "georgia/g9/E08577"
+      ],
+      "fp32_max_abs_probability_difference": 0.012830138206481934,
+      "fp32_mean_abs_probability_difference": 0.000521028065122664,
+      "fp32_prediction_changes": 21,
+      "n_examples": 8,
+      "n_records": 8486,
+      "prediction_cache_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+      "similarity": {
+        "cnn_vs_transformer": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.38627421547319596,
+                0.3968449679594228
+              ],
+              "mean": 0.3919137144880558,
+              "n_clusters": 8318,
+              "n_valid": 8318
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.29536120714491504,
+                0.3043078363583982
+              ],
+              "mean": 0.2999855949294152,
+              "n_clusters": 6942,
+              "n_valid": 6942
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.4297789100380845,
+                0.450736911419957
+              ],
+              "mean": 0.44004163610487157,
+              "n_clusters": 1847,
+              "n_valid": 1847
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.29804983748645725,
+                0.31365249187432287
+              ],
+              "mean": 0.30568797399783315,
+              "n_clusters": 1846,
+              "n_valid": 1846
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.5285366393631785,
+                0.5508433585759827
+              ],
+              "mean": 0.5391006493047393,
+              "n_clusters": 1029,
+              "n_valid": 1029
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3357003891050584,
+                0.35865758754863813
+              ],
+              "mean": 0.34747081712062255,
+              "n_clusters": 1028,
+              "n_valid": 1028
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.477736659230664,
+                0.49307391618435126
+              ],
+              "mean": 0.4855840413125379,
+              "n_clusters": 2831,
+              "n_valid": 2831
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.2995729758522727,
+                0.3139923650568182
+              ],
+              "mean": 0.30628551136363635,
+              "n_clusters": 2816,
+              "n_valid": 2816
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.1907700104075536,
+                0.2060782264831476
+              ],
+              "mean": 0.19829888400443435,
+              "n_clusters": 2611,
+              "n_valid": 2611
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.22795127795527156,
+                0.2483306709265176
+              ],
+              "mean": 0.2384185303514377,
+              "n_clusters": 1252,
+              "n_valid": 1252
+            }
+          }
+        },
+        "cnn_vs_transformer_input": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.42269055871029926,
+                0.4333519395464082
+              ],
+              "mean": 0.4285089826544372,
+              "n_clusters": 8331,
+              "n_valid": 8331
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.35217876465284037,
+                0.36121430718364894
+              ],
+              "mean": 0.3566125638713556,
+              "n_clusters": 6654,
+              "n_valid": 6654
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.4990122339872505,
+                0.5182696199483008
+              ],
+              "mean": 0.5083305629465263,
+              "n_clusters": 1847,
+              "n_valid": 1847
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3464233477789816,
+                0.36257042253521127
+              ],
+              "mean": 0.35465872156013,
+              "n_clusters": 1846,
+              "n_valid": 1846
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.602401697717217,
+                0.6216777337866656
+              ],
+              "mean": 0.6115984693024904,
+              "n_clusters": 1029,
+              "n_valid": 1029
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.4169260700389105,
+                0.4393020428015565
+              ],
+              "mean": 0.4277237354085603,
+              "n_clusters": 1028,
+              "n_valid": 1028
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.5111603380453207,
+                0.5256895011256114
+              ],
+              "mean": 0.5181754194356242,
+              "n_clusters": 2831,
+              "n_valid": 2831
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.35428392857142854,
+                0.36735892857142854
+              ],
+              "mean": 0.36092857142857143,
+              "n_clusters": 2800,
+              "n_valid": 2800
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.1970812985530959,
+                0.21057190131470013
+              ],
+              "mean": 0.20378519336789921,
+              "n_clusters": 2624,
+              "n_valid": 2624
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.26295153061224497,
+                0.2855127551020409
+              ],
+              "mean": 0.2733673469387755,
+              "n_clusters": 980,
+              "n_valid": 980
+            }
+          }
+        }
+      },
+      "target_class_counts": [
+        2832,
+        1847,
+        2778,
+        1029
+      ],
+      "zero_cam_count": {
+        "cnn": 10,
+        "transformer": 168,
+        "transformer_input": 154
+      }
+    },
+    "test": {
+      "bf16_replay_max_abs_probability_difference": 0.0,
+      "bf16_replay_mean_abs_probability_difference": 0.0,
+      "bf16_replay_prediction_changes": 0,
+      "bootstrap_unit": "patient",
+      "fp32_changed_record_ids": [
+        "ptbxl/4229"
+      ],
+      "fp32_max_abs_probability_difference": 0.012208282947540283,
+      "fp32_mean_abs_probability_difference": 0.00046622176887467504,
+      "fp32_prediction_changes": 1,
+      "n_examples": 8,
+      "n_records": 1798,
+      "prediction_cache_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+      "similarity": {
+        "cnn_vs_transformer": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.428227333448916,
+                0.4495437015552726
+              ],
+              "mean": 0.4388075792362676,
+              "n_clusters": 1577,
+              "n_valid": 1769
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.30729325853506023,
+                0.3267113448670806
+              ],
+              "mean": 0.31726984126984126,
+              "n_clusters": 1424,
+              "n_valid": 1575
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.4629926509852742,
+                0.5238254644645233
+              ],
+              "mean": 0.4930734118738538,
+              "n_clusters": 197,
+              "n_valid": 217
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3211957257007567,
+                0.37947745506245556
+              ],
+              "mean": 0.3504629629629629,
+              "n_clusters": 197,
+              "n_valid": 216
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.49623170695434315,
+                0.539052098368771
+              ],
+              "mean": 0.5181698581840715,
+              "n_clusters": 241,
+              "n_valid": 257
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3059976377952756,
+                0.3533080415045396
+              ],
+              "mean": 0.330078125,
+              "n_clusters": 240,
+              "n_valid": 256
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.49600512879583225,
+                0.5228342490125687
+              ],
+              "mean": 0.5087909238879169,
+              "n_clusters": 837,
+              "n_valid": 913
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3064921027377094,
+                0.3325473595600996
+              ],
+              "mean": 0.31938663745892665,
+              "n_clusters": 837,
+              "n_valid": 913
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.16684809529150507,
+                0.20760315852420935
+              ],
+              "mean": 0.18732437232815863,
+              "n_clusters": 350,
+              "n_valid": 382
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.22432553389807278,
+                0.28073413337628866
+              ],
+              "mean": 0.2521052631578947,
+              "n_clusters": 183,
+              "n_valid": 190
+            }
+          }
+        },
+        "cnn_vs_transformer_input": {
+          "all": {
+            "spearman": {
+              "ci95": [
+                0.4691069037700599,
+                0.49205064619475736
+              ],
+              "mean": 0.48127952992794093,
+              "n_clusters": 1578,
+              "n_valid": 1771
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3694069401892821,
+                0.38772124412521247
+              ],
+              "mean": 0.37849252761533464,
+              "n_clusters": 1397,
+              "n_valid": 1539
+            }
+          },
+          "target_CD": {
+            "spearman": {
+              "ci95": [
+                0.5253712232488851,
+                0.5814256577897425
+              ],
+              "mean": 0.5531514297849442,
+              "n_clusters": 197,
+              "n_valid": 217
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3645898433071046,
+                0.41797542242703534
+              ],
+              "mean": 0.391705069124424,
+              "n_clusters": 197,
+              "n_valid": 217
+            }
+          },
+          "target_HYP": {
+            "spearman": {
+              "ci95": [
+                0.5798347362524181,
+                0.6162889309311582
+              ],
+              "mean": 0.5974757473202521,
+              "n_clusters": 241,
+              "n_valid": 257
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3913483950260266,
+                0.4345404575500445
+              ],
+              "mean": 0.4125,
+              "n_clusters": 240,
+              "n_valid": 256
+            }
+          },
+          "target_Normal": {
+            "spearman": {
+              "ci95": [
+                0.536371403745961,
+                0.5623061424247744
+              ],
+              "mean": 0.5489757183307499,
+              "n_clusters": 837,
+              "n_valid": 913
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.3696348898013951,
+                0.3950663281429556
+              ],
+              "mean": 0.38142857142857145,
+              "n_clusters": 835,
+              "n_valid": 910
+            }
+          },
+          "target_STTC": {
+            "spearman": {
+              "ci95": [
+                0.18211383826277547,
+                0.22135492013289304
+              ],
+              "mean": 0.2019429409941953,
+              "n_clusters": 351,
+              "n_valid": 384
+            },
+            "top10_overlap": {
+              "ci95": [
+                0.25675806451612904,
+                0.31836031320999675
+              ],
+              "mean": 0.28717948717948716,
+              "n_clusters": 152,
+              "n_valid": 156
+            }
+          }
+        }
+      },
+      "target_class_counts": [
+        913,
+        217,
+        411,
+        257
+      ],
+      "zero_cam_count": {
+        "cnn": 0,
+        "transformer": 29,
+        "transformer_input": 27
+      }
+    }
+  },
+  "complete": true,
+  "figures": [
+    "figures/mean_location_by_target_class.png",
+    "figures/mean_location_by_target_class.pdf",
+    "figures/examples_test.png",
+    "figures/examples_test.pdf",
+    "figures/examples_chapman_shaoxing.png",
+    "figures/examples_chapman_shaoxing.pdf",
+    "figures/examples_georgia.png",
+    "figures/examples_georgia.pdf"
+  ],
+  "n_total": 19079,
+  "precision": "FP32 activation and gradients; BF16 no-grad cache replay separately",
+  "target": "frozen BF16 cache argmax, first-index ties; same class at every layer"
+}

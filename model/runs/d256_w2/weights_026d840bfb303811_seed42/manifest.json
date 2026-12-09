@@ -1,0 +1,67 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "d256_w2",
+  "run_id": "weights_026d840bfb303811_seed42",
+  "seed": 42,
+  "original_directory": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_026d840bfb303811_seed42",
+  "legacy_directory": "model/runs/d256_w2/weights_026d840bfb303811_seed42/legacy",
+  "run_fingerprint": "21162259ddfe6bcefd5930db35f98e1f8afc8542984b6ba4648394604e576a8b",
+  "config_sha256": "0a8bfefefb5e20023be25b7a9d44a303e5ff053a2f55dfce7a406885a3b70445",
+  "selection_sha256": "1dd11943aff4433c92fe7395e89a7f2ada6a7e732fb03034a585ae901ff3f9bd",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": "3646472",
+  "step_id": "7",
+  "started_at": "2026-12-07T01:47:17.682019+00:00",
+  "ended_at": "2026-12-07T01:48:22.272014+00:00",
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "75ad68b5ce838802eed3c9260868b72b1b9d8910850f1bed5fc24145a6b9a032",
+  "checkpoint_local": false,
+  "checkpoint": null,
+  "best_epoch": 6,
+  "best_validation_macro_f1": 0.4521901264103073,
+  "epochs_completed": 18,
+  "evaluation_predictions": [],
+  "missing_local": [
+    "best_checkpoint_not_local"
+  ],
+  "log_refs": "model/runs/d256_w2/weights_026d840bfb303811_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "identity.frozen_model_sha256",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "preserved_sources": [
+        "model/reports/selected_test/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_experiments/patch25_v10_seed42/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_experiments/patch25_v10_w2_loss_weight_search/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_search/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_seed42/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_experiments/patch25_v11_w2_cap5_seed42/source_snapshot/patch25_transformer_v10.py",
+        "provenance/legacy_sources/models/patch25_transformer_v10.py",
+        "provenance/legacy_sources/recovered/models/patch25_transformer_v10.py"
+      ]
+    },
+    {
+      "original_config_field": "identity.frozen_search_sha256",
+      "sha256": "ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185",
+      "preserved_sources": [
+        "provenance/legacy_experiments/patch25_v10_w2_loss_weight_search/source_snapshot/search_patch25_v10_w2_weighted.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_search/source_snapshot/search_patch25_v10_w2_weighted.py",
+        "provenance/legacy_sources/models/search_patch25_v10_w2_weighted.py",
+        "provenance/legacy_sources/recovered/models/search_patch25_v10_w2_weighted.py"
+      ]
+    },
+    {
+      "original_config_field": "identity.source_sha256",
+      "sha256": "4315be406f0c04d9a57bf6fc6bdaab1e942e5486465bd1e231950a50d20c13f7",
+      "preserved_sources": [
+        "provenance/legacy_experiments/patch25_v10_w2_loss_weight_search/source_snapshot/search_patch25_v10_w2_loss_weights.py",
+        "provenance/legacy_sources/models/search_patch25_v10_w2_loss_weights.py",
+        "provenance/legacy_sources/recovered/models/search_patch25_v10_w2_loss_weights.py"
+      ]
+    }
+  ]
+}

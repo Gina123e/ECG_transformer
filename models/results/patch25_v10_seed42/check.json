@@ -1,0 +1,240 @@
+{
+  "checks": {
+    "device": "cuda",
+    "global_equivalence_scope": "same one-way CLS connectivity, not original bidirectional V7",
+    "locality_mode": "eval_float32",
+    "locality_scope": "encoder input; CNN/SE/BatchNorm excluded from isolation test",
+    "passed": true,
+    "reads_dataset": false,
+    "seed": 13579,
+    "torch_version": "2.8.0+cu126",
+    "variants": [
+      {
+        "backward_mode": "train",
+        "backward_precision": "bfloat16_autocast",
+        "cls_max_abs_change": 0.015212833881378174,
+        "cross_window_max_abs_error": 0.0,
+        "feature_shape": [
+          2,
+          101,
+          256
+        ],
+        "finite_backward_passed": true,
+        "global_control_max_abs_error": null,
+        "gradient_norms": {
+          "cls": 0.05835212394595146,
+          "conv1": 2.2908079624176025,
+          "encoder_attention": 1.1955108642578125
+        },
+        "logit_shape": [
+          2,
+          4
+        ],
+        "mask_contract_passed": true,
+        "parameters": 2868773,
+        "patch_shape": [
+          2,
+          100,
+          256
+        ],
+        "pooling_contract_passed": true,
+        "window": "1"
+      },
+      {
+        "backward_mode": "train",
+        "backward_precision": "bfloat16_autocast",
+        "cls_max_abs_change": 0.01573091745376587,
+        "cross_window_max_abs_error": 0.0,
+        "feature_shape": [
+          2,
+          101,
+          256
+        ],
+        "finite_backward_passed": true,
+        "global_control_max_abs_error": null,
+        "gradient_norms": {
+          "cls": 0.0679994523525238,
+          "conv1": 2.4439806938171387,
+          "encoder_attention": 1.3560175895690918
+        },
+        "logit_shape": [
+          2,
+          4
+        ],
+        "mask_contract_passed": true,
+        "parameters": 2868773,
+        "patch_shape": [
+          2,
+          100,
+          256
+        ],
+        "pooling_contract_passed": true,
+        "window": "2"
+      },
+      {
+        "backward_mode": "train",
+        "backward_precision": "bfloat16_autocast",
+        "cls_max_abs_change": 0.016259580850601196,
+        "cross_window_max_abs_error": 0.0,
+        "feature_shape": [
+          2,
+          101,
+          256
+        ],
+        "finite_backward_passed": true,
+        "global_control_max_abs_error": null,
+        "gradient_norms": {
+          "cls": 0.08116909116506577,
+          "conv1": 2.302229166030884,
+          "encoder_attention": 1.2394249439239502
+        },
+        "logit_shape": [
+          2,
+          4
+        ],
+        "mask_contract_passed": true,
+        "parameters": 2868773,
+        "patch_shape": [
+          2,
+          100,
+          256
+        ],
+        "pooling_contract_passed": true,
+        "window": "5"
+      },
+      {
+        "backward_mode": "train",
+        "backward_precision": "bfloat16_autocast",
+        "cls_max_abs_change": 0.01605290174484253,
+        "cross_window_max_abs_error": 0.0,
+        "feature_shape": [
+          2,
+          101,
+          256
+        ],
+        "finite_backward_passed": true,
+        "global_control_max_abs_error": null,
+        "gradient_norms": {
+          "cls": 0.08395081013441086,
+          "conv1": 2.1043636798858643,
+          "encoder_attention": 1.0278462171554565
+        },
+        "logit_shape": [
+          2,
+          4
+        ],
+        "mask_contract_passed": true,
+        "parameters": 2868773,
+        "patch_shape": [
+          2,
+          100,
+          256
+        ],
+        "pooling_contract_passed": true,
+        "window": "10"
+      },
+      {
+        "backward_mode": "train",
+        "backward_precision": "bfloat16_autocast",
+        "cls_max_abs_change": 0.015535444021224976,
+        "cross_window_max_abs_error": null,
+        "feature_shape": [
+          2,
+          101,
+          256
+        ],
+        "finite_backward_passed": true,
+        "global_control_max_abs_error": 0.0,
+        "gradient_norms": {
+          "cls": 0.08972018212080002,
+          "conv1": 2.212477207183838,
+          "encoder_attention": 1.068918228149414
+        },
+        "logit_shape": [
+          2,
+          4
+        ],
+        "mask_contract_passed": true,
+        "parameters": 2868773,
+        "patch_shape": [
+          2,
+          100,
+          256
+        ],
+        "pooling_contract_passed": true,
+        "window": "global"
+      }
+    ]
+  },
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v10.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42 --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 --bootstrap 1000 --check-only",
+  "complete": true,
+  "completed_at_utc": "2026-12-06T05:29:35.713104+00:00",
+  "environment": {
+    "cpu_count": 32,
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_bytes": 42406903808,
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18",
+    "resources": {
+      "OMP_NUM_THREADS": "8",
+      "SLURM_COMMAND": "srun",
+      "SLURM_CONF": "/etc/slurm/slurm.conf",
+      "SLURM_CPUS_ON_NODE": "8",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURM_DISTRIBUTION": "cyclic",
+      "SLURM_GTIDS": "0",
+      "SLURM_JOBID": "3646472",
+      "SLURM_JOB_CPUS_PER_NODE": "32",
+      "SLURM_JOB_END_TIME": "1796689301",
+      "SLURM_JOB_GID": "828562",
+      "SLURM_JOB_ID": "3646472",
+      "SLURM_JOB_NAME": "ecg_v10_check",
+      "SLURM_JOB_NODELIST": "v330-001",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_JOB_START_TIME": "1796516501",
+      "SLURM_JOB_UID": "906882",
+      "SLURM_JOB_USER": "jiafeng24",
+      "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+      "SLURM_LOCALID": "0",
+      "SLURM_NNODES": "1",
+      "SLURM_NODEID": "0",
+      "SLURM_NODELIST": "v330-001",
+      "SLURM_NPROCS": "1",
+      "SLURM_NTASKS": "1",
+      "SLURM_PRIO_PROCESS": "0",
+      "SLURM_PROCID": "0",
+      "SLURM_QUEUE": "gpu-a100-small",
+      "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+      "SLURM_SRUN_COMM_PORT": "35917",
+      "SLURM_STEPID": "0",
+      "SLURM_STEP_ID": "0",
+      "SLURM_STEP_LAUNCHER_PORT": "35917",
+      "SLURM_STEP_NODELIST": "v330-001",
+      "SLURM_STEP_NUM_NODES": "1",
+      "SLURM_STEP_NUM_TASKS": "1",
+      "SLURM_STEP_TASKS_PER_NODE": "1",
+      "SLURM_TACC_ACCOUNT": "MCB25081",
+      "SLURM_TACC_CORES": "1",
+      "SLURM_TACC_JOBNAME": "ecg_v10_check",
+      "SLURM_TACC_NCORES_SET": "1",
+      "SLURM_TACC_NNODES_SET": "1",
+      "SLURM_TACC_NODES": "1",
+      "SLURM_TACC_RUNLIMIT_MINS": "20",
+      "SLURM_TASKS_PER_NODE": "1",
+      "SLURM_TASK_PID": "666377",
+      "SLURM_TOPOLOGY_ADDR": "v330-001",
+      "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+      "SLURM_TRES_PER_TASK": "cpu:8",
+      "SLURM_UMASK": "0077"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "model_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+  "trainer_sha256": "4540d1e967743dfcf3da8615334dba837ee469a41ad4da2fca9291dbcb500d63"
+}

@@ -1,0 +1,45 @@
+{
+  "started_at_utc": "2026-12-09T00:20:19.960228+00:00",
+  "task": "main_v2 conference loss figure",
+  "job_id": "local CPU plotting; no scheduler submission",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "pre_edit_sha256": {
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "dffcf3f54fcc6d0bf623a637038e27aa621383622773ab816c60536c48683c0b",
+    "hypersearch_bench/README.md": "054d1d919ac26c7fa2d6f98d45624d6786b7a26b06c743e3c687c04de868cedf"
+  },
+  "preflight_notes": [
+    "Current selected seed44 run_043; history archived and live match.",
+    "Prior exploratory rg included absent plot_search_winner.py (existing entry is .sh), exit2; no source changes."
+  ],
+  "ssh_preflight": [
+    {
+      "session": "previous login2 recovery socket",
+      "command": "ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && sha256sum hypersearch_bench/plot_best_ptbxl_loss.sh hypersearch_bench/README.md hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/history.csv'",
+      "exit_status": 255,
+      "error": "Permission denied (publickey,keyboard-interactive); prior socket no longer exists."
+    },
+    {
+      "session": "existing authenticated login1 socket",
+      "command": "ssh -S /Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 jiafeng24@login1.ls6.tacc.utexas.edu 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && sha256sum hypersearch_bench/plot_best_ptbxl_loss.sh hypersearch_bench/README.md hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/history.csv'",
+      "exit_status": 0,
+      "result": "Remote script/README match pre-edit local hashes; history SHA256 matches frozen source."
+    }
+  ],
+  "render_command": "PYTHON_BIN=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 ECG_PDFTOPPM=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm bash hypersearch_bench/plot_best_ptbxl_loss.sh --paper",
+  "render_metadata": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_loss_paper.json",
+  "render_exit_status": 0,
+  "source_audit": "Independent agent replayed strict global F1 selection and verified all23 rows; source/archive history byte-identical.",
+  "visual_review": "Root inspected the PNG rendered from actual PDF: labels, markers, lines, tick labels clear; no clipping or overlaps.",
+  "updated_at_utc": "2026-12-09T00:22:48.758497+00:00",
+  "status": "local_completed_and_independently_verified",
+  "local_completed_at_utc": "2026-12-09T00:23:59.964244+00:00",
+  "qa_file": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_loss_paper_qa.json",
+  "qa_sha256": "973854a8bbd59ec7b4481549e621aa1ce81a94ff6bb85b85f3f36f80e1d595c8",
+  "qa_result": "20 checks passed; 69 values and SVG data-point coordinates match CSV; vector PDF with embedded TrueType; visual review passed.",
+  "prior_png_svg_hash_verification": "passed; original figure output hashes unchanged",
+  "remote_delivery_receipt": "hypersearch_bench/logs/main_v2_loss_paper_20261208_sync_receipt.json",
+  "exit_status": 0
+}

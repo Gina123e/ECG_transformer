@@ -1,0 +1,30 @@
+START_UTC=2026-12-08T08:55:23Z JOB_ID=local HOST=hgd-587610 PID=49852 CPU_THREADS=1 GPU=none
+INPUT=frozen_V2_prediction_caches_and_metadata OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py --validate-only 
+3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+SOURCE_SHA256 726fa4523982a295504bae4a4beb42d0a42dc783fce1ee03b6ded653ac78d862 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py
+SOURCE_SHA256 72dd2601197b147a17867f3df97a456738306ef259bb5e27249c784d3a591926 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_analysis.slurm
+SOURCE_SHA256 f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/PLAN.md
+2026-12-08 02:55:23,504 INFO START 2026-12-08T08:55:23.490185+00:00 Python=3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] NumPy=2.3.5 platform=macOS-26.7.3-arm64-arm-64bit
+2026-12-08 02:55:23,506 INFO VALIDATION weighted metrics, absent classes, empty groups, duplicate weights, CI and age coding passed
+2026-12-08 02:55:23,507 INFO INPUT_SHA256 2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_metadata_audit_20261208.json
+2026-12-08 02:55:23,508 INFO INPUT_SHA256 11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653 /Users/s441944/Documents/ChatGPT/ML_code/model/configs/best_hyperpara.selection.json
+2026-12-08 02:55:23,509 INFO INPUT_SHA256 f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json
+2026-12-08 02:55:23,510 INFO INPUT_SHA256 f9b1a79866f3d8a0c0303d121fad2364d5d083bc1706186f5a228b42c232ba33 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json
+2026-12-08 02:55:23,512 INFO INPUT_SHA256 e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv
+2026-12-08 02:55:23,530 INFO INPUT_SHA256 b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv
+2026-12-08 02:55:23,540 INFO INPUT_SHA256 6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
+2026-12-08 02:55:23,552 INFO INPUT_SHA256 7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/ptbxl_database.csv
+2026-12-08 02:55:23,599 INFO INPUT_SHA256 286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json
+2026-12-08 02:55:23,610 INFO INPUT_SHA256 cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl
+2026-12-08 02:55:23,718 INFO INPUT_SHA256 0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/manifest.json
+2026-12-08 02:55:23,722 INFO INPUT_SHA256 6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl
+2026-12-08 02:55:23,761 INFO INPUT_SHA256 63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/training_npz_manifest.json
+2026-12-08 02:55:23,768 INFO INPUT_SHA256 82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-08 02:55:23,780 INFO JOIN test full=1798 primary=1798 matched=1798 zero_unmatched
+2026-12-08 02:55:23,782 INFO INPUT_SHA256 9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-08 02:55:23,813 INFO JOIN chapman_shaoxing full=8795 primary=8795 matched=8795 zero_unmatched
+2026-12-08 02:55:23,814 INFO INPUT_SHA256 6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-08 02:55:23,845 INFO JOIN georgia full=8544 primary=8486 matched=8544 zero_unmatched
+2026-12-08 02:55:23,855 INFO PREFLIGHT passed; production statistics not executed
+END_UTC=2026-12-08T08:55:23Z EXIT_STATUS=0

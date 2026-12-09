@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "audited_at_utc": "2026-12-09T00:49:35.604725+00:00",
+  "auditor": "independent audit_main_loss subagent",
+  "audit_scope": "Layout-only regression against previously audited comparison. Exact model/data equality, all9SVGcurves and345coordinates, aligned widened axes, actual stop locations, PDF/PNGspecifications and visual review. No training/protocol audit repeated. Only this QA JSON is written.",
+  "checks": {
+    "comparison_reference_previously_audited": true,
+    "all_three_model_identities_series_epochs_exactly_unchanged": true,
+    "345values115epochs_unchanged": true,
+    "styles_colors_markers_and_figure_labels_unchanged": true,
+    "loss_above_valF1": true,
+    "aligned_common_wider_epoch_axes": true,
+    "exact_layout_dimensions": true,
+    "axis_domains_and_series_selection_unchanged": true,
+    "no_padding_no_truncation_no_test_no_trainF1": true,
+    "all9_svg_curves345points_correct_new_geometry": true,
+    "actual_svg_colors_and_line_styles_unchanged": true,
+    "actual_stop_lines_correct_on_aligned_axes": true,
+    "pdf_single_page7p2x6p4in": true,
+    "pdf_vector_and_embedded_ttf": true,
+    "png4320x3840_600dpi": true,
+    "caption_stacked_layout_described": true,
+    "current_output_hashes_match": true,
+    "current_input_hashes_match": true,
+    "visual_clear_labels_no_collisions_or_clipping": true
+  },
+  "failures": [],
+  "observations_verified_unchanged": 345,
+  "recorded_model_epochs_unchanged": 115,
+  "svg_curves": 9,
+  "max_svg_coordinate_rounding_error_pt": 4.991949003851914e-05,
+  "panel_width_points": 461.4,
+  "previous_panel_width_points": 201,
+  "panel_width_ratio": 2.2955223880597013,
+  "panels": [
+    {
+      "x": 44.0,
+      "y": 256.0,
+      "w": 461.4,
+      "h": 152.0,
+      "xmin": 1.0,
+      "xmax": 54.0,
+      "ymin": 0.4,
+      "ymax": 1.4,
+      "ticks": [
+        0.4,
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4
+      ],
+      "keys": [
+        "train_eval_loss",
+        "validation_loss"
+      ],
+      "title": "(a) Cross-entropy loss",
+      "ylabel": "Loss"
+    },
+    {
+      "x": 44.0,
+      "y": 36.0,
+      "w": 461.4,
+      "h": 152.0,
+      "xmin": 1.0,
+      "xmax": 54.0,
+      "ymin": 0.3,
+      "ymax": 0.55,
+      "ticks": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55
+      ],
+      "keys": [
+        "validation_macro_f1"
+      ],
+      "title": "(b) Validation macro-F1",
+      "ylabel": "Macro-F1"
+    }
+  ],
+  "pdf": {
+    "pages": 1,
+    "size_pt": [
+      518.4,
+      460.8
+    ],
+    "size_inches": [
+      7.199999999999999,
+      6.4
+    ],
+    "fonts": {
+      "/F1": {
+        "base_font": "/Times-Roman",
+        "subtype": "/Type1",
+        "embedded_ttf": false
+      },
+      "/F2+0": {
+        "base_font": "/AAAAAA+TimesNewRomanPSMT",
+        "subtype": "/TrueType",
+        "embedded_ttf": true
+      }
+    },
+    "drawn_font_ids": [
+      "/F2+0"
+    ],
+    "raster_image_count": 0
+  },
+  "png": {
+    "dimensions": [
+      4320,
+      3840
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ]
+  },
+  "visual_review": "Viewed full stacked PNG. Loss above validation macro-F1, shared aligned epoch axes substantially wider, models and split colors remain clear. All legends, axis labels, stop annotations and best-marker labels legible with no clipping/collisions.",
+  "source_sha256": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.json": "35fff1fbbb9590e1430ecadf002f198c08019679cadd7a46c098a44a22d54ac9",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_qa.json": "4cf1efa175e16dd897d7926c1cb646140bd8ee478eb48ce1e41ba77f9a84aafd",
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "a2ba7a500eba37bd99404a0a262a05665f7132492c65bb0703d74bc6da371bee"
+  },
+  "output_sha256": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.png": "2a7b6541e81413781f432c7c07835e4cae7ea619908cb22f7db970007b9d80d3",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.pdf": "e0bb8a35abfbae1f85566c85927d0a7884237a65ae82a578823ba2ce3a873f70",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.svg": "b6ce174e4a9cfc4e2e800fb25239e9b499a943cf2f54b264df184d07938d9d65",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.json": "7dc9165ffe72577e0d5774936542e07cc06a02c97c3bc514e082342fb18a45b0",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked_caption.md": "950faeb8533a441b1ec3a2b2eafb15b1492cd6a58f76cc2d5334335577a4c4ba"
+  },
+  "python_executable": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+}

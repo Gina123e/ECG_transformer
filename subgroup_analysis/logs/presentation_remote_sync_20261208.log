@@ -1,0 +1,34 @@
+START 2026-12-08T09:22:01.071614+00:00
+AUTHORIZATION existing explicit user upload instruction; new presentation outputs for the same subgroup_analysis task
+COMMAND ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path
+import sys,json,hashlib,tarfile,datetime,subprocess,zipfile
+root=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis'"'"'"'"'"'"'"'"')
+assert hashlib.sha256((root/'"'"'"'"'"'"'"'"'results/manifest.json'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()=='"'"'"'"'"'"'"'"'0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'Remote analysis differs; stop before upload'"'"'"'"'"'"'"'"'
+with tarfile.open(fileobj=sys.stdin.buffer,mode='"'"'"'"'"'"'"'"'r|gz'"'"'"'"'"'"'"'"') as archive:
+ payload={m.name:archive.extractfile(m).read() for m in archive if m.isfile()}
+index=json.loads(payload.pop('"'"'"'"'"'"'"'"'_transfer_index.json'"'"'"'"'"'"'"'"'))
+assert set(index)==set(payload)
+for rel,data in payload.items():
+ p=Path(rel)
+ assert not p.is_absolute() and '"'"'"'"'"'"'"'"'..'"'"'"'"'"'"'"'"' not in p.parts
+ assert hashlib.sha256(data).hexdigest()==index[rel],rel
+ (root/p).parent.mkdir(parents=True,exist_ok=True)
+ (root/p).write_bytes(data)
+ assert hashlib.sha256((root/p).read_bytes()).hexdigest()==index[rel],rel
+presentation=json.loads((root/'"'"'"'"'"'"'"'"'results/presentation_manifest.json'"'"'"'"'"'"'"'"').read_text())
+for rel,want in presentation['"'"'"'"'"'"'"'"'files'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,rel
+original=json.loads((root/'"'"'"'"'"'"'"'"'results/manifest.json'"'"'"'"'"'"'"'"').read_text())
+for rel,want in original['"'"'"'"'"'"'"'"'outputs'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,rel
+with zipfile.ZipFile(root/'"'"'"'"'"'"'"'"'results/subgroup_figures_and_tables.zip'"'"'"'"'"'"'"'"') as z:
+ assert z.testzip() is None
+ for rel,want in presentation['"'"'"'"'"'"'"'"'files'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256(z.read(rel)).hexdigest()==want,rel
+subprocess.run(['"'"'"'"'"'"'"'"'bash'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-n'"'"'"'"'"'"'"'"',str(root/'"'"'"'"'"'"'"'"'run_export.sh'"'"'"'"'"'"'"'"')],check=True)
+event={'"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'COMPLETE'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'time_utc'"'"'"'"'"'"'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'"'"'"'"'"'"'destination'"'"'"'"'"'"'"'"':str(root),'"'"'"'"'"'"'"'"'transferred_files_checked'"'"'"'"'"'"'"'"':len(index),'"'"'"'"'"'"'"'"'presentation_files_checked'"'"'"'"'"'"'"'"':len(presentation['"'"'"'"'"'"'"'"'files'"'"'"'"'"'"'"'"']),'"'"'"'"'"'"'"'"'original_outputs_unchanged'"'"'"'"'"'"'"'"':len(original['"'"'"'"'"'"'"'"'outputs'"'"'"'"'"'"'"'"']),'"'"'"'"'"'"'"'"'workbook_sheets'"'"'"'"'"'"'"'"':4,'"'"'"'"'"'"'"'"'tables'"'"'"'"'"'"'"'"':17,'"'"'"'"'"'"'"'"'figure_pairs'"'"'"'"'"'"'"'"':9,'"'"'"'"'"'"'"'"'bundle_sha256'"'"'"'"'"'"'"'"':hashlib.sha256((root/'"'"'"'"'"'"'"'"'results/subgroup_figures_and_tables.zip'"'"'"'"'"'"'"'"').read_bytes()).hexdigest(),'"'"'"'"'"'"'"'"'xlsx_sha256'"'"'"'"'"'"'"'"':hashlib.sha256((root/'"'"'"'"'"'"'"'"'results/subgroup_tables.xlsx'"'"'"'"'"'"'"'"').read_bytes()).hexdigest(),'"'"'"'"'"'"'"'"'exit_status'"'"'"'"'"'"'"'"':0}
+with (root/'"'"'"'"'"'"'"'"'logs/presentation_remote_sync_20261208.log'"'"'"'"'"'"'"'"').open('"'"'"'"'"'"'"'"'a'"'"'"'"'"'"'"'"') as f:f.write('"'"'"'"'"'"'"'"'\nREMOTE_COMPLETE '"'"'"'"'"'"'"'"'+json.dumps(event,ensure_ascii=False,sort_keys=True)+'"'"'"'"'"'"'"'"'\nEXIT_STATUS=0\n'"'"'"'"'"'"'"'"')
+(root/'"'"'"'"'"'"'"'"'logs/presentation_remote_receipt_20261208.json'"'"'"'"'"'"'"'"').write_text(json.dumps(event,ensure_ascii=False,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+print(json.dumps({'"'"'"'"'"'"'"'"'event'"'"'"'"'"'"'"'"':event,'"'"'"'"'"'"'"'"'log_sha256'"'"'"'"'"'"'"'"':hashlib.sha256((root/'"'"'"'"'"'"'"'"'logs/presentation_remote_sync_20261208.log'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()},ensure_ascii=False,indent=2))
+'"'"''
+STDIN gzip tar of presentation outputs, README, export source/wrapper and task logs; embedded checksum index
+
+REMOTE_COMPLETE {"bundle_sha256": "305baf5fbc75fee0cd748aeeae3c472ee68f34811eda5d304ea3995fdd8a5ade", "destination": "/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis", "exit_status": 0, "figure_pairs": 9, "original_outputs_unchanged": 30, "presentation_files_checked": 33, "status": "COMPLETE", "tables": 17, "time_utc": "2026-12-08T09:22:03.056900+00:00", "transferred_files_checked": 49, "workbook_sheets": 4, "xlsx_sha256": "20e865fd954fad24780a06307c9a34bd60fcc5e31f623750e1c7013069f63386"}
+EXIT_STATUS=0

@@ -1,0 +1,10 @@
+2026-12-06T07:55:37Z
+3646472.batch|batch|7:33:56|v330-001
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 278, in synthetic_check
+    require(torch.allclose(loss, expected_loss, atol=1e-5, rtol=1e-5), "Weighted CE differs from manual formula")
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 54, in require
+    raise ValueError(message)
+ValueError: Weighted CE differs from manual formula
+ERROR_UTC=2026-12-06T07:55:05Z LINE=106 COMMAND="${ECG_COMMAND[@]}" "${ECG_ARGUMENTS[@]}"
+END_UTC=2026-12-06T07:55:05Z EXIT_STATUS=1 JOB_ID=3646472 STEP_ID=4

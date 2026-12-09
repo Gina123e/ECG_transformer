@@ -1,0 +1,83 @@
+START_UTC=2026-12-08T08:57:17.909408+00:00
+JOB_ID=local; RESOURCES=1_CPU_NO_GPU; SCOPE=code review and synthetic validation
+CODE_SHA256=1e3645ac4ffa2b660f215867375f1314be3c35823329b95e20bb4217f0a748ba
+REPRODUCE_COMMAND_BEGIN
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /private/tmp/ecg-attention-venv/bin/python - <<'STATISTICAL_CODE_REVIEW'
+import datetime,hashlib,importlib.util,json,math,platform,sys
+from pathlib import Path
+import numpy as np
+path=Path('subgroup_analysis/analyze.py')
+print('SOURCE_SHA256',hashlib.sha256(path.read_bytes()).hexdigest(),path)
+print('ENVIRONMENT',sys.version,np.__version__,platform.platform())
+spec=importlib.util.spec_from_file_location('subgroup_review_target',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+y=np.tile(np.arange(4),3)
+pred=np.array([0,2,2,3,1,1,0,3,2,0,3,2])
+primary=np.ones(12,dtype=bool);primary[-1]=False
+alternate=np.array([0,1,0,0,1,0,1,0,1,1,1,1])
+rows=[]
+for i in range(12):
+ row=dict(dataset='test',record_id='synthetic/'+str(i),group_id='p'+str(i//3),error=int(y[i]!=pred[i]),alternate_positive_error=int(alternate[i]),age_group='<40' if i%2 else '40-59',sex='Female' if i%2 else 'Male',label_multiplicity='multiple_targets' if i%3 else 'single_target',age_censored=False,quality='artifact_annotated' if i%2 else 'no_artifact_annotation',site=str(i%2),device='device'+str(i%2))
+ row.update({q:('recorded' if i%2 and q=='static_noise' else '') for q in m.QUALITY});rows.append(row)
+b=dict(rows=rows,y=y,prediction=pred,primary=primary,probabilities=np.eye(4)[pred]*.8+.05)
+repetitions=1000;seed=791
+result=m.analyze_cohort('test',b,repetitions,seed)
+groups=m.make_groups(rows,primary)
+# Independent draw reconstruction: explicitly duplicate patient records rather than weighted bincount.
+units=sorted(set(r['group_id'] for r,p in zip(rows,primary) if p))
+indices={u:[i for i,r in enumerate(rows) if primary[i] and r['group_id']==u] for u in units}
+rng=np.random.default_rng(seed)
+error_samples=np.full((repetitions,len(groups)),np.nan)
+label_samples=np.full((repetitions,2),np.nan)
+for draw in range(repetitions):
+ sampled_units=rng.integers(0,len(units),size=len(units))
+ repeated=np.array([i for u in sampled_units for i in indices[units[u]]])
+ wrong=(y[repeated]!=pred[repeated])
+ a=alternate[repeated].sum()
+ label_samples[draw]=[a/wrong.sum() if wrong.sum() else np.nan,a/len(repeated)]
+ for j,(dimension,group,mask) in enumerate(groups):
+  subset=repeated[mask[repeated]]
+  if len(subset):error_samples[draw,j]=(y[subset]!=pred[subset]).mean()
+def expected_interval(a):
+ good=a[np.isfinite(a)]
+ return (None,None,len(good)) if len(good)<math.ceil(.95*repetitions) else (*np.percentile(good,[2.5,97.5]).tolist(),len(good))
+def check_interval(row,a):
+ lo,hi,n=expected_interval(a);assert row['n_valid_bootstrap']==n
+ if lo is None: assert row['ci_low'] is None and row['ci_high'] is None
+ else: assert np.isclose(row['ci_low'],lo,rtol=0,atol=1e-12) and np.isclose(row['ci_high'],hi,rtol=0,atol=1e-12)
+for j,(d,g,mask) in enumerate(groups):
+ row=next(r for r in result['metrics'] if r['dimension']==d and r['group']==g and r['class']=='all' and r['metric']=='error_rate')
+ check_interval(row,error_samples[:,j])
+for row in result['diffs']:
+ if row['class']=='all' and row['metric']=='error_rate':
+  j=next(i for i,(d,g,_) in enumerate(groups) if (d,g)==(row['dimension'],row['group']))
+  k=next(i for i,(d,g,_) in enumerate(groups) if (d,g)==(row['reference_dimension'],row['reference_group']))
+  check_interval(row,error_samples[:,j]-error_samples[:,k])
+for j,row in enumerate(result['label_summary']):check_interval(row,label_samples[:,j])
+assert result['label_summary'][0]['numerator']==int(alternate[primary].sum())
+assert result['label_summary'][0]['denominator']==int((y[primary]!=pred[primary]).sum())
+assert result['label_summary'][1]['denominator']==int(primary.sum())
+assert np.isnan(m.metrics_from_cm(np.zeros((4,4)))).all()
+cm=np.array([[4,1,0,0],[0,0,0,0],[1,0,3,0],[0,0,1,2]])
+v=m.metrics_from_cm(cm);z=m.metrics_from_cm(cm,bootstrap=True)
+assert np.isnan(v[m.KEYS.index(('CD','recall'))])
+assert v[m.KEYS.index(('CD','f1'))]==0
+assert np.isnan(z[m.KEYS.index(('all','macro_f1'))])
+assert np.isnan(z[m.KEYS.index(('all','balanced_accuracy'))])
+assert m.interval(np.r_[np.ones(949),np.full(51,np.nan)],1000)['ci_low'] is None
+assert m.interval(np.r_[np.ones(950),np.full(50,np.nan)],1000)['ci_low']==1
+print('SYNTHETIC_CHECK_PASS',json.dumps({'draws':repetitions,'groups':len(groups),'verified':['explicit patient record duplication vs weighted subgroup error CIs','shared-draw reference difference CIs','alternate-positive conditional denominator CIs','excluded record zero weight','absent-class and empty-group behavior','95 percent valid-draw boundary']}))
+print('READ_ONLY_CODE_REVIEW_FINDINGS: No substantive computational bug found for frozen inputs. Input joins, class mapping, primary policy, train split reconstruction and site/device coverage agree with prior independent audit.')
+print('REPORT_CAVEAT: ci_status stable denotes >=95% finite resamples only. It does not remove sparse-cell warnings or guarantee informative intervals; all-success/all-failure percentile bootstrap intervals can be degenerate.')
+print('REPORT_CAVEAT: alternate-positive is predicted class among four target indicators while positive_all7_count tracks seven labels separately. It is not reclassification as correct and does not prove label error.')
+print('REVIEW_SCOPE: No production metadata reload, production bootstrap, model inference, waveform reads, or file edits outside this review log.')
+STATISTICAL_CODE_REVIEW
+REPRODUCE_COMMAND_END
+EXECUTION_OUTPUT_BEGIN
+SOURCE_SHA256 1c0232984b68dc16cc2c5725d03396fe6aed7eb6034fff5618fe3221777b6b7d subgroup_analysis/analyze.py
+ENVIRONMENT 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] 2.3.5 macOS-26.7.3-arm64-arm-64bit
+SYNTHETIC_CHECK_PASS {"draws": 1000, "groups": 26, "verified": ["explicit patient record duplication vs weighted subgroup error CIs", "shared-draw reference difference CIs", "alternate-positive conditional denominator CIs", "excluded record zero weight", "absent-class and empty-group behavior", "95 percent valid-draw boundary"]}
+READ_ONLY_CODE_REVIEW_FINDINGS: No substantive computational bug found for frozen inputs. Input joins, class mapping, primary policy, train split reconstruction and site/device coverage agree with prior independent audit.
+REPORT_CAVEAT: ci_status stable denotes >=95% finite resamples only. It does not remove sparse-cell warnings or guarantee informative intervals; all-success/all-failure percentile bootstrap intervals can be degenerate.
+REPORT_CAVEAT: alternate-positive is predicted class among four target indicators while positive_all7_count tracks seven labels separately. It is not reclassification as correct and does not prove label error.
+REVIEW_SCOPE: No production metadata reload, production bootstrap, model inference, waveform reads, or file edits outside this review log.
+END_UTC=2026-12-08T08:57:18.170463+00:00 EXIT_STATUS=0

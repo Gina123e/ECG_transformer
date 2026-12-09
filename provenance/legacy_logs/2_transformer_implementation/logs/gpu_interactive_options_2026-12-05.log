@@ -1,0 +1,88 @@
+login1.ls6.tacc.utexas.edu
+CST
+3642365 RUNNING 6:32:55 v330-007
+3642365.batch batch 1-17:27:05 v330-007
+
+   Usage:  idev [OPTIONS]
+   
+   idev creates an Interactive session on a compute node for
+   DEVelopment: compiling, and executing serial, openmp-parallel, 
+   or mpi-parallel code as you would in a batch job.
+   Supported systems: frontera, ls6, stampede3, vista.
+   
+   Idev, by default,  uses a single node and charges the project stored in $HOME/.idevrc.
+   Options can be in any order.
+   
+   OPTION   ARGUMENTS          DESCRIPTION
+   
+     -A     account_name       sets account name (default:  MCB25081)
+     -m     minutes            sets time in minutes (default: 30)
+     -n     total_tasks        Total number of tasks
+     -N     nodes              Number of nodes
+     -tpn   tpn                Tasks per node
+                               -tasks-per-node|--tasks-per-node   tpn  (-tpn alternate)
+                               -ntasks-per-node|--ntasks-per-node tpn  (-tpn alternate)
+     -p     partition_name     sets queue to partition name (default: development)
+     -R                        Finds a reservation for the user.
+     -r     reservation_name   requests use of a specific reservation
+     -r     none               idev always automatically looks for reserations
+                               and asks you to use an ACTIVE res. none==don't look|ask.
+                               (use  "scontrol show res"  to see reservation details)
+     -E                        notify when job begins
+                               uses email address idev_email_address in $HOME/.idevrc
+     -e     email_address      notify when job begins, cmd line email address required.
+     -t     hh:mm:ss           sets time to hh:mm:ss (default: 00:30:00, 30 min.)
+   
+     -- <other SLURM options>  MUST occur after ALL idev options (above and below)
+   
+     -h, --help,               displays (this) help message
+     -v, --version             output version information and exit
+
+     show acct|res|part/queue  shows accounts|reservations|partitions/queues (option wo -)
+   
+     All non-single character options can start with - or --. 
+   
+     Syntax and Examples:
+          Syn: idev     (defaults: 1 node,  30 min., default account.)
+          Syn: idev  [--help | -v ] 
+          Syn: idev  [-p queue]  [-m min.] [-t time ]  [-A acct] 
+                     [-n tasks]  [-N nodes  -n tasks]  
+   
+          ex1: idev
+          ex2: idev --help
+          ex3: idev -p development -m 90       -A AB-ccviss
+          ex4: idev -p normal      -t 00:90:00 -A TG-STA123 -N 2 -n 16 
+          ex5: idev -p normal -- -w c560-102
+
+   
+   Idev ssh's to compute nodes with the -Y option to allow X forwarding for debugging.
+   
+   Insert  "idev_time MINUTES",  "idev_queue QUEUE" or  "idev_project PROJECT" 
+          without quotes, one item per line in ~/.idevrc to set your own default 
+          time, queue and/or project.  (Substitute values for MINUTES, QUEUE and PROJECT.)
+          E.g.  idev_time 60  <new line> idev_queue normal
+   
+   Insert  "idev_email_address MYADDRESS", without quotes in ~/.idevrc so you can use -e without
+           an address option on the idev command line. Substitue your email address for MYADDRESS.
+   
+   Insert  "idev_rm_env VAR_LIST" 
+           in ~/.idevrc, where VAR_LIST is a space separated list of environment variables 
+           not to be replicated from the job environment initialized by idev.  
+           Note: all SSH_xx variables are removed by default so that all interactive 
+                 ssh terminal sessions have their correct SSH_xx values for a new session.
+   
+   Insert  "idev_ssh_args ARGS" 
+           in ~/.idevrc, where ARGS is a space separated list of ssh arguments for the terminal window.
+           -Y , -A and -o "StrictHostKeyChecking no" are hard coded arguments.  -A is now the default  
+           (For large-scale MV2 MPI executions on Frontera) -A may need to be replaced by setting   
+           IDEV_SSH_ARGS. If the argument value is "default <anything>" this becomes the new user
+           default and will appear as the value for idev_ssh_args in .idevrc
+   
+
+To access the system:
+
+1) If not using ssh-keys, please enter your TACC password at the password prompt
+2) At the TACC Token prompt, enter your 6-digit code followed by <return>.
+login2.ls6.tacc.utexas.edu
+eeg_a100_48h: 1 windows (created Thu Dec  3 23:38:25 2026) [80x24]
+0 bash bash 0

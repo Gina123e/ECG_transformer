@@ -1,0 +1,355 @@
+COMMAND: /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_independent_result_audit.py
+START: 2026-12-08T05:27:58.526321+00:00
+test: PASS 1798 records, 8 examples x3 layers, all ID/target/cam checks
+chapman_shaoxing: PASS 8795 records, 8 examples x3 layers, all ID/target/cam checks
+georgia: PASS 8486 records, 8 examples x3 layers, all ID/target/cam checks
+{
+  "started_at_utc": "2026-12-08T05:27:58.526321+00:00",
+  "run": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_independent_result_audit.py",
+  "scope": "Read-only saved-result audit; no model forward or remote waveform access.",
+  "tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-06
+  },
+  "cohorts": {
+    "test": {
+      "n_records": 1798,
+      "n_cache_records": 1798,
+      "excluded_primary": 0,
+      "unique_groups": 1604,
+      "target_class_counts": [
+        913,
+        217,
+        411,
+        257
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 0,
+          "example_reconstruction_max_abs": {
+            "alpha": 1.862645149230957e-09,
+            "signed": 9.313225746154785e-09,
+            "cam": 9.313225746154785e-09,
+            "normalized": 3.2782554626464844e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 29,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 2.7939677238464355e-09,
+            "cam": 9.313225746154785e-10,
+            "normalized": 2.980232238769531e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 27,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.820766091346741e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 2.384185791015625e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 1769,
+          "mean_spearman": 0.4388075792362676
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 1771,
+          "mean_spearman": 0.48127952992794093
+        }
+      },
+      "fp32_prediction_changes": 1,
+      "status": "passed"
+    },
+    "chapman_shaoxing": {
+      "n_records": 8795,
+      "n_cache_records": 8795,
+      "excluded_primary": 0,
+      "unique_groups": 8795,
+      "target_class_counts": [
+        4497,
+        1043,
+        2472,
+        783
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 5,
+          "example_reconstruction_max_abs": {
+            "alpha": 2.3283064365386963e-09,
+            "signed": 8.381903171539307e-09,
+            "cam": 8.381903171539307e-09,
+            "normalized": 3.8743019104003906e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 94,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 1.862645149230957e-09,
+            "cam": 1.1641532182693481e-09,
+            "normalized": 3.8743019104003906e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 87,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.820766091346741e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.3969838619232178e-09,
+            "normalized": 2.384185791015625e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 8700,
+          "mean_spearman": 0.4225162085511542
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 8706,
+          "mean_spearman": 0.4595964462240024
+        }
+      },
+      "fp32_prediction_changes": 11,
+      "status": "passed"
+    },
+    "georgia": {
+      "n_records": 8486,
+      "n_cache_records": 8544,
+      "excluded_primary": 58,
+      "unique_groups": 8486,
+      "target_class_counts": [
+        2832,
+        1847,
+        2778,
+        1029
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 10,
+          "example_reconstruction_max_abs": {
+            "alpha": 1.862645149230957e-09,
+            "signed": 8.381903171539307e-09,
+            "cam": 8.381903171539307e-09,
+            "normalized": 2.4586915969848633e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 168,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 1.862645149230957e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 1.7881393432617188e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 154,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.093170329928398e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 1.7881393432617188e-07,
+            "cls_dot": 2.384185791015625e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 8318,
+          "mean_spearman": 0.39191371448805573
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 8331,
+          "mean_spearman": 0.42850898265443726
+        }
+      },
+      "fp32_prediction_changes": 21,
+      "status": "passed"
+    }
+  },
+  "manifest": {
+    "status": "passed",
+    "files_checked": 33,
+    "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+  },
+  "status": "passed",
+  "n_records": 19079,
+  "n_examples": 24,
+  "n_example_layer_reconstructions": 72,
+  "limitations": [
+    "Example waveform-to-original-source matching not independently repeated locally; raw waveforms are remote.",
+    "Saved cluster confidence intervals not recomputed in this independent audit; cohort Spearman point estimates were independently reconstructed."
+  ],
+  "ended_at_utc": "2026-12-08T05:27:59.744918+00:00",
+  "audit_source_sha256": "89f19cd79bbde25ab224317a18cfbf24944a184dfade2189ff42bb92c5ce944e"
+}
+AUDIT_SOURCE:
+from pathlib import Path
+import csv, datetime as dt, hashlib, json, sys, traceback
+import numpy as np
+
+ROOT = Path('/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation')
+RUN = ROOT / 'gradcam/runs/main_v2_predicted_class_20261208_deterministic'
+LOGS = ROOT / 'gradcam/logs'
+LAYERS = ('cnn', 'transformer', 'transformer_input')
+EXPECTED = {'test':1798, 'chapman_shaoxing':8795, 'georgia':8486}
+CLASSES = ('Normal', 'CD', 'STTC', 'HYP')
+started = dt.datetime.now(dt.timezone.utc).isoformat()
+audit = {'started_at_utc':started, 'run':str(RUN), 'python':sys.version,
+         'numpy':np.__version__, 'command':f'{sys.executable} {__file__}',
+         'scope':'Read-only saved-result audit; no model forward or remote waveform access.',
+         'tolerance':{'rtol':1e-4,'atol':1e-6}, 'cohorts':{}}
+messages = []
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1048576), b''):h.update(chunk)
+    return h.hexdigest()
+
+def check(test, message):
+    if not test:raise AssertionError(message)
+
+def close(actual, expected, name, rtol=1e-4, atol=1e-6):
+    np.testing.assert_allclose(actual, expected, rtol=rtol, atol=atol, err_msg=name)
+    return float(np.max(np.abs(actual-expected)))
+
+def rank_rows(values):
+    out=np.empty(values.shape, dtype=np.float64)
+    for i,row in enumerate(values):
+        _, inv, counts=np.unique(row, return_inverse=True, return_counts=True)
+        end=np.cumsum(counts)
+        mean_rank=end-(counts-1)/2
+        out[i]=mean_rank[inv]
+    return out
+
+try:
+    manifest=json.loads((RUN/'manifest.json').read_text())
+    check(manifest['complete'], 'manifest incomplete')
+    check(len(manifest['files']) == 33, 'expected 33 manifest files')
+    for item in manifest['files']:
+        path=RUN/item['path']
+        check(path.is_file(),f'missing {path}')
+        check(path.stat().st_size == item['bytes'],f'byte mismatch {path}')
+        check(sha(path) == item['sha256'],f'hash mismatch {path}')
+    audit['manifest']={'status':'passed','files_checked':len(manifest['files']), 'sha256':sha(RUN/'manifest.json')}
+    summary=json.loads((RUN/'summary.json').read_text())
+    status=json.loads((RUN/'status.json').read_text())
+    check(summary['complete'] and summary['n_total']==19079, 'incomplete/wrong total')
+    check(status['status']=='completed' and status['exit_code']==0,'run not completed')
+    csv_rows=list(csv.DictReader((RUN/'per_record.csv').open()))
+    check(len(csv_rows)==19079,'CSV count incorrect')
+    csv_by_key={(r['cohort'],r['record_id']):r for r in csv_rows}
+    check(len(csv_by_key)==19079,'duplicate CSV records')
+    for cohort,count in EXPECTED.items():
+        with np.load(RUN/'results'/f'{cohort}.npz', allow_pickle=False) as z:
+            results={k:z[k] for k in z.files}
+        with np.load(RUN/'examples'/f'{cohort}.npz', allow_pickle=False) as z:
+            examples={k:z[k] for k in z.files}
+        cache_path=ROOT/'model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions'/f'{cohort}_predictions.npz'
+        with np.load(cache_path, allow_pickle=False) as z:
+            cache={k:z[k] for k in z.files}
+        indices=np.flatnonzero(cache['primary'])
+        check(len(indices)==count, f'{cohort} primary count')
+        check(np.array_equal(results['original_index'],indices),f'{cohort} original indices')
+        for result_key,cache_key in [('record_id','record_id'),('groups','groups'),('y_true','y'),('probability_cached','probabilities')]:
+            check(np.array_equal(results[result_key],cache[cache_key][indices]),f'{cohort} {result_key}')
+        check(np.array_equal(results['target_class'],cache['probabilities'][indices].argmax(1)),f'{cohort} fixed target')
+        check(np.array_equal(results['fp32_pred'],results['logits'].argmax(1)),f'{cohort} FP32 prediction')
+        check(len(set(results['record_id'].tolist()))==count,f'{cohort} duplicate IDs')
+        for key,values in results.items():
+            check(values.shape[0]==count, f'{cohort} {key} length')
+            if np.issubdtype(values.dtype, np.number):check(np.isfinite(values).all(),f'{cohort} {key} nonfinite')
+        chosen=[]
+        for cls in range(4):
+            for correct in (True,False):
+                pool=np.flatnonzero((results['y_true']==cls)&((results['target_class']==results['y_true'])==correct))
+                if len(pool):chosen.append(min(pool,key=lambda i:hashlib.sha256(f"44:{results['record_id'][i]}".encode()).hexdigest()))
+        rows=examples['row_indices']
+        check(len(rows)==8 and len(set(rows.tolist()))==8,f'{cohort} examples count')
+        check(set(rows.tolist())==set(chosen),f'{cohort} example selection')
+        check(examples['x'].shape==(8,12,2500) and np.isfinite(examples['x']).all(),f'{cohort} waveforms shape')
+        cohort_audit={'n_records':count,'n_cache_records':len(cache['y']),
+                      'excluded_primary':int((~cache['primary']).sum()),
+                      'unique_groups':len(set(results['groups'].tolist())),
+                      'target_class_counts':np.bincount(results['target_class'],minlength=4).tolist(),
+                      'examples':len(rows),'layers':{},'similarity':{}}
+        for layer in LAYERS:
+            check(results[layer+'_alpha'].shape==(count,256),f'{layer} alpha shape')
+            for key in ('signed','cam','normalized'):
+                check(results[layer+'_'+key].shape==(count,100),f'{layer} {key} shape')
+            signed=results[layer+'_signed']; cam=results[layer+'_cam']
+            check(np.array_equal(cam,np.maximum(signed,0)),f'{layer} ReLU all records')
+            peak=cam.max(1,keepdims=True)
+            normalized=np.divide(cam,peak,out=np.zeros_like(cam),where=peak>0)
+            check(np.array_equal(normalized,results[layer+'_normalized']),f'{layer} normalize all records')
+            zero=int((peak.ravel()==0).sum())
+            check(zero==summary['cohorts'][cohort]['zero_cam_count'][layer],f'{layer} zero summary')
+            activation=examples[layer+'_activation']; gradient=examples[layer+'_gradient']
+            check(activation.shape==gradient.shape==(8,100,256),f'{layer} example feature shape')
+            check(np.isfinite(activation).all() and np.isfinite(gradient).all(),f'{layer} example finite')
+            alpha=gradient.mean(axis=1)
+            reconstructed_signed=(activation*alpha[:,None,:]).sum(axis=2)
+            reconstructed_cam=np.maximum(reconstructed_signed,0)
+            reconstructed_peak=reconstructed_cam.max(1,keepdims=True)
+            reconstructed_normalized=np.divide(reconstructed_cam,reconstructed_peak,out=np.zeros_like(reconstructed_cam),where=reconstructed_peak>0)
+            differences={key:close(actual,results[layer+'_'+key][rows],f'{cohort} {layer} {key}')
+                         for key,actual in [('alpha',alpha),('signed',reconstructed_signed),('cam',reconstructed_cam),('normalized',reconstructed_normalized)]}
+            if layer!='cnn':
+                dot=(results[layer+'_cls_activation']*results[layer+'_cls_gradient']).sum(1)
+                differences['cls_dot']=close(dot,results[layer+'_cls_dot'],f'{cohort} {layer} CLS dot')
+            cohort_audit['layers'][layer]={'zero_maps':zero,'example_reconstruction_max_abs':differences}
+        for layer in ('transformer','transformer_input'):
+            a=rank_rows(results['cnn_cam']); b=rank_rows(results[layer+'_cam'])
+            a-=a.mean(1,keepdims=True); b-=b.mean(1,keepdims=True)
+            den=np.linalg.norm(a,axis=1)*np.linalg.norm(b,axis=1)
+            rho=np.divide((a*b).sum(1),den,out=np.full(count,np.nan),where=den>0)
+            valid=np.isfinite(rho)
+            item=summary['cohorts'][cohort]['similarity']['cnn_vs_'+layer]['all']['spearman']
+            check(int(valid.sum())==item['n_valid'], f'{cohort} {layer} valid similarity')
+            check(abs(float(rho[valid].mean())-item['mean'])<1e-12,f'{cohort} {layer} similarity mean')
+            cohort_audit['similarity']['cnn_vs_'+layer]={'n_valid':int(valid.sum()),'mean_spearman':float(rho[valid].mean())}
+        for i,rid in enumerate(results['record_id']):
+            row=csv_by_key[(cohort,str(rid))]
+            check(row['true_class']==CLASSES[results['y_true'][i]],f'{cohort} CSV truth')
+            check(row['target_class']==CLASSES[results['target_class'][i]],f'{cohort} CSV target')
+            check(row['fp32_pred']==CLASSES[results['fp32_pred'][i]],f'{cohort} CSV prediction')
+            check(row['group']==results['groups'][i],f'{cohort} CSV group')
+        changed=results['fp32_pred']!=results['target_class']
+        check(int(changed.sum())==summary['cohorts'][cohort]['fp32_prediction_changes'],f'{cohort} prediction changes')
+        check(results['record_id'][changed].tolist()==summary['cohorts'][cohort]['fp32_changed_record_ids'],f'{cohort} changed IDs')
+        cohort_audit['fp32_prediction_changes']=int(changed.sum())
+        cohort_audit['status']='passed'
+        audit['cohorts'][cohort]=cohort_audit
+        messages.append(f'{cohort}: PASS {count} records, 8 examples x3 layers, all ID/target/cam checks')
+    audit.update(status='passed',n_records=19079,n_examples=24,n_example_layer_reconstructions=72,
+                 limitations=['Example waveform-to-original-source matching not independently repeated locally; raw waveforms are remote.',
+                              'Saved cluster confidence intervals not recomputed in this independent audit; cohort Spearman point estimates were independently reconstructed.'])
+except BaseException:
+    audit.update(status='failed',error=traceback.format_exc())
+finally:
+    audit['ended_at_utc']=dt.datetime.now(dt.timezone.utc).isoformat()
+    audit['audit_source_sha256']=sha(Path(__file__))
+    LOGS.mkdir(parents=True,exist_ok=True)
+    (LOGS/'independent_result_audit.json').write_text(json.dumps(audit,indent=2,allow_nan=False)+'\n')
+    (LOGS/'independent_result_audit.log').write_text('COMMAND: '+audit['command']+'\nSTART: '+started+'\n'+
+        '\n'.join(messages)+'\n'+json.dumps(audit,indent=2,allow_nan=False)+'\nAUDIT_SOURCE:\n'+Path(__file__).read_text())
+print(json.dumps(audit,indent=2,allow_nan=False))
+if audit['status']!='passed':sys.exit(1)

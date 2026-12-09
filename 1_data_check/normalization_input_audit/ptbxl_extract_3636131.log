@@ -1,0 +1,150 @@
+START_UTC=2026-12-03T11:12:45Z JOB_ID=3636131 NODE=c304-005.ls6.tacc.utexas.edu
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz CPU_COUNT=4 COMPRESSION=stored
+POLICY=original_physical_mV; float64_N_12_5000; folds1-8_train_9_validation_10_test; no_normalization
+WORKING_DIRECTORY=/work/11260/jiafeng24/ML.course/transformer.EEG
+CODE_SNAPSHOT=/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/ptbxl_extract_code_3636131.tar.gz
+129a0cba5ed718890d2d273e1ea51c122db4678c199200661dca8ba26a3d5f99  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/ptbxl_extract_code_3636131.tar.gz
+Linux c304-005.ls6.tacc.utexas.edu 4.18.0-553.150.1.el8_10.x86_64 #1 SMP Fri Jul 31 22:32:27 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+core file size          (blocks, -c) 0
+data seg size           (kbytes, -d) unlimited
+scheduling priority             (-e) 0
+file size               (blocks, -f) unlimited
+pending signals                 (-i) 1027290
+max locked memory       (kbytes, -l) unlimited
+max memory size         (kbytes, -m) unlimited
+open files                      (-n) 1048576
+pipe size            (512 bytes, -p) 8
+POSIX message queues     (bytes, -q) 819200
+real-time priority              (-r) 0
+stack size              (kbytes, -s) unlimited
+cpu time               (seconds, -t) unlimited
+max user processes              (-u) 16384
+virtual memory          (kbytes, -v) unlimited
+file locks                      (-x) unlimited
+
+Currently Loaded Modules:
+  1) intel/19.1.1   3) autotools/1.4   5) cmake/4.1.1   7) xalt/3.1
+  2) impi/19.0.9    4) python3/3.9.7   6) pmix/3.2.3    8) TACC
+
+ 
+
+7081e5d6b95fc6e0d9af64d08179ad36761890fc92f9a5c76deaaee880d96bba  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/1_extract_ptbxl.py
+2d9f4307e7308351625c90afbe29292511dff1142c1293b263b2cd75f7fb6619  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/1_extract_ptbxl.slurm
+99916abf5886a415b19f68fe3a2b46108dc0e3f90860ec06afbcecdb501b81df  /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/normalize_ecg.py
+20c829eb048872b3fd5d49386200950f551ba32008b5e9d2b837d28fc28689e6  /opt/apps/intel19/python3/3.9.7/bin/python3
+a534c1c54ff7bbfd15f83fdc1369659210940cf1ca3b1c94bc4a782344745cee  /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/test_normalize_ecg.py
+b67d9f3d73393ec92ac77f6d40f1d3aaec7d5e76ee84ee2fdc412cf3792d81a6  /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/load_normalized.py
+b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/official_manifests/ptbxl.SHA256SUMS.txt
+7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b  /work/11260/jiafeng24/ML.course/transformer.EEG/data/1.data/physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
+RUNTIME={"executable": "/opt/apps/intel19/python3/3.9.7/bin/python3", "numpy": "1.21.2", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.9.7 (default, Sep 30 2021, 18:59:18) \n[GCC Intel(R) C++ gcc 9.4 mode]", "scipy": "1.6.1", "sys_path": ["", "/opt/apps/intel19/impi19_0/python3/3.9.7/lib/python3.9/site-packages", "/opt/apps/intel19/python3/3.9.7/lib/python39.zip", "/opt/apps/intel19/python3/3.9.7/lib/python3.9", "/opt/apps/intel19/python3/3.9.7/lib/python3.9/lib-dynload", "/opt/apps/intel19/python3/3.9.7/lib/python3.9/site-packages", "/opt/apps/intel19/python3/3.9.7/lib/python3.9/site-packages/numpy-1.21.2-py3.9-linux-x86_64.egg", "/opt/apps/intel19/python3/3.9.7/lib/python3.9/site-packages/scipy-1.6.1-py3.9-linux-x86_64.egg"]}
+COMPUTE_ENVIRONMENT={"LANG": "C.UTF-8", "LD_LIBRARY_PATH": "/opt/apps/pmix/3.2.3/lib:/opt/apps/intel19/python3/3.9.7/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/opt/intel/debugger_2020/libipt/intel64/lib:/opt/intel/compilers_and_libraries_2020.1.217/linux/daal/lib/intel64_lin:/opt/intel/compilers_and_libraries_2020.1.217/linux/tbb/lib/intel64_lin/gcc4.8:/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64_lin:/opt/intel/compilers_and_libraries_2020.1.217/linux/ipp/lib/intel64:/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64_lin:/opt/apps/gcc/9.4.0/lib64:/opt/apps/gcc/9.4.0/lib:/usr/lib64", "LOADEDMODULES": "intel/19.1.1:impi/19.0.9:autotools/1.4:python3/3.9.7:cmake/4.1.1:pmix/3.2.3:xalt/3.1:TACC", "MKL_NUM_THREADS": "1", "MODULEPATH": "/opt/apps/intel19/impi19_0/python3_9/modulefiles:/opt/apps/intel19/python3_9/modulefiles:/opt/apps/intel19/impi19_0/modulefiles:/opt/apps/intel19/modulefiles:/opt/apps/modulefiles", "NUMEXPR_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PATH": "/home1/11260/jiafeng24/.local/bin:/work/11260/jiafeng24/miniconda3/condabin:/opt/apps/xalt/xalt/bin:/opt/apps/pmix/3.2.3/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/apps/intel19/python3/3.9.7/bin:/opt/apps/autotools/1.4/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/intel/compilers_and_libraries_2020.1.217/linux/bin/intel64:/opt/apps/gcc/9.4.0/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.", "PYTHONPATH": "/opt/apps/intel19/impi19_0/python3/3.9.7/lib/python3.9/site-packages", "SLURM_CLUSTER_NAME": "lonestar6", "SLURM_CPUS_ON_NODE": "128", "SLURM_CPUS_PER_TASK": "4", "SLURM_JOB_ACCOUNT": "MCB25081", "SLURM_JOB_CPUS_PER_NODE": "128", "SLURM_JOB_ID": "3636131", "SLURM_JOB_NAME": "ptbxl_extract", "SLURM_JOB_NODELIST": "c304-005", "SLURM_JOB_PARTITION": "development", "SLURM_LOCALID": "0", "SLURM_NNODES": "1", "SLURM_NODEID": "0", "SLURM_NTASKS": "1", "SLURM_PROCID": "0", "SLURM_SUBMIT_DIR": "/work/11260/jiafeng24/ML.course/transformer.EEG", "SLURM_SUBMIT_HOST": "login2.ls6.tacc.utexas.edu"}
+DEPENDENCY_FILE={"package": "numpy", "path": "/opt/apps/intel19/python3/3.9.7/lib/python3.9/site-packages/numpy-1.21.2-py3.9-linux-x86_64.egg/numpy/__init__.py", "sha256": "02e54b39a5825a5eb95c74639b22593a8af816212f9bb1fdcb78f17112a5d27f"}
+DEPENDENCY_FILE={"package": "scipy", "path": "/opt/apps/intel19/python3/3.9.7/lib/python3.9/site-packages/scipy-1.6.1-py3.9-linux-x86_64.egg/scipy/__init__.py", "sha256": "f49b314a93b84a7467114d9f6bed5b23e09ffe25258ef4fa1f8972e69dae7ea2"}
+NUMPY_BUILD_CONFIGURATION
+blas_mkl_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+blas_opt_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+lapack_mkl_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+lapack_opt_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+Supported SIMD extensions in this NumPy install:
+    baseline = SSE,SSE2,SSE3
+    found = SSSE3,SSE41,POPCNT,SSE42,AVX,F16C,FMA3,AVX2
+    not found = AVX512F,AVX512CD,AVX512_KNL,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL
+SCIPY_BUILD_CONFIGURATION
+lapack_mkl_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+lapack_opt_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+blas_mkl_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+blas_opt_info:
+    libraries = ['mkl_rt', 'pthread']
+    library_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/include', '/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib']
+Supported SIMD extensions in this NumPy install:
+    baseline = SSE,SSE2,SSE3
+    found = SSSE3,SSE41,POPCNT,SSE42,AVX,F16C,FMA3,AVX2
+    not found = AVX512F,AVX512CD,AVX512_KNL,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL
+COMMAND: /opt/apps/intel19/python3/3.9.7/bin/python3 -u /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/1_extract_ptbxl.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz --source-manifest-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/official_manifests --compression stored
+2026-12-03T05:12:47 Beginning original PTB-XL extraction; 500 Hz, mV, float64, no normalization
+2026-12-03T05:12:51 Verified PTB-XL source inventory: 1000 recordings
+2026-12-03T05:12:54 Verified PTB-XL source inventory: 2000 recordings
+2026-12-03T05:12:57 Verified PTB-XL source inventory: 3000 recordings
+2026-12-03T05:13:00 Verified PTB-XL source inventory: 4000 recordings
+2026-12-03T05:13:03 Verified PTB-XL source inventory: 5000 recordings
+2026-12-03T05:13:05 Verified PTB-XL source inventory: 6000 recordings
+2026-12-03T05:13:08 Verified PTB-XL source inventory: 7000 recordings
+2026-12-03T05:13:11 Verified PTB-XL source inventory: 8000 recordings
+2026-12-03T05:13:14 Verified PTB-XL source inventory: 9000 recordings
+2026-12-03T05:13:17 Verified PTB-XL source inventory: 10000 recordings
+2026-12-03T05:13:20 Verified PTB-XL source inventory: 11000 recordings
+2026-12-03T05:13:23 Verified PTB-XL source inventory: 12000 recordings
+2026-12-03T05:13:26 Verified PTB-XL source inventory: 13000 recordings
+2026-12-03T05:13:29 Verified PTB-XL source inventory: 14000 recordings
+2026-12-03T05:13:32 Verified PTB-XL source inventory: 15000 recordings
+2026-12-03T05:13:34 Verified PTB-XL source inventory: 16000 recordings
+2026-12-03T05:13:37 Verified PTB-XL source inventory: 17000 recordings
+2026-12-03T05:13:40 Verified PTB-XL source inventory: 18000 recordings
+2026-12-03T05:13:43 Verified PTB-XL source inventory: 19000 recordings
+2026-12-03T05:13:46 Verified PTB-XL source inventory: 20000 recordings
+2026-12-03T05:13:49 Verified PTB-XL source inventory: 21000 recordings
+2026-12-03T05:13:52 Inventory train: 17418 recordings
+2026-12-03T05:13:52 Inventory validation: 2183 recordings
+2026-12-03T05:13:52 Inventory test: 2198 recordings
+2026-12-03T05:13:56 Extract train: 1000/17418 recordings
+2026-12-03T05:13:59 Extract train: 2000/17418 recordings
+2026-12-03T05:14:02 Extract train: 3000/17418 recordings
+2026-12-03T05:14:05 Extract train: 4000/17418 recordings
+2026-12-03T05:14:08 Extract train: 5000/17418 recordings
+2026-12-03T05:14:11 Extract train: 6000/17418 recordings
+2026-12-03T05:14:13 Extract train: 7000/17418 recordings
+2026-12-03T05:14:16 Extract train: 8000/17418 recordings
+2026-12-03T05:14:19 Extract train: 9000/17418 recordings
+2026-12-03T05:14:22 Extract train: 10000/17418 recordings
+2026-12-03T05:14:25 Extract train: 11000/17418 recordings
+2026-12-03T05:14:28 Extract train: 12000/17418 recordings
+2026-12-03T05:14:31 Extract train: 13000/17418 recordings
+2026-12-03T05:14:34 Extract train: 14000/17418 recordings
+2026-12-03T05:14:37 Extract train: 15000/17418 recordings
+2026-12-03T05:14:40 Extract train: 16000/17418 recordings
+2026-12-03T05:14:43 Extract train: 17000/17418 recordings
+2026-12-03T05:14:44 Extract train: 17418/17418 recordings
+2026-12-03T05:14:50 Loading train X for complete shape/dtype/finiteness validation
+2026-12-03T05:14:59 Published verified original-signal NPZ: /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz/train.npz
+2026-12-03T05:15:02 Extract validation: 1000/2183 recordings
+2026-12-03T05:15:05 Extract validation: 2000/2183 recordings
+2026-12-03T05:15:06 Extract validation: 2183/2183 recordings
+2026-12-03T05:15:06 Loading validation X for complete shape/dtype/finiteness validation
+2026-12-03T05:15:08 Published verified original-signal NPZ: /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz/validation.npz
+2026-12-03T05:15:11 Extract test: 1000/2198 recordings
+2026-12-03T05:15:14 Extract test: 2000/2198 recordings
+2026-12-03T05:15:14 Extract test: 2198/2198 recordings
+2026-12-03T05:15:15 Loading test X for complete shape/dtype/finiteness validation
+2026-12-03T05:15:16 Published verified original-signal NPZ: /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz/test.npz
+2026-12-03T05:15:20 Completed original PTB-XL NPZ extraction: /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/ptbxl_splits_500hz
+END_UTC=2026-12-03T11:15:20Z EXIT_CODE=0 JOB_ID=3636131

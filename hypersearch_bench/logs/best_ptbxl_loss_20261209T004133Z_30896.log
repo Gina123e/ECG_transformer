@@ -1,0 +1,12 @@
+2026-12-08T18:41:33.897503-06:00 START command=bash /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/plot_best_ptbxl_loss.sh --paper --compare-baselines resources=1CPU/no_GPU/no_inference
+2026-12-08T18:41:33.911478-06:00 SCRIPT_SHA256=1d54276434ef277db5a17d91f2fac6782982e82162cb86da360b2b8bb4f529a5 python='3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]' platform=macOS-26.7.3-arm64-arm-64bit
+2026-12-08T18:41:33.983517-06:00 DEPENDENCY reportlab=4.4.9
+2026-12-08T18:41:33.993254-06:00 MODE=paper metrics=False job_id=local/no_scheduler source=run_043 epochs=1..23 smoothing=none
+2026-12-08T18:41:33.999495-06:00 COMPARISON_INPUT model=main_v2 epochs=23 best=11 stop=23
+2026-12-08T18:41:34.001636-06:00 COMPARISON_INPUT model=resnet epochs=40 best=28 stop=40
+2026-12-08T18:41:34.003975-06:00 COMPARISON_INPUT model=bilstm epochs=52 best=40 stop=52
+2026-12-08T18:41:34.074537-06:00 RENDERER_VERSION='pdftoppm version 26.11.0\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC\n'
+2026-12-08T18:41:34.074708-06:00 RENDER_COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm -singlefile -r 600 -png /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.pdf /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper
+2026-12-08T18:41:34.625457-06:00 RENDER_EXIT=0 stdout='' stderr=''
+2026-12-08T18:41:34.633370-06:00 OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper observations=345 best_epoch=11 early_stop_epoch=23 outputs={"baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.png": "94a053923d537279ca3ac3ef5cc2250aec154d6787b091d19163ec50b1c99922", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.pdf": "5b5d75be85a37f5896da212ad90bc324581ffd19a2cdcf779fb2295e898e9857", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.svg": "87aae8948d43b8a39a5fc4c615c244e2d03101c34d9a2f7df5fd63b721944fe0", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_caption.md": "b8248fbbdf1289de34e298bb2d37011fd60899c85a2f02a3a6e093259fca0e40"}
+2026-12-08T18:41:34.633477-06:00 END EXIT_STATUS=0

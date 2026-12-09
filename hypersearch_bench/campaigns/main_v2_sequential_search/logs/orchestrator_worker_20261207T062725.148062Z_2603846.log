@@ -1,0 +1,19 @@
+2026-12-07 06:27:25,152Z INFO START mode=worker command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05 job=3648681 step=8
+2026-12-07 06:27:25,538Z ERROR WORKER_FAILED worker=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 780, in worker
+    heartbeat(campaign, index, attempt['attempt_id'], current_action='resume_audit')
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 545, in heartbeat
+    worker = state['workers'][str(index)]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '1'
+2026-12-07 06:27:25,552Z ERROR END mode=worker exit_status=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 864, in main
+    worker(args, campaign)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 780, in worker
+    heartbeat(campaign, index, attempt['attempt_id'], current_action='resume_audit')
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 545, in heartbeat
+    worker = state['workers'][str(index)]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '1'

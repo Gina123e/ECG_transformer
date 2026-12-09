@@ -1,0 +1,30 @@
+START_UTC=2026-12-07T23:34:06Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261207T233406Z_12989.log
+COMMAND=/Library/Developer/CommandLineTools/usr/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py --help 
+usage: reproduce.py [-h] {verify,reports,figures,test,verify-data,train} ...
+
+Portable, non-destructive entry point for the frozen hypo1 ablation bundle.
+Use reproduce.sh so command output is also captured by Bash tee. Verification
+and data hashing need only Python's standard library. Scientific code is the
+unchanged code included in this bundle, not imported from a parent repository.
+For sbatch, set --chdir=/path/to/hypo1_ablation and
+--export=ALL,HYPO1_PROJECT_ROOT=/path/to/hypo1_ablation so a Slurm spool copy
+resolves the bundle correctly. Explicit HYPO1_PROJECT_ROOT takes precedence
+over SLURM_SUBMIT_DIR and the Bash script directory.
+
+positional arguments:
+  {verify,reports,figures,test,verify-data,train}
+    verify              Verify every frozen bundle file; standard-library only
+    reports             Recompute 1000 paired bootstraps and compare every
+                        scientific CSV cell
+    figures             Regenerate figures into a new directory
+    test                Run all 7 synthetic architecture checks on one CPU,
+                        with no skips
+    verify-data         Hash externally supplied waveforms and labels; no
+                        training
+    train               Explicit fresh one-GPU/8-CPU training and all 3
+                        evaluations; never overwrites originals
+
+optional arguments:
+  -h, --help            show this help message and exit
+END_UTC=2026-12-07T23:34:06Z EXIT_STATUS=0

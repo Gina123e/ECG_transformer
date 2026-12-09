@@ -1,0 +1,350 @@
+{
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search --device cuda --precision bf16 --epochs 100 --batch-size 64 --patience 12 --min-delta 0.0001 --workers 0 --threads 8",
+  "environment": {
+    "cpu_count": 32,
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_bytes": 42406903808,
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18",
+    "resources": {
+      "OMP_NUM_THREADS": "8",
+      "SLURM_COMMAND": "srun",
+      "SLURM_CONF": "/etc/slurm/slurm.conf",
+      "SLURM_CPUS_ON_NODE": "8",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURM_DISTRIBUTION": "cyclic",
+      "SLURM_GTIDS": "0",
+      "SLURM_JOBID": "3646472",
+      "SLURM_JOB_CPUS_PER_NODE": "32",
+      "SLURM_JOB_END_TIME": "1796689301",
+      "SLURM_JOB_GID": "828562",
+      "SLURM_JOB_ID": "3646472",
+      "SLURM_JOB_NAME": "ecg_v10_w2_search",
+      "SLURM_JOB_NODELIST": "v330-001",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_JOB_START_TIME": "1796516501",
+      "SLURM_JOB_UID": "906882",
+      "SLURM_JOB_USER": "jiafeng24",
+      "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+      "SLURM_LOCALID": "0",
+      "SLURM_NNODES": "1",
+      "SLURM_NODEID": "0",
+      "SLURM_NODELIST": "v330-001",
+      "SLURM_NPROCS": "1",
+      "SLURM_NTASKS": "1",
+      "SLURM_PRIO_PROCESS": "19",
+      "SLURM_PROCID": "0",
+      "SLURM_QUEUE": "gpu-a100-small",
+      "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+      "SLURM_SRUN_COMM_PORT": "33213",
+      "SLURM_STEPID": "6",
+      "SLURM_STEP_ID": "6",
+      "SLURM_STEP_LAUNCHER_PORT": "33213",
+      "SLURM_STEP_NODELIST": "v330-001",
+      "SLURM_STEP_NUM_NODES": "1",
+      "SLURM_STEP_NUM_TASKS": "1",
+      "SLURM_STEP_TASKS_PER_NODE": "1",
+      "SLURM_TACC_ACCOUNT": "MCB25081",
+      "SLURM_TACC_CORES": "1",
+      "SLURM_TACC_JOBNAME": "ecg_v10_w2_search",
+      "SLURM_TACC_NCORES_SET": "1",
+      "SLURM_TACC_NNODES_SET": "1",
+      "SLURM_TACC_NODES": "1",
+      "SLURM_TACC_RUNLIMIT_MINS": "240",
+      "SLURM_TASKS_PER_NODE": "1",
+      "SLURM_TASK_PID": "668403",
+      "SLURM_TOPOLOGY_ADDR": "v330-001",
+      "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+      "SLURM_TRES_PER_TASK": "cpu:8",
+      "SLURM_UMASK": "0077"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "identity": {
+    "additional_seed_runs": 4,
+    "baseline": {
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01
+    },
+    "baseline_check_identity": {
+      "class_weight_fingerprint": "05b0a716fd21cf2dcc768e4e24bbca1ee81e29b3d164da53c8e013307c4e1709",
+      "environment": {
+        "cuda_runtime": "12.6",
+        "cudnn": 91002,
+        "gpu": "NVIDIA A100-PCIE-40GB",
+        "torch": "2.8.0+cu126"
+      },
+      "model_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "source_sha256": "ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185"
+    },
+    "baseline_initial_state_sha256": "8ccef08c1c50e67d7ab210df314b4edf1e0e5891fc37cab05b7ca471e2de799c",
+    "baseline_rerun": true,
+    "class_weights": {
+      "balanced_sampling": false,
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "counts": [
+        9249,
+        1383,
+        1630,
+        1942
+      ],
+      "fold_class_counts": {
+        "1": [
+          1143,
+          183,
+          208,
+          227
+        ],
+        "2": [
+          1174,
+          164,
+          193,
+          246
+        ],
+        "3": [
+          1165,
+          168,
+          193,
+          265
+        ],
+        "4": [
+          1147,
+          167,
+          223,
+          240
+        ],
+        "5": [
+          1156,
+          176,
+          203,
+          236
+        ],
+        "6": [
+          1152,
+          181,
+          207,
+          234
+        ],
+        "7": [
+          1147,
+          176,
+          201,
+          257
+        ],
+        "8": [
+          1165,
+          168,
+          202,
+          237
+        ]
+      },
+      "rows": [
+        {
+          "class": "Normal",
+          "class_count_over_normal": 1.0,
+          "count": 9249,
+          "normal_count_over_class": 1.0,
+          "normal_minus_class_count": 0,
+          "proportion": 0.6511546043368065,
+          "training_loss_weight": 1.0,
+          "weight_capped": false
+        },
+        {
+          "class": "CD",
+          "class_count_over_normal": 0.1495296788842037,
+          "count": 1383,
+          "normal_count_over_class": 6.68763557483731,
+          "normal_minus_class_count": 7866,
+          "proportion": 0.09736693889045339,
+          "training_loss_weight": 6.68763557483731,
+          "weight_capped": false
+        },
+        {
+          "class": "STTC",
+          "class_count_over_normal": 0.17623526867769487,
+          "count": 1630,
+          "normal_count_over_class": 5.674233128834356,
+          "normal_minus_class_count": 7619,
+          "proportion": 0.1147564066460152,
+          "training_loss_weight": 5.674233128834356,
+          "weight_capped": false
+        },
+        {
+          "class": "HYP",
+          "class_count_over_normal": 0.2099686452589469,
+          "count": 1942,
+          "normal_count_over_class": 4.762615859938208,
+          "normal_minus_class_count": 7307,
+          "proportion": 0.13672205012672486,
+          "training_loss_weight": 4.762615859938208,
+          "weight_capped": false
+        }
+      ],
+      "training_label_hash_encoding": "int64 little-endian, C-order, original record order",
+      "training_labels_sha256": "e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f",
+      "weight_formula": "w_c=N_Normal/N_c, uncapped; computed only from folds 1-8 training labels",
+      "weight_scope": "training CE only; fold-9 loss and Macro-F1 unweighted",
+      "weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ]
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "test_and_external_access": "none: no test NPZ, external labels, prior model metrics or test prediction cache opened",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769",
+      "waveform_policy": "training/validation arrays cached once per invocation; no re-normalization or full-file hashing"
+    },
+    "experiment": "patch25_v10_w2_weighted_validation_search",
+    "final_rule": "descending mean of best fold-9 Macro-F1 over seeds 42,43,44; configuration SHA256 breaks exact ties; no seed selected",
+    "limitations": [
+      "Adaptive hyperparameter selection reuses fold 9; validation estimates have selection optimism.",
+      "Three seeds summarize training variation only; no independent test claim is made.",
+      "CUDA BF16 kernels may be nondeterministic despite fixed seeds; versions/resources are logged."
+    ],
+    "ranking_rule": "descending best fold-9 Macro-F1; ascending full configuration SHA256 breaks exact ties",
+    "search_space": {
+      "dropouts": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "feedforwards": [
+        512,
+        1024,
+        2048
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "weight_decays": [
+        0.001,
+        0.01,
+        0.05
+      ]
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "sources": {
+      "frozen_training_helpers": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_cnn_transformer_nope.py",
+        "sha256": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441"
+      },
+      "frozen_v10_model": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/patch25_transformer_v10.py",
+        "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6"
+      },
+      "frozen_weighted_training_protocol": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v10_w2_weighted.py",
+        "sha256": "0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a"
+      },
+      "helper_model_dependency": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/cnn_transformer_nope.py",
+        "sha256": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29"
+      },
+      "launcher": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.slurm",
+        "sha256": "a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef"
+      },
+      "search_program": {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py",
+        "sha256": "ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185"
+      }
+    },
+    "stages": [
+      "R1: all nine LR x WD combinations at dropout .3, FFN 2048",
+      "R2: two best R1 configs x dropout .1/.2/.3/.4; reuse two completed .3 trials; six new",
+      "R3: two best R2 configs x FFN 512/1024/2048; reuse two completed FFN2048 trials; four new",
+      "Final: two best of all 19 seed42 configs, add seeds43/44 each; rank by three-seed mean"
+    ],
+    "test_policy": "validation only; never read test NPZ, external data, old model metrics or prediction caches",
+    "total_training_runs": 23,
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+      "device": "cuda",
+      "drop_last": false,
+      "epochs": 100,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "min_delta": 0.0001,
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); uncapped train-fold weights",
+      "validation_loss": "ordinary unweighted CE",
+      "workers": 0
+    },
+    "unique_seed42_configurations": 19
+  },
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "started_at_utc": "2026-12-06T08:00:50.354888+00:00"
+}

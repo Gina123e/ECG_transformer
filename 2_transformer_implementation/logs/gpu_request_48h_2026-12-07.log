@@ -1,0 +1,184 @@
+
+{"utc": "2026-12-07T08:06:04.508656+00:00", "command": ["ssh", "TACC", "date -Is; hostname; qlimits; squeue -u jiafeng24 -o '%.18i %.18P %.28j %.10T %.10M %.10l %.6D %R'; readlink -f /usr/bin/idev; rg -n -- 'mail-type|mail-user|mail|email' /usr/bin/idev | head -35"], "exit_status": 0}
+2026-12-07T02:06:04-06:00
+login1.ls6.tacc.utexas.edu
+Current queue/partition limits on TACC's ls6 system:
+
+Name             MinNode  MaxNode     MaxWall  MaxNodePU  MaxJobsPU   MaxSubmit
+development            1        8    02:00:00          8          1           3
+gpu-a100               1        8  2-00:00:00         12          8          32
+gpu-a100-dev           1        2    02:00:00          2          1           3
+gpu-a100-small         1        1  2-00:00:00          3          3          12
+gpu-h100               1        1  2-00:00:00          1          1           4
+large                 65      256  2-00:00:00        256          1           4
+normal                 1       64  2-00:00:00         64         20         100
+vm-small               1        1  2-00:00:00          4          4          16
+             JOBID          PARTITION                         NAME      STATE       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472     gpu-a100-small            ecg_idev_extra48h    RUNNING 1-07:44:23 2-00:00:00      1 v330-001
+           3648681     gpu-a100-small           ecg_idev_48h_dec06    RUNNING    6:34:26 2-00:00:00      1 v330-004
+/usr/bin/idev
+bash: rg: command not found
+
+
+{"utc": "2026-12-07T08:06:29.486945+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport sys,json,hashlib,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\np=root/'\"'\"'models/request_a100_idev.sh'\"'\"'\nold=p.read_bytes(); old_hash=hashlib.sha256(old).hexdigest()\nassert old_hash=='\"'\"'daad5b0c546b067e169eb4886bc8547957271fc3de658b622edabbeb54e86ba8'\"'\"', old_hash\nbackup=root/'\"'\"'models/logs/request_a100_idev_before_20261207.sh'\"'\"'\nassert not backup.exists(), '\"'\"'Backup exists; inspect before retry'\"'\"'\nbackup.write_bytes(old)\np.write_text(json.load(sys.stdin)['\"'\"'source'\"'\"'])\nsubprocess.run(['\"'\"'bash'\"'\"','\"'\"'-n'\"'\"',str(p)],check=True)\nprint('\"'\"'SOURCE_SHA256='\"'\"'+hashlib.sha256(p.read_bytes()).hexdigest())\nsubprocess.run(['\"'\"'bash'\"'\"','\"'\"'-lc'\"'\"',\"grep -nE '\"'\"'mail-type|mail-user|email'\"'\"' /usr/bin/idev | head -30\"],check=True)\n'"], "source_sha256": "afa4f815319bfe389b5a68c26a619fb953cc619971a6770e6c2d4132aff4fc7b", "exit_status": 0}
+158:#  New options for job begin email
+159:#  -e <e-address>   (-e now requires email address)
+160:#  -E               (new, uses email address in ~./idevrc)
+636:                           # Standard formats for resources  2/3 = 2/3 args; "l" = long "e" email
+982:     grep -Pq "idev_email_address${MID}\s" $HOME/.idevrc
+984:        MY_ADDRESS=`grep -P "idev_email_address${MID}\s" $HOME/.idevrc | sed "s/idev_email_address${MID}\s//"`
+1125:                               uses email address idev_email_address${MID} in \$HOME/.idevrc
+1126:     -e     email_address      notify when job begins, cmd line email address required.
+1158:   Insert  \"idev_email_address${MID} MYADDRESS\", without quotes in ~/.idevrc so you can use -e without
+1159:           an address option on the idev command line. Substitue your email address for MYADDRESS.
+1355:          echo " -> ERROR: -E option requires email address found in \$HOME/.idevrc"
+1356:          echo "           add new line of form:  idev_email_address${MID} <me>@<domain.x>"
+1361:          echo -e "\n -> ERROR: ** Detected improper email address -- no @ found."
+1362:          echo -e "                  Found email address $MY_ADDRESS."
+1363:          echo -e "                  Check value of idev_email_address in ~/.idevrc."
+1370:     #res_list[${pr_no_e}]=`  printf "$res_format"   "Job begin email" "$MY_ADDRESS"   "cmdln: -e <address>"`
+1371:      res_list[${pr_no_e}]=`  printf "$res_format"   "Job begin email" "$MY_ADDRESS"   "cmdln: -E; ~/.idevrc addr"`
+1373:      using_rc_email_address=yes
+1375:      MY_EMAIL="#SBATCH --mail-type=BEGIN --mail-user=$MY_ADDRESS"
+1380:      #Check for email address
+1383:          using_rc_email_address=no
+1388:          res_list[${pr_no_e}]=`  printf "$res_format"   "Job begin email" "$MY_ADDRESS"   "cmdln: -e <address>"`
+1391:        #line does not have email address
+1393:        echo -e "\n -> ERROR: ** Detected improper email address for -e option -- no @ found."
+1394:        echo    "                Fix email address."
+1397:        echo "                   (* add new line of form:  idev_email_address${MID} <me>@<domain.x> )"
+1402:      using_rc_email_address=yes
+1403:      MY_EMAIL="#SBATCH --mail-type=BEGIN --mail-user=$MY_ADDRESS"
+SOURCE_SHA256=afa4f815319bfe389b5a68c26a619fb953cc619971a6770e6c2d4132aff4fc7b
+
+
+{"utc": "2026-12-07T08:06:49.342454+00:00", "command": ["ssh", "TACC", "python3 -c 'import subprocess,shlex,json,datetime\nfrom pathlib import Path\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsession='\"'\"'eeg_a100_48h_dec07'\"'\"'\nname='\"'\"'ecg_idev_48h_dec07'\"'\"'\nlog=root/'\"'\"'models/logs/idev_a100_48h_20261207.log'\"'\"'\ndef run(args):\n    print('\"'\"'COMMAND='\"'\"'+shlex.join(args),flush=True)\n    return subprocess.run(args,check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\nexisting=run(['\"'\"'squeue'\"'\"','\"'\"'-h'\"'\"','\"'\"'-u'\"'\"','\"'\"'jiafeng24'\"'\"','\"'\"'-n'\"'\"',name,'\"'\"'-o'\"'\"','\"'\"'%i|%T'\"'\"']).stdout.strip()\nassert not existing, '\"'\"'Existing request '\"'\"'+existing\nassert subprocess.run(['\"'\"'tmux'\"'\"','\"'\"'has-session'\"'\"','\"'\"'-t'\"'\"',session],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0, '\"'\"'Existing tmux; inspect instead of resubmit'\"'\"'\nassert not log.exists(), '\"'\"'Log exists; inspect instead of duplicate request'\"'\"'\nrun(['\"'\"'tmux'\"'\"','\"'\"'new-session'\"'\"','\"'\"'-d'\"'\"','\"'\"'-s'\"'\"',session,'\"'\"'bash --noprofile --norc'\"'\"'])\nrun(['\"'\"'tmux'\"'\"','\"'\"'pipe-pane'\"'\"','\"'\"'-o'\"'\"','\"'\"'-t'\"'\"',session,'\"'\"'cat >> '\"'\"'+shlex.quote(str(log))])\ncommand=shlex.join(['\"'\"'env'\"'\"','\"'\"'ECG_JOB_NAME='\"'\"'+name,'\"'\"'ECG_SESSION='\"'\"'+session,'\"'\"'ECG_REQUEST_LOG='\"'\"'+str(log),'\"'\"'ECG_MAIL_USER=Jiafeng.Liao@UTSouthwestern.edu'\"'\"','\"'\"'bash'\"'\"',str(root/'\"'\"'models/request_a100_idev.sh'\"'\"')])\nrecord={'\"'\"'started_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'command'\"'\"':command,'\"'\"'session'\"'\"':session,'\"'\"'job_name'\"'\"':name,'\"'\"'mail_user'\"'\"':'\"'\"'Jiafeng.Liao@UTSouthwestern.edu'\"'\"','\"'\"'mail_type'\"'\"':'\"'\"'BEGIN'\"'\"','\"'\"'resources'\"'\"':{'\"'\"'account'\"'\"':'\"'\"'MCB25081'\"'\"','\"'\"'partition'\"'\"':'\"'\"'gpu-a100-small'\"'\"','\"'\"'nodes'\"'\"':1,'\"'\"'tasks'\"'\"':1,'\"'\"'cpus_per_task'\"'\"':8,'\"'\"'walltime'\"'\"':'\"'\"'48:00:00'\"'\"'},'\"'\"'input'\"'\"':'\"'\"'allocation only'\"'\"','\"'\"'log'\"'\"':str(log)}\n(root/'\"'\"'models/logs/idev_a100_48h_20261207_request.json'\"'\"').write_text(json.dumps(record,indent=2)+'\"'\"'\\n'\"'\"')\nrun(['\"'\"'tmux'\"'\"','\"'\"'send-keys'\"'\"','\"'\"'-t'\"'\"',session,'\"'\"'-l'\"'\"',command])\nrun(['\"'\"'tmux'\"'\"','\"'\"'send-keys'\"'\"','\"'\"'-t'\"'\"',session,'\"'\"'Enter'\"'\"'])\nprint(json.dumps(record,indent=2))\n'"], "exit_status": 0}
+COMMAND=squeue -h -u jiafeng24 -n ecg_idev_48h_dec07 -o '%i|%T'
+COMMAND=tmux new-session -d -s eeg_a100_48h_dec07 'bash --noprofile --norc'
+COMMAND=tmux pipe-pane -o -t eeg_a100_48h_dec07 'cat >> /work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log'
+COMMAND=tmux send-keys -t eeg_a100_48h_dec07 -l 'env ECG_JOB_NAME=ecg_idev_48h_dec07 ECG_SESSION=eeg_a100_48h_dec07 ECG_REQUEST_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log ECG_MAIL_USER=Jiafeng.Liao@UTSouthwestern.edu bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/request_a100_idev.sh'
+COMMAND=tmux send-keys -t eeg_a100_48h_dec07 Enter
+{
+  "started_utc": "2026-12-07T08:06:49.367424+00:00",
+  "command": "env ECG_JOB_NAME=ecg_idev_48h_dec07 ECG_SESSION=eeg_a100_48h_dec07 ECG_REQUEST_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log ECG_MAIL_USER=Jiafeng.Liao@UTSouthwestern.edu bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/request_a100_idev.sh",
+  "session": "eeg_a100_48h_dec07",
+  "job_name": "ecg_idev_48h_dec07",
+  "mail_user": "Jiafeng.Liao@UTSouthwestern.edu",
+  "mail_type": "BEGIN",
+  "resources": {
+    "account": "MCB25081",
+    "partition": "gpu-a100-small",
+    "nodes": 1,
+    "tasks": 1,
+    "cpus_per_task": 8,
+    "walltime": "48:00:00"
+  },
+  "input": "allocation only",
+  "log": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log"
+}
+
+
+{"utc": "2026-12-07T08:06:59.125174+00:00", "command": ["ssh", "TACC", "squeue -u jiafeng24 -o '%.18i %.18P %.28j %.10T %.10M %.10l %.6D %R'; scontrol show job -o $(squeue -h -u jiafeng24 -n ecg_idev_48h_dec07 -o '%i'); tmux capture-pane -p -t eeg_a100_48h_dec07 -S -70"], "exit_status": 0}
+             JOBID          PARTITION                         NAME      STATE       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3649318     gpu-a100-small           ecg_idev_48h_dec07    PENDING       0:00 2-00:00:00      1 (Priority)
+           3646472     gpu-a100-small            ecg_idev_extra48h    RUNNING 1-07:45:17 2-00:00:00      1 v330-001
+           3648681     gpu-a100-small           ecg_idev_48h_dec06    RUNNING    6:35:20 2-00:00:00      1 v330-004
+JobId=3649318 JobName=ecg_idev_48h_dec07 UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A Priority=2851 Nice=0 Account=MCB25081 QOS=qdefault JobState=PENDING Reason=Priority Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A SubmitTime=2026-12-07T02:06:50 EligibleTime=2026-12-07T02:06:50 AccrueTime=2026-12-07T02:06:50 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-07T02:06:57 Scheduler=Main Partition=gpu-a100-small AllocNode:Sid=login1:3123343 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=1M,node=1,billing=8 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.3123411 WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models StdErr=/home1/11260/jiafeng24/.slurm/idv23411.o3649318 StdIn=/dev/null StdOut=/home1/11260/jiafeng24/.slurm/idv23411.o3649318 Power= TresPerTask=cpu:8 MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN 
+bash: __vsc_prompt_cmd_original: command not found
+bash-4.4$ env ECG_JOB_NAME=ecg_idev_48h_dec07 ECG_SESSION=eeg_a100_48h_dec07 ECG
+_REQUEST_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a1
+00_48h_20261207.log ECG_MAIL_USER=Jiafeng.Liao@UTSouthwestern.edu bash /work/112
+60/jiafeng24/ML.course/transformer.EEG/models/request_a100_idev.sh
+IDEV_REQUEST_UTC=2026-12-07T08:06:49Z HOST=login1.ls6.tacc.utexas.edu ACCOUNT=MC
+B25081 PARTITION=gpu-a100-small NODES=1 TASKS=1 CPUS_PER_TASK=8 WALLTIME=48:00:0
+0 JOB_NAME=ecg_idev_48h_dec07
+INPUT=none (allocation only) WORK_DIR=/work/11260/jiafeng24/ML.course/transforme
+r.EEG/models EXISTING_ENVIRONMENT=/work/11260/jiafeng24/miniconda3/envs/mosaic S
+ESSION_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100
+_48h_20261207.log
+BASH_VERSION=4.4.20(1)-release
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+slurm 23.11.11
+tmux 2.7
+afa4f815319bfe389b5a68c26a619fb953cc619971a6770e6c2d4132aff4fc7b  /work/11260/ji
+afeng24/ML.course/transformer.EEG/models/request_a100_idev.sh
+Reconnect from your computer: ssh -t jiafeng24@login1.ls6.tacc.utexas.edu tmux a
+ttach -t eeg_a100_48h_dec07
+After allocation, activate the existing environment and run tasks. Ctrl-b then d
+ detaches; exiting the compute shell releases the allocation.
+COMMAND: idev -A MCB25081 -p gpu-a100-small -N 1 -n 1 -t 48:00:00 -r none -e Jia
+feng.Liao@UTSouthwestern.edu -- --job-name=ecg_idev_48h_dec07 --cpus-per-task=8
+
+ -> NOTE: "->" are idev statements. "-->" are TACC/SLURM filter statements.
+ -> Reservation      : none  -- disregard any reservation
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> Job begin email  : Jiafeng.Liao@UTSouthwestern.edu  (cmdln: -e <address> )
+ -> SLURM options    : --job-name=ecg_idev_48h_dec07 --cpus-per-task=8  (cmd lin
+e: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.82% a
+llocated...OK
+Submitted batch job 3649318
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    |   PD    0:9
+
+
+{"utc": "2026-12-07T08:07:27.235972+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport subprocess,json,datetime,shlex,hashlib\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nlogdir=root/'\"'\"'models/logs'\"'\"'\nnow=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()\njob=subprocess.run(['\"'\"'scontrol'\"'\"','\"'\"'show'\"'\"','\"'\"'job'\"'\"','\"'\"'3649318'\"'\"','\"'\"'-o'\"'\"'],check=True,text=True,stdout=subprocess.PIPE).stdout\nassert '\"'\"'MailUser=Jiafeng.Liao@UTSouthwestern.edu'\"'\"' in job and '\"'\"'MailType=BEGIN'\"'\"' in job\nstate=next(x.split('\"'\"'='\"'\"',1)[1] for x in job.split() if x.startswith('\"'\"'JobState='\"'\"'))\nreason=next(x.split('\"'\"'='\"'\"',1)[1] for x in job.split() if x.startswith('\"'\"'Reason='\"'\"'))\nbody=f\"\"\"\u4f60\u597d\uff0c\n\n\u5df2\u6309\u4f60\u7684\u8981\u6c42\u65b0\u589e\u63d0\u4ea4\u4e00\u4e2a TACC Lonestar6 A100-small \u8282\u70b9\u7533\u8bf7\u3002\n\n\u4f5c\u4e1a\u53f7\uff1a3649318\n\u63d0\u4ea4\u65f6\u95f4\uff1a2026-12-07 02:06:50 America/Chicago\n\u5206\u533a\uff1agpu-a100-small\n\u8d26\u6237\uff1aMCB25081\n\u8d44\u6e90\uff1a1 \u8282\u70b9\uff0c1 task\uff0c8 CPU\n\u65f6\u957f\uff1a48 \u5c0f\u65f6\uff08\u4ece\u5f00\u59cb\u8fd0\u884c\u8ba1\u7b97\uff0c\u6392\u961f\u65f6\u95f4\u4e0d\u8ba1\u5165\uff09\n\u5f53\u524d\u72b6\u6001\uff1a{state}\uff1b\u539f\u56e0\uff1a{reason}\n\n\u5df2\u6838\u9a8c Slurm \u7684 MailUser=Jiafeng.Liao@UTSouthwestern.edu\u3001MailType=BEGIN\uff1b\u5206\u914d\u6210\u529f\u3001\u5f00\u59cb\u8fd0\u884c\u65f6\uff0c\u96c6\u7fa4\u4f1a\u518d\u53d1\u9001\u542f\u52a8\u901a\u77e5\u3002\n\n\u91cd\u65b0\u8fde\u63a5\u4f1a\u8bdd\uff1a\nssh -t jiafeng24@login1.ls6.tacc.utexas.edu tmux attach -t eeg_a100_48h_dec07\n\n\u5b8c\u6574\u7533\u8bf7\u65e5\u5fd7\uff1a\n/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log\n\n\u73b0\u6709\u4e24\u4e2a\u8282\u70b9\u7533\u8bf7\u4ecd\u4fdd\u7559\u3002\u672c\u6b21\u65b0\u589e\u8282\u70b9\u5c1a\u672a\u81ea\u52a8\u542f\u52a8\u8bad\u7ec3\u3002\n\"\"\"\nmailpath=logdir/'\"'\"'a100_request_3649318_email.txt'\"'\"'\nattempt=logdir/'\"'\"'a100_request_3649318_email_delivery.json'\"'\"'\nassert not attempt.exists(), '\"'\"'Email attempt exists; inspect before any resend'\"'\"'\nmailpath.write_text(body)\ncmd=['\"'\"'/usr/bin/mail'\"'\"','\"'\"'-v'\"'\"','\"'\"'-s'\"'\"','\"'\"'TACC A100-small request submitted: job 3649318 (48 hours)'\"'\"','\"'\"'Jiafeng.Liao@UTSouthwestern.edu'\"'\"']\nrecord={'\"'\"'started_utc'\"'\"':now(),'\"'\"'command'\"'\"':cmd,'\"'\"'body_file'\"'\"':str(mailpath),'\"'\"'body_sha256'\"'\"':hashlib.sha256(mailpath.read_bytes()).hexdigest(),'\"'\"'status'\"'\"':'\"'\"'attempting'\"'\"'}\nattempt.write_text(json.dumps(record,indent=2)+'\"'\"'\\n'\"'\"')\ntry:\n    p=subprocess.run(cmd,input=body,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)\n    record.update(ended_utc=now(),exit_status=p.returncode,status='\"'\"'mail_command_succeeded'\"'\"' if p.returncode==0 else '\"'\"'mail_command_failed'\"'\"',output=p.stdout)\nexcept subprocess.TimeoutExpired as e:\n    record.update(ended_utc=now(),status='\"'\"'delivery_unknown_timeout'\"'\"',output=str(e.stdout))\nattempt.write_text(json.dumps(record,indent=2)+'\"'\"'\\n'\"'\"')\n(logdir/'\"'\"'idev_a100_48h_20261207_job_id.txt'\"'\"').write_text('\"'\"'3649318\\n'\"'\"')\nprint(json.dumps(record,indent=2))\nassert record.get('\"'\"'exit_status'\"'\"')==0, record['\"'\"'status'\"'\"']\n'"], "exit_status": 0}
+{
+  "started_utc": "2026-12-07T08:07:27.223937+00:00",
+  "command": [
+    "/usr/bin/mail",
+    "-v",
+    "-s",
+    "TACC A100-small request submitted: job 3649318 (48 hours)",
+    "Jiafeng.Liao@UTSouthwestern.edu"
+  ],
+  "body_file": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/a100_request_3649318_email.txt",
+  "body_sha256": "29a589b25b0786c6a147c99dfade62ef511fc826416b91b26623aa640894adfa",
+  "status": "mail_command_succeeded",
+  "ended_utc": "2026-12-07T08:07:27.263225+00:00",
+  "exit_status": 0,
+  "output": "Mail Delivery Status Report will be mailed to <jiafeng24>.\n"
+}
+
+
+{"utc": "2026-12-07T08:07:56.361765+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport sys,json,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nwith (root/'\"'\"'models/README.md'\"'\"').open('\"'\"'a'\"'\"') as f:f.write(json.load(sys.stdin)['\"'\"'note'\"'\"'])\nfor name in ['\"'\"'idev_a100_48h_20261207_request.json'\"'\"','\"'\"'a100_request_3649318_email_delivery.json'\"'\"']:\n p=root/'\"'\"'models/logs'\"'\"'/name\n s=p.read_text()\n try: json.loads(s)\n except json.JSONDecodeError:\n  assert s.endswith(chr(92)+'\"'\"'n'\"'\"')\n  obj=json.loads(s[:-2]); p.write_text(json.dumps(obj,indent=2)+chr(10))\n print('\"'\"'VALID_JSON='\"'\"'+name)\n(root/'\"'\"'models/logs/idev_a100_48h_20261207_job_id.txt'\"'\"').write_text('\"'\"'3649318'\"'\"'+chr(10))\nsubprocess.run(['\"'\"'squeue'\"'\"','\"'\"'-j'\"'\"','\"'\"'3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%.18i %.18P %.28j %.10T %.10l %.6D %R'\"'\"'],check=True)\n'"], "exit_status": 0}
+             JOBID          PARTITION                         NAME      STATE TIME_LIMIT  NODES NODELIST(REASON)
+           3649318     gpu-a100-small           ecg_idev_48h_dec07    PENDING 2-00:00:00      1 (Priority)
+VALID_JSON=idev_a100_48h_20261207_request.json
+VALID_JSON=a100_request_3649318_email_delivery.json
+
+
+{"utc": "2026-12-07T08:08:10.215970+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207_request.json", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207_job_id.txt", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/a100_request_3649318_email.txt", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/a100_request_3649318_email_delivery.json", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/request_a100_idev_before_20261207.sh", "models/logs/"], "exit_status": 0}
+

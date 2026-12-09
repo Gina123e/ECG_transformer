@@ -1,0 +1,4894 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "start_utc": "2026-12-08T09:50:30.947101+00:00",
+  "end_utc": "2026-12-08T09:50:30.955702+00:00",
+  "command": "python3 - <<'PY'\nfrom pathlib import Path\nfrom decimal import Decimal\nimport json,csv,hashlib,collections,platform,sys,datetime,os,re\nstart=datetime.datetime.now(datetime.timezone.utc).isoformat();root=Path.cwd();p=root/'hypersearch_bench/campaigns/main_v2_valf1_43_runs';q=root/'subgroup_analysis';checks=[]\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef ck(ok,label,detail=None):checks.append({'check':label,'passed':bool(ok),**({'detail':detail} if detail is not None else {})})\ndef fmt(n):return f'{float(n):.6f}'.rstrip('0').rstrip('.')\ninputs=[p/'run_index.json',q/'results/manifest.json'];outputs=[q/'results/table1_model_macro_f1.csv',q/'results/table2_model_hyperparameters.csv',q/'HYPERPARAMETER_TABLES.md'];output_hashes={str(f.relative_to(root)):sha(f) for f in outputs}\nidx=json.loads((p/'run_index.json').read_text(),parse_float=Decimal);rows=idx['rows'];byid={r['run_id']:r for r in rows};ids=[f'run_{i:03d}' for i in range(1,44)];base=byid['run_004'];stage_labels={'r1_fresh':'R1 LR/WD','r2_dropout':'R2 dropout','r3_feedforward':'R3 FFN','hp_confirmation':'HP seed confirmation','weight_grid':'Class-weight grid','weight_confirmation':'Weight seed confirmation'};stages={};counts={}\nfor f in sorted((p/'provenance/hpo42/stages').glob('*_plan.json')):\n inputs.append(f);s=json.loads(f.read_text());counts[s['stage']]=len(s['new_task_keys'])\n for k in s['new_task_keys']:\n  r=next(r for r in rows if r['original_task_key']==k);ck(r['run_id'] not in stages,'unique stage assignment '+r['run_id']);stages[r['run_id']]=stage_labels[s['stage']]\nstages['run_043']='Prior retraining';counts['prior_retraining']=1\ncsv1=list(csv.DictReader(outputs[0].open()));csv2=list(csv.DictReader(outputs[1].open()));ck([r['model_id'] for r in csv1]==ids,'table1 exactly 43 stable ordered identifiers');ck([r['model_id'] for r in csv2]==ids,'table2 exactly 43 stable ordered identifiers')\nexpected1=[];expected2=[]\nfor r in rows:\n rid=r['run_id'];hp=r['hyperparameters'];changes=[]\n for label,k in [('LR','lr'),('WD','weight_decay'),('Dropout','dropout'),('FFN','feedforward')]:\n  if hp[k]!=base['hyperparameters'][k]:changes.append(f'{label}: {fmt(base[\"hyperparameters\"][k])} to {fmt(hp[k])}')\n if r['loss_weights']!=base['loss_weights']:changes.append('Weights: ('+', '.join(map(fmt,base['loss_weights']))+') to ('+', '.join(map(fmt,r['loss_weights']))+')')\n if r['seed']!=base['seed']:changes.append(f'Seed: {base[\"seed\"]} to {r[\"seed\"]}')\n a={'model_id':rid,'validation_macro_f1':r['validation_macro_f1'],'seed':r['seed'],'origin':'Fresh HPO' if r['origin_kind']=='fresh_hpo' else 'Prior retraining','best_epoch':r['best_epoch'],'stop_epoch':r['stop_epoch']}\n b={'model_id':rid,'search_stage':stages[rid],'comparison_reference':'run_004','changes_from_reference':'; '.join(changes) if changes else 'Reference configuration','seed':r['seed'],'learning_rate':hp['lr'],'weight_decay':hp['weight_decay'],'dropout':hp['dropout'],'feedforward_dim':hp['feedforward'],'weight_Normal':r['loss_weights'][0],'weight_CD':r['loss_weights'][1],'weight_STTC':r['loss_weights'][2],'weight_HYP':r['loss_weights'][3]};expected1.append(a);expected2.append(b)\nfor label,actual,expected in [('table1',csv1,expected1),('table2',csv2,expected2)]:\n for a,e in zip(actual,expected):\n  ck(list(a)==list(e),label+' schema '+e['model_id'])\n  for k,v in e.items():ck(Decimal(a[k])==Decimal(v) if isinstance(v,(int,Decimal)) else a[k]==v,label+' '+e['model_id']+' '+k)\nmd=outputs[2].read_text();sections=md.split('### 表 2：模型变化与超参数组合');m1=[list(map(str.strip,l.strip().strip('|').split('|'))) for l in sections[0].splitlines() if l.startswith('| run_')];m2=[list(map(str.strip,l.strip().strip('|').split('|'))) for l in sections[1].splitlines() if l.startswith('| run_')]\nck(len(m1)==43,'Markdown table1 43 rows');ck(len(m2)==43,'Markdown table2 43 rows')\nfor label,mrows,ers in [('table1',m1,expected1),('table2',m2,expected2)]:\n for m,e in zip(mrows,ers):\n  vals=[]\n  for k,v in e.items():vals.append(f'{float(v):.6f}' if k=='validation_macro_f1' else fmt(v) if isinstance(v,(int,Decimal)) else v)\n  ck(m==vals,'Markdown '+label+' '+e['model_id']+' all cells',{'expected_columns':len(vals),'actual_columns':len(m)})\nfor text in ['这是报告约定，不代表真实的搜索父子关系','PTB-XL fold 9 验证集','run_043 是此前兼容的 seed44 重训','CSV 与 Excel 底层数值保留来源精度','仅本轮 42 次 HPO 中最高：**run_033，0.487656**']:\n ck(text in md,'Markdown scope statement '+text)\nfrozen=json.loads((q/'results/manifest.json').read_text());frozen_outputs={}\nfor n,h in frozen['outputs'].items():\n actual=sha(q/n);frozen_outputs[n]={'expected_sha256':h,'actual_sha256':actual,'match':h==actual};ck(actual==h,'frozen original subgroup output '+n)\nfor f in outputs:ck(sha(f)==output_hashes[str(f.relative_to(root))],'audited output unchanged during audit '+str(f.relative_to(root)))\nfailed=[x for x in checks if not x['passed']];result={'schema_version':1,'status':'PASS' if not failed else 'FAIL','start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':os.environ['AUDIT_COMMAND_EXACT'],'audit_description':'Independent standard-library read-only comparison of both 43-row CSV tables against original archive run_index using exact Decimal values; derive stage assignment independently from new_task_keys; recreate all variation text against common run_004; independently compare all Markdown cells with documented 6-decimal display rounding; verify every original frozen subgroup output against original manifest. XLSX is deliberately excluded and audited separately by root. Only this evidence log is written.','environment':{'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'working_directory':str(root),'pid':os.getpid(),'job_id':os.environ.get('SLURM_JOB_ID')},'counts':{'csv1_rows':len(csv1),'csv2_rows':len(csv2),'csv_cells_compared':43*(6+13),'csv_numeric_cells_exact_decimal':43*(4+9),'markdown1_rows':len(m1),'markdown2_rows':len(m2),'markdown_cells_compared':43*(6+13),'frozen_original_outputs':len(frozen_outputs),'checks':len(checks),'failed':len(failed)},'stage_counts':counts,'stage_assignments':stages,'input_sha256':{str(f.relative_to(root)):sha(f) for f in inputs},'output_sha256':output_hashes,'frozen_original_outputs':frozen_outputs,'check_outcomes':checks,'failed_checks':failed,'limitations':['No model inference or training.','No checkpoint byte validation in this output audit.','XLSX numerical/XML/visual checks are handled separately by root.'],'exit_status':0 if not failed else 1};dest=q/'logs/hyperparameter_tables_independent_output_audit_20261208.json';dest.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\\n');print(json.dumps({'status':result['status'],'counts':result['counts'],'failures':failed,'audit':str(dest),'audit_sha256':sha(dest)}));sys.exit(result['exit_status'])\nPY",
+  "audit_description": "Independent standard-library read-only comparison of both 43-row CSV tables against original archive run_index using exact Decimal values; derive stage assignment independently from new_task_keys; recreate all variation text against common run_004; independently compare all Markdown cells with documented 6-decimal display rounding; verify every original frozen subgroup output against original manifest. XLSX is deliberately excluded and audited separately by root. Only this evidence log is written.",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "working_directory": "/Users/s441944/Documents/ChatGPT/ML_code",
+    "pid": 60988,
+    "job_id": null
+  },
+  "counts": {
+    "csv1_rows": 43,
+    "csv2_rows": 43,
+    "csv_cells_compared": 817,
+    "csv_numeric_cells_exact_decimal": 559,
+    "markdown1_rows": 43,
+    "markdown2_rows": 43,
+    "markdown_cells_compared": 817,
+    "frozen_original_outputs": 30,
+    "checks": 1073,
+    "failed": 0
+  },
+  "stage_counts": {
+    "hp_confirmation": 4,
+    "r1_fresh": 9,
+    "r2_dropout": 6,
+    "r3_feedforward": 4,
+    "weight_confirmation": 2,
+    "weight_grid": 17,
+    "prior_retraining": 1
+  },
+  "stage_assignments": {
+    "run_020": "HP seed confirmation",
+    "run_021": "HP seed confirmation",
+    "run_022": "HP seed confirmation",
+    "run_023": "HP seed confirmation",
+    "run_001": "R1 LR/WD",
+    "run_002": "R1 LR/WD",
+    "run_003": "R1 LR/WD",
+    "run_004": "R1 LR/WD",
+    "run_005": "R1 LR/WD",
+    "run_006": "R1 LR/WD",
+    "run_007": "R1 LR/WD",
+    "run_008": "R1 LR/WD",
+    "run_009": "R1 LR/WD",
+    "run_010": "R2 dropout",
+    "run_011": "R2 dropout",
+    "run_012": "R2 dropout",
+    "run_013": "R2 dropout",
+    "run_014": "R2 dropout",
+    "run_015": "R2 dropout",
+    "run_016": "R3 FFN",
+    "run_017": "R3 FFN",
+    "run_018": "R3 FFN",
+    "run_019": "R3 FFN",
+    "run_041": "Weight seed confirmation",
+    "run_042": "Weight seed confirmation",
+    "run_024": "Class-weight grid",
+    "run_025": "Class-weight grid",
+    "run_026": "Class-weight grid",
+    "run_027": "Class-weight grid",
+    "run_028": "Class-weight grid",
+    "run_029": "Class-weight grid",
+    "run_030": "Class-weight grid",
+    "run_031": "Class-weight grid",
+    "run_032": "Class-weight grid",
+    "run_033": "Class-weight grid",
+    "run_034": "Class-weight grid",
+    "run_035": "Class-weight grid",
+    "run_036": "Class-weight grid",
+    "run_037": "Class-weight grid",
+    "run_038": "Class-weight grid",
+    "run_039": "Class-weight grid",
+    "run_040": "Class-weight grid",
+    "run_043": "Prior retraining"
+  },
+  "input_sha256": {
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json": "7f5539caf72e38011975926df90640f3ea16f874d8e504640cb823894ca0576b",
+    "subgroup_analysis/results/manifest.json": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/hp_confirmation_plan.json": "3c29c9e44577b9e483673f7738bc9b84efe7e5cb396d87a7422763d29e2c58d4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r1_fresh_plan.json": "cb7acb8a4949bf3d7408cc34b6fecd61725a97b99a0ec2076e42c80b149f46c7",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r2_dropout_plan.json": "9a5e3dad77c6b76ddf5c9a59d6101bdcb992fe414ff30ede70ea9065a28fa5bf",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r3_feedforward_plan.json": "a28d5bc8dcaad05c6d7182ad0da0fa121d07eae43d517108c614360216736be4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_confirmation_plan.json": "3779acc8c73b23f6e3164fc9719dabe1db802a71de21017310d842d3a239037d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_grid_plan.json": "572e0a9f43cfdd4f1107a3a9eafe872317adaa5a422fe8572332710aff225499"
+  },
+  "output_sha256": {
+    "subgroup_analysis/results/table1_model_macro_f1.csv": "1a1c435829f8af8897bdcc6f33332453d31d94f6cd1dfd461a72f97c777dae00",
+    "subgroup_analysis/results/table2_model_hyperparameters.csv": "ff8ee70a9ac413ef1891175fa3ec0ce88181d8633bfb335b701446f0d6d53615",
+    "subgroup_analysis/HYPERPARAMETER_TABLES.md": "c5724b41dea097d4ca284cb2f4849d12a393164a1ad93fbb9eaae2b9ff1587c3"
+  },
+  "frozen_original_outputs": {
+    "REPORT.md": {
+      "expected_sha256": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+      "actual_sha256": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+      "match": true
+    },
+    "figures/01_cohort_confusion.pdf": {
+      "expected_sha256": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6",
+      "actual_sha256": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6",
+      "match": true
+    },
+    "figures/01_cohort_confusion.png": {
+      "expected_sha256": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc",
+      "actual_sha256": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc",
+      "match": true
+    },
+    "figures/02_age_error.pdf": {
+      "expected_sha256": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb",
+      "actual_sha256": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb",
+      "match": true
+    },
+    "figures/02_age_error.png": {
+      "expected_sha256": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930",
+      "actual_sha256": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930",
+      "match": true
+    },
+    "figures/03_age_recall.pdf": {
+      "expected_sha256": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61",
+      "actual_sha256": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61",
+      "match": true
+    },
+    "figures/03_age_recall.png": {
+      "expected_sha256": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c",
+      "actual_sha256": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c",
+      "match": true
+    },
+    "figures/04_sex_error.pdf": {
+      "expected_sha256": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e",
+      "actual_sha256": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e",
+      "match": true
+    },
+    "figures/04_sex_error.png": {
+      "expected_sha256": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da",
+      "actual_sha256": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da",
+      "match": true
+    },
+    "figures/05_sex_recall.pdf": {
+      "expected_sha256": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6",
+      "actual_sha256": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6",
+      "match": true
+    },
+    "figures/05_sex_recall.png": {
+      "expected_sha256": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20",
+      "actual_sha256": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20",
+      "match": true
+    },
+    "figures/06_quality_annotations.pdf": {
+      "expected_sha256": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37",
+      "actual_sha256": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37",
+      "match": true
+    },
+    "figures/06_quality_annotations.png": {
+      "expected_sha256": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120",
+      "actual_sha256": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120",
+      "match": true
+    },
+    "figures/07_site.pdf": {
+      "expected_sha256": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641",
+      "actual_sha256": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641",
+      "match": true
+    },
+    "figures/07_site.png": {
+      "expected_sha256": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f",
+      "actual_sha256": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f",
+      "match": true
+    },
+    "figures/08_device.pdf": {
+      "expected_sha256": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7",
+      "actual_sha256": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7",
+      "match": true
+    },
+    "figures/08_device.png": {
+      "expected_sha256": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490",
+      "actual_sha256": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490",
+      "match": true
+    },
+    "figures/09_label_multiplicity.pdf": {
+      "expected_sha256": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443",
+      "actual_sha256": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443",
+      "match": true
+    },
+    "figures/09_label_multiplicity.png": {
+      "expected_sha256": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9",
+      "actual_sha256": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9",
+      "match": true
+    },
+    "figures/plot_manifest.json": {
+      "expected_sha256": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc",
+      "actual_sha256": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc",
+      "match": true
+    },
+    "results/class_distribution.csv": {
+      "expected_sha256": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+      "actual_sha256": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+      "match": true
+    },
+    "results/confusion_matrices.json": {
+      "expected_sha256": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+      "actual_sha256": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+      "match": true
+    },
+    "results/confusion_rates.csv": {
+      "expected_sha256": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+      "actual_sha256": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+      "match": true
+    },
+    "results/joined_records.csv": {
+      "expected_sha256": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+      "actual_sha256": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+      "match": true
+    },
+    "results/label_difference_summary.csv": {
+      "expected_sha256": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+      "actual_sha256": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+      "match": true
+    },
+    "results/representative_errors.csv": {
+      "expected_sha256": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129",
+      "actual_sha256": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129",
+      "match": true
+    },
+    "results/subgroup_differences.csv": {
+      "expected_sha256": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+      "actual_sha256": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+      "match": true
+    },
+    "results/subgroup_metrics.csv": {
+      "expected_sha256": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+      "actual_sha256": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+      "match": true
+    },
+    "results/subgroup_support.csv": {
+      "expected_sha256": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+      "actual_sha256": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+      "match": true
+    },
+    "results/training_metadata_coverage.csv": {
+      "expected_sha256": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab",
+      "actual_sha256": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab",
+      "match": true
+    }
+  },
+  "check_outcomes": [
+    {
+      "check": "unique stage assignment run_020",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_021",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_022",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_023",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_001",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_002",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_003",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_004",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_005",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_006",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_007",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_008",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_009",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_010",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_011",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_012",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_013",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_014",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_015",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_016",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_017",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_018",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_019",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_041",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_042",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_024",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_025",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_026",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_027",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_028",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_029",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_030",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_031",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_032",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_033",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_034",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_035",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_036",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_037",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_038",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_039",
+      "passed": true
+    },
+    {
+      "check": "unique stage assignment run_040",
+      "passed": true
+    },
+    {
+      "check": "table1 exactly 43 stable ordered identifiers",
+      "passed": true
+    },
+    {
+      "check": "table2 exactly 43 stable ordered identifiers",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_001",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_001 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_002",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_002 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_003",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_003 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_004",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_004 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_005",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_005 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_006",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_006 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_007",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_007 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_008",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_008 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_009",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_009 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_010",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_010 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_011",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_011 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_012",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_012 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_013",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_013 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_014",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_014 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_015",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_015 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_016",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_016 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_017",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_017 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_018",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_018 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_019",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_019 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_020",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_020 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_021",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_021 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_022",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_022 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_023",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_023 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_024",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_024 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_025",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_025 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_026",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_026 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_027",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_027 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_028",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_028 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_029",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_029 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_030",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_030 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_031",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_031 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_032",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_032 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_033",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_033 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_034",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_034 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_035",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_035 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_036",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_036 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_037",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_037 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_038",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_038 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_039",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_039 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_040",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_040 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_041",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_041 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_042",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_042 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 schema run_043",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 model_id",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 validation_macro_f1",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 seed",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 origin",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 best_epoch",
+      "passed": true
+    },
+    {
+      "check": "table1 run_043 stop_epoch",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_001",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_001 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_002",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_002 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_003",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_003 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_004",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_004 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_005",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_005 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_006",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_006 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_007",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_007 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_008",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_008 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_009",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_009 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_010",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_010 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_011",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_011 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_012",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_012 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_013",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_013 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_014",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_014 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_015",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_015 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_016",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_016 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_017",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_017 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_018",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_018 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_019",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_019 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_020",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_020 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_021",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_021 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_022",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_022 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_023",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_023 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_024",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_024 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_025",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_025 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_026",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_026 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_027",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_027 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_028",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_028 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_029",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_029 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_030",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_030 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_031",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_031 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_032",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_032 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_033",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_033 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_034",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_034 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_035",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_035 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_036",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_036 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_037",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_037 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_038",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_038 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_039",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_039 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_040",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_040 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_041",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_041 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_042",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_042 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "table2 schema run_043",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 model_id",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 search_stage",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 comparison_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 changes_from_reference",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 seed",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 learning_rate",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 weight_decay",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 dropout",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 feedforward_dim",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 weight_Normal",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 weight_CD",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 weight_STTC",
+      "passed": true
+    },
+    {
+      "check": "table2 run_043 weight_HYP",
+      "passed": true
+    },
+    {
+      "check": "Markdown table1 43 rows",
+      "passed": true
+    },
+    {
+      "check": "Markdown table2 43 rows",
+      "passed": true
+    },
+    {
+      "check": "Markdown table1 run_001 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_002 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_003 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_004 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_005 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_006 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_007 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_008 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_009 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_010 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_011 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_012 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_013 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_014 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_015 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_016 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_017 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_018 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_019 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_020 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_021 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_022 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_023 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_024 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_025 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_026 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_027 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_028 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_029 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_030 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_031 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_032 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_033 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_034 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_035 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_036 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_037 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_038 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_039 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_040 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_041 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_042 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table1 run_043 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 6,
+        "actual_columns": 6
+      }
+    },
+    {
+      "check": "Markdown table2 run_001 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_002 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_003 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_004 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_005 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_006 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_007 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_008 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_009 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_010 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_011 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_012 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_013 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_014 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_015 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_016 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_017 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_018 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_019 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_020 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_021 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_022 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_023 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_024 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_025 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_026 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_027 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_028 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_029 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_030 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_031 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_032 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_033 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_034 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_035 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_036 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_037 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_038 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_039 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_040 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_041 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_042 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown table2 run_043 all cells",
+      "passed": true,
+      "detail": {
+        "expected_columns": 13,
+        "actual_columns": 13
+      }
+    },
+    {
+      "check": "Markdown scope statement 这是报告约定，不代表真实的搜索父子关系",
+      "passed": true
+    },
+    {
+      "check": "Markdown scope statement PTB-XL fold 9 验证集",
+      "passed": true
+    },
+    {
+      "check": "Markdown scope statement run_043 是此前兼容的 seed44 重训",
+      "passed": true
+    },
+    {
+      "check": "Markdown scope statement CSV 与 Excel 底层数值保留来源精度",
+      "passed": true
+    },
+    {
+      "check": "Markdown scope statement 仅本轮 42 次 HPO 中最高：**run_033，0.487656**",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/01_cohort_confusion.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/01_cohort_confusion.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/02_age_error.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/02_age_error.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/03_age_recall.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/03_age_recall.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/04_sex_error.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/04_sex_error.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/05_sex_recall.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/05_sex_recall.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/06_quality_annotations.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/06_quality_annotations.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/07_site.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/07_site.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/08_device.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/08_device.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/09_label_multiplicity.pdf",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/09_label_multiplicity.png",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output figures/plot_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/class_distribution.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/confusion_matrices.json",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/confusion_rates.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/joined_records.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/label_difference_summary.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/representative_errors.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/subgroup_differences.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/subgroup_metrics.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/subgroup_support.csv",
+      "passed": true
+    },
+    {
+      "check": "frozen original subgroup output results/training_metadata_coverage.csv",
+      "passed": true
+    },
+    {
+      "check": "audited output unchanged during audit subgroup_analysis/results/table1_model_macro_f1.csv",
+      "passed": true
+    },
+    {
+      "check": "audited output unchanged during audit subgroup_analysis/results/table2_model_hyperparameters.csv",
+      "passed": true
+    },
+    {
+      "check": "audited output unchanged during audit subgroup_analysis/HYPERPARAMETER_TABLES.md",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "limitations": [
+    "No model inference or training.",
+    "No checkpoint byte validation in this output audit.",
+    "XLSX numerical/XML/visual checks are handled separately by root."
+  ],
+  "exit_status": 0
+}

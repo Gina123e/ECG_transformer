@@ -1,0 +1,126 @@
+{
+  "accuracy": 0.6202387720295622,
+  "balanced_accuracy": 0.4126564607578855,
+  "bootstrap_95ci": {
+    "all_records_of_sampled_group_retained": true,
+    "confidence": 0.95,
+    "groups": 8795,
+    "interval": [
+      0.3989969714825072,
+      0.42338598220917967
+    ],
+    "method": "cluster percentile bootstrap",
+    "metric": "macro_f1",
+    "repetitions": 1000,
+    "seed": 10043,
+    "unit": "patient (one record per subject in Chapman-Shaoxing source)"
+  },
+  "cohort": {
+    "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+    "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+    "class_counts": {
+      "0": 5616,
+      "1": 1145,
+      "2": 1239,
+      "3": 795
+    },
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "crop": "first_2500_samples",
+    "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+    "excluded_records": 36260,
+    "exclusion_counts": {
+      "no_frozen_benchmd_reference": 34808,
+      "source_label_outside_0_1_3_6": 1452
+    },
+    "frozen_label_sensitivity_records": 8795,
+    "matched_reference_records": 10247,
+    "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+    "primary_class_counts": {
+      "CD": 1145,
+      "HYP": 795,
+      "Normal": 5616,
+      "STTC": 1239
+    },
+    "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+    "primary_records": 8795,
+    "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+    "reference_partition": "all",
+    "reference_without_usable_record": 0,
+    "selected_all_indicators_zero": 0,
+    "selected_length_counts": {
+      "5000": 8795
+    },
+    "selected_multilabel": 3917,
+    "selected_multiple_target_indicators": 3341,
+    "selected_records": 8795,
+    "selected_target_and_outside_indicators": 1247,
+    "split": "external1_ecg_arrhythmia",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "usable_records": 45055
+  },
+  "confusion_matrix": [
+    [
+      4524,
+      306,
+      425,
+      361
+    ],
+    [
+      403,
+      257,
+      304,
+      181
+    ],
+    [
+      408,
+      145,
+      504,
+      182
+    ],
+    [
+      363,
+      121,
+      141,
+      170
+    ]
+  ],
+  "macro_auroc_ovr": 0.7489141146299478,
+  "macro_f1": 0.41179205144174014,
+  "micro_f1": 0.6202387720295622,
+  "n_records": 8795,
+  "per_class": {
+    "CD": {
+      "auroc_ovr": 0.6928673116990609,
+      "f1": 0.26038500506585616,
+      "precision": 0.3100120627261761,
+      "recall": 0.2244541484716157,
+      "support": 1145
+    },
+    "HYP": {
+      "auroc_ovr": 0.7078643867924529,
+      "f1": 0.20130254588513913,
+      "precision": 0.19015659955257272,
+      "recall": 0.2138364779874214,
+      "support": 795
+    },
+    "Normal": {
+      "auroc_ovr": 0.811204410577248,
+      "f1": 0.799717164574863,
+      "precision": 0.793962793962794,
+      "recall": 0.8055555555555556,
+      "support": 5616
+    },
+    "STTC": {
+      "auroc_ovr": 0.7837203494510292,
+      "f1": 0.3857634902411022,
+      "precision": 0.36681222707423583,
+      "recall": 0.4067796610169492,
+      "support": 1239
+    }
+  }
+}

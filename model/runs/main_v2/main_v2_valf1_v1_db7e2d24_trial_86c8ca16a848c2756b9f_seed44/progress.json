@@ -1,0 +1,28 @@
+{
+  "bad_epochs": 12,
+  "best_epoch": 4,
+  "best_f1": 0.48617445451458774,
+  "best_train_loss": 0.6837422749141413,
+  "best_validation_macro_f1": 0.48617445451458774,
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "checkpoint_tie_rule": "earlier epoch",
+  "early_stopping": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "early_stopping_rule": "strict new global maximum validation Macro-F1; initial best=-1.0; ties retain earlier epoch; no delta threshold",
+  "epoch": 16,
+  "final_model_restored_from_best": true,
+  "restore_final_best_checkpoint_sha256": "c14ca80489378e0df72068a79a1e9592d0ecafa81cd0b4f2aa0feb26cd9be6e6",
+  "restore_final_best_epoch": 4,
+  "selected_validation_loss": 0.9314015388622188,
+  "selected_validation_macro_f1": 0.48617445451458774,
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "status": "completed",
+  "stopping_reason": "patience",
+  "updated_at_utc": "2026-12-07T18:24:16.526497+00:00"
+}

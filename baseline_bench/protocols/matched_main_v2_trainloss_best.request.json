@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "waiting_for_verified_search_completion",
+  "requested_at_chicago": "2026-12-07T03:03:54.459010-06:00",
+  "authorization": "User authorized best parameters plus seed selected by validation Macro-F1, then unchanged BiLSTM and ResNet retraining and three-test comparison; no across-seed comparison.",
+  "campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+  "selection": {
+    "pool": "all 42 or 44 freshly trained and audited configuration-seed results in this campaign",
+    "metric": "validation_macro_f1",
+    "mode": "max",
+    "seed_is_hyperparameter": true,
+    "tie_break": "task_key ascending",
+    "test_access_for_selection": false,
+    "preserve_frozen_campaign_three_seed_mean_selection": true
+  },
+  "models": [
+    "main_v2",
+    "bilstm",
+    "resnet"
+  ],
+  "training_runs_per_model": 1,
+  "main_v2_training": "reuse selected fresh canonical run and validation-selected checkpoint; no duplicate fit",
+  "baseline_training": "fresh fit for each model, common training/data fields copied exactly from selected V2 config including its seed; original baseline architecture and architectural dropout retained; V2 FFN/dropout not transferred",
+  "stopping": {
+    "monitor": "train_loss",
+    "mode": "min",
+    "improvement": "strictly lower than all previous epoch losses",
+    "patience": 12,
+    "epochs": 100,
+    "delta_threshold": null
+  },
+  "checkpoint_selection": "highest fold9 validation Macro-F1, earlier epoch on exact tie",
+  "evaluation": {
+    "cohorts": [
+      "PTB-XL fold10",
+      "Chapman-Shaoxing",
+      "Georgia primary"
+    ],
+    "primary_record_counts": [
+      1798,
+      8795,
+      8486
+    ],
+    "metrics": [
+      "macro_f1",
+      "macro_auroc"
+    ],
+    "roc_definition": "four-class one-versus-rest macro ROC-AUC from continuous probabilities",
+    "confidence": {
+      "level": 0.95,
+      "repetitions": 1000,
+      "bootstrap_rng_seed": 42,
+      "units": {
+        "test": "patient",
+        "chapman_shaoxing": "patient",
+        "georgia": "record"
+      },
+      "paired_draws_across_models": true,
+      "interpretation": "test-sampling uncertainty conditional on the single fitted model per architecture; no across-training-seed SD or CI"
+    }
+  },
+  "submission_entry": "baseline_bench/run_main_v2_trainloss_best.sh",
+  "protocol": "baseline_bench/protocols/matched_main_v2_trainloss_best.yaml",
+  "run_refs": "baseline_bench/protocols/matched_main_v2_trainloss_best_runs.json",
+  "report": "baseline_bench/comparisons/matched_main_v2_trainloss_best",
+  "statistics_entry": "baseline_bench/benchmark.slurm",
+  "launch_only_after": "complete HPO counts/hashes and all six workers/attempts/Slurm steps exit0; then verify target allocation idle; no parent allocation cancellation",
+  "notification": "defer previous search-only completion email until the full single-seed comparison report is complete and synchronized; send once to existing authorized address",
+  "historical_results": "old Macro-F1-stopped search/baseline fits and old seed44 selection remain historical only"
+}

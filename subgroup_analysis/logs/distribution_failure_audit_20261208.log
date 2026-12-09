@@ -1,0 +1,350 @@
+COMMAND: python3 - <<AUDIT_SOURCE
+import csv,collections,json,hashlib,sys,platform,datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+root=Path.cwd()
+input_paths=[root/'subgroup_analysis/results/joined_records.csv',root/'subgroup_analysis/results/confusion_rates.csv',root/'subgroup_analysis/results/class_distribution.csv']
+rows=[r for r in csv.DictReader(input_paths[0].open()) if r['primary']=='True']
+ds=['test','chapman_shaoxing','georgia']; cs=['Normal','CD','STTC','HYP']
+rates=[r for r in csv.DictReader(input_paths[1].open()) if r['analysis']=='primary' and r['dimension']=='overall']
+pairs=[('CD','STTC'),('Normal','STTC'),('HYP','Normal'),('HYP','STTC')]
+def subset(d,a=None,dim=None,g=None):
+ return [r for r in rows if r['dataset']==d and (a is None or r['true_class']==a) and (dim is None or r[dim]==g)]
+def counts(rr,b):
+ k=sum(r['predicted_class']==b for r in rr);n=len(rr)
+ return {'k':k,'n':n,'rate':k/n if n else None}
+out={'date_chicago':datetime.datetime.now(ZoneInfo('America/Chicago')).isoformat(),'environment':{'python':sys.version,'platform':platform.platform()},'input_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in input_paths},'method':'Read-only recomputation of descriptive counts from fixed V2 joined records; Georgia primary only. No training, inference, bootstrap, relabeling, or significance tests. Standardization uses PTB-XL true-class subgroup weights. No causal interpretation.','pairs':{},'prior_decomposition':{}}
+for a,b in pairs:
+ entry={'overall':{},'strata':{},'standardized_rates_to_ptb':{}}
+ for d in ds:
+  entry['overall'][d]=counts(subset(d,a),b)
+  match=next(r for r in rates if r['dataset']==d and r['true_class']==a and r['predicted_class']==b)
+  assert int(match['count'])==entry['overall'][d]['k'] and int(match['class_support'])==entry['overall'][d]['n']
+  entry['overall'][d]['existing_ci']=[float(match['ci_low']),float(match['ci_high'])]
+ for dim in ['label_multiplicity','age_group','sex']:
+  entry['strata'][dim]={g:{d:counts(subset(d,a,dim,g),b) for d in ds} for g in sorted(set(r[dim] for r in rows))}
+  reference=collections.Counter(r[dim] for r in subset('test',a))
+  entry['standardized_rates_to_ptb'][dim]={d:sum(n/len(subset('test',a))*counts(subset(d,a,dim,g),b)['rate'] for g,n in reference.items()) for d in ds}
+ out['pairs'][a+' -> '+b]=entry
+ptb_rates={c:sum(int(r['error']) for r in subset('test',c))/len(subset('test',c)) for c in cs}
+ptb_error=sum(int(r['error']) for r in subset('test'))/len(subset('test'))
+for d in ds:
+ rr=subset(d)
+ weighted=sum(len(subset(d,c))/len(rr)*ptb_rates[c] for c in cs)
+ observed=sum(int(r['error']) for r in rr)/len(rr)
+ out['prior_decomposition'][d]={'observed_error':observed,'ptb_reference_error':ptb_error,'error_using_cohort_class_shares_and_ptb_class_error_rates':weighted,'prior_composition_term_pp':100*(weighted-ptb_error),'conditional_error_term_pp':100*(observed-weighted),'total_difference_pp':100*(observed-ptb_error),'interpretation':'Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect.'}
+outpath=root/'subgroup_analysis/logs/distribution_failure_audit_20261208.json'
+outpath.write_text(json.dumps(out,indent=2)+'\n')
+print('AUDIT_JSON',outpath)
+for pair,entry in out['pairs'].items():
+ print(pair,'overall=',entry['overall'])
+ print('standardized=',entry['standardized_rates_to_ptb'])
+print('PRIOR_DECOMPOSITION',json.dumps(out['prior_decomposition'],indent=2))
+AUDIT_SOURCE
+START_UTC 2026-12-09T02:00:20.621128+00:00
+SOURCE_SHA256 abdb94887cd448ca0986b65ebbaaffb20c6656c2c66ef1b56afd9beb3feb4140
+AUDIT_JSON /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/logs/distribution_failure_audit_20261208.json
+CD -> STTC overall= {'test': {'k': 39, 'n': 176, 'rate': 0.2215909090909091, 'existing_ci': [0.15696294010653503, 0.28948536281532233]}, 'chapman_shaoxing': {'k': 500, 'n': 1145, 'rate': 0.4366812227074236, 'existing_ci': [0.4085418476686939, 0.46533467288911934]}, 'georgia': {'k': 212, 'n': 1137, 'rate': 0.1864555848724714, 'existing_ci': [0.16266558849955076, 0.20903917670190778]}}
+standardized= {'label_multiplicity': {'test': 0.22159090909090912, 'chapman_shaoxing': 0.4060506984223531, 'georgia': 0.23000196925356164}, 'age_group': {'test': 0.2215909090909091, 'chapman_shaoxing': 0.43272534753985037, 'georgia': 0.1843507265749489}, 'sex': {'test': 0.22159090909090912, 'chapman_shaoxing': 0.43826153322207845, 'georgia': 0.1894834603817605}}
+Normal -> STTC overall= {'test': {'k': 158, 'n': 1139, 'rate': 0.13871817383669885, 'existing_ci': [0.11804221525892314, 0.15918201140918128]}, 'chapman_shaoxing': {'k': 885, 'n': 5616, 'rate': 0.15758547008547008, 'existing_ci': [0.14803000096430924, 0.16696496094950625]}, 'georgia': {'k': 823, 'n': 3641, 'rate': 0.226036803076078, 'existing_ci': [0.21326944216114477, 0.23955203496312483]}}
+standardized= {'label_multiplicity': {'test': 0.13871817383669885, 'chapman_shaoxing': 0.19189759823441496, 'georgia': 0.2441233026048514}, 'age_group': {'test': 0.13871817383669885, 'chapman_shaoxing': 0.16189275430716374, 'georgia': 0.22584833061928736}, 'sex': {'test': 0.13871817383669888, 'chapman_shaoxing': 0.15901311263574025, 'georgia': 0.22525316364627584}}
+HYP -> Normal overall= {'test': {'k': 65, 'n': 257, 'rate': 0.2529182879377432, 'existing_ci': [0.19845650532673434, 0.30472382213571164]}, 'chapman_shaoxing': {'k': 257, 'n': 795, 'rate': 0.3232704402515723, 'existing_ci': [0.2899096706920801, 0.3577486000339386]}, 'georgia': {'k': 299, 'n': 1483, 'rate': 0.20161834120026972, 'existing_ci': [0.18205511382628425, 0.22405578686904462]}}
+standardized= {'label_multiplicity': {'test': 0.2529182879377432, 'chapman_shaoxing': 0.33775098334278764, 'georgia': 0.14287028732539203}, 'age_group': {'test': 0.2529182879377432, 'chapman_shaoxing': 0.3253371080459706, 'georgia': 0.18019569311673098}, 'sex': {'test': 0.2529182879377432, 'chapman_shaoxing': 0.2963233791731073, 'georgia': 0.20149038033597794}}
+HYP -> STTC overall= {'test': {'k': 69, 'n': 257, 'rate': 0.26848249027237353, 'existing_ci': [0.2136991033160388, 0.3228407026044821]}, 'chapman_shaoxing': {'k': 288, 'n': 795, 'rate': 0.3622641509433962, 'existing_ci': [0.3304537497798133, 0.39676919391369997]}, 'georgia': {'k': 451, 'n': 1483, 'rate': 0.30411328388401887, 'existing_ci': [0.2809907809091408, 0.3276735472486245]}}
+standardized= {'label_multiplicity': {'test': 0.26848249027237353, 'chapman_shaoxing': 0.3587715885757258, 'georgia': 0.3334622405281968}, 'age_group': {'test': 0.2684824902723736, 'chapman_shaoxing': 0.36196954114233204, 'georgia': 0.29925395804822924}, 'sex': {'test': 0.2684824902723736, 'chapman_shaoxing': 0.3914192562585505, 'georgia': 0.30437227066948125}}
+PRIOR_DECOMPOSITION {
+  "test": {
+    "observed_error": 0.41212458286985537,
+    "ptb_reference_error": 0.41212458286985537,
+    "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.4121245828698553,
+    "prior_composition_term_pp": -5.551115123125783e-15,
+    "conditional_error_term_pp": 5.551115123125783e-15,
+    "total_difference_pp": 0.0,
+    "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+  },
+  "chapman_shaoxing": {
+    "observed_error": 0.4178510517339397,
+    "ptb_reference_error": 0.41212458286985537,
+    "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.40110458707851465,
+    "prior_composition_term_pp": -1.101999579134072,
+    "conditional_error_term_pp": 1.6746464655425064,
+    "total_difference_pp": 0.5726468864084344,
+    "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+  },
+  "georgia": {
+    "observed_error": 0.49139759604053734,
+    "ptb_reference_error": 0.41212458286985537,
+    "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.4423022692193682,
+    "prior_composition_term_pp": 3.0177686349512847,
+    "conditional_error_term_pp": 4.909532682116913,
+    "total_difference_pp": 7.927301317068197,
+    "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+  }
+}
+END_UTC 2026-12-09T02:00:21.209088+00:00
+EXIT_STATUS 0
+
+SVTAC_EXTENSION_START_UTC 2026-12-09T02:01:53.207713+00:00
+COMMAND: python3 - <<AUDIT_SOURCE
+import csv,ast,json,collections,hashlib,datetime
+from pathlib import Path
+root=Path.cwd(); d=root/'subgroup_analysis/logs/distribution_failure_audit_20261208.json'
+out=json.loads(d.read_text())
+paths={'ptb_metadata':root/'data/manifests/ptbxl_database.csv','ptb_labels':root/'data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv','mapping_source':root/'subgroup_analysis/logs/benchmd_generate_labels_2d1fe922.py','chapman_metadata':root/'data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl','georgia_metadata':root/'data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl'}
+joined=[r for r in csv.DictReader((root/'subgroup_analysis/results/joined_records.csv').open()) if r['primary']=='True']
+labels={r['patient']:r for r in csv.DictReader(paths['ptb_labels'].open())}
+class_map={0:'Normal',1:'CD',3:'STTC',6:'HYP'}
+ptb=[]
+for r in csv.DictReader(paths['ptb_metadata'].open()):
+ label=labels['HR'+r['ecg_id'].zfill(5)]
+ if int(label['label']) not in class_map:continue
+ scp=ast.literal_eval(r['scp_codes'])
+ ptb.append(dict(r,true_class=class_map[int(label['label'])],SVTAC='SVTAC' in scp,SVTAC_score=scp.get('SVTAC'),split='train' if int(r['strat_fold'])<=8 else 'validation' if int(r['strat_fold'])==9 else 'test'))
+result={'method':'PTB-XL SVTAC presence in scp_codes joined via HR+zero-padded ecg_id to frozen labels, folds 1-8 train,9 validation,10 test. External exact header Dx code426761007; primary cohort only. Code426761007 maps to cd in all three fixed source mappings; no cross-dataset label-category difference for this code. Counts use code presence, not clinical adjudication.','source_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths.values()},'ptb':{},'external':{}}
+for split in ['train','validation','test']:
+ sub=[r for r in ptb if r['split']==split];code=[r for r in sub if r['SVTAC']];cd=[r for r in sub if r['true_class']=='CD'];code_cd=[r for r in cd if r['SVTAC']]
+ result['ptb'][split]={'n_four_class':len(sub),'n_code':len(code),'code_frozen_class_counts':dict(collections.Counter(r['true_class'] for r in code)),'n_true_cd':len(cd),'n_true_cd_code':len(code_cd),'code_share_within_true_cd':len(code_cd)/len(cd),'scp_code_likelihood_counts':dict(collections.Counter(str(r['SVTAC_score']) for r in code))}
+ if split=='test':
+  lookup={r['record_id']:r for r in joined if r['dataset']=='test'}
+  for group,rr in [('code',code),('cd_code',code_cd),('cd_without_code',[r for r in cd if not r['SVTAC']])]:
+   pred=[lookup['ptbxl/'+r['ecg_id']] for r in rr]
+   assert all(r['true_class']==q['true_class'] for r,q in zip(rr,pred))
+   result['ptb'][split][group]={'n':len(rr),'predicted_class_counts':dict(collections.Counter(r['predicted_class'] for r in pred)),'record_ids':['ptbxl/'+r['ecg_id'] for r in rr] if group!='cd_without_code' else None}
+for ds,pathkey in [('chapman_shaoxing','chapman_metadata'),('georgia','georgia_metadata')]:
+ meta={}
+ for line in paths[pathkey].open():
+  r=json.loads(line);codes=next(c.split(':',1)[1].strip().split(',') for c in r['header_comments'] if c.startswith('Dx:'))
+  meta[r['record_id']]=[c.strip() for c in codes]
+ sub=[r for r in joined if r['dataset']==ds]; code=[r for r in sub if '426761007' in meta[r['record_id']]];cd=[r for r in sub if r['true_class']=='CD']; code_cd=[r for r in cd if '426761007' in meta[r['record_id']]]
+ rr={'n_four_class':len(sub),'n_code':len(code),'code_frozen_class_counts':dict(collections.Counter(r['true_class'] for r in code)),'n_true_cd':len(cd),'n_true_cd_code':len(code_cd),'code_share_within_true_cd':len(code_cd)/len(cd),'n_cd_to_sttc':sum(r['predicted_class']=='STTC' for r in cd)}
+ for group,gg in [('cd_code',code_cd),('cd_without_code',[r for r in cd if '426761007' not in meta[r['record_id']]])]:
+  rr[group]={'n':len(gg),'predicted_class_counts':dict(collections.Counter(r['predicted_class'] for r in gg)),'n_sttc_prediction':sum(r['predicted_class']=='STTC' for r in gg),'n_sttc_original_positive':sum(r['indicator_STTC']=='1' for r in gg),'sttc_prediction_original_sttc_positive':sum(r['predicted_class']=='STTC' and r['indicator_STTC']=='1' for r in gg),'multiplicity_counts':dict(collections.Counter(r['label_multiplicity'] for r in gg))}
+  rr[group]['by_multiplicity']={g:{'n':sum(r['label_multiplicity']==g for r in gg),'sttc_predictions':sum(r['label_multiplicity']==g and r['predicted_class']=='STTC' for r in gg)} for g in ['single_target','multiple_targets']}
+ result['external'][ds]=rr
+out['svtac_diagnostic_subtype_shift']=result
+d.write_text(json.dumps(out,indent=2)+'\n')
+print(json.dumps(result,indent=2))
+AUDIT_SOURCE
+SOURCE_SHA256 09e4cde37c848d7eaf399dca9b4af95dbf7745a5514a82319e8b1330a9b65b28
+{
+  "method": "PTB-XL SVTAC presence in scp_codes joined via HR+zero-padded ecg_id to frozen labels, folds 1-8 train,9 validation,10 test. External exact header Dx code426761007; primary cohort only. Code426761007 maps to cd in all three fixed source mappings; no cross-dataset label-category difference for this code. Counts use code presence, not clinical adjudication.",
+  "source_sha256": {
+    "data/manifests/ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+    "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9",
+    "subgroup_analysis/logs/benchmd_generate_labels_2d1fe922.py": "2acc4d41b995da85a0019980cf8c32796723b06d11a51a4259c1f04632a05371",
+    "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+    "data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+  },
+  "ptb": {
+    "train": {
+      "n_four_class": 14204,
+      "n_code": 18,
+      "code_frozen_class_counts": {
+        "CD": 8,
+        "STTC": 9,
+        "HYP": 1
+      },
+      "n_true_cd": 1383,
+      "n_true_cd_code": 8,
+      "code_share_within_true_cd": 0.005784526391901663,
+      "scp_code_likelihood_counts": {
+        "0.0": 18
+      }
+    },
+    "validation": {
+      "n_four_class": 1787,
+      "n_code": 2,
+      "code_frozen_class_counts": {
+        "CD": 2
+      },
+      "n_true_cd": 173,
+      "n_true_cd_code": 2,
+      "code_share_within_true_cd": 0.011560693641618497,
+      "scp_code_likelihood_counts": {
+        "0.0": 2
+      }
+    },
+    "test": {
+      "n_four_class": 1798,
+      "n_code": 3,
+      "code_frozen_class_counts": {
+        "HYP": 1,
+        "CD": 1,
+        "Normal": 1
+      },
+      "n_true_cd": 176,
+      "n_true_cd_code": 1,
+      "code_share_within_true_cd": 0.005681818181818182,
+      "scp_code_likelihood_counts": {
+        "0.0": 3
+      },
+      "code": {
+        "n": 3,
+        "predicted_class_counts": {
+          "STTC": 1,
+          "CD": 1,
+          "Normal": 1
+        },
+        "record_ids": [
+          "ptbxl/336",
+          "ptbxl/7075",
+          "ptbxl/10356"
+        ]
+      },
+      "cd_code": {
+        "n": 1,
+        "predicted_class_counts": {
+          "CD": 1
+        },
+        "record_ids": [
+          "ptbxl/7075"
+        ]
+      },
+      "cd_without_code": {
+        "n": 175,
+        "predicted_class_counts": {
+          "CD": 64,
+          "Normal": 32,
+          "HYP": 40,
+          "STTC": 39
+        },
+        "record_ids": null
+      }
+    }
+  },
+  "external": {
+    "chapman_shaoxing": {
+      "n_four_class": 8795,
+      "n_code": 583,
+      "code_frozen_class_counts": {
+        "CD": 508,
+        "HYP": 39,
+        "STTC": 36
+      },
+      "n_true_cd": 1145,
+      "n_true_cd_code": 508,
+      "code_share_within_true_cd": 0.44366812227074237,
+      "n_cd_to_sttc": 500,
+      "cd_code": {
+        "n": 508,
+        "predicted_class_counts": {
+          "STTC": 284,
+          "CD": 135,
+          "Normal": 48,
+          "HYP": 41
+        },
+        "n_sttc_prediction": 284,
+        "n_sttc_original_positive": 43,
+        "sttc_prediction_original_sttc_positive": 33,
+        "multiplicity_counts": {
+          "single_target": 437,
+          "multiple_targets": 71
+        },
+        "by_multiplicity": {
+          "single_target": {
+            "n": 437,
+            "sttc_predictions": 237
+          },
+          "multiple_targets": {
+            "n": 71,
+            "sttc_predictions": 47
+          }
+        }
+      },
+      "cd_without_code": {
+        "n": 637,
+        "predicted_class_counts": {
+          "HYP": 73,
+          "STTC": 216,
+          "Normal": 153,
+          "CD": 195
+        },
+        "n_sttc_prediction": 216,
+        "n_sttc_original_positive": 205,
+        "sttc_prediction_original_sttc_positive": 126,
+        "multiplicity_counts": {
+          "multiple_targets": 465,
+          "single_target": 172
+        },
+        "by_multiplicity": {
+          "single_target": {
+            "n": 172,
+            "sttc_predictions": 49
+          },
+          "multiple_targets": {
+            "n": 465,
+            "sttc_predictions": 167
+          }
+        }
+      }
+    },
+    "georgia": {
+      "n_four_class": 8486,
+      "n_code": 25,
+      "code_frozen_class_counts": {
+        "STTC": 3,
+        "Normal": 1,
+        "CD": 16,
+        "HYP": 5
+      },
+      "n_true_cd": 1137,
+      "n_true_cd_code": 16,
+      "code_share_within_true_cd": 0.014072119613016711,
+      "n_cd_to_sttc": 212,
+      "cd_code": {
+        "n": 16,
+        "predicted_class_counts": {
+          "STTC": 8,
+          "CD": 5,
+          "Normal": 1,
+          "HYP": 2
+        },
+        "n_sttc_prediction": 8,
+        "n_sttc_original_positive": 12,
+        "sttc_prediction_original_sttc_positive": 6,
+        "multiplicity_counts": {
+          "multiple_targets": 13,
+          "single_target": 3
+        },
+        "by_multiplicity": {
+          "single_target": {
+            "n": 3,
+            "sttc_predictions": 1
+          },
+          "multiple_targets": {
+            "n": 13,
+            "sttc_predictions": 7
+          }
+        }
+      },
+      "cd_without_code": {
+        "n": 1121,
+        "predicted_class_counts": {
+          "CD": 650,
+          "STTC": 204,
+          "HYP": 128,
+          "Normal": 139
+        },
+        "n_sttc_prediction": 204,
+        "n_sttc_original_positive": 307,
+        "sttc_prediction_original_sttc_positive": 119,
+        "multiplicity_counts": {
+          "single_target": 468,
+          "multiple_targets": 653
+        },
+        "by_multiplicity": {
+          "single_target": {
+            "n": 468,
+            "sttc_predictions": 49
+          },
+          "multiple_targets": {
+            "n": 653,
+            "sttc_predictions": 155
+          }
+        }
+      }
+    }
+  }
+}
+SVTAC_EXTENSION_END_UTC 2026-12-09T02:01:53.687313+00:00
+EXTENSION_EXIT_STATUS 0

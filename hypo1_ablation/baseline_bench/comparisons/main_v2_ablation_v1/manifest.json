@@ -1,0 +1,298 @@
+{
+  "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --protocol /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1.yaml --runs /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1_runs.json --output /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia",
+  "comparison_status": "complete",
+  "execution_status": "completed",
+  "exit_status": 0,
+  "finished_at_utc": "2026-12-07T22:53:51.558378+00:00",
+  "inputs": {
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": 42,
+    "cohort_alignment": {
+      "chapman_shaoxing": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 8795,
+        "groups_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+        "labels_sha256": "9eb8e59a84f10bc91b2c69fbdbde6f9f301ba1257462798e514409debddddcd9",
+        "n_bootstrap_units": 8795,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "29fe215585064b319dded035c8841c30e32c14d6efc47828d93c3b5e96bd4662",
+        "primary_records": 8795,
+        "record_id_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e"
+      },
+      "georgia": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "record",
+        "excluded_nonprimary": 58,
+        "full_records": 8544,
+        "groups_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+        "labels_sha256": "a49627c89e2fcbdde57aa9fb68dfded8f5044eb9db41ca0835fc079199052ceb",
+        "n_bootstrap_units": 8486,
+        "patient_level_ci_requirement_complete": false,
+        "primary_mask_sha256": "80101a57090bde9d6c617f6fb2764eda01065fbf42a305091ae1bbb2a2d15af1",
+        "primary_records": 8486,
+        "record_id_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed"
+      },
+      "test": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 1798,
+        "groups_sha256": "fb3e19e2bc7e095e79bcceb705067189414aaae833c0e5cf3ece613ce5be6aa1",
+        "labels_sha256": "972b90f9418fa9a9307a789bf7f6584d812c019e88cb589e009440f41ee649a7",
+        "n_bootstrap_units": 1604,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "3957e015230d7ada6c7ad453f13a3ba9e13e068083a4ed776d01296705663b5d",
+        "primary_records": 1798,
+        "record_id_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6"
+      }
+    },
+    "files": {
+      "baseline_bench/protocols/main_v2_ablation_v1.yaml": "da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e",
+      "baseline_bench/protocols/main_v2_ablation_v1_runs.json": "b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json": "14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json": "d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "35356e0070d3d6cbffe1c742073952ad7e424ed61577134fae343cf960b1a013",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "63681be207a9fdb6eeb6c6f9e2c0abbf06cabd8d2d87406e575916d42ecd5d14",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "d18c094a1b3d55a81c57ceb2d8d20a0c33f2cb6c1473a9576dd96bdf5b04b05d",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "8bc1357f4863b7f3d17a82348160413b7d300455c5a87a5f6c71f9bf8ca58abc",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418",
+      "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json": "0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "7a47e9197af978c56c8ec6897e84c3797126f9b4ac1902610b785433f7ad2711",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "030214934998e64a6e8b91a999fca9996fc9628db1df58c93bc42aa83adf4e53",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "d6b9ec66e5e2abcdddf54375760360682a3a30d05c2db274ab1a1ed50b55057a",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "c538b14da623422fe6c970ceb4bb6e22cb30f0e7168cc9ef01c42eadebb337b5",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368",
+      "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json": "152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "c0445178ee33fb9431589e7d31dd095d46acc64a3b12d3dbb0db929eada20f0b",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "0f0ba58d11de22a0cb3360fdb8d4daa7f0fb3fbc378e6982b883345084198c8e",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "de6f83d06deaac4329f043f893685df393e2a65c88ab11e1ce092149f2d4e4e0",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "d00a7a4b618f34458b395eaedc65fdd5e9eebe85615303a537ba7ffddff79080",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8",
+      "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json": "467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094"
+    },
+    "protocol": {
+      "ablation_boundaries": {
+        "no_cnn_fusion": "Bypass the complete cnn_fusion block (Conv1d k7, BatchNorm1d, GELU and SE1D); retain initial independent patch encoding, positional addition and Transformer fusion.",
+        "no_positional": "Remove the complete explicit sinusoidal positional-encoding module, including its learned scale; retain independent patch encoding, CNN/SE fusion and Transformer fusion. CNN padding and fixed W2 groups still provide positional structure.",
+        "no_transformer_fusion": "Bypass both Transformer encoder layers including attention and FFN; retain patch encoding, positional addition, CNN/SE fusion and the existing CLS+Max readout/head. The retained CLS token has no sample-dependent context in this variant."
+      },
+      "bootstrap": {
+        "aggregation": "One fixed seed44 checkpoint per model. Test-sampling confidence intervals conditional on fitted checkpoints; no training-seed inference.",
+        "ci_level": 0.95,
+        "method": "paired cluster percentile",
+        "repetitions": 1000,
+        "seed": 42,
+        "shared_draws_across_models_and_seeds": true,
+        "unit": {
+          "chapman_shaoxing": "patient",
+          "georgia": "record",
+          "test": "patient"
+        }
+      },
+      "comparison_type": "matched_training_conditions",
+      "data": {
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "folds": {
+          "train": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "validation": [
+            9
+          ]
+        },
+        "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+        "patient_counts": {
+          "train": 12685,
+          "validation": 1632
+        },
+        "patient_splits_disjoint": true,
+        "recorded_split_sha256": {
+          "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+          "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+        },
+        "split_counts": {
+          "train": 14204,
+          "validation": 1787
+        },
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+      },
+      "epoch_loss_diagnostics": {
+        "enabled": true,
+        "purpose": "observation_only",
+        "test_split": "test",
+        "train_eval": true
+      },
+      "expected_seeds": [
+        44
+      ],
+      "limits": [
+        "No hyperparameter retuning for individual ablations.",
+        "Previously inspected test cohorts are not fresh blind holdouts.",
+        "Per-epoch PTB test loss is observation only; strict global fold9 macro-F1 governs stopping and checkpoint selection.",
+        "Georgia patient IDs unavailable; use record bootstrap.",
+        "Full-minus-ablation confidence intervals are exploratory and not adjusted for multiple comparisons.",
+        "Removing Transformer fusion preserves the original CLS+Max head; the CLS portion becomes input-independent, so this tests the complete Transformer fusion module including its contextual CLS effect."
+      ],
+      "loss_weighting": {
+        "class_order": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "ratio_baseline": [
+          1.0,
+          6.68763557483731,
+          5.674233128834356,
+          4.762615859938208
+        ],
+        "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+        "training_counts": {
+          "CD": 1383,
+          "HYP": 1942,
+          "Normal": 9249,
+          "STTC": 1630
+        },
+        "weights": [
+          1.0,
+          2.0,
+          5.0,
+          2.0
+        ]
+      },
+      "models": [
+        "main_v2",
+        "main_v2_no_positional",
+        "main_v2_no_cnn_fusion",
+        "main_v2_no_transformer_fusion"
+      ],
+      "primary_metrics": [
+        "macro_f1",
+        "CD_recall",
+        "STTC_recall",
+        "HYP_recall"
+      ],
+      "protocol_id": "main_v2_ablation_v1",
+      "schema_version": 1,
+      "seeds": [
+        44
+      ],
+      "source_selected_config": "model/configs/best_hyperpara.yaml",
+      "source_selection": "model/configs/best_hyperpara.selection.json",
+      "supplemental_metrics": "All existing 29 benchmark metrics, descriptive supports/confusion counts, and paired differences are retained. Main ablation report shows full V2 minus each ablation.",
+      "training": {
+        "augmentation": null,
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "checkpoint_monitor": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+        "device": "cuda",
+        "drop_last": false,
+        "early_stopping": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "epochs": 100,
+        "eps": 1e-08,
+        "grad_clip": null,
+        "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+        "loss_weights": [
+          1.0,
+          2.0,
+          5.0,
+          2.0
+        ],
+        "lr": 0.0003,
+        "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+        "optimizer": "AdamW",
+        "patience": 12,
+        "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+        "precision": "bf16",
+        "sampling": "ordinary shuffle",
+        "scheduler": null,
+        "seed": 44,
+        "shuffle": true,
+        "threads": 8,
+        "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+        "validation_loss": "ordinary unweighted CE",
+        "weight_decay": 0.001,
+        "workers": 0
+      }
+    },
+    "report_code_sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "run_keys": [
+      [
+        "main_v2",
+        44
+      ],
+      [
+        "main_v2_no_cnn_fusion",
+        44
+      ],
+      [
+        "main_v2_no_positional",
+        44
+      ],
+      [
+        "main_v2_no_transformer_fusion",
+        44
+      ]
+    ],
+    "secondary_georgia": false
+  },
+  "job_id": "3646472",
+  "log": "logs/statistics_20261207T225340.973413Z.log",
+  "missing_runs": [],
+  "no_training_or_inference": true,
+  "output_sha256": {
+    "reports/README.md": "aec34e2dd0f0f19de189ff1f747df717e5266c385ceb3e2a08b7d49f064e548c",
+    "reports/confusion_matrices.json": "1bca9bab0a1b57faef22f3588b6732b075aa06765af69aaedc15fdc0a61d3760",
+    "reports/metrics.csv": "8c9b4fc07d494b9e3cd29d30987938893fbc983babd5dbc83fae6a02dab75104",
+    "reports/paired_differences.csv": "0cef947198dcf6af485a0f814f85bb0c65fb27b42c5711ad2929b1824df3c17e",
+    "reports/primary_metrics.csv": "cd4404a2f718f823d83b8630be5a6f7f230750c8fdd44276a7db1c0308e3d650"
+  },
+  "report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+  "rows": 918,
+  "started_at_utc": "2026-12-07T22:53:41.002956+00:00"
+}

@@ -1,0 +1,185 @@
+{
+  "checkpoint_sha256": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+  "config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "ablation": "no_positional",
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2_ablation"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "epoch_loss_diagnostics": {
+      "enabled": true,
+      "purpose": "observation_only",
+      "test_split": "test",
+      "train_eval": true
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "ratio_baseline": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      },
+      "weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    "model_id": "main_v2_no_positional",
+    "protocol_id": "main_v2_ablation_v1",
+    "schema_version": 1,
+    "seed": 44,
+    "seeds": [
+      44
+    ],
+    "source_note": "Fresh seed44 ablation from the user-designated current best V2. Exactly one module is removed; all common training/data/loss/seed settings match best_hyperpara.yaml. No ablation hyperparameter search or test-based selection.",
+    "source_selected_config": "model/configs/best_hyperpara.yaml",
+    "source_selected_config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_monitor": {
+        "mode": "max",
+        "monitor": "validation_macro_f1"
+      },
+      "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+      "device": "cuda",
+      "drop_last": false,
+      "early_stopping": {
+        "mode": "max",
+        "monitor": "validation_macro_f1"
+      },
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+      "loss_weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      "lr": 0.0003,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 44,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.001,
+      "workers": 0
+    },
+    "variant_note": "Remove the fixed sinusoidal positional vector addition only; patch encoding, CNN fusion and Transformer fusion remain unchanged."
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "PTB-XL fold 10 waveforms and labels evaluated each epoch for observation only; no test-based stopping or checkpoint selection",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "evaluation": {
+    "batch_size": 64,
+    "cohorts": [
+      "test",
+      "chapman_shaoxing",
+      "georgia"
+    ],
+    "precision": "bf16"
+  },
+  "run_fingerprint": "2b82705dac6a51fb448bb717219ec43c0f9ac4bc0b30268cd0853c945bc7bbc6",
+  "selection_sha256": "152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7",
+  "sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  }
+}

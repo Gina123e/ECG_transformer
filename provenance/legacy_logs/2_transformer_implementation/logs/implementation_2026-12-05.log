@@ -1,0 +1,32 @@
+START_UTC=2026-12-05T23:47:02.028603+00:00
+TASK=Generate compact token-wise multiscale ECG model, train and independent test code in existing remote 2_transformer_implementation directory.
+AUTHORIZATION=Create/deploy code and meaningful verification; full training and held-out evaluation not launched.
+INSPECTION=AGENTS.md; local inventory; prior design note and normalization README; remote project inventory; normalized NPZ manifest; prior training loaders; external frozen cohorts; installed package metadata; existing Slurm resources.
+ASSUMPTION=Three data sources, four labels Normal/CD/STTC/HYP; PTBXL folds1-8 train,9 validation,10 test. Clarification asked; existing data protocol matches.
+CONNECTION=Initial sandbox SSH failed exit255; escalated SSH succeeded exit0. Both outputs preserved in transformer_eeg_normalization/logs/model_setup_remote_inventory_2026-12-05.log.
+ENV=remote Python3.11.18 torch2.8.0+cu126 numpy2.2.5 scikit-learn1.9.1; local validation Python=3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+COMMAND=bash -n 2_transformer_implementation/run_token_scale_transformer.slurm; result=passed; job_id=N/A.
+SOURCE=PyTorch2.8 official Conv1d and TransformerEncoderLayer API documentation verified. No installs or waveform full scans.
+SHA256 run_token_scale_transformer.slurm b807dc88cd0e2f4546a76327803cbe9d372f0203f1766b5582f7bd15f4f9e321
+SHA256 README.md 746da56b0227717c4cabd622be1749d74632d8fc7dc6d79fa42a32f0be761568
+USER_CLARIFICATION_UTC=2026-12-05T23:47:36Z Existing datasets already split; reuse existing splits unchanged; no repartition.
+DOC_UPDATE_UTC=2026-12-05T23:47:57Z Linked implementation from existing design/normalization README; public saved gate shape is B,3,500; no training performance claimed.
+STATIC_REVIEW_UTC=2026-12-05T23:49:28Z Model/data/metric contract reviewed independently; resume best-before-last interruption bug identified and assigned for correction; local AST parse and Bash syntax passed.
+DEPLOY_UTC=2026-12-05T23:50:13.569362+00:00
+COMMANDS=ssh TACC checks new filenames and creates logs; scp -p main/slurm/README into existing task directory; remote bash -n and sha256sum; sbatch --parsable --partition=development --time=00:10:00 run_token_scale_transformer.slurm check --check-data. All exit0.
+JOB_ID=3646440; queue=development; account=MCB25081; one node/one task/eight CPUs; time_limit=10min; mode=check; no full training or held-out forward.
+REVIEW=Interrupted resume fixed using atomic last.pt with embedded best checkpoint; output lock and source snapshot added; bootstrap seed fixed per cohort. Main AST syntax passed.
+SHA256 token_scale_transformer.py 6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3
+SHA256 run_token_scale_transformer.slurm b807dc88cd0e2f4546a76327803cbe9d372f0203f1766b5582f7bd15f4f9e321
+SHA256 README.md 5449ada48807f86a02fe4087cf61f5e72b4051dbb8fcc2c5aa10cea5fd111601
+VERIFIED_UTC=2026-12-05T23:53:07.017029+00:00
+JOB_ID=3646440; status=COMPLETED; exit=0:0; elapsed=00:02:02; node=c310-005; Bashstart=2026-12-05T23:50:06Z; Bashend=2026-12-05T23:52:07Z.
+RESULT=passed; parameters418951; gate[4,3,500]; gradients for conv/threebranches/gate; window and batch isolation; manualfusion; balanced synthetic train/val; perfectmetrics; seededinitialization; checkpoint roundtrip; existingtrainval metadata andone trainrecordforward.
+FULL_TRAINING=not_run; REAL_DATA_FIT=not_run; HELDOUT_TEST=not_run; GPU_RUNTIME=not_verified.
+COMMANDS=ssh sacct/tail job3646440; scp check.json, execution.log and Slurm log into existing local task mirror; parse check.json assertions; update README actual verification; source unchanged.
+ARTIFACTS=main/token_scale_transformer.py; run_token_scale_transformer.slurm; README.md; results/check_3646440/check.json; logs/token_scale_3646440.log.
+SHA256 2_transformer_implementation/token_scale_transformer.py 6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3
+SHA256 2_transformer_implementation/run_token_scale_transformer.slurm b807dc88cd0e2f4546a76327803cbe9d372f0203f1766b5582f7bd15f4f9e321
+SHA256 2_transformer_implementation/README.md 2206f906cd7f8ce0b50d5d3beb70c28dbd7a4d60b611701684c1c03f7217c976
+SHA256 2_transformer_implementation/results/check_3646440/check.json dc553a5858bdcba78c74e5b48449322e6fd95a1d3c0587f97906ad498fcd47b4
+EXIT_STATUS=0; END_UTC=2026-12-05T23:53:07.017500+00:00

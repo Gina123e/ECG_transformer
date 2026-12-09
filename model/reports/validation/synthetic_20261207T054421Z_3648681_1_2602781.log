@@ -1,0 +1,80 @@
+START_UTC=2026-12-07T05:44:21Z HOST=v330-004.ls6.tacc.utexas.edu JOB_ID=3648681 STEP_ID=1
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T054421Z_3648681_1_2602781.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm 
+ENVIRONMENT={"cpu_threads": 1, "cuda_available": false, "cuda_runtime": "12.6", "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "resources": {"CUDA_VISIBLE_DEVICES": "-1", "ECG_TEST_DEVICE": "cpu", "ECG_TEST_THREADS": "1", "OMP_NUM_THREADS": "1", "SLURM_CPUS_PER_TASK": "1", "SLURM_JOB_ID": "3648681", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_NODELIST": "v330-004", "SLURM_STEP_ID": "1"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126"}
+GIT_REVISION=unavailable; file SHA256 below is authoritative
+SHA256=e446eec54dab62cda2610fb09a9cd503da7e2c5d091690fbf410b57c33864b29 FILE=tests/test_training.py
+SHA256=f982e3cb12d353bcd619575991250ff210f135e382730f075dda5d3b0fe92155 FILE=tests/validate.slurm
+SHA256=4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1 FILE=model/train.py
+SHA256=26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e FILE=model/common/protocol.py
+SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 FILE=hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/source_snapshot/search_patch25_v10_w2_weighted.py
+SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 FILE=model/architectures/__init__.py
+SHA256=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd FILE=model/architectures/baselines.py
+SHA256=7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29 FILE=model/architectures/cnn_transformer_nope.py
+SHA256=ed032b0ab7bb6a300d1fe89a82f6103eea75ad4da7861de0c882a5947f623c26 FILE=model/architectures/d256_configurable.py
+SHA256=f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540 FILE=model/architectures/patch25_transformer.py
+SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+SHA256=d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60 FILE=model/architectures/patch25_transformer_v11.py
+SHA256=1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d FILE=model/architectures/patch25_transformer_v2.py
+SHA256=cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5 FILE=model/architectures/patch25_transformer_v3.py
+SHA256=0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3 FILE=model/architectures/patch25_transformer_v4.py
+SHA256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9 FILE=model/architectures/patch25_transformer_v5.py
+SHA256=694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484 FILE=model/architectures/patch25_transformer_v6.py
+SHA256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a FILE=model/architectures/patch25_transformer_v7.py
+SHA256=78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518 FILE=model/architectures/patch_transformer_v8.py
+SHA256=3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8 FILE=model/architectures/patch_transformer_v9.py
+SHA256=c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9 FILE=model/architectures/reference_transformer.py
+SHA256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 FILE=model/architectures/token_scale_transformer.py
+SHA256=4bf30ffd0212b2fe25f3b0ba079c44bb7dc64c13ab4d4e4af4760f2f43b4f4c5 FILE=model/configs/alternatives/d128_w2_cap5.yaml
+SHA256=ca8e90e3c8bfee347351847c1e577a0bb790f5be03f68df3eea4437f718f6f42 FILE=model/configs/alternatives/d256_global.yaml
+SHA256=da9c8580f80c1b90a43fe8ebdc7565d3744f7c83a7adb12b5d0506c6698b29c8 FILE=model/configs/alternatives/d256_w1.yaml
+SHA256=d40bdc08e4f914655fa2971cbd57ba31cbada7203dc57518e0eceaf0d8c41fa8 FILE=model/configs/alternatives/d256_w10.yaml
+SHA256=f928aa126c663895a766d16c020d05cdb75334c8edb09bb22ff28cf409261672 FILE=model/configs/alternatives/d256_w5.yaml
+SHA256=9f66827184dfd90a800bcd4127547f5e5aa1dddaf153398899168b16b5faf3d3 FILE=model/configs/alternatives/multiscale_d128_cls.yaml
+SHA256=124724089b1513660baef503b5e9788d82cc44fec7889e73fe2f3d268474e6f1 FILE=model/configs/alternatives/multiscale_d128_mean.yaml
+SHA256=ded8ec53abaebb530e3b6056b9425e7dbb851833ab5b450ba4c7463a4bc0178f FILE=model/configs/alternatives/v0_nope.yaml
+SHA256=511fda5e774c923e73e0d0e427d334c841c4c2150f5739600e49192ec243712c FILE=model/configs/alternatives/v0_reference_pe.yaml
+SHA256=b648cf82c375c6fad126195a299be0b629450603b990e196b14ef2c598dc3fe1 FILE=model/configs/alternatives/v10_frequency_weighted_w2.yaml
+SHA256=54e5d63ba28d0ea166824ea7769297d379491b8f350cfeb1687454d4f1c51dfa FILE=model/configs/alternatives/v10_unweighted_w2.yaml
+SHA256=2d0033f36f0d289c33c035300619a189370ecb8bb89aae5421ebb4bc04fa6a82 FILE=model/configs/alternatives/v1_cls_mean.yaml
+SHA256=647ac4a946d4e9182ac822696f2ed1d1a07e9c7219532f5905620948171d36cc FILE=model/configs/alternatives/v2_cls_attention.yaml
+SHA256=b123688919c0c24d5ad66fff3e936e7fa55daf88ed3155c5448f696fd8ebf8aa FILE=model/configs/alternatives/v3_nope.yaml
+SHA256=c718228665bc82f5a8c71563bfb94dbb4ef3d3ffb06e0f7b22faef7e72deaa05 FILE=model/configs/alternatives/v4_d160.yaml
+SHA256=55ffa1707d74993688a116ad08ab55d0cc7b9fd223deade5200094aea5909bdc FILE=model/configs/alternatives/v5_four_layers.yaml
+SHA256=1e90283eb475d59be94d1a30bce921814ac56b2bc62ace589aa00e6b4a498d7f FILE=model/configs/alternatives/v6_patch_fusion.yaml
+SHA256=c5f775716009ffe192ee2ae65b688550a4858778bd7afe27ec19041d6636612c FILE=model/configs/alternatives/v7_cls_max.yaml
+SHA256=e30f54244dcc5e082b1d18f0f3ee0b026e5def2322dc46555ccf06a21ca1758d FILE=model/configs/alternatives/v7_gaussian.yaml
+SHA256=f568ced55edce5a5414c2d33ec133ddf92fb4819f02eb39edbd253297c3ff74f FILE=model/configs/alternatives/v8_p15.yaml
+SHA256=425979f4a691100844f938f6e1e6f29f35006fd19d0fe4fcf5f9a58947fd0516 FILE=model/configs/alternatives/v8_p20.yaml
+SHA256=9f8eac1f0f1d98194fc3425f355dfe67cd9826f67fbdbcad801f3231207ba98c FILE=model/configs/alternatives/v9_p30.yaml
+SHA256=21dff844daea688efde6eebf27dbd49dd40de9cab08df135de36a963f4e0483a FILE=model/configs/alternatives/v9_p40.yaml
+SHA256=6fd367298ac3e1b7b5da3ee433daf9feb0017dfb344de372cf42c5f1475a7735 FILE=model/configs/alternatives/v9_p50.yaml
+SHA256=3203d5e910dfface069f536b14d61b9f156a316be488aaeed4f6c1a599cb0e10 FILE=model/configs/baselines/bilstm.yaml
+SHA256=cc2ba9965a1c735938b0473fcbf41093c1908df3d5deb579931e27cf4b800b21 FILE=model/configs/baselines/resnet.yaml
+SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_training.py -v 
+test_all_implemented_config_factories_forward (test_training.SyntheticTrainingContracts.test_all_implemented_config_factories_forward) ... /work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[W1206 23:45:05.364883369 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:45:06.527599577 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:45:06.731247803 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:45:06.831588767 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1206 23:45:06.934666391 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+ok
+test_gaussian_noise_has_replayable_dedicated_rng (test_training.SyntheticTrainingContracts.test_gaussian_noise_has_replayable_dedicated_rng) ... ok
+test_interrupted_checkpoint_resume_matches_uninterrupted_training (test_training.SyntheticTrainingContracts.test_interrupted_checkpoint_resume_matches_uninterrupted_training)
+Exercise the real fit loop on five synthetic ECG-shaped records. ... ok
+test_main_initial_tensors_equal_frozen_search_constructor (test_training.SyntheticTrainingContracts.test_main_initial_tensors_equal_frozen_search_constructor)
+Execute only the original factory AST, never its search/main script. ... ok
+test_weighted_epoch_preserves_frozen_native_precision_path (test_training.SyntheticTrainingContracts.test_weighted_epoch_preserves_frozen_native_precision_path)
+An added logits.float() would change historical BF16 CE semantics. ... ok
+test_weighted_objective_and_updates_against_logsumexp_oracle (test_training.SyntheticTrainingContracts.test_weighted_objective_and_updates_against_logsumexp_oracle)
+Check unequal class weights and an incomplete final batch independently. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 33.521s
+
+OK
+END_UTC=2026-12-07T05:45:20Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=1

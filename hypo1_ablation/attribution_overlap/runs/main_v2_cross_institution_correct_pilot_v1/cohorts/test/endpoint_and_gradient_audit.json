@@ -1,0 +1,150 @@
+{
+  "endpoint_equality": [
+    {
+      "max_logit_error": 0.0,
+      "reference": "original",
+      "stage": "patch_embedding",
+      "start_record": 0
+    },
+    {
+      "max_logit_error": 0.0,
+      "reference": "original",
+      "stage": "transformer_input",
+      "start_record": 0
+    },
+    {
+      "max_logit_error": 0.0,
+      "reference": "mean",
+      "stage": "patch_embedding",
+      "start_record": 0
+    },
+    {
+      "max_logit_error": 0.0,
+      "reference": "mean",
+      "stage": "transformer_input",
+      "start_record": 0
+    },
+    {
+      "max_logit_error": 0.0,
+      "reference": "zero",
+      "stage": "patch_embedding",
+      "start_record": 0
+    },
+    {
+      "max_logit_error": 0.0,
+      "reference": "zero",
+      "stage": "transformer_input",
+      "start_record": 0
+    }
+  ],
+  "gradient_checks": [
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 3.460049629211426e-05,
+          "epsilon": 0.01,
+          "expected": 0.44244644045829773,
+          "observed": 0.44248104095458984
+        },
+        {
+          "absolute_error": 0.00041604042053222656,
+          "epsilon": 0.001,
+          "expected": 0.44244644045829773,
+          "observed": 0.44286248087882996
+        },
+        {
+          "absolute_error": 0.0010121166706085205,
+          "epsilon": 0.0001,
+          "expected": 0.44244644045829773,
+          "observed": 0.44345855712890625
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "location": "endpoint",
+      "repeat_gradient_bitwise": true,
+      "stage": "patch_embedding"
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.0006887912750244141,
+          "epsilon": 0.01,
+          "expected": 0.540325403213501,
+          "observed": 0.5396366119384766
+        },
+        {
+          "absolute_error": 0.00016945600509643555,
+          "epsilon": 0.001,
+          "expected": 0.540325403213501,
+          "observed": 0.5404948592185974
+        },
+        {
+          "absolute_error": 0.0008847713470458984,
+          "epsilon": 0.0001,
+          "expected": 0.540325403213501,
+          "observed": 0.5412101745605469
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "location": "midpoint",
+      "repeat_gradient_bitwise": true,
+      "stage": "patch_embedding"
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 4.5180320739746094e-05,
+          "epsilon": 0.01,
+          "expected": 1.2208317518234253,
+          "observed": 1.2207865715026855
+        },
+        {
+          "absolute_error": 0.00012874603271484375,
+          "epsilon": 0.001,
+          "expected": 1.2208317518234253,
+          "observed": 1.2207030057907104
+        },
+        {
+          "absolute_error": 0.0010634660720825195,
+          "epsilon": 0.0001,
+          "expected": 1.2208317518234253,
+          "observed": 1.2218952178955078
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "location": "endpoint",
+      "repeat_gradient_bitwise": true,
+      "stage": "transformer_input"
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.0009799599647521973,
+          "epsilon": 0.01,
+          "expected": 0.9151195883750916,
+          "observed": 0.9160995483398438
+        },
+        {
+          "absolute_error": 0.0005459785461425781,
+          "epsilon": 0.001,
+          "expected": 0.9151195883750916,
+          "observed": 0.914573609828949
+        },
+        {
+          "absolute_error": 0.00040775537490844727,
+          "epsilon": 0.0001,
+          "expected": 0.9151195883750916,
+          "observed": 0.91552734375
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "location": "midpoint",
+      "repeat_gradient_bitwise": true,
+      "stage": "transformer_input"
+    }
+  ]
+}

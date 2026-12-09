@@ -1,0 +1,214 @@
+{
+  "status": "PASS",
+  "started_at_utc": "2026-12-08T09:19:55.073Z",
+  "ended_at_utc": "2026-12-08T09:19:56.896Z",
+  "node": "v24.22.3",
+  "host": "hgd-587610",
+  "artifact_module_path": "/private/tmp/subgroup_tables_runtime/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs",
+  "builder_sha256": "f2f7f20cb97f065e84ebfe78189f431a762b7d6b5e546a5e6b88717ec93232c5",
+  "analysis_manifest_sha256": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804",
+  "source_hashes": {
+    "subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24"
+  },
+  "frozen_outputs_verified": 30,
+  "checked_cells": 1227,
+  "numeric_cells": 681,
+  "table_count": 17,
+  "sheets": [
+    "Overall",
+    "Demographics",
+    "Acquisition",
+    "Failures"
+  ],
+  "table_locations": [
+    {
+      "id": "overall",
+      "sheet": "Overall",
+      "range": "B7:J10",
+      "dataRange": "B8:J10",
+      "headerRow": 7,
+      "rows": 3,
+      "columns": 9
+    },
+    {
+      "id": "balanced",
+      "sheet": "Overall",
+      "range": "B17:H20",
+      "dataRange": "B18:H20",
+      "headerRow": 17,
+      "rows": 3,
+      "columns": 7
+    },
+    {
+      "id": "class_recall",
+      "sheet": "Overall",
+      "range": "B27:H39",
+      "dataRange": "B28:H39",
+      "headerRow": 27,
+      "rows": 12,
+      "columns": 7
+    },
+    {
+      "id": "age",
+      "sheet": "Demographics",
+      "range": "B7:I22",
+      "dataRange": "B8:I22",
+      "headerRow": 7,
+      "rows": 15,
+      "columns": 8
+    },
+    {
+      "id": "sex",
+      "sheet": "Demographics",
+      "range": "B29:I38",
+      "dataRange": "B30:I38",
+      "headerRow": 29,
+      "rows": 9,
+      "columns": 8
+    },
+    {
+      "id": "sex_difference",
+      "sheet": "Demographics",
+      "range": "B45:H48",
+      "dataRange": "B46:H48",
+      "headerRow": 45,
+      "rows": 3,
+      "columns": 7
+    },
+    {
+      "id": "age_recall",
+      "sheet": "Demographics",
+      "range": "B55:I107",
+      "dataRange": "B56:I107",
+      "headerRow": 55,
+      "rows": 52,
+      "columns": 8
+    },
+    {
+      "id": "sex_recall",
+      "sheet": "Demographics",
+      "range": "B114:I138",
+      "dataRange": "B115:I138",
+      "headerRow": 114,
+      "rows": 24,
+      "columns": 8
+    },
+    {
+      "id": "quality",
+      "sheet": "Acquisition",
+      "range": "B7:I9",
+      "dataRange": "B8:I9",
+      "headerRow": 7,
+      "rows": 2,
+      "columns": 8
+    },
+    {
+      "id": "quality_difference",
+      "sheet": "Acquisition",
+      "range": "B16:H17",
+      "dataRange": "B17:H17",
+      "headerRow": 16,
+      "rows": 1,
+      "columns": 7
+    },
+    {
+      "id": "artifact_types",
+      "sheet": "Acquisition",
+      "range": "B24:H28",
+      "dataRange": "B25:H28",
+      "headerRow": 24,
+      "rows": 4,
+      "columns": 7
+    },
+    {
+      "id": "site",
+      "sheet": "Acquisition",
+      "range": "B35:I38",
+      "dataRange": "B36:I38",
+      "headerRow": 35,
+      "rows": 3,
+      "columns": 8
+    },
+    {
+      "id": "device",
+      "sheet": "Acquisition",
+      "range": "B45:I50",
+      "dataRange": "B46:I50",
+      "headerRow": 45,
+      "rows": 5,
+      "columns": 8
+    },
+    {
+      "id": "failure_modes",
+      "sheet": "Failures",
+      "range": "B7:I13",
+      "dataRange": "B8:I13",
+      "headerRow": 7,
+      "rows": 6,
+      "columns": 8
+    },
+    {
+      "id": "multiplicity",
+      "sheet": "Failures",
+      "range": "B20:I29",
+      "dataRange": "B21:I29",
+      "headerRow": 20,
+      "rows": 9,
+      "columns": 8
+    },
+    {
+      "id": "alternate",
+      "sheet": "Failures",
+      "range": "B36:H39",
+      "dataRange": "B37:H39",
+      "headerRow": 36,
+      "rows": 3,
+      "columns": 7
+    },
+    {
+      "id": "sensitivity",
+      "sheet": "Failures",
+      "range": "B46:J48",
+      "dataRange": "B47:J48",
+      "headerRow": 46,
+      "rows": 2,
+      "columns": 9
+    }
+  ],
+  "inspections": [
+    {
+      "sheet": "Overall",
+      "inspection": "{\"kind\":\"table\",\"sheet\":\"Overall\",\"address\":\"B6:J14\",\"rows\":9,\"cols\":9,\"values\":[[\"总体表现\",null,null,null,null,null,null,null,null],[\"Dataset\",\"N\",\"Errors\",\"Error rate\",\"CI lower\",\"CI upper\",\"Macro-F1\",\"CI lower\",\"CI upper\"],[\"PTB-XL\",1798,741,0.4121245828698554,0.3874015724111114,0.4368512573650467,0.4532037303552705,0.42485856591463117,0.47855183026342246],[\"Chapman/Shaoxing\",8795,3675,0.41785105173393977,0.407959067652075,0.42808698123934047,0.41220697976027865,0.4009371616369665,0.42310876441954015],[\"Georgia\",8486,4170,0.49139759604053734,0.48090678765024747,0.5017676172519443,0.462912241350902,0.45272274685357444,0.474069682920711],[null,null,null,null,null,null,null,null,null],[\"错误率越低越好；Macro-F1 越高越好。Georgia 主队列排除 58 条七项标签均为零的记录。\",null,null,null,null,null,null,null,null],[\"Source: subgroup_metrics.csv; subgroup_support.csv\",null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null]]}"
+    },
+    {
+      "sheet": "Demographics",
+      "inspection": "{\"kind\":\"table\",\"sheet\":\"Demographics\",\"address\":\"B6:J14\",\"rows\":9,\"cols\":9,\"values\":[[\"年龄组\",null,null,null,null,null,null,null,null],[\"Dataset\",\"Group\",\"N\",\"Errors\",\"Error rate\",\"CI lower\",\"CI upper\",\"Status\",null],[\"PTB-XL\",\"<40\",268,56,0.20895522388059706,0.15848583084432138,0.2641563652136196,\"—\",null],[\"PTB-XL\",\"40-59\",553,187,0.3381555153707052,0.29782220763559203,0.3819829942301852,\"—\",null],[\"PTB-XL\",\"60-79\",744,357,0.4798387096774194,0.4421697031302943,0.5189103454663332,\"—\",null],[\"PTB-XL\",\"≥80\",233,141,0.6051502145922747,0.5420080532212886,0.6651396090945353,\"—\",null],[\"PTB-XL\",\"Unknown\",0,0,\"n.a.\",\"n.a.\",\"n.a.\",\"Empty group\",null],[\"Chapman/Shaoxing\",\"<40\",1246,380,0.304975922953451,0.27843868383712517,0.330141240953535,\"—\",null],[\"Chapman/Shaoxing\",\"40-59\",3035,1104,0.36375617792421744,0.3450405117469841,0.38022678182651226,\"—\",null]]}"
+    },
+    {
+      "sheet": "Acquisition",
+      "inspection": "{\"kind\":\"table\",\"sheet\":\"Acquisition\",\"address\":\"B6:J14\",\"rows\":9,\"cols\":9,\"values\":[[\"PTB 信号质量标注\",null,null,null,null,null,null,null,null],[\"Dataset\",\"Group\",\"N\",\"Errors\",\"Error rate\",\"CI lower\",\"CI upper\",\"Status\",null],[\"PTB-XL\",\"No artifact annotation\",1393,584,0.4192390524048816,0.3914243451056007,0.4460603329854751,\"—\",null],[\"PTB-XL\",\"Artifact annotated\",405,157,0.3876543209876543,0.34139342242266296,0.443132886458868,\"—\",null],[null,null,null,null,null,null,null,null,null],[\"任一 baseline drift、static noise、burst noise 或 electrode problem 标注即进入 annotated 组。无标注不等于干净信号；标注可能不在输入前 5 秒内。\",null,null,null,null,null,null,null,null],[\"Source: subgroup_metrics.csv; subgroup_support.csv\",null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null]]}"
+    },
+    {
+      "sheet": "Failures",
+      "inspection": "{\"kind\":\"table\",\"sheet\":\"Failures\",\"address\":\"B6:J14\",\"rows\":9,\"cols\":9,\"values\":[[\"两种重复错误模式\",null,null,null,null,null,null,null,null],[\"Dataset\",\"True class\",\"Predicted class\",\"Errors\",\"True class N\",\"Rate\",\"CI lower\",\"CI upper\",null],[\"PTB-XL\",\"Normal\",\"STTC\",158,1139,0.13871817383669885,0.11804221525892314,0.15918201140918128,null],[\"PTB-XL\",\"HYP\",\"STTC\",69,257,0.26848249027237353,0.2136991033160388,0.3228407026044821,null],[\"Chapman/Shaoxing\",\"Normal\",\"STTC\",885,5616,0.15758547008547008,0.14803000096430924,0.16696496094950625,null],[\"Chapman/Shaoxing\",\"HYP\",\"STTC\",288,795,0.3622641509433962,0.3304537497798133,0.39676919391369997,null],[\"Georgia\",\"Normal\",\"STTC\",823,3641,0.226036803076078,0.21326944216114477,0.23955203496312483,null],[\"Georgia\",\"HYP\",\"STTC\",451,1483,0.30411328388401887,0.2809907809091408,0.3276735472486245,null],[null,null,null,null,null,null,null,null,null]]}"
+    }
+  ],
+  "error_scan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+  "previews": [
+    "logs/table_preview_Overall.png",
+    "logs/table_preview_Demographics.png",
+    "logs/table_preview_Acquisition.png",
+    "logs/table_preview_Failures.png"
+  ],
+  "outputs": {
+    "results/subgroup_tables.xlsx": "20e865fd954fad24780a06307c9a34bd60fcc5e31f623750e1c7013069f63386",
+    "FIGURES_AND_TABLES.html": "148df9c660230989239b6a8f47fd6a441b9f6f7c3eb5b33afa75352caea4805e"
+  },
+  "html_figure_count": 9,
+  "visual_review": "All four workbook previews reviewed by export agent; Overall additionally inspected by root. HTML desktop/mobile and all nine loaded images checked with an isolated local browser; no page overflow.",
+  "html_links_checked": 36
+}

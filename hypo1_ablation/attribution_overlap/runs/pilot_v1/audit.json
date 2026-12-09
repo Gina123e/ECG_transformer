@@ -1,0 +1,244 @@
+{
+  "test": {
+    "gradients": {
+      "C": {
+        "batch_independence": true,
+        "directional_finite_difference": [
+          {
+            "absolute_error": 2.3543834686279297e-06,
+            "epsilon": 0.01,
+            "expected": 0.32828089594841003,
+            "observed": 0.3282785415649414
+          },
+          {
+            "absolute_error": 2.1457672119140625e-05,
+            "epsilon": 0.001,
+            "expected": 0.32828089594841003,
+            "observed": 0.3283023536205292
+          },
+          {
+            "absolute_error": 0.0016474425792694092,
+            "epsilon": 0.0001,
+            "expected": 0.32828089594841003,
+            "observed": 0.3266334533691406
+          }
+        ],
+        "forward_max_abs_difference": 0.0,
+        "repeat_gradient_bitwise": true
+      },
+      "T": {
+        "batch_independence": true,
+        "directional_finite_difference": [
+          {
+            "absolute_error": 0.000566437840461731,
+            "epsilon": 0.01,
+            "expected": 0.24937371909618378,
+            "observed": 0.2499401569366455
+          },
+          {
+            "absolute_error": 7.170438766479492e-05,
+            "epsilon": 0.001,
+            "expected": 0.24937371909618378,
+            "observed": 0.24944542348384857
+          },
+          {
+            "absolute_error": 0.0003697425127029419,
+            "epsilon": 0.0001,
+            "expected": 0.24937371909618378,
+            "observed": 0.24974346160888672
+          }
+        ],
+        "forward_max_abs_difference": 0.0,
+        "repeat_gradient_bitwise": true
+      }
+    },
+    "map_convergence": [
+      {
+        "absolute_map_spearman": 0.9999498610762925,
+        "baseline": "mean",
+        "class": 0,
+        "model": "C",
+        "record_id": "ptbxl/14314",
+        "relative_l1": 0.02016308158636093,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999794722079668,
+        "baseline": "mean",
+        "class": 1,
+        "model": "C",
+        "record_id": "ptbxl/10563",
+        "relative_l1": 0.011325180530548096,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 0.9833333333333333
+      },
+      {
+        "absolute_map_spearman": 0.9999933749953993,
+        "baseline": "mean",
+        "class": 2,
+        "model": "C",
+        "record_id": "ptbxl/10624",
+        "relative_l1": 0.004850966390222311,
+        "steps_fine": 512,
+        "steps_original": 256,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999859444346836,
+        "baseline": "mean",
+        "class": 3,
+        "model": "C",
+        "record_id": "ptbxl/13908",
+        "relative_l1": 0.011553050950169563,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 0.9916666666666667
+      },
+      {
+        "absolute_map_spearman": 0.999979659708097,
+        "baseline": "zero",
+        "class": 0,
+        "model": "C",
+        "record_id": "ptbxl/14314",
+        "relative_l1": 0.007995559833943844,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 0.9916666666666667
+      },
+      {
+        "absolute_map_spearman": 0.9999875972136092,
+        "baseline": "zero",
+        "class": 1,
+        "model": "C",
+        "record_id": "ptbxl/10563",
+        "relative_l1": 0.00653088977560401,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999814860982542,
+        "baseline": "zero",
+        "class": 2,
+        "model": "C",
+        "record_id": "ptbxl/10624",
+        "relative_l1": 0.00828918069601059,
+        "steps_fine": 512,
+        "steps_original": 256,
+        "top10_overlap": 0.9916666666666667
+      },
+      {
+        "absolute_map_spearman": 0.9999441319056471,
+        "baseline": "zero",
+        "class": 3,
+        "model": "C",
+        "record_id": "ptbxl/13908",
+        "relative_l1": 0.01659310795366764,
+        "steps_fine": 512,
+        "steps_original": 256,
+        "top10_overlap": 0.9833333333333333
+      },
+      {
+        "absolute_map_spearman": 0.9999486388532214,
+        "baseline": "mean",
+        "class": 0,
+        "model": "T",
+        "record_id": "ptbxl/14314",
+        "relative_l1": 0.014033949933946133,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 0.9833333333333333
+      },
+      {
+        "absolute_map_spearman": 0.9999867499907986,
+        "baseline": "mean",
+        "class": 1,
+        "model": "T",
+        "record_id": "ptbxl/10563",
+        "relative_l1": 0.005071047227829695,
+        "steps_fine": 512,
+        "steps_original": 256,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999234791135272,
+        "baseline": "mean",
+        "class": 2,
+        "model": "T",
+        "record_id": "ptbxl/10624",
+        "relative_l1": 0.00860726647078991,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999696041455585,
+        "baseline": "mean",
+        "class": 3,
+        "model": "T",
+        "record_id": "ptbxl/13908",
+        "relative_l1": 0.008884408511221409,
+        "steps_fine": 256,
+        "steps_original": 128,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999637985859713,
+        "baseline": "zero",
+        "class": 0,
+        "model": "T",
+        "record_id": "ptbxl/14314",
+        "relative_l1": 0.007828258909285069,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 0.9916666666666667
+      },
+      {
+        "absolute_map_spearman": 0.999962597196248,
+        "baseline": "zero",
+        "class": 1,
+        "model": "T",
+        "record_id": "ptbxl/10563",
+        "relative_l1": 0.0056376042775809765,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999895208260561,
+        "baseline": "zero",
+        "class": 2,
+        "model": "T",
+        "record_id": "ptbxl/10624",
+        "relative_l1": 0.0027181629557162523,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 1.0
+      },
+      {
+        "absolute_map_spearman": 0.9999861458237124,
+        "baseline": "zero",
+        "class": 3,
+        "model": "T",
+        "record_id": "ptbxl/13908",
+        "relative_l1": 0.0028326683677732944,
+        "steps_fine": 1024,
+        "steps_original": 512,
+        "top10_overlap": 1.0
+      }
+    ],
+    "prediction_precision": {
+      "C": {
+        "argmax_changes": 0,
+        "fp32_vs_cached_bf16_probability_max_abs": 0.004185616970062256
+      },
+      "T": {
+        "argmax_changes": 0,
+        "fp32_vs_cached_bf16_probability_max_abs": 0.001870274543762207
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-12-07T06:03:16.980645+00:00",
+  "reason": "Planned parallel scheduling using existing second A100; no training hyperparameter or source changes",
+  "original_step": "3646472.11",
+  "requested_signal": "SIGINT",
+  "slurm_terminal_state": "CANCELLED",
+  "slurm_exit_code": "0:13",
+  "launcher_exit_status": 141,
+  "actual_stop_utc": "2026-12-07T06:00:22Z",
+  "original_attempt_metadata_note": "The signal ended the pipeline before its finally block; original attempt.json may still say running. Slurm/launcher records establish its interruption; original bytes retained.",
+  "committed_checkpoint_epoch_at_switch": 1,
+  "resume_step": "3646472.12",
+  "resume_from_saved_optimizer_rng_and_stopping_state": true,
+  "saved_history_prefix_unchanged": true,
+  "epochs_now": 3,
+  "attempts": [
+    {
+      "path": "model/runs/bilstm/matched_main_v1_seed43/logs/attempt_20261207T055858Z_683197/attempt.json",
+      "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seeds 42 43 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after",
+      "ended_at_utc": "2026-12-07T06:00:21.389233+00:00",
+      "exit_code": 1,
+      "job_id": "3646472",
+      "mode": "train",
+      "started_at_utc": "2026-12-07T05:58:58.788575+00:00",
+      "status": "failed",
+      "step_id": "11"
+    },
+    {
+      "path": "model/runs/bilstm/matched_main_v1_seed43/logs/attempt_20261207T060126Z_683580/attempt.json",
+      "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm.yaml --seed 43 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after --resume",
+      "job_id": "3646472",
+      "mode": "train",
+      "started_at_utc": "2026-12-07T06:01:26.747469+00:00",
+      "status": "running",
+      "step_id": "12"
+    }
+  ],
+  "parallel_seed44_step": "3648681.4",
+  "gpu_bitwise_parity_tested": false,
+  "cpu_resume_parity_test": "model/reports/validation/synthetic_20261207T054421Z_3648681_1_2602781.log"
+}

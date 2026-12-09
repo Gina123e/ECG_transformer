@@ -1,0 +1,463 @@
+START_UTC=2026-12-08T06:34:20Z
+COMMAND=AUDIT_RUN=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/runs/ig_overlap_v1 /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<PY; independent NumPy audit replay and extensions
+ORIGINAL_AUDIT_LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/independent_pilot_audit.log
+ORIGINAL_AUDIT_LOG_SHA256=40c5121386db387ee403280338154d8bb093dc30eb9568850b79a1177d9ba540
+# BEGIN_EXECUTED_MAIN_AUDIT_SOURCE
+import csv, datetime, hashlib, json, os, platform, sys
+from pathlib import Path
+import numpy as np
+run = Path(os.environ['AUDIT_RUN']).resolve()
+root = run.parents[2]
+plan = json.loads((run/'plan.json').read_text())
+summary = json.loads((run/'summary.json').read_text())
+result = {'run':str(run), 'started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          'python':sys.version, 'numpy':np.__version__, 'platform':platform.platform(), 'checks':{}, 'cohorts':{}}
+def digest(path):
+    s=hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(8*1024*1024), b''): s.update(block)
+    return s.hexdigest()
+def close(a,b,label,atol=2e-6,rtol=2e-6):
+    a,b=np.asarray(a),np.asarray(b)
+    np.testing.assert_allclose(a,b,atol=atol,rtol=rtol,equal_nan=True,err_msg=label)
+    finite=np.isfinite(a)&np.isfinite(b)
+    return float(np.max(np.abs(a[finite]-b[finite]))) if np.any(finite) else 0.
+def rank_vector(x):
+    unique,inverse,counts=np.unique(x,return_inverse=True,return_counts=True)
+    ends=np.cumsum(counts)
+    return (ends-(counts-1)/2)[inverse]
+def spearman(a,b):
+    out=[]
+    for aa,bb in zip(a,b):
+        aa=rank_vector(aa); bb=rank_vector(bb)
+        aa-=np.mean(aa); bb-=np.mean(bb)
+        denom=np.sqrt(np.dot(aa,aa)*np.dot(bb,bb))
+        out.append(np.dot(aa,bb)/denom if denom else np.nan)
+    return np.array(out)
+def logodds(logits,y):
+    scores=[]
+    for row,label in zip(logits,y):
+        others=np.delete(row,label); peak=np.max(others)
+        scores.append(row[label]-peak-np.log(np.exp(others-peak).sum()))
+    return np.array(scores)
+def per_class_mean(v,y,cls=None):
+    groups=range(4) if cls is None else [cls]
+    means=[np.asarray(v)[(y==c)&np.isfinite(v)].mean() for c in groups if np.any((y==c)&np.isfinite(v))]
+    return float(np.mean(means)) if means else None
+manifest=json.loads((run/'manifest.json').read_text())
+for name,item in manifest['files'].items():
+    path=run/name
+    assert path.stat().st_size==item['bytes'],('bytes',name)
+    assert digest(path)==item['sha256'],('sha',name)
+result['checks']['manifest_files']=len(manifest['files'])
+with (run/'per_record.csv').open(newline='') as f:
+    report_rows={(r['cohort'],r['record_id']):r for r in csv.DictReader(f)}
+with (run/'curves.csv').open(newline='') as f:
+    curve_rows=list(csv.DictReader(f))
+classes=['Normal','CD','STTC','HYP']
+seed=plan['args']['seed']; per_class=plan['args']['per_class']
+for cohort,reported in summary['cohorts'].items():
+    directory=run/'cohorts'/cohort
+    with np.load(directory/'numerical.npz',allow_pickle=False) as z: data={k:z[k] for k in z.files}
+    with np.load(directory/'selected_inputs.npz',allow_pickle=False) as z: inputs={k:z[k] for k in z.files}
+    n=len(data['y']); y=data['y']; ids=data['record_id'].astype(str)
+    metrics=reported['metrics']; checks={}; caches={}
+    for model in ('C','T'):
+        record=plan['models'][model]
+        path=root/'model/runs'/record['name']/'main_v2_ablation_v1_seed44'
+        selection=json.loads((path/'selection.json').read_text())
+        assert selection==record['selection']
+        checkpoint=path/'checkpoints/best.pt'
+        assert digest(checkpoint)==record['checkpoint_sha256']==selection['best_checkpoint_sha256']
+        cachepath=path/'evaluations/frozen_test/predictions'/(cohort+'_predictions.npz')
+        with np.load(cachepath,allow_pickle=False) as z:caches[model]={k:z[k] for k in z.files}
+        assert caches[model]['checkpoint_sha256'].item()==record['checkpoint_sha256']
+        assert caches[model]['run_fingerprint'].item()==selection['run_fingerprint']
+    for field in ('y','record_id','groups','primary'):
+        np.testing.assert_array_equal(caches['C'][field],caches['T'][field])
+    cache=caches['C']; chosen=[]
+    for cls in range(4):
+        eligible=[int(i) for i in np.flatnonzero(cache['primary']&(cache['y']==cls))]
+        eligible.sort(key=lambda i:hashlib.sha256(f'{seed}:{cohort}:{cache["record_id"][i]}'.encode()).digest())
+        chosen.extend(eligible[:per_class])
+    chosen=np.array(chosen,dtype=np.int64)
+    np.testing.assert_array_equal(inputs['source_indices'],chosen)
+    for field in ('y','record_id','groups'):
+        np.testing.assert_array_equal(data[field],inputs[field])
+        np.testing.assert_array_equal(data[field],cache[field][chosen])
+    assert len(np.unique(ids))==n
+    with (directory/'selected_records.csv').open(newline='') as f:selected_csv=list(csv.DictReader(f))
+    assert len(selected_csv)==n
+    for i,row in enumerate(selected_csv):
+        assert row['record_id']==ids[i] and int(row['source_index'])==chosen[i]
+        assert row['true_class']==classes[int(y[i])] and row['group']==str(data['groups'][i])
+    checks['selection_and_two_cache_alignment']='passed'
+    raw=np.load(directory/'input_ig.npy',mmap_mode='r',allow_pickle=False)
+    assert raw.shape==(2,2,n,12,2500)
+    assert np.isfinite(raw).all()
+    reshape=raw.reshape(2,2,n,12,100,25)
+    signed=np.sum(reshape,axis=-1,dtype=np.float64)
+    absolute=np.sum(np.abs(reshape),axis=-1,dtype=np.float64)
+    checks['signed_patch_max_abs_error']=close(signed,data['attribution_signed_patch'],'raw signed reconstruction')
+    checks['abs_patch_max_abs_error']=close(absolute,data['attribution_abs_patch'],'raw absolute reconstruction')
+    # Use stored rounded patch arrays for an independent implementation of the reported statistics.
+    correlation_error=0.; report_point_error=0.; checked_points=0
+    for bi,baseline in enumerate(data['baseline_names'].astype(str)):
+        aa=data['attribution_abs_patch'][bi].astype(np.float64)
+        for grid,maps in [('leadpatch',aa.reshape(2,n,-1)),('patch',aa.sum(axis=2))]:
+            rho=spearman(maps[0],maps[1]); name=f'{baseline}_{grid}_spearman'
+            saved=np.array([float(report_rows[(cohort,rid)][name]) for rid in ids])
+            correlation_error=max(correlation_error,close(rho,saved,name,atol=2e-9,rtol=2e-9))
+            for label,cls in [('class_balanced',None)]+[(classes[c],c) for c in range(4)]:
+                expected=per_class_mean(rho,y,cls)
+                actual=metrics[name]['strata'][label]['mean']
+                if expected is None:assert actual is None
+                else:report_point_error=max(report_point_error,close(expected,actual,name,atol=2e-9,rtol=2e-9))
+                checked_points+=1
+    checks['independent_spearman_max_abs_error']=correlation_error
+    orders=data['order_names'].astype(str).tolist(); replacements=data['replacement_names'].astype(str).tolist()
+    fractions=data['fractions'].astype(float); rankings=data['mask_rankings']
+    assert rankings.shape==(n,len(orders),100)
+    assert data['occluded_margin'].shape==(len(replacements),len(orders),2,n,len(fractions))
+    assert data['occluded_probability'].shape==data['occluded_margin'].shape
+    assert fractions[0]==0 and np.all(np.diff(fractions)>0)
+    for i in range(n):
+        for ranking in rankings[i]:np.testing.assert_array_equal(np.sort(ranking),np.arange(100))
+        ss=data['attribution_signed_patch'][0,:,i].sum(axis=1)
+        aa=data['attribution_abs_patch'][0,:,i].sum(axis=1)
+        amp=np.abs(inputs['x'][i]-inputs['x'][i].mean(axis=1,keepdims=True)).reshape(12,100,25).sum(axis=(0,2))
+        keys=[(-ss[0]),(-ss[1]),(-aa[0]),(-aa[1]),aa[0],aa[1],-amp]
+        for oi,key in enumerate(keys):
+            expected=np.array(sorted(range(100),key=lambda j:(key[j],j)))
+            np.testing.assert_array_equal(rankings[i,oi],expected)
+        random=np.random.default_rng(int.from_bytes(hashlib.sha256(f'{seed}:mask:{ids[i]}'.encode()).digest()[:8],'little'))
+        for oi in range(7,len(orders)):np.testing.assert_array_equal(rankings[i,oi],random.permutation(100))
+    checks['ranking_reconstruction_and_reciprocal_axes']='passed'
+    logits=data['original_logits'].astype(float)
+    probs=np.exp(logits-logits.max(axis=2,keepdims=True)); probs/=probs.sum(axis=2,keepdims=True)
+    original_probability=np.stack([probs[mi,np.arange(n),y] for mi in range(2)])
+    original_margin=np.stack([logodds(logits[mi],y) for mi in range(2)])
+    checks['zero_mask_probability_max_abs_error']=close(data['occluded_probability'][...,0],np.broadcast_to(original_probability,data['occluded_probability'][...,0].shape),'zero mask probability',atol=3e-5,rtol=3e-4)
+    checks['zero_mask_margin_max_abs_error']=close(data['occluded_margin'][...,0],np.broadcast_to(original_margin,data['occluded_margin'][...,0].shape),'zero mask margin',atol=3e-5,rtol=3e-4)
+    from_margin=np.exp(-np.logaddexp(0.,-data['occluded_margin'].astype(float)))
+    checks['probability_from_margin_max_abs_error']=close(data['occluded_probability'],from_margin,'probability=logistic(margin)',atol=2e-6,rtol=2e-6)
+    assert np.isfinite(data['occluded_probability']).all() and ((data['occluded_probability']>=0)&(data['occluded_probability']<=1)).all()
+    random_indices=[i for i,name in enumerate(orders) if name.startswith('random_')]
+    aopc_error=0.; curve_error=0.
+    for ri,replacement in enumerate(replacements):
+        for score_name,original,source in [('probability',original_probability,'occluded_probability'),('margin',original_margin,'occluded_margin')]:
+            drops=original[None,:,:,None]-data[source][ri].astype(float)
+            for mi,model in enumerate(('C','T')):
+                cross='T' if model=='C' else 'C'
+                policy={'own':drops[orders.index(model+'_support'),mi], 'cross':drops[orders.index(cross+'_support'),mi],
+                        'random':np.mean(drops[random_indices,mi],axis=0),'low':drops[orders.index(model+'_low'),mi],
+                        'amplitude':drops[orders.index('amplitude'),mi], 'own_abs':drops[orders.index(model+'_abs'),mi],
+                        'cross_abs':drops[orders.index(cross+'_abs'),mi]}
+                # Direct sum of trapezoid areas, independently of np.trapezoid.
+                areas={name:np.sum((v[:,1:]+v[:,:-1])*.5*np.diff(fractions),axis=1)/(fractions[-1]-fractions[0]) for name,v in policy.items()}
+                areas['cross_minus_random']=areas['cross']-areas['random']
+                areas['cross_minus_own']=areas['cross']-areas['own']
+                for name,values in areas.items():
+                    key=f'{replacement}_{score_name}_{model}_{name}_aopc'
+                    saved=np.array([float(report_rows[(cohort,rid)][key]) for rid in ids])
+                    aopc_error=max(aopc_error,close(values,saved,key,atol=2e-9,rtol=2e-9))
+                    for label,cls in [('class_balanced',None)]+[(classes[c],c) for c in range(4)]:
+                        expected=per_class_mean(values,y,cls); actual=metrics[key]['strata'][label]['mean']
+                        report_point_error=max(report_point_error,close(expected,actual,key,atol=2e-9,rtol=2e-9)); checked_points+=1
+                for row in curve_rows:
+                    if row['cohort']==cohort and row['replacement']==replacement and row['score']==score_name and row['recipient']==model:
+                        fi=int(np.argmin(np.abs(fractions-float(row['fraction']))))
+                        cls=None if row['stratum']=='class_balanced' else classes.index(row['stratum'])
+                        expected=per_class_mean(policy[row['policy']][:,fi],y,cls)
+                        curve_error=max(curve_error,close(expected,float(row['mean_drop']),'curve',atol=2e-9,rtol=2e-9))
+    checks['independent_per_record_aopc_max_abs_error']=aopc_error
+    checks['independent_summary_point_estimate_max_abs_error']=report_point_error
+    checks['summary_points_checked']=checked_points
+    checks['curve_mean_max_abs_error']=curve_error
+    failed=int(np.sum(data['completeness_error']>data['completeness_tolerance']))
+    assert failed==reported['integration']['failed_completeness']
+    checks['completeness_failure_count']=failed
+    checks['completeness_residual_limitation']='Baseline endpoint score not stored in this pilot; residual cannot independently reconstruct without model forward.'
+    result['cohorts'][cohort]={'records':n,'checks':checks}
+
+# Extended main-run audit, still independent of analyze.py and torch/scipy.
+audit=json.loads((run/'audit.json').read_text())
+result['report_replay']={}
+for previous in sorted((run/'report_revisions').glob('*/previous_manifest.json')):
+    prior=json.loads(previous.read_text())
+    provenance=json.loads((previous.parent/'provenance.json').read_text())
+    assert digest(previous)==provenance['previous_manifest_sha256']
+    for name,sha in provenance['sources'].items():assert digest(previous.parent/name)==sha
+    preserved=[]
+    for name,item in prior['files'].items():
+        # Saved inference, selected waveforms, original analysis source and numerical diagnostics.
+        if name.endswith(('.npy','.npz')) or name.startswith('source_snapshot/') or name in ('audit.json','plan.json','input_verification.json','full_cache_agreement.json'):
+            assert digest(run/name)==item['sha256'],('report altered inference/source',name)
+            assert (run/name).stat().st_size==item['bytes']
+            preserved.append(name)
+    result['report_replay'][str(previous.parent.relative_to(run))]={'unchanged_inference_and_source_files':len(preserved),'previous_manifest_sha256':digest(previous),'report_step':provenance.get('step_id')}
+
+def resampling_weights(y,groups,cohort,eligible):
+    rows=np.flatnonzero(eligible)
+    yy,gg=y[rows],groups[rows]
+    labels=sorted(np.unique(yy).tolist())
+    clusters, inverse=np.unique(gg,return_inverse=True)
+    signatures={}
+    for group in range(len(clusters)):
+        signatures.setdefault(tuple(sorted(set(yy[inverse==group].tolist()))),[]).append(group)
+    repetitions=summary['bootstrap_repetitions']
+    seed_value=summary['report_seed']
+    salt=int.from_bytes(hashlib.sha256(f'{seed_value}:{cohort}:bootstrap'.encode()).digest()[:8],'little')
+    rng=np.random.default_rng(salt)
+    counts=np.zeros((repetitions,len(clusters)),dtype=np.int64)
+    for members in signatures.values():
+        members=np.array(members,dtype=int)
+        draws=members[rng.integers(len(members),size=(repetitions,len(members)))]
+        # Independent count construction; no np.add.at from production.
+        for repetition in range(repetitions):
+            counts[repetition]+=np.bincount(draws[repetition],minlength=len(clusters))
+    return rows,yy,labels,counts[:,inverse].astype(float)
+
+def paired_stats(values,scheme,cls=None):
+    rows,yy,labels,weights=scheme
+    values=np.asarray(values,dtype=float)[rows]
+    labels=labels if cls is None else [cls]
+    points=[]; samples=[]
+    for label in labels:
+        take=(yy==label)&np.isfinite(values)
+        if not np.any(take):continue
+        points.append(float(np.mean(values[take])))
+        denominator=np.sum(weights[:,take],axis=1)
+        numerator=np.sum(weights[:,take]*values[take][None,:],axis=1)
+        samples.append(np.divide(numerator,denominator,out=np.full(len(weights),np.nan),where=denominator>0))
+    if not points:return {'mean':None,'ci95':[None,None],'n':0}
+    draws=np.mean(np.stack(samples),axis=0);draws=draws[np.isfinite(draws)]
+    return {'mean':float(np.mean(points)),'ci95':np.quantile(draws,[.025,.975]).tolist(),'n':int(np.isfinite(values).sum())}
+
+result['primary_conclusion_sensitivity']={}
+for cohort,reported in summary['cohorts'].items():
+    co=run/'cohorts'/cohort
+    with np.load(co/'numerical.npz',allow_pickle=False) as z:d={k:z[k] for k in z.files}
+    raw=np.load(co/'input_ig.npy',mmap_mode='r',allow_pickle=False)
+    y=d['y'];ids=d['record_id'].astype(str);groups=d['groups'].astype(str);n=len(y)
+    checks=result['cohorts'][cohort]['checks']
+    delta=d['endpoint_score_delta'].astype(float)
+    residual=raw.sum(axis=(-2,-1),dtype=np.float64)-delta
+    checks['signed_completeness_max_abs_error']=close(residual,d['completeness_signed_residual'],'signed residual',atol=1e-4,rtol=1e-4)
+    checks['absolute_completeness_max_abs_error']=close(np.abs(residual),d['completeness_error'],'absolute residual',atol=1e-4,rtol=1e-4)
+    tolerance=plan['args']['atol']+plan['args']['rtol']*np.abs(delta)
+    checks['completeness_tolerance_max_abs_error']=close(tolerance,d['completeness_tolerance'],'tolerance',atol=2e-7,rtol=2e-6)
+    failed=d['completeness_error']>d['completeness_tolerance']
+    np.testing.assert_array_equal(np.abs(residual)>d['completeness_tolerance'],failed)
+    checks.pop('completeness_residual_limitation',None)
+    result['cohorts'][cohort]['failure_records']=[{'baseline':['mean','zero'][bi],'model':['C','T'][mi],'record_id':ids[i],'class':classes[int(y[i])],'steps':int(d['ig_steps'][bi,mi,i]),'error':float(d['completeness_error'][bi,mi,i]),'tolerance':float(d['completeness_tolerance'][bi,mi,i])} for bi,mi,i in np.argwhere(failed)]
+    for key,metric in reported['metrics'].items():
+        if metric.get('kind') in ('mismatched_record_control','paired_similarity_contrast'):
+            for stratum,stats in metric['strata'].items():
+                assert stats['ci95']==[None,None] and stats['n_bootstrap_valid']==0,(key,stratum)
+                assert 'source' in stats['uncertainty_status'] and 'target' in stats['uncertainty_status']
+    checks['crossed_shuffle_controls_have_no_inferential_CI']='passed'
+    selected=np.concatenate([np.flatnonzero(y==c)[:plan['args']['audit_per_class']] for c in range(4)])
+    with np.load(co/'sanity_maps.npz',allow_pickle=False) as z:sm={k:z[k] for k in z.files}
+    np.testing.assert_array_equal(sm['source_indices'],selected)
+    np.testing.assert_array_equal(sm['record_id'].astype(str),ids[selected])
+    sanity_difference=0.
+    for mi,model in enumerate(('C','T')):
+        reference=d['attribution_abs_patch'][0,mi,selected].reshape(len(selected),-1)
+        rows=[r for r in audit[cohort]['sanity']['rows'] if r['model']==model]
+        assert [r['record_id'] for r in rows]==ids[selected].tolist()
+        for key,field in [('randomized_vs_trained_mean','random_parameter_abs_patch'),('real_training_reference_vs_mean','training_reference_abs_patch')]:
+            rho=spearman(reference,sm[field][mi].reshape(len(selected),-1))
+            recorded=np.array([r[key]['spearman'] for r in rows],dtype=float)
+            sanity_difference=max(sanity_difference,close(rho,recorded,'sanity Spearman',atol=2e-9,rtol=2e-9))
+            saved=reported['sanity']['models'][model]['comparisons'][key]['spearman']
+            sanity_difference=max(sanity_difference,close(np.nanmean(rho),saved['mean'],'sanity mean',atol=2e-9,rtol=2e-9))
+    checks['sanity_map_independent_spearman_max_abs_error']=sanity_difference
+    full_scheme=resampling_weights(y,groups,cohort,np.ones(n,bool))
+    valid_mean=~failed[0].any(0);valid_zero=~failed[1].any(0)
+    schemes={'mean':resampling_weights(y,groups,cohort,valid_mean),'zero':resampling_weights(y,groups,cohort,valid_zero)}
+    sensitivity={};ci_error=0.;ci_checks=0
+    def compare_and_register(name,values,baseline='mean',original_report_key=None):
+        nonlocal_dummy=None
+        before=paired_stats(values,full_scheme)
+        after=paired_stats(values,schemes[baseline])
+        key=original_report_key or name
+        if key in reported['metrics']:
+            observed=reported['metrics'][key]['strata']['class_balanced']
+            errors=[close(before['mean'],observed['mean'],name+' mean',atol=2e-9,rtol=2e-9),close(before['ci95'],observed['ci95'],name+' CI',atol=2e-9,rtol=2e-9)]
+        else: errors=[]
+        sensitivity[name]={'all_records':before,'exclude_failed_related_pair':after,'excluded':int(n-len(schemes[baseline][0])),'per_class_all':{classes[c]:paired_stats(values,full_scheme,c) for c in range(4)},'per_class_exclude_failed':{classes[c]:paired_stats(values,schemes[baseline],c) for c in range(4)}}
+        return max(errors) if errors else 0.,len(errors)
+    for bi,baseline in enumerate(('mean','zero')):
+        values=spearman(d['attribution_abs_patch'][bi,0].reshape(n,-1),d['attribution_abs_patch'][bi,1].reshape(n,-1))
+        err,count=compare_and_register(baseline+'_leadpatch_spearman',values,baseline)
+        ci_error=max(ci_error,err);ci_checks+=count
+    logits=d['original_logits'].astype(float);prob=np.exp(logits-logits.max(2,keepdims=True));prob/=prob.sum(2,keepdims=True)
+    original_probability=prob[:,np.arange(n),y]
+    original_margin=np.stack([logodds(logits[mi],y) for mi in range(2)])
+    orders=d['order_names'].astype(str).tolist();fractions=d['fractions'].astype(float)
+    replacements=d['replacement_names'].astype(str).tolist()
+    random_indexes=[i for i,k in enumerate(orders) if k.startswith('random_')]
+    for ri,replacement in enumerate(replacements):
+        for metric,original,field in [('probability',original_probability,'occluded_probability'),('margin',original_margin,'occluded_margin')]:
+            drops=original[None,:,:,None]-d[field][ri].astype(float)
+            for mi,model in enumerate(('C','T')):
+                other='T' if model=='C' else 'C'
+                cross=drops[orders.index(other+'_support'),mi]
+                controls={'random':drops[random_indexes,mi].mean(0),'own':drops[orders.index(model+'_support'),mi],'amplitude':drops[orders.index('amplitude'),mi]}
+                for comparator,control in controls.items():
+                    curve=cross-control
+                    area=np.sum(.5*(curve[:,1:]+curve[:,:-1])*np.diff(fractions),axis=1)/(fractions[-1]-fractions[0])
+                    key=f'{replacement}_{metric}_{model}_cross_minus_{comparator}_aopc'
+                    err,count=compare_and_register(key,area)
+                    ci_error=max(ci_error,err);ci_checks+=count
+    checks['independent_primary_paired_CI_and_mean_max_abs_error']=ci_error
+    checks['primary_paired_CI_and_mean_checks']=ci_checks
+    result['primary_conclusion_sensitivity'][cohort]=sensitivity
+result['scope']='Independent NumPy-only reconstruction: original manifest and report replay identity; raw IG aggregation and endpoint completeness; checkpoint/cache alignment; deterministic selection; rank and reciprocal-mask checks; 1140 summary points; primary same-record similarity and paired occlusion cluster CIs; complete-case sensitivity. No model inference or remote waveform re-read. Shuffle controls deliberately have no inferential CI.'
+result['status']='passed'
+result['ended_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+json_path=root/'attribution_overlap/logs/independent_main_audit.json'
+json_path.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n')
+print('AUDIT_JSON='+str(json_path))
+print('AUDIT_BRIEF='+json.dumps({'status':result['status'],'manifest_files':result['checks']['manifest_files'],'report_replay':result['report_replay'],'cohorts':result['cohorts']},indent=2,sort_keys=True))
+
+# END_EXECUTED_MAIN_AUDIT_SOURCE
+EXECUTED_SOURCE_SHA256=04286084055b1350d7848584c62e1979fe31fcbcdf0f03f97f2d84c7d0b869d6
+AUDIT_JSON=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/independent_main_audit.json
+AUDIT_BRIEF={
+  "cohorts": {
+    "chapman_shaoxing": {
+      "checks": {
+        "abs_patch_max_abs_error": 1.3317912817001343e-06,
+        "absolute_completeness_max_abs_error": 3.4853755401798026e-06,
+        "completeness_failure_count": 1,
+        "completeness_tolerance_max_abs_error": 7.152557365830425e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 1.1102230246251565e-15,
+        "independent_per_record_aopc_max_abs_error": 1.5612511283791264e-17,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 1.6653345369377348e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 1.1102230246251565e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.417062801545299e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 3.4853755401798026e-06,
+        "signed_patch_max_abs_error": 8.885835995897651e-07,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.76729719004021e-06,
+        "zero_mask_probability_max_abs_error": 1.0007548772172914e-06
+      },
+      "failure_records": [
+        {
+          "baseline": "mean",
+          "class": "CD",
+          "error": 0.027270227670669556,
+          "model": "T",
+          "record_id": "ecg-arrhythmia/10/105/JS09935",
+          "steps": 1024,
+          "tolerance": 0.01154897641390562
+        }
+      ],
+      "records": 512
+    },
+    "georgia": {
+      "checks": {
+        "abs_patch_max_abs_error": 1.691281795501709e-06,
+        "absolute_completeness_max_abs_error": 3.283401158071797e-06,
+        "completeness_failure_count": 0,
+        "completeness_tolerance_max_abs_error": 5.066394810626651e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 8.881784197001252e-16,
+        "independent_per_record_aopc_max_abs_error": 2.220446049250313e-16,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 2.220446049250313e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 2.220446049250313e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.360832944108381e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 3.283401158071797e-06,
+        "signed_patch_max_abs_error": 6.710179150104523e-07,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.217185838679583e-06,
+        "zero_mask_probability_max_abs_error": 1.1398219535441179e-06
+      },
+      "failure_records": [],
+      "records": 512
+    },
+    "test": {
+      "checks": {
+        "abs_patch_max_abs_error": 8.947099559009075e-07,
+        "absolute_completeness_max_abs_error": 2.411929291845638e-06,
+        "completeness_failure_count": 1,
+        "completeness_tolerance_max_abs_error": 6.258487700305793e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 1.3322676295501878e-15,
+        "independent_per_record_aopc_max_abs_error": 4.440892098500626e-16,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 2.220446049250313e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 2.220446049250313e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.4006309412284423e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 2.411929291845638e-06,
+        "signed_patch_max_abs_error": 1.4211982488632202e-06,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.849683460290578e-06,
+        "zero_mask_probability_max_abs_error": 1.2395718591573512e-06
+      },
+      "failure_records": [
+        {
+          "baseline": "zero",
+          "class": "STTC",
+          "error": 0.013806700706481934,
+          "model": "C",
+          "record_id": "ptbxl/2293",
+          "steps": 1024,
+          "tolerance": 0.011187934316694736
+        }
+      ],
+      "records": 512
+    }
+  },
+  "manifest_files": 62,
+  "report_replay": {
+    "report_revisions/20261208T063136201003Z": {
+      "previous_manifest_sha256": "9dcc1a44e8f2ef7e2b00dc04ea7de7c105816e4a5ad6a7f159e531636ef132a9",
+      "report_step": "21",
+      "unchanged_inference_and_source_files": 33
+    }
+  },
+  "status": "passed"
+}
+END_UTC=2026-12-08T06:34:23Z PIPELINE_STATUS=0 0
+COMPACT_START_UTC=2026-12-08T06:35:06Z COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<PY
+import hashlib,json
+from pathlib import Path
+root=Path('/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs')
+source=root/'independent_main_audit.json'
+d=json.loads(source.read_text())
+compact={k:d[k] for k in ('status','run','checks','report_replay','scope','started_at_utc','ended_at_utc')}
+compact['detailed_audit']={'path':str(source),'sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
+compact['cohorts']={}
+for cohort,item in d['cohorts'].items():
+    compact['cohorts'][cohort]={k:item[k] for k in ('records','checks','failure_records')}
+    compact['cohorts'][cohort]['primary_sensitivity']={}
+    for key,value in d['primary_conclusion_sensitivity'][cohort].items():
+        if key in ('mean_leadpatch_spearman','zero_leadpatch_spearman') or key.startswith('interpolate_probability_'):
+            compact['cohorts'][cohort]['primary_sensitivity'][key]={k:value[k] for k in ('all_records','exclude_failed_related_pair','excluded')}
+compact['interpretation']=['Six interpolation probability cross-minus-random class-balanced paired CIs remain strictly positive after excluding relevant IG failures.',
+'Six cross-minus-own paired CIs remain strictly negative; transferred rankings are less effective than the recipient-specific ranking.',
+'Cross-minus-amplitude is negative with CIs below zero in both PTB directions; all four external-cohort direction CIs include zero. Transfer above random does not establish added value over amplitude.',
+'Shuffled comparisons and matched-minus-shuffled controls have no inferential CI because of crossed source/target dependence.']
+output=root/'independent_main_audit_summary.json'
+output.write_text(json.dumps(compact,indent=2,sort_keys=True,allow_nan=False)+'\n')
+print('COMPACT_AUDIT='+str(output)+' BYTES='+str(output.stat().st_size)+' SHA256='+hashlib.sha256(output.read_bytes()).hexdigest())
+COMPACT_AUDIT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/independent_main_audit_summary.json BYTES=19354 SHA256=527843a59d1230bdfb6aaec4c4e876a9c77966b5718318d6fc048bd49c2d9036
+COMPACT_END_UTC=2026-12-08T06:35:06Z PIPELINE_STATUS=0 0 0 0

@@ -1,0 +1,184 @@
+START_UTC=2026-12-07T10:49:32Z HOST=login1.ls6.tacc.utexas.edu MODE=--launch-on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --launch-on-allocation 3648681 train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+SRUN=srun --jobid=3648681 --nodelist=v330-004 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --time=12:00:00 --job-name=ecg_matched --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG --account=MCB25081 --partition=gpu-a100-small bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.06% allocated...OK
+START_UTC=2026-12-07T10:49:33Z HOST=v330-004.ls6.tacc.utexas.edu MODE=compute
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-07 10:50:17,975Z INFO PREFLIGHT_PASS model=main_v2_patch5 batch=64 precision=bf16 parameters=3189413 seconds=16.67
+2026-12-07 10:50:18,484Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz recorded_manifest_sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a; no waveform scan
+2026-12-07 10:50:29,300Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-07 10:50:29,300Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz recorded_manifest_sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a; no waveform scan
+2026-12-07 10:50:31,719Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+2026-12-07 10:50:31,845Z INFO ATTEMPT_START command=/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after environment={"cpu_count":32,"cuda_runtime":"12.6","cudnn":91002,"device":"cuda","gpu":"NVIDIA A100-PCIE-40GB","gpu_bytes":42406903808,"numpy":"2.2.5","platform":"Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28","python":"3.11.18","resources":{"OMP_NUM_THREADS":"8","SLURM_COMMAND":"srun","SLURM_CONF":"/etc/slurm/slurm.conf","SLURM_CPUS_ON_NODE":"8","SLURM_CPUS_PER_TASK":"8","SLURM_DISTRIBUTION":"cyclic","SLURM_GTIDS":"0","SLURM_JOBID":"3648681","SLURM_JOB_CPUS_PER_NODE":"32","SLURM_JOB_END_TIME":"1796779898","SLURM_JOB_GID":"828562","SLURM_JOB_ID":"3648681","SLURM_JOB_NAME":"ecg_matched","SLURM_JOB_NODELIST":"v330-004","SLURM_JOB_PARTITION":"gpu-a100-small","SLURM_JOB_START_TIME":"1796607098","SLURM_JOB_UID":"906882","SLURM_JOB_USER":"jiafeng24","SLURM_LAUNCH_NODE_IPADDR":"129.114.40.81","SLURM_LOCALID":"0","SLURM_NNODES":"1","SLURM_NODEID":"0","SLURM_NODELIST":"v330-004","SLURM_NPROCS":"1","SLURM_NTASKS":"1","SLURM_PRIO_PROCESS":"19","SLURM_PROCID":"0","SLURM_QUEUE":"gpu-a100-small","SLURM_SRUN_COMM_HOST":"129.114.40.81","SLURM_SRUN_COMM_PORT":"39557","SLURM_STEPID":"22","SLURM_STEP_ID":"22","SLURM_STEP_LAUNCHER_PORT":"39557","SLURM_STEP_NODELIST":"v330-004","SLURM_STEP_NUM_NODES":"1","SLURM_STEP_NUM_TASKS":"1","SLURM_STEP_TASKS_PER_NODE":"1","SLURM_TACC_ACCOUNT":"MCB25081","SLURM_TACC_CORES":"1","SLURM_TACC_JOBNAME":"ecg_matched","SLURM_TACC_NCORES_SET":"1","SLURM_TACC_NNODES_SET":"1","SLURM_TACC_NODES":"1","SLURM_TACC_RUNLIMIT_MINS":"720","SLURM_TASKS_PER_NODE":"1","SLURM_TASK_PID":"2608738","SLURM_TOPOLOGY_ADDR":"v330-004","SLURM_TOPOLOGY_ADDR_PATTERN":"node","SLURM_TRES_PER_TASK":"cpu:8","SLURM_UMASK":"0077"},"sklearn":"1.9.1","torch":"2.8.0+cu126","torch_threads":8}
+2026-12-07 10:50:32,066Z INFO TRAIN_START model=main_v2_patch5 seed=44 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_monitor":{"mode":"max","monitor":"validation_macro_f1"},"checkpoint_selection":"Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.","device":"cuda","drop_last":false,"early_stopping":{"mode":"min","monitor":"train_loss"},"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,2.0,5.0,2.0],"lr":0.0003,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","optimizer":"AdamW","patience":12,"patience_rule":"Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":44,"shuffle":true,"threads":8,"training_loss":"weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights","validation_loss":"ordinary unweighted CE","weight_decay":0.001,"workers":0}
+2026-12-07 10:50:38,484Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=1 train_loss=1.171302 validation_loss=1.082727 validation_macro_f1=0.330967 seconds=6.1 best_epoch=1 patience=0/12
+2026-12-07 10:50:44,730Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=2 train_loss=1.085304 validation_loss=0.993370 validation_macro_f1=0.419463 seconds=5.7 best_epoch=2 patience=0/12
+2026-12-07 10:50:50,987Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=3 train_loss=1.048258 validation_loss=0.982788 validation_macro_f1=0.392905 seconds=5.9 best_epoch=2 patience=0/12
+2026-12-07 10:50:57,225Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=4 train_loss=1.017083 validation_loss=0.953051 validation_macro_f1=0.429459 seconds=5.8 best_epoch=4 patience=0/12
+2026-12-07 10:51:03,351Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=5 train_loss=0.992167 validation_loss=0.996624 validation_macro_f1=0.437280 seconds=5.8 best_epoch=5 patience=0/12
+2026-12-07 10:51:09,323Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=6 train_loss=0.968237 validation_loss=0.965667 validation_macro_f1=0.436796 seconds=5.7 best_epoch=5 patience=0/12
+2026-12-07 10:51:15,276Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=7 train_loss=0.948808 validation_loss=1.021163 validation_macro_f1=0.426673 seconds=5.7 best_epoch=5 patience=0/12
+2026-12-07 10:51:21,481Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=8 train_loss=0.930422 validation_loss=0.947521 validation_macro_f1=0.439123 seconds=5.7 best_epoch=8 patience=0/12
+2026-12-07 10:51:27,652Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=9 train_loss=0.922883 validation_loss=1.008781 validation_macro_f1=0.450142 seconds=5.8 best_epoch=9 patience=0/12
+2026-12-07 10:51:33,823Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=10 train_loss=0.906561 validation_loss=1.118409 validation_macro_f1=0.449971 seconds=5.8 best_epoch=9 patience=0/12
+2026-12-07 10:51:39,960Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=11 train_loss=0.887620 validation_loss=0.964432 validation_macro_f1=0.459941 seconds=5.8 best_epoch=11 patience=0/12
+2026-12-07 10:51:46,077Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=12 train_loss=0.871359 validation_loss=0.968181 validation_macro_f1=0.462950 seconds=5.8 best_epoch=12 patience=0/12
+2026-12-07 10:51:52,080Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=13 train_loss=0.851751 validation_loss=1.000979 validation_macro_f1=0.445150 seconds=5.8 best_epoch=12 patience=0/12
+2026-12-07 10:51:58,162Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=14 train_loss=0.825816 validation_loss=1.111022 validation_macro_f1=0.448989 seconds=5.8 best_epoch=12 patience=0/12
+2026-12-07 10:52:04,224Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=15 train_loss=0.817958 validation_loss=0.998931 validation_macro_f1=0.452230 seconds=5.8 best_epoch=12 patience=0/12
+2026-12-07 10:52:10,254Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=16 train_loss=0.798793 validation_loss=1.146013 validation_macro_f1=0.426115 seconds=5.8 best_epoch=12 patience=0/12
+2026-12-07 10:52:16,339Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=17 train_loss=0.777589 validation_loss=1.052256 validation_macro_f1=0.464110 seconds=5.8 best_epoch=17 patience=0/12
+2026-12-07 10:52:22,494Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=18 train_loss=0.765245 validation_loss=1.036788 validation_macro_f1=0.474071 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:28,525Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=19 train_loss=0.732827 validation_loss=1.122729 validation_macro_f1=0.461592 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:34,624Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=20 train_loss=0.718192 validation_loss=1.268533 validation_macro_f1=0.449402 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:40,665Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=21 train_loss=0.713933 validation_loss=1.074268 validation_macro_f1=0.468824 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:46,705Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=22 train_loss=0.684973 validation_loss=1.228112 validation_macro_f1=0.462445 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:52,777Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=23 train_loss=0.666980 validation_loss=1.215351 validation_macro_f1=0.441664 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:52:58,826Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=24 train_loss=0.657666 validation_loss=1.142971 validation_macro_f1=0.441371 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:04,894Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=25 train_loss=0.640781 validation_loss=1.254668 validation_macro_f1=0.445421 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:10,934Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=26 train_loss=0.604617 validation_loss=1.261567 validation_macro_f1=0.448060 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:16,929Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=27 train_loss=0.611576 validation_loss=1.210163 validation_macro_f1=0.463250 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:53:22,952Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=28 train_loss=0.577104 validation_loss=1.284844 validation_macro_f1=0.448221 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:29,001Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=29 train_loss=0.577167 validation_loss=1.323208 validation_macro_f1=0.433144 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:53:35,072Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=30 train_loss=0.555015 validation_loss=1.332838 validation_macro_f1=0.446780 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:41,124Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=31 train_loss=0.538217 validation_loss=1.296830 validation_macro_f1=0.441545 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:47,224Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=32 train_loss=0.536501 validation_loss=1.415066 validation_macro_f1=0.426510 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:53,460Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=33 train_loss=0.504904 validation_loss=1.360816 validation_macro_f1=0.430636 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:53:59,643Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=34 train_loss=0.496105 validation_loss=1.469590 validation_macro_f1=0.445710 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:05,797Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=35 train_loss=0.474891 validation_loss=1.441665 validation_macro_f1=0.430069 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:11,984Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=36 train_loss=0.454479 validation_loss=1.522935 validation_macro_f1=0.440301 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:18,007Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=37 train_loss=0.449169 validation_loss=1.593533 validation_macro_f1=0.450905 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:24,248Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=38 train_loss=0.447513 validation_loss=1.486828 validation_macro_f1=0.423204 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:30,255Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=39 train_loss=0.427739 validation_loss=1.521255 validation_macro_f1=0.422758 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:36,583Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=40 train_loss=0.409474 validation_loss=1.540920 validation_macro_f1=0.427847 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:42,709Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=41 train_loss=0.394123 validation_loss=1.617279 validation_macro_f1=0.430376 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:54:48,836Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=42 train_loss=0.411443 validation_loss=1.694303 validation_macro_f1=0.442039 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:54:54,958Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=43 train_loss=0.363989 validation_loss=1.679220 validation_macro_f1=0.432511 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:01,045Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=44 train_loss=0.372663 validation_loss=1.657176 validation_macro_f1=0.434493 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:55:07,211Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=45 train_loss=0.348504 validation_loss=1.741203 validation_macro_f1=0.423182 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:13,281Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=46 train_loss=0.347733 validation_loss=1.727015 validation_macro_f1=0.417777 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:19,501Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=47 train_loss=0.329491 validation_loss=1.750267 validation_macro_f1=0.440184 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:25,568Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=48 train_loss=0.340322 validation_loss=1.785862 validation_macro_f1=0.453217 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:55:31,688Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=49 train_loss=0.317435 validation_loss=1.882894 validation_macro_f1=0.433928 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:37,822Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=50 train_loss=0.302223 validation_loss=1.897427 validation_macro_f1=0.425411 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:44,018Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=51 train_loss=0.297465 validation_loss=1.941805 validation_macro_f1=0.415778 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:50,124Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=52 train_loss=0.289826 validation_loss=1.914068 validation_macro_f1=0.420306 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:55:56,251Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=53 train_loss=0.285104 validation_loss=1.919844 validation_macro_f1=0.434051 seconds=5.9 best_epoch=18 patience=0/12
+2026-12-07 10:56:02,368Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=54 train_loss=0.255826 validation_loss=2.126775 validation_macro_f1=0.424648 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:08,430Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=55 train_loss=0.255718 validation_loss=2.095850 validation_macro_f1=0.422276 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:14,483Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=56 train_loss=0.254428 validation_loss=2.042359 validation_macro_f1=0.417861 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:20,609Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=57 train_loss=0.244764 validation_loss=2.149145 validation_macro_f1=0.409917 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:26,718Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=58 train_loss=0.234915 validation_loss=2.068505 validation_macro_f1=0.425674 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:32,781Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=59 train_loss=0.240806 validation_loss=2.085462 validation_macro_f1=0.426055 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:56:38,978Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=60 train_loss=0.218395 validation_loss=2.142874 validation_macro_f1=0.415950 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:56:45,186Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=61 train_loss=0.223650 validation_loss=2.180885 validation_macro_f1=0.437602 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:56:51,315Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=62 train_loss=0.229765 validation_loss=2.292333 validation_macro_f1=0.422643 seconds=5.8 best_epoch=18 patience=2/12
+2026-12-07 10:56:57,417Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=63 train_loss=0.209945 validation_loss=2.199149 validation_macro_f1=0.435491 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:03,493Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=64 train_loss=0.210783 validation_loss=2.226477 validation_macro_f1=0.414154 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:57:09,575Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=65 train_loss=0.201658 validation_loss=2.377309 validation_macro_f1=0.412524 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:15,648Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=66 train_loss=0.197947 validation_loss=2.252998 validation_macro_f1=0.432901 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:21,747Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=67 train_loss=0.194432 validation_loss=2.372738 validation_macro_f1=0.428475 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:27,846Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=68 train_loss=0.182356 validation_loss=2.392362 validation_macro_f1=0.425849 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:34,052Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=69 train_loss=0.188887 validation_loss=2.447712 validation_macro_f1=0.408580 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:57:40,116Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=70 train_loss=0.182274 validation_loss=2.411988 validation_macro_f1=0.414417 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:46,209Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=71 train_loss=0.180843 validation_loss=2.531346 validation_macro_f1=0.407882 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:52,293Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=72 train_loss=0.174808 validation_loss=2.357028 validation_macro_f1=0.430500 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:57:58,430Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=73 train_loss=0.175769 validation_loss=2.509833 validation_macro_f1=0.419453 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:58:04,592Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=74 train_loss=0.167544 validation_loss=2.562687 validation_macro_f1=0.425417 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:58:10,635Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=75 train_loss=0.157459 validation_loss=2.669828 validation_macro_f1=0.419823 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:58:16,912Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=76 train_loss=0.147976 validation_loss=2.540956 validation_macro_f1=0.399758 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:58:23,025Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=77 train_loss=0.155780 validation_loss=2.667799 validation_macro_f1=0.414567 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:58:29,202Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=78 train_loss=0.138941 validation_loss=2.617662 validation_macro_f1=0.405888 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:58:35,265Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=79 train_loss=0.138025 validation_loss=2.761021 validation_macro_f1=0.402573 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:58:41,347Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=80 train_loss=0.147361 validation_loss=2.636768 validation_macro_f1=0.427702 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:58:47,633Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=81 train_loss=0.135947 validation_loss=2.775423 validation_macro_f1=0.399322 seconds=5.9 best_epoch=18 patience=0/12
+2026-12-07 10:58:53,712Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=82 train_loss=0.143552 validation_loss=2.680186 validation_macro_f1=0.415572 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:58:59,838Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=83 train_loss=0.143609 validation_loss=2.708045 validation_macro_f1=0.425947 seconds=5.8 best_epoch=18 patience=2/12
+2026-12-07 10:59:05,935Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=84 train_loss=0.123023 validation_loss=2.837797 validation_macro_f1=0.422348 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:59:12,103Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=85 train_loss=0.122540 validation_loss=2.878708 validation_macro_f1=0.406427 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:59:18,286Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=86 train_loss=0.135395 validation_loss=2.733013 validation_macro_f1=0.409656 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:59:24,443Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=87 train_loss=0.117715 validation_loss=2.741345 validation_macro_f1=0.406402 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:59:30,600Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=88 train_loss=0.126325 validation_loss=2.826406 validation_macro_f1=0.421647 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 10:59:36,723Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=89 train_loss=0.131603 validation_loss=2.756190 validation_macro_f1=0.424657 seconds=5.8 best_epoch=18 patience=2/12
+2026-12-07 10:59:42,782Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=90 train_loss=0.127574 validation_loss=2.903673 validation_macro_f1=0.392064 seconds=5.8 best_epoch=18 patience=3/12
+2026-12-07 10:59:48,873Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=91 train_loss=0.106126 validation_loss=3.012614 validation_macro_f1=0.386999 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 10:59:55,026Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=92 train_loss=0.112004 validation_loss=2.716730 validation_macro_f1=0.402445 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 11:00:01,215Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=93 train_loss=0.106640 validation_loss=2.833328 validation_macro_f1=0.419553 seconds=5.9 best_epoch=18 patience=2/12
+2026-12-07 11:00:07,260Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=94 train_loss=0.110477 validation_loss=2.888310 validation_macro_f1=0.408110 seconds=5.8 best_epoch=18 patience=3/12
+2026-12-07 11:00:13,444Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=95 train_loss=0.103824 validation_loss=2.930550 validation_macro_f1=0.399678 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 11:00:19,649Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=96 train_loss=0.115473 validation_loss=2.728567 validation_macro_f1=0.421632 seconds=5.8 best_epoch=18 patience=1/12
+2026-12-07 11:00:25,860Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=97 train_loss=0.113848 validation_loss=2.897961 validation_macro_f1=0.422331 seconds=5.8 best_epoch=18 patience=2/12
+2026-12-07 11:00:31,941Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=98 train_loss=0.109530 validation_loss=2.738605 validation_macro_f1=0.422468 seconds=5.8 best_epoch=18 patience=3/12
+2026-12-07 11:00:38,164Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=99 train_loss=0.111923 validation_loss=2.812039 validation_macro_f1=0.406672 seconds=5.8 best_epoch=18 patience=4/12
+2026-12-07 11:00:44,250Z INFO EPOCH model=main_v2_patch5 seed=44 epoch=100 train_loss=0.098565 validation_loss=2.945558 validation_macro_f1=0.413537 seconds=5.8 best_epoch=18 patience=0/12
+2026-12-07 11:00:44,285Z INFO TRAIN_COMPLETE {"best_checkpoint_sha256":"52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833","best_epoch":18,"best_train_loss":0.09856498765662858,"best_validation_macro_f1":0.47407059889184583,"checkpoint_monitor":{"mode":"max","monitor":"validation_macro_f1"},"checkpoint_tie_rule":"earlier epoch","completed_at_utc":"2026-12-07T11:00:44.264352+00:00","early_stopping":{"mode":"min","monitor":"train_loss"},"early_stopping_rule":"strict new minimum epoch training loss; no delta threshold","epochs_completed":100,"model_id":"main_v2_patch5","run_fingerprint":"5e5e0684fd67c01c76cd2542f0ff44c6fd359fbd2b402b3347dcb010493d7b55","seed":44,"selected_validation_loss":1.0367879170442869,"selected_validation_macro_f1":0.47407059889184583,"selection_data":"PTB-XL fold 9 only","selection_metric":"validation_macro_f1","selection_mode":"max","stopping_reason":"epoch_limit","test_access":false}
+2026-12-07 11:00:46,062Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-07 11:00:46,062Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 11:00:48,413Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 11:00:48,425Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=0.0
+2026-12-07 11:00:48,525Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=0.1
+2026-12-07 11:00:48,628Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=0.2
+2026-12-07 11:00:48,748Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=0.3
+2026-12-07 11:00:48,876Z INFO EVALUATION_RESULT model=main_v2_patch5 seed=44 cohort=test metrics={"accuracy":0.582313681868743,"balanced_accuracy":0.46433358884788206,"macro_f1":0.4439215753187039,"n_records":1798,"prediction_sha256":"d6fe99d0675f1d50d6b3e2c3ecc5b3a495e00fc235f8996c919f9b80ea5da5ec"}
+2026-12-07 11:00:49,302Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 11:00:49,304Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 11:00:49,389Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 11:00:50,030Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.6
+2026-12-07 11:00:55,889Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=6.5
+2026-12-07 11:01:01,478Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=12.1
+2026-12-07 11:01:07,066Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=17.7
+2026-12-07 11:01:12,030Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=22.6
+2026-12-07 11:01:17,459Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=28.1
+2026-12-07 11:01:22,790Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=33.4
+2026-12-07 11:01:28,423Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=39.0
+2026-12-07 11:01:33,417Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=44.0
+2026-12-07 11:01:38,764Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=49.4
+2026-12-07 11:01:44,003Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=54.6
+2026-12-07 11:01:49,506Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=60.1
+2026-12-07 11:01:54,380Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=65.0
+2026-12-07 11:01:59,501Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=70.1
+2026-12-07 11:02:03,290Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=73.9
+2026-12-07 11:02:03,427Z INFO EVALUATION_RESULT model=main_v2_patch5 seed=44 cohort=chapman_shaoxing metrics={"accuracy":0.5533826037521319,"balanced_accuracy":0.4132544926122844,"macro_f1":0.38387594239850653,"n_records":8795,"prediction_sha256":"1623add31d83680d5e2701e9fe23ff48d68bb3204187c4a57de2d2d94cc17cc2"}
+2026-12-07 11:02:03,676Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-07 11:02:03,678Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-07 11:02:03,874Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-07 11:02:04,611Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.7
+2026-12-07 11:02:09,361Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=5.5
+2026-12-07 11:02:13,053Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=9.2
+2026-12-07 11:02:16,668Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=12.8
+2026-12-07 11:02:19,203Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=15.3
+2026-12-07 11:02:21,394Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=17.5
+2026-12-07 11:02:23,332Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=19.5
+2026-12-07 11:02:25,323Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=21.4
+2026-12-07 11:02:27,173Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=23.3
+2026-12-07 11:02:28,991Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=25.1
+2026-12-07 11:02:30,819Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=26.9
+2026-12-07 11:02:32,689Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=28.8
+2026-12-07 11:02:34,394Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=30.5
+2026-12-07 11:02:36,299Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=32.4
+2026-12-07 11:02:36,879Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=33.0
+2026-12-07 11:02:37,206Z INFO EVALUATION_RESULT model=main_v2_patch5 seed=44 cohort=georgia metrics={"accuracy":0.48809804383690786,"balanced_accuracy":0.43771651735651773,"macro_f1":0.4394413123656601,"n_records":8486,"prediction_sha256":"07b155a3b287dfce08fd71e5e3c17123ed8ef0cb330db6b2ef4133ca30cf723b"}
+2026-12-07 11:02:37,282Z INFO ATTEMPT_END exit_status=0
+END_UTC=2026-12-07T11:02:40Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=22
+END_UTC=2026-12-07T11:02:40Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset

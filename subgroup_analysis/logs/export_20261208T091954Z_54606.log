@@ -1,0 +1,19 @@
+START_UTC=2026-12-08T09:19:54Z JOB_ID=local HOST=hgd-587610 PID=54606 CPU_THREADS=1 GPU=none
+INPUT=completed_statistics_and_figures OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis
+NODE_VERSION=v24.22.3
+ARTIFACT_MODULE_PATH=/private/tmp/subgroup_tables_runtime/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_tables.mjs 
+PYTHON_VERSION 3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)] PLATFORM macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 export_tables.mjs f2f7f20cb97f065e84ebfe78189f431a762b7d6b5e546a5e6b88717ec93232c5
+SOURCE_SHA256 run_export.sh 87d0b9a0a4d68292759748de7328e4a106361c4ecad93c8b5fe25b470c2d5a75
+FROZEN_OUTPUT_HASHES_PASS 30
+START command=["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node","/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_tables.mjs"] cwd=/Users/s441944/Documents/ChatGPT/ML_code pid=54621 host=hgd-587610
+ENV node=v24.22.3 platform=darwin arch=arm64 ARTIFACT_MODULE_PATH=/private/tmp/subgroup_tables_runtime/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs
+INPUT frozen_outputs_verified=30 csv_rows={"subgroup_metrics.csv":1880,"subgroup_support.csv":94,"subgroup_differences.csv":1320,"confusion_rates.csv":1504,"label_difference_summary.csv":8}
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_tables.xlsx.inspect.ndjson
+CHECK exported workbook reread; 1227 cells matched; 681 numeric cells retained
+COMPLETE tables=17 sheets=4 figures=9 output=results/subgroup_tables.xlsx,FIGURES_AND_TABLES.html exit=0
+PACKAGE_VALIDATION_PASS 33 files plus manifest
+BUNDLE_SHA256 4b74102aec2fff647c270ab32a50994b914afc4da16970159d237d0f34cf6f6b /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_figures_and_tables.zip
+END_UTC=2026-12-08T09:19:57Z EXIT_STATUS=0

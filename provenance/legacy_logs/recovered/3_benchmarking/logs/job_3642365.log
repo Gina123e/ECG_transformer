@@ -1,0 +1,1436 @@
+REAL_TRAINING_MIGRATION_UTC=2026-12-04T06:56:10.712658+00:00
+PREVIOUS_JOB=3642438 CANCELLED_PENDING ELAPSED=00:00:00 NEVER_STARTED
+ALLOCATION=3642365 NODE=v330-007
+COMMAND=srun --jobid=3642365 --overlap --exact --nodes=1 --ntasks=1 --cpus-per-task=8 --job-name=ecg_resnet_bilstm --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log bash -c 'printf "TRAINING_STEP_ID=%s JOB_ID=%s\n" "$SLURM_STEP_ID" "$SLURM_JOB_ID"; exec bash ./run_ptbxl_baselines.slurm'
+LAUNCHER_RECOVERY_UTC=2026-12-04T06:57:03.513240+00:00 First tmux window ended before any Slurm step or training output; preserve local launcher stdout/stderr in this same formal log. No training ran.
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+--> Submission error: all jobs must have a queue name specified with "-p"
+
+LAUNCHER_END_UTC=2026-12-04T06:57:03Z LAUNCHER_EXIT_CODE=1
+LAUNCHER_FIX_UTC=2026-12-04T06:57:36.516032+00:00 TACC site filter requires explicit partition even for an existing allocation. Added original partition/account/4h step limit; frozen training command unchanged.
+COMMAND=srun -p gpu-a100-small -A MCB25081 -t 04:00:00 --jobid=3642365 --overlap --exact --nodes=1 --ntasks=1 --cpus-per-task=8 --job-name=ecg_resnet_bilstm --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log bash -c 'printf "TRAINING_STEP_ID=%s JOB_ID=%s\n" "$SLURM_STEP_ID" "$SLURM_JOB_ID"; exec bash ./run_ptbxl_baselines.slurm'
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login2)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.88% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 77.15% allocated...OK
+TRAINING_STEP_ID=0 JOB_ID=3642365
+START_UTC=2026-12-04T06:57:37Z JOB_ID=3642365 NODE=v330-007.ls6.tacc.utexas.edu
++ scontrol show job 3642365
+JobId=3642365 JobName=ecg_idev_48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3524 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:18:05 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-03T23:38:27 EligibleTime=2026-12-03T23:38:27
+   AccrueTime=2026-12-03T23:38:27
+   StartTime=2026-12-04T00:39:36 EndTime=2026-12-06T00:39:36 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T00:39:36 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login2:370853
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-007
+   BatchHost=v330-007
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.371071
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
++ sha256sum run_ptbxl_baselines.py baseline_models.py run_ptbxl_baselines.slurm /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
+00f681612ef641c8f360e160e0358fa06654328522788ea0641809391f5d0810  run_ptbxl_baselines.py
+29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd  baseline_models.py
+66a43358a3a264a91406e32597b8d2dbaae02ec6d0550b4347ac59e2e23444a9  run_ptbxl_baselines.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv
+6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m pip freeze --all
+absl-py==2.5.1
+aiofiles==25.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+alphagenome==0.10.0
+alphagenome_research @ git+file:///work/11260/jiafeng24/CpG_pro/5.nonCDS/04_embeddings/tools/alphagenome_research@3eecf48e58d7babbbc53525a8a0cf29a179e20a6
+anndata==0.12.19
+annotated-types==0.8.0
+anyio @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_anyio_1783889660/work
+argon2-cffi @ file:///home/conda/feedstock_root/build_artifacts/argon2-cffi_1749017159514/work
+argon2-cffi-bindings @ file:///home/conda/feedstock_root/build_artifacts/argon2-cffi-bindings_1789743281938/work
+array-api-compat==1.16.0
+arrow @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_arrow_1760831179/work
+asttokens @ file:///home/conda/feedstock_root/build_artifacts/asttokens_1783975656336/work
+astunparse==1.6.3
+async-lru @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_async-lru_1773926359/work
+attrs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_attrs_1773935801/work
+babel @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_babel_1772555330/work
+backports.tarfile==1.2.0
+beautifulsoup4 @ file:///home/conda/feedstock_root/build_artifacts/beautifulsoup4_1780853104376/work
+bleach @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_bleach_1780675823/work
+boto3==1.43.67
+botocore==1.43.67
+Bottleneck @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_bottleneck_1789125811/work
+Brotli @ file:///home/task_179276475595119/croot/brotli-split_1792764794473/work
+cached-property @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_cached_property_1787678456/work
+certifi @ file:///home/conda/feedstock_root/build_artifacts/certifi_1793720052803/work/certifi
+cffi @ file:///home/task_178669697483812/croot/cffi_1786697019993/work
+charset-normalizer==3.4.9
+chex==0.1.92
+click==8.5.1
+cloudpickle==3.1.2
+comm @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_comm_1753453984/work
+contourpy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_contourpy_1769155975/work
+cryptography==50.0.0
+cycler @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_cycler_1764466758/work
+debugpy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_debugpy_hdfc3925_1793558449/work
+decorator @ file:///home/conda/feedstock_root/build_artifacts/decorator_1779115150916/work
+defusedxml @ file:///home/conda/feedstock_root/build_artifacts/defusedxml_1615232257335/work
+dm-haiku==0.0.17
+donfig==0.8.1.post1
+einshape==1.0
+entrypoints @ file:///home/conda/feedstock_root/build_artifacts/entrypoints_1733327148154/work
+et_xmlfile==2.0.0
+etils==1.15.0
+exceptiongroup @ file:///home/conda/feedstock_root/build_artifacts/exceptiongroup_1763918002538/work
+executing @ file:///home/conda/feedstock_root/build_artifacts/executing_1756729339227/work
+fastjsonschema @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-fastjsonschema_1786892280/work/dist
+filelock==4.2.9
+flatbuffers==25.12.19
+fonttools @ file:///home/conda/feedstock_root/build_artifacts/fonttools_1793164472133/work
+formulaic @ file:///home/conda/feedstock_root/build_artifacts/formulaic_1780453742147/work
+fqdn @ file:///home/conda/feedstock_root/build_artifacts/fqdn_1733327382592/work/dist
+frozenlist==1.8.0
+fsspec==2026.9.0
+gast==0.7.0
+gcsfs==2026.10.1
+google-api-core==2.44.0
+google-auth==2.62.1
+google-auth-oauthlib==1.5.0
+google-cloud-core==2.8.0
+google-cloud-storage==3.17.1
+google-cloud-storage-control==1.17.0
+google-crc32c==1.9.0
+google-pasta==0.2.0
+google-resumable-media==2.11.0
+googleapis-common-protos==1.76.0
+grpc-google-iam-v1==0.14.6
+grpcio==1.85.1
+grpcio-status==1.85.1
+grpcio-tools==1.85.1
+h11 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_h11_1767729720/work
+h2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_h2_1785796355/work
+h5py==3.14.0
+hatchling==1.33.0
+hf-xet==1.8.0
+hpack @ file:///home/conda/feedstock_root/build_artifacts/hpack_1782283902770/work
+httpcore @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_httpcore_1745602916/work
+httpcore2==2.16.0
+httpx @ file:///home/conda/feedstock_root/build_artifacts/httpx_1733663348460/work
+httpx2==2.16.0
+huggingface_hub==2.4.0
+humanize==4.16.0
+hyperframe @ file:///home/conda/feedstock_root/build_artifacts/hyperframe_1737618333194/work
+idna==3.18
+immutabledict==4.3.1
+importlib_metadata==9.0.0
+interface_meta @ file:///home/task_177867119139859/croot/interface_meta_1778671240746/work
+ipykernel @ file:///home/conda/feedstock_root/build_artifacts/ipykernel_1719845459717/work
+ipython @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_ipython_1748711175/work
+isoduration @ file:///home/conda/feedstock_root/build_artifacts/isoduration_1733493628631/work/dist
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+jax==0.10.2
+jax-cuda12-pjrt==0.10.2
+jax-cuda12-plugin==0.10.2
+jaxlib==0.10.2
+jaxtyping==0.3.11
+jedi @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jedi_1782251948/work
+jeepney==0.9.0
+Jinja2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jinja2_1764517220/work
+jmespath==1.1.0
+jmp==0.0.4
+joblib==1.6.0
+json5 @ file:///home/conda/feedstock_root/build_artifacts/json5_1781926818640/work
+jsonpointer @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jsonpointer_1774311356/work
+jsonschema @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jsonschema_1787579299/work
+jsonschema-specifications @ file:///tmp/tmptzik3dqa/src
+jupyter-events @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_events_1776861872/work
+jupyter-lsp @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter-lsp_1775136333/work/jupyter-lsp
+jupyter_builder @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter-builder_1786385602/work
+jupyter_client @ file:///home/conda/feedstock_root/build_artifacts/jupyter_client_1673615989977/work
+jupyter_core @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_core_1760643864/work
+jupyter_server @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_server_1787864637/work
+jupyter_server_terminals @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_server_terminals_1768574057/work
+jupyterlab @ file:///home/conda/feedstock_root/build_artifacts/jupyterlab_1786398693802/work
+jupyterlab_pygments @ file:///home/conda/feedstock_root/build_artifacts/jupyterlab_pygments_1733328101776/work
+jupyterlab_server @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyterlab_server_1761145478/work
+kagglehub==1.0.3
+kagglesdk==0.1.38
+keras==3.15.1
+keyring==25.7.0
+kiwisolver @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_kiwisolver_1790082012/work
+lark @ file:///home/conda/feedstock_root/build_artifacts/lark_1761596826058/work
+legacy-api-wrap==1.5
+libclang==18.1.1
+markdown-it-py==4.2.0
+MarkupSafe @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_markupsafe_h364832d_1793707103/work
+matplotlib==3.11.2
+matplotlib-inline @ file:///home/conda/feedstock_root/build_artifacts/matplotlib-inline_1778264321245/work
+mdurl==0.1.2
+mistune @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_mistune_1784722859/work
+mkl-service==2.7.1
+mkl_fft==2.2.0
+mkl_random @ file:///home/conda/feedstock_root/build_artifacts/mkl_random_1778097982413/work
+ml_dtypes==0.6.0
+more-itertools==11.1.0
+mpmath==1.3.0
+msgpack==1.2.4
+multidict==7.2.1
+munkres==1.1.4
+namex==0.1.0
+narwhals @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_narwhals_h5ded981_1793137426/work
+natsort==8.4.0
+nbclient @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbclient_1788212974/work
+nbconvert @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbconvert-core_1775615493/work
+nbformat @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbformat_1787133512/work
+ncls==0.0.71
+nda_tools==0.7.0
+nest-asyncio2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nest-asyncio2_1770973502/work
+nest_asyncio @ file:///home/conda/feedstock_root/build_artifacts/nest-asyncio_1733325553580/work
+networkx==3.6.1
+notebook @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_notebook_1786455253/work
+notebook_shim @ file:///home/conda/feedstock_root/build_artifacts/notebook-shim_1733408315203/work
+numcodecs==0.16.6
+numexpr @ file:///home/conda/feedstock_root/build_artifacts/numexpr_1789120092487/work
+numpy @ file:///home/task_177619048080592/croot/numpy_and_numpy_base_1776190524440/work/dist/numpy-2.2.5-cp311-cp311-linux_x86_64.whl#sha256=2994a2f7390f3030f17e14600ebb1378861ce4135dc1474a942c95c3ea326a4f
+nvidia-cublas-cu12==12.6.4.1
+nvidia-cuda-cccl-cu12==12.9.27
+nvidia-cuda-cupti-cu12==12.6.80
+nvidia-cuda-nvcc-cu12==12.9.86
+nvidia-cuda-nvrtc-cu12==12.6.77
+nvidia-cuda-runtime-cu12==12.6.77
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.0.4
+nvidia-cufile-cu12==1.11.1.6
+nvidia-curand-cu12==10.3.7.77
+nvidia-cusolver-cu12==11.7.1.2
+nvidia-cusparse-cu12==12.5.4.2
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.6.85
+nvidia-nvshmem-cu12==3.8.0
+nvidia-nvtx-cu12==12.6.77
+oauthlib==4.0.1
+openpyxl==3.1.5
+opentelemetry-api==1.45.2
+opt_einsum==3.4.0
+optax==0.2.8
+optree==0.20.0
+orbax-checkpoint==0.12.9
+overrides @ file:///home/conda/feedstock_root/build_artifacts/overrides_1734587627321/work
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1785888127/work
+pandas @ file:///home/conda/feedstock_root/build_artifacts/pandas_1764614468005/work
+pandocfilters @ file:///home/conda/feedstock_root/build_artifacts/pandocfilters_1631603243851/work
+parso @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_parso_1777722955/work
+pathspec==1.1.1
+patsy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_patsy_1760998269/work
+pexpect @ file:///home/conda/feedstock_root/build_artifacts/pexpect_1733301927746/work
+pickleshare @ file:///home/conda/feedstock_root/build_artifacts/pickleshare_1733327343728/work
+pillow @ file:///home/task_177247536631345/croot/pillow_1772475405729/work
+pip @ file:///home/conda/feedstock_root/build_artifacts/pip_1793659322676/work
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_platformdirs_1784661349/work
+pluggy==1.7.0
+ply @ file:///home/conda/feedstock_root/build_artifacts/ply_1733239724146/work
+prometheus_client @ file:///home/conda/feedstock_root/build_artifacts/prometheus_client_1785015982725/work
+prompt_toolkit @ file:///home/conda/feedstock_root/build_artifacts/prompt-toolkit_1756321756983/work
+propcache==0.5.4
+proto-plus==1.29.0
+protobuf==7.36.2
+psutil @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_psutil_1789682042/work
+ptyprocess @ file:///home/conda/feedstock_root/build_artifacts/ptyprocess_1733302279685/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl#sha256=92c32ff62b5fd8cf325bec5ab90d7be3d2a8ca8c8a3813ff487a8d2002630d1f
+pure_eval @ file:///home/conda/feedstock_root/build_artifacts/pure_eval_1733569405015/work
+pyarrow==26.0.1
+pyasn1==0.6.5
+pyasn1_modules==0.4.2
+pyBigWig==0.3.29
+pycparser @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pycparser_1779293633/work
+pydantic==2.13.4
+pydantic_core==2.46.4
+pyfaidx==0.9.2.2
+Pygments @ file:///home/conda/feedstock_root/build_artifacts/pygments_1774796700044/work
+pyparsing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyparsing_1790063282/work
+PyQt6==6.10.2
+PyQt6_sip @ file:///home/task_177247745174562/croot/pyqt-split_1772477486006/work/pyqt_sip
+pyranges==0.1.7
+PySide6==6.10.2
+PySocks @ file:///home/conda/feedstock_root/build_artifacts/pysocks_1733217236728/work
+python-dateutil==2.9.0.post0
+python-json-logger @ file:///home/conda/feedstock_root/build_artifacts/python-json-logger_1786872698249/work
+pytz @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pytz_h5ded981_1793296577/work
+PyYAML @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyyaml_h108595a_1793655133/work
+pyzmq @ file:///home/conda/feedstock_root/build_artifacts/pyzmq_1666828549901/work
+referencing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_referencing_1760379115/work
+reportlab==5.1.0
+requests @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_requests_1778851103/work
+requests-oauthlib==2.0.0
+rfc3339_validator @ file:///home/conda/feedstock_root/build_artifacts/rfc3339-validator_1733599910982/work
+rfc3986-validator @ file:///home/conda/feedstock_root/build_artifacts/rfc3986-validator_1598024191506/work
+rfc3987-syntax @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_rfc3987-syntax_1752876729/work
+rich==15.0.0
+rpds-py @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_rpds-py_1791202445/work
+s3transfer==0.19.2
+scikit-learn==1.9.1
+scipy @ file:///home/task_177627758812843/croot/scipy_1776277618954/work/dist/scipy-1.15.3-cp311-cp311-linux_x86_64.whl#sha256=0223541e1f6243f4532201c152019faf62473f148a43a5068b8e82851387ff02
+scverse-misc==0.0.3
+seaborn @ file:///home/conda/feedstock_root/build_artifacts/seaborn-split_1733730015268/work
+SecretStorage==3.5.0
+Send2Trash @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_send2trash_1770937597/work
+session-info2==0.4.1
+setuptools==80.10.2
+shiboken6==6.10.2
+simplejson==4.2.0
+sip @ file:///home/conda/feedstock_root/build_artifacts/sip_1774373864388/work
+six @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_six_1753199211/work
+sniffio @ file:///home/conda/feedstock_root/build_artifacts/sniffio_1762941432086/work
+sorted_nearest==0.0.42
+soupsieve @ file:///home/conda/feedstock_root/build_artifacts/soupsieve_1786202050811/work
+stack_data @ file:///home/conda/feedstock_root/build_artifacts/stack_data_1733569443808/work
+statsmodels @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_statsmodels_1790033614/work
+sympy==1.14.0
+tabulate==0.10.0
+tensorflow==2.21.0
+tensorstore==0.1.86
+termcolor==3.3.0
+terminado @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_terminado_1766513766/work
+threadpoolctl==3.8.0
+tinycss2 @ file:///home/conda/feedstock_root/build_artifacts/tinycss2_1729802851396/work
+tomli @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_tomli_1791394576/work
+tomlkit==0.15.2
+toolz==1.2.0
+torch==2.8.0+cu126
+tornado @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_tornado_h194be0f_1793909833/work
+tqdm==4.70.0
+traitlets @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_traitlets_1780507822/work
+triton==3.4.0
+trove-classifiers==2026.9.21.13
+truststore==0.10.5
+typeguard==4.6.0
+typing-inspection==0.4.2
+typing_extensions @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_typing_extensions_1783002732/work
+typing_utils @ file:///home/conda/feedstock_root/build_artifacts/typing_utils_1733331286120/work
+tzdata @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-tzdata_h5ded981_1793205938/work
+unicodedata2 @ file:///home/conda/feedstock_root/build_artifacts/unicodedata2_1789927997476/work
+uri-template @ file:///home/conda/feedstock_root/build_artifacts/uri-template_1733323593477/work/dist
+urllib3==2.7.0
+uvloop==0.23.0
+wadler_lindig==0.1.8
+wcwidth @ file:///home/conda/feedstock_root/build_artifacts/wcwidth_1782771721065/work
+webcolors @ file:///home/conda/feedstock_root/build_artifacts/webcolors_1761899299899/work
+webencodings @ file:///home/conda/feedstock_root/build_artifacts/webencodings_1733236011802/work
+websocket-client @ file:///home/conda/feedstock_root/build_artifacts/websocket-client_1788203233944/work
+wheel==0.48.0
+wrapt @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_wrapt_h194be0f_1793358795/work
+yarl==1.25.1
+zarr==3.1.6
+zipp @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_zipp_1779159948/work
+zstandard==0.25.0
++ ECG_COMMAND=("$ECG_PREFIX/bin/python" -u "$ECG_ROOT/run_ptbxl_baselines.py" --project-dir "$ECG_ROOT" --data-dir "$ECG_DATA" --label-dir "$ECG_LABELS" --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads "$ECG_THREADS" --bootstrap 1000)
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads 8 --bootstrap 1000
+2026-12-04 06:58:54,778Z INFO START utc=2026-12-04T06:58:54.771049+00:00 command=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads 8 --bootstrap 1000 trainer_sha=00f681612ef641c8f360e160e0358fa06654328522788ea0641809391f5d0810 model_sha=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd
+2026-12-04 06:59:03,169Z INFO MODEL resnet parameters=473220 architecture={"adaptations":["Native PyTorch operators replace fastai helpers; no fastai dependency.","Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.","Use the full 2500-point input, without the reference random 2.5 s crops.","Use four-class CE/softmax instead of multilabel BCE/sigmoid.","Validation Macro-F1 selects the checkpoint; no external-data tuning."],"batchnorm":{"affine":true,"eps":1e-05,"momentum":0.1},"block_kernels":[5,3],"block_padding":[2,1],"blocks_per_stage":[1,1,1],"class_names":["Normal","CD","STTC","HYP"],"classifier":{"dimensions":[256,128,4],"dropout":[0.25,0.5],"linear_bias":true,"order":["BatchNorm","Dropout","Linear","ReLU","BatchNorm","Dropout","Linear"]},"conv_bias":false,"downsample_shortcuts":"1x1 Conv1d with stride2 then BatchNorm in stages2/3","duration_seconds":5,"feature_length_for_input2500":625,"initialization":{"batchnorm_bias":0,"batchnorm_weight":1,"conv_and_linear":"kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)","conv_and_linear_bias":0,"lstm":"PyTorch nn.LSTM defaults, untouched by reference weight_init"},"input_shape":[null,12,2500],"name":"resnet1d_wang","output":"four unnormalized logits; CE loss; evaluation softmax/argmax","pooling":"concatenate adaptive temporal max then average","reference_commit":"cdbf4e66d7e57d9b6a2657b6024716212b8d0afa","reference_license":"GPL-3.0","reference_repository":"https://github.com/helme/ecg_ptbxl_benchmarking","reference_sources":["code/models/resnet1d.py","code/models/basic_conv1d.py","code/models/fastai_model.py","code/configs/fastai_configs.py"],"reference_training":{"batch_size":128,"configuration":"fastai_resnet1d_wang","crop_seconds":2.5,"default_sampling_hz":100,"epochs":50,"loss":"binary_cross_entropy_with_logits","maximum_learning_rate":0.01,"note":"Reference defaults only; see training config for this experiment.","record_prediction_aggregation":"maximum over crops","rnn_gradient_clip_norm":null,"schedule":"fastai v1 fit_one_cycle","validation_crop_stride_fraction":0.5,"weight_decay":0.01},"sampling_hz":500,"stage_channels":[128,128,128],"stage_strides":[1,2,2],"stem":{"activation":"ReLU","batchnorm":true,"bias":false,"in_channels":12,"kernel":7,"out_channels":128,"padding":3,"pool":null,"stride":1}} environment={"cuda":"12.6","cudnn":91002,"gpu":"NVIDIA A100-PCIE-40GB","job_id":"3642365","numpy":"2.2.5","python":"3.11.18","sklearn":"1.9.1","threads":8,"torch":"2.8.0+cu126"}
+2026-12-04 06:59:25,839Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz
+2026-12-04 07:05:42,760Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-04 07:05:42,790Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz
+2026-12-04 07:05:45,663Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:06:18,677Z INFO training batch=25/110 loss=1.888790
+2026-12-04 07:06:21,743Z INFO training batch=50/110 loss=1.877024
+2026-12-04 07:06:24,805Z INFO training batch=75/110 loss=1.497018
+2026-12-04 07:06:27,862Z INFO training batch=100/110 loss=1.597948
+2026-12-04 07:06:30,009Z INFO resnet epoch=1/50 train_loss=1.685087 train_f1=0.32456 val_f1=0.40512 val_accuracy=0.60101 seconds=44.0 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:06:33,072Z INFO training batch=25/110 loss=1.446386
+2026-12-04 07:06:36,138Z INFO training batch=50/110 loss=1.182659
+2026-12-04 07:06:39,198Z INFO training batch=75/110 loss=1.236437
+2026-12-04 07:06:42,264Z INFO training batch=100/110 loss=1.076847
+2026-12-04 07:06:43,797Z INFO resnet epoch=2/50 train_loss=1.285839 train_f1=0.38020 val_f1=0.35954 val_accuracy=0.62955 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:06:46,855Z INFO training batch=25/110 loss=1.071078
+2026-12-04 07:06:49,909Z INFO training batch=50/110 loss=1.082774
+2026-12-04 07:06:52,965Z INFO training batch=75/110 loss=1.119377
+2026-12-04 07:06:56,019Z INFO training batch=100/110 loss=1.045399
+2026-12-04 07:06:57,556Z INFO resnet epoch=3/50 train_loss=1.082220 train_f1=0.37270 val_f1=0.31120 val_accuracy=0.63570 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:07:00,628Z INFO training batch=25/110 loss=0.890080
+2026-12-04 07:07:03,696Z INFO training batch=50/110 loss=0.992609
+2026-12-04 07:07:06,764Z INFO training batch=75/110 loss=1.042572
+2026-12-04 07:07:09,826Z INFO training batch=100/110 loss=0.932859
+2026-12-04 07:07:11,370Z INFO resnet epoch=4/50 train_loss=0.959764 train_f1=0.37304 val_f1=0.33893 val_accuracy=0.63850 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:07:14,439Z INFO training batch=25/110 loss=0.937591
+2026-12-04 07:07:17,504Z INFO training batch=50/110 loss=0.844570
+2026-12-04 07:07:20,574Z INFO training batch=75/110 loss=0.831042
+2026-12-04 07:07:23,642Z INFO training batch=100/110 loss=0.902511
+2026-12-04 07:07:25,216Z INFO resnet epoch=5/50 train_loss=0.898419 train_f1=0.37628 val_f1=0.36540 val_accuracy=0.63794 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:07:28,281Z INFO training batch=25/110 loss=0.812170
+2026-12-04 07:07:31,347Z INFO training batch=50/110 loss=0.816207
+2026-12-04 07:07:34,424Z INFO training batch=75/110 loss=0.879268
+2026-12-04 07:07:37,487Z INFO training batch=100/110 loss=0.792236
+2026-12-04 07:07:39,123Z INFO resnet epoch=6/50 train_loss=0.860905 train_f1=0.37877 val_f1=0.34138 val_accuracy=0.64410 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:07:42,175Z INFO training batch=25/110 loss=0.827943
+2026-12-04 07:07:45,231Z INFO training batch=50/110 loss=0.825557
+2026-12-04 07:07:48,282Z INFO training batch=75/110 loss=0.837496
+2026-12-04 07:07:51,330Z INFO training batch=100/110 loss=0.898717
+2026-12-04 07:07:52,933Z INFO resnet epoch=7/50 train_loss=0.843582 train_f1=0.37547 val_f1=0.29734 val_accuracy=0.63570 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:07:55,998Z INFO training batch=25/110 loss=0.812928
+2026-12-04 07:07:59,063Z INFO training batch=50/110 loss=0.868175
+2026-12-04 07:08:02,124Z INFO training batch=75/110 loss=0.779194
+2026-12-04 07:08:05,196Z INFO training batch=100/110 loss=0.934246
+2026-12-04 07:08:06,730Z INFO resnet epoch=8/50 train_loss=0.838012 train_f1=0.37220 val_f1=0.26937 val_accuracy=0.63290 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:08:09,803Z INFO training batch=25/110 loss=0.854867
+2026-12-04 07:08:12,882Z INFO training batch=50/110 loss=0.799727
+2026-12-04 07:08:15,953Z INFO training batch=75/110 loss=0.912395
+2026-12-04 07:08:19,023Z INFO training batch=100/110 loss=0.763861
+2026-12-04 07:08:20,562Z INFO resnet epoch=9/50 train_loss=0.832113 train_f1=0.38051 val_f1=0.31454 val_accuracy=0.64130 seconds=13.8 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:08:23,629Z INFO training batch=25/110 loss=0.729449
+2026-12-04 07:08:26,694Z INFO training batch=50/110 loss=0.639208
+2026-12-04 07:08:29,762Z INFO training batch=75/110 loss=0.701848
+2026-12-04 07:08:32,830Z INFO training batch=100/110 loss=0.883424
+2026-12-04 07:08:34,460Z INFO resnet epoch=10/50 train_loss=0.831492 train_f1=0.37514 val_f1=0.32361 val_accuracy=0.63738 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:08:37,521Z INFO training batch=25/110 loss=0.783047
+2026-12-04 07:08:40,585Z INFO training batch=50/110 loss=0.805580
+2026-12-04 07:08:43,647Z INFO training batch=75/110 loss=0.793435
+2026-12-04 07:08:46,708Z INFO training batch=100/110 loss=0.743787
+2026-12-04 07:08:48,244Z INFO resnet epoch=11/50 train_loss=0.830311 train_f1=0.37078 val_f1=0.36631 val_accuracy=0.64633 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:08:51,312Z INFO training batch=25/110 loss=0.727547
+2026-12-04 07:08:54,371Z INFO training batch=50/110 loss=0.939415
+2026-12-04 07:08:57,440Z INFO training batch=75/110 loss=0.774743
+2026-12-04 07:09:00,497Z INFO training batch=100/110 loss=0.838105
+2026-12-04 07:09:02,147Z INFO resnet epoch=12/50 train_loss=0.814543 train_f1=0.38889 val_f1=0.32632 val_accuracy=0.64074 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:09:05,209Z INFO training batch=25/110 loss=0.892263
+2026-12-04 07:09:08,277Z INFO training batch=50/110 loss=0.961236
+2026-12-04 07:09:11,340Z INFO training batch=75/110 loss=0.790840
+2026-12-04 07:09:14,403Z INFO training batch=100/110 loss=0.869861
+2026-12-04 07:09:16,024Z INFO resnet epoch=13/50 train_loss=0.813343 train_f1=0.38128 val_f1=0.29729 val_accuracy=0.63290 seconds=13.7 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:09:19,075Z INFO training batch=25/110 loss=0.841616
+2026-12-04 07:09:22,122Z INFO training batch=50/110 loss=0.782005
+2026-12-04 07:09:25,176Z INFO training batch=75/110 loss=0.804486
+2026-12-04 07:09:28,220Z INFO training batch=100/110 loss=0.689944
+2026-12-04 07:09:29,792Z INFO resnet epoch=14/50 train_loss=0.809234 train_f1=0.37887 val_f1=0.41263 val_accuracy=0.62955 seconds=13.7 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:09:32,858Z INFO training batch=25/110 loss=0.802403
+2026-12-04 07:09:35,923Z INFO training batch=50/110 loss=0.856149
+2026-12-04 07:09:38,992Z INFO training batch=75/110 loss=0.736946
+2026-12-04 07:09:42,048Z INFO training batch=100/110 loss=0.704628
+2026-12-04 07:09:43,605Z INFO resnet epoch=15/50 train_loss=0.802892 train_f1=0.39795 val_f1=0.32226 val_accuracy=0.64354 seconds=13.7 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:09:46,674Z INFO training batch=25/110 loss=0.863344
+2026-12-04 07:09:49,741Z INFO training batch=50/110 loss=0.856145
+2026-12-04 07:09:52,817Z INFO training batch=75/110 loss=0.841672
+2026-12-04 07:09:55,888Z INFO training batch=100/110 loss=0.827829
+2026-12-04 07:09:57,466Z INFO resnet epoch=16/50 train_loss=0.803234 train_f1=0.39129 val_f1=0.36330 val_accuracy=0.64410 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:10:00,535Z INFO training batch=25/110 loss=0.785560
+2026-12-04 07:10:03,601Z INFO training batch=50/110 loss=0.902613
+2026-12-04 07:10:06,673Z INFO training batch=75/110 loss=0.761207
+2026-12-04 07:10:09,751Z INFO training batch=100/110 loss=0.773037
+2026-12-04 07:10:11,296Z INFO resnet epoch=17/50 train_loss=0.793360 train_f1=0.41162 val_f1=0.35601 val_accuracy=0.64466 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:10:14,374Z INFO training batch=25/110 loss=0.753064
+2026-12-04 07:10:17,439Z INFO training batch=50/110 loss=0.988119
+2026-12-04 07:10:20,516Z INFO training batch=75/110 loss=0.714400
+2026-12-04 07:10:23,586Z INFO training batch=100/110 loss=0.733751
+2026-12-04 07:10:25,220Z INFO resnet epoch=18/50 train_loss=0.794446 train_f1=0.39856 val_f1=0.31903 val_accuracy=0.64410 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:10:28,292Z INFO training batch=25/110 loss=0.754319
+2026-12-04 07:10:31,370Z INFO training batch=50/110 loss=0.657407
+2026-12-04 07:10:34,460Z INFO training batch=75/110 loss=0.870605
+2026-12-04 07:10:37,534Z INFO training batch=100/110 loss=0.912811
+2026-12-04 07:10:39,089Z INFO resnet epoch=19/50 train_loss=0.785691 train_f1=0.41186 val_f1=0.34616 val_accuracy=0.63458 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:10:42,172Z INFO training batch=25/110 loss=0.931051
+2026-12-04 07:10:45,252Z INFO training batch=50/110 loss=0.890442
+2026-12-04 07:10:48,331Z INFO training batch=75/110 loss=0.853285
+2026-12-04 07:10:51,413Z INFO training batch=100/110 loss=0.817691
+2026-12-04 07:10:52,962Z INFO resnet epoch=20/50 train_loss=0.780571 train_f1=0.42394 val_f1=0.37567 val_accuracy=0.64466 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:10:56,046Z INFO training batch=25/110 loss=0.660141
+2026-12-04 07:10:59,119Z INFO training batch=50/110 loss=0.693432
+2026-12-04 07:11:02,186Z INFO training batch=75/110 loss=0.760749
+2026-12-04 07:11:05,251Z INFO training batch=100/110 loss=0.659229
+2026-12-04 07:11:06,895Z INFO resnet epoch=21/50 train_loss=0.780270 train_f1=0.41575 val_f1=0.29818 val_accuracy=0.64130 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:11:09,970Z INFO training batch=25/110 loss=0.853118
+2026-12-04 07:11:13,055Z INFO training batch=50/110 loss=0.767068
+2026-12-04 07:11:16,127Z INFO training batch=75/110 loss=0.896311
+2026-12-04 07:11:19,212Z INFO training batch=100/110 loss=0.826445
+2026-12-04 07:11:20,754Z INFO resnet epoch=22/50 train_loss=0.769819 train_f1=0.42935 val_f1=0.38441 val_accuracy=0.64354 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:11:23,830Z INFO training batch=25/110 loss=0.838124
+2026-12-04 07:11:26,903Z INFO training batch=50/110 loss=0.790555
+2026-12-04 07:11:29,979Z INFO training batch=75/110 loss=0.739995
+2026-12-04 07:11:33,079Z INFO training batch=100/110 loss=0.669504
+2026-12-04 07:11:34,635Z INFO resnet epoch=23/50 train_loss=0.764365 train_f1=0.43369 val_f1=0.30852 val_accuracy=0.63234 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:11:37,720Z INFO training batch=25/110 loss=0.724659
+2026-12-04 07:11:40,800Z INFO training batch=50/110 loss=1.018206
+2026-12-04 07:11:43,878Z INFO training batch=75/110 loss=0.712193
+2026-12-04 07:11:46,954Z INFO training batch=100/110 loss=0.864774
+2026-12-04 07:11:48,590Z INFO resnet epoch=24/50 train_loss=0.758731 train_f1=0.43563 val_f1=0.38495 val_accuracy=0.63682 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:11:51,663Z INFO training batch=25/110 loss=0.690706
+2026-12-04 07:11:54,748Z INFO training batch=50/110 loss=0.843162
+2026-12-04 07:11:57,827Z INFO training batch=75/110 loss=0.687612
+2026-12-04 07:12:00,896Z INFO training batch=100/110 loss=0.931357
+2026-12-04 07:12:02,450Z INFO resnet epoch=25/50 train_loss=0.754413 train_f1=0.44530 val_f1=0.38086 val_accuracy=0.64130 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:12:05,529Z INFO training batch=25/110 loss=0.747522
+2026-12-04 07:12:08,605Z INFO training batch=50/110 loss=0.855618
+2026-12-04 07:12:11,684Z INFO training batch=75/110 loss=0.588088
+2026-12-04 07:12:14,750Z INFO training batch=100/110 loss=0.870419
+2026-12-04 07:12:16,295Z INFO resnet epoch=26/50 train_loss=0.753059 train_f1=0.43920 val_f1=0.40844 val_accuracy=0.64298 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:12:19,367Z INFO training batch=25/110 loss=0.710637
+2026-12-04 07:12:22,438Z INFO training batch=50/110 loss=0.684008
+2026-12-04 07:12:25,507Z INFO training batch=75/110 loss=0.721244
+2026-12-04 07:12:28,578Z INFO training batch=100/110 loss=0.727702
+2026-12-04 07:12:30,167Z INFO resnet epoch=27/50 train_loss=0.742676 train_f1=0.45257 val_f1=0.39410 val_accuracy=0.64689 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:12:33,247Z INFO training batch=25/110 loss=0.752141
+2026-12-04 07:12:36,322Z INFO training batch=50/110 loss=0.752033
+2026-12-04 07:12:39,403Z INFO training batch=75/110 loss=0.753015
+2026-12-04 07:12:42,472Z INFO training batch=100/110 loss=0.706141
+2026-12-04 07:12:44,104Z INFO resnet epoch=28/50 train_loss=0.735496 train_f1=0.46020 val_f1=0.38613 val_accuracy=0.64074 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:12:47,185Z INFO training batch=25/110 loss=0.786988
+2026-12-04 07:12:50,262Z INFO training batch=50/110 loss=0.815894
+2026-12-04 07:12:53,338Z INFO training batch=75/110 loss=0.657299
+2026-12-04 07:12:56,417Z INFO training batch=100/110 loss=0.695541
+2026-12-04 07:12:58,855Z INFO resnet epoch=29/50 train_loss=0.731387 train_f1=0.46085 val_f1=0.36191 val_accuracy=0.64298 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:13:01,923Z INFO training batch=25/110 loss=0.652703
+2026-12-04 07:13:04,990Z INFO training batch=50/110 loss=0.636523
+2026-12-04 07:13:08,061Z INFO training batch=75/110 loss=0.835621
+2026-12-04 07:13:11,135Z INFO training batch=100/110 loss=0.807098
+2026-12-04 07:13:13,580Z INFO resnet epoch=30/50 train_loss=0.721461 train_f1=0.47354 val_f1=0.37461 val_accuracy=0.64354 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:13:16,657Z INFO training batch=25/110 loss=0.837678
+2026-12-04 07:13:19,739Z INFO training batch=50/110 loss=0.794152
+2026-12-04 07:13:22,819Z INFO training batch=75/110 loss=0.657067
+2026-12-04 07:13:25,903Z INFO training batch=100/110 loss=0.748497
+2026-12-04 07:13:27,457Z INFO resnet epoch=31/50 train_loss=0.716363 train_f1=0.47492 val_f1=0.37688 val_accuracy=0.64466 seconds=13.8 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:13:30,541Z INFO training batch=25/110 loss=0.691639
+2026-12-04 07:13:33,615Z INFO training batch=50/110 loss=0.770390
+2026-12-04 07:13:36,693Z INFO training batch=75/110 loss=0.652482
+2026-12-04 07:13:39,777Z INFO training batch=100/110 loss=0.755657
+2026-12-04 07:13:41,520Z INFO resnet epoch=32/50 train_loss=0.711077 train_f1=0.48682 val_f1=0.44368 val_accuracy=0.64466 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:13:44,598Z INFO training batch=25/110 loss=0.638026
+2026-12-04 07:13:47,674Z INFO training batch=50/110 loss=0.657869
+2026-12-04 07:13:50,749Z INFO training batch=75/110 loss=0.650867
+2026-12-04 07:13:53,833Z INFO training batch=100/110 loss=0.813453
+2026-12-04 07:13:55,440Z INFO resnet epoch=33/50 train_loss=0.698313 train_f1=0.49096 val_f1=0.40779 val_accuracy=0.64130 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:13:58,509Z INFO training batch=25/110 loss=0.751541
+2026-12-04 07:14:01,587Z INFO training batch=50/110 loss=0.691295
+2026-12-04 07:14:04,670Z INFO training batch=75/110 loss=0.682405
+2026-12-04 07:14:07,752Z INFO training batch=100/110 loss=0.752320
+2026-12-04 07:14:09,359Z INFO resnet epoch=34/50 train_loss=0.692552 train_f1=0.50442 val_f1=0.42746 val_accuracy=0.65417 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:14:12,439Z INFO training batch=25/110 loss=0.722968
+2026-12-04 07:14:15,509Z INFO training batch=50/110 loss=0.730353
+2026-12-04 07:14:18,584Z INFO training batch=75/110 loss=0.714148
+2026-12-04 07:14:21,657Z INFO training batch=100/110 loss=0.687798
+2026-12-04 07:14:23,205Z INFO resnet epoch=35/50 train_loss=0.679769 train_f1=0.51099 val_f1=0.40213 val_accuracy=0.64410 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:14:26,282Z INFO training batch=25/110 loss=0.743362
+2026-12-04 07:14:29,364Z INFO training batch=50/110 loss=0.793895
+2026-12-04 07:14:32,434Z INFO training batch=75/110 loss=0.627052
+2026-12-04 07:14:35,518Z INFO training batch=100/110 loss=0.788813
+2026-12-04 07:14:37,126Z INFO resnet epoch=36/50 train_loss=0.676416 train_f1=0.51851 val_f1=0.40137 val_accuracy=0.64801 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:14:40,201Z INFO training batch=25/110 loss=0.569568
+2026-12-04 07:14:43,274Z INFO training batch=50/110 loss=0.552885
+2026-12-04 07:14:46,352Z INFO training batch=75/110 loss=0.696495
+2026-12-04 07:14:49,432Z INFO training batch=100/110 loss=0.647964
+2026-12-04 07:14:51,052Z INFO resnet epoch=37/50 train_loss=0.659845 train_f1=0.53223 val_f1=0.41846 val_accuracy=0.64801 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:14:54,124Z INFO training batch=25/110 loss=0.599831
+2026-12-04 07:14:57,186Z INFO training batch=50/110 loss=0.617410
+2026-12-04 07:15:00,257Z INFO training batch=75/110 loss=0.609352
+2026-12-04 07:15:03,322Z INFO training batch=100/110 loss=0.722395
+2026-12-04 07:15:04,869Z INFO resnet epoch=38/50 train_loss=0.660249 train_f1=0.52799 val_f1=0.41509 val_accuracy=0.65081 seconds=13.7 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:15:07,954Z INFO training batch=25/110 loss=0.618228
+2026-12-04 07:15:11,027Z INFO training batch=50/110 loss=0.732837
+2026-12-04 07:15:14,103Z INFO training batch=75/110 loss=0.611796
+2026-12-04 07:15:17,185Z INFO training batch=100/110 loss=0.687526
+2026-12-04 07:15:18,731Z INFO resnet epoch=39/50 train_loss=0.641331 train_f1=0.54610 val_f1=0.42362 val_accuracy=0.64633 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:15:21,812Z INFO training batch=25/110 loss=0.673655
+2026-12-04 07:15:24,898Z INFO training batch=50/110 loss=0.595044
+2026-12-04 07:15:27,980Z INFO training batch=75/110 loss=0.681163
+2026-12-04 07:15:31,055Z INFO training batch=100/110 loss=0.574125
+2026-12-04 07:15:32,636Z INFO resnet epoch=40/50 train_loss=0.635798 train_f1=0.54886 val_f1=0.42837 val_accuracy=0.64689 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:15:35,707Z INFO training batch=25/110 loss=0.629779
+2026-12-04 07:15:38,789Z INFO training batch=50/110 loss=0.606677
+2026-12-04 07:15:41,867Z INFO training batch=75/110 loss=0.558036
+2026-12-04 07:15:44,933Z INFO training batch=100/110 loss=0.643005
+2026-12-04 07:15:46,584Z INFO resnet epoch=41/50 train_loss=0.624468 train_f1=0.55407 val_f1=0.41033 val_accuracy=0.63962 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:15:49,658Z INFO training batch=25/110 loss=0.644009
+2026-12-04 07:15:52,748Z INFO training batch=50/110 loss=0.492553
+2026-12-04 07:15:55,951Z INFO training batch=75/110 loss=0.618768
+2026-12-04 07:15:59,032Z INFO training batch=100/110 loss=0.627041
+2026-12-04 07:16:00,579Z INFO resnet epoch=42/50 train_loss=0.614186 train_f1=0.56742 val_f1=0.42275 val_accuracy=0.64410 seconds=13.9 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:16:03,670Z INFO training batch=25/110 loss=0.487537
+2026-12-04 07:16:06,758Z INFO training batch=50/110 loss=0.659395
+2026-12-04 07:16:09,834Z INFO training batch=75/110 loss=0.615354
+2026-12-04 07:16:12,913Z INFO training batch=100/110 loss=0.645831
+2026-12-04 07:16:14,547Z INFO resnet epoch=43/50 train_loss=0.607348 train_f1=0.57299 val_f1=0.42454 val_accuracy=0.64130 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:16:17,617Z INFO training batch=25/110 loss=0.604924
+2026-12-04 07:16:20,690Z INFO training batch=50/110 loss=0.542919
+2026-12-04 07:16:23,760Z INFO training batch=75/110 loss=0.724159
+2026-12-04 07:16:26,827Z INFO training batch=100/110 loss=0.567820
+2026-12-04 07:16:28,377Z INFO resnet epoch=44/50 train_loss=0.602516 train_f1=0.57571 val_f1=0.42661 val_accuracy=0.64578 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:16:31,439Z INFO training batch=25/110 loss=0.594689
+2026-12-04 07:16:34,519Z INFO training batch=50/110 loss=0.529717
+2026-12-04 07:16:37,591Z INFO training batch=75/110 loss=0.629058
+2026-12-04 07:16:40,668Z INFO training batch=100/110 loss=0.502095
+2026-12-04 07:16:42,268Z INFO resnet epoch=45/50 train_loss=0.597166 train_f1=0.57874 val_f1=0.41447 val_accuracy=0.63682 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:16:45,343Z INFO training batch=25/110 loss=0.543807
+2026-12-04 07:16:48,425Z INFO training batch=50/110 loss=0.517526
+2026-12-04 07:16:51,512Z INFO training batch=75/110 loss=0.676618
+2026-12-04 07:16:54,592Z INFO training batch=100/110 loss=0.557985
+2026-12-04 07:16:56,152Z INFO resnet epoch=46/50 train_loss=0.588882 train_f1=0.58085 val_f1=0.41686 val_accuracy=0.63794 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:16:59,243Z INFO training batch=25/110 loss=0.687854
+2026-12-04 07:17:02,326Z INFO training batch=50/110 loss=0.560699
+2026-12-04 07:17:05,402Z INFO training batch=75/110 loss=0.746236
+2026-12-04 07:17:08,487Z INFO training batch=100/110 loss=0.654018
+2026-12-04 07:17:10,130Z INFO resnet epoch=47/50 train_loss=0.585756 train_f1=0.58427 val_f1=0.42538 val_accuracy=0.64298 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:17:13,218Z INFO training batch=25/110 loss=0.588215
+2026-12-04 07:17:16,305Z INFO training batch=50/110 loss=0.652499
+2026-12-04 07:17:19,394Z INFO training batch=75/110 loss=0.565379
+2026-12-04 07:17:22,481Z INFO training batch=100/110 loss=0.596061
+2026-12-04 07:17:24,144Z INFO resnet epoch=48/50 train_loss=0.585152 train_f1=0.58616 val_f1=0.43445 val_accuracy=0.64410 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:17:27,235Z INFO training batch=25/110 loss=0.608013
+2026-12-04 07:17:30,315Z INFO training batch=50/110 loss=0.595505
+2026-12-04 07:17:33,404Z INFO training batch=75/110 loss=0.602170
+2026-12-04 07:17:36,487Z INFO training batch=100/110 loss=0.666723
+2026-12-04 07:17:38,047Z INFO resnet epoch=49/50 train_loss=0.586323 train_f1=0.58968 val_f1=0.42052 val_accuracy=0.64410 seconds=13.8 best_epoch=32
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:17:41,131Z INFO training batch=25/110 loss=0.770752
+2026-12-04 07:17:44,216Z INFO training batch=50/110 loss=0.499900
+2026-12-04 07:17:47,304Z INFO training batch=75/110 loss=0.574533
+2026-12-04 07:17:50,390Z INFO training batch=100/110 loss=0.574347
+2026-12-04 07:17:51,971Z INFO resnet epoch=50/50 train_loss=0.582470 train_f1=0.59222 val_f1=0.42085 val_accuracy=0.64074 seconds=13.8 best_epoch=32
+2026-12-04 07:17:52,060Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz
+2026-12-04 07:17:54,732Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-04 07:17:55,482Z INFO Frozen checkpoint external evaluation chapman_shaoxing
+USER_REQUEST_UTC=2026-12-04T07:44:56Z Stop existing step 3642365.0 to remove repeated waveform scans and resume saved training/checkpoints; preserve parent allocation.
+2026-12-04 07:44:57,300Z ERROR FAILED utc=2026-12-04T07:44:57.300794+00:00 exit_status=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 734, in main
+    outputs[name]=fit(args,name,metadata,data_info,external)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 671, in fit
+    y,prob=cache_evaluation(model,lambda e=e:DataLoader(ExternalDataset(args.data_dir,e['source'],e['selected']),shuffle=False,**common),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 538, in cache_evaluation
+    _,y,prob=run_epoch(model,loader_factory(),device)
+                             ^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 671, in <lambda>
+    y,prob=cache_evaluation(model,lambda e=e:DataLoader(ExternalDataset(args.data_dir,e['source'],e['selected']),shuffle=False,**common),
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 355, in __init__
+    self.signals, self.offsets = open_external_waveforms(root, source)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 325, in open_external_waveforms
+    _require(_sha256(directory / name) == manifest["sha256"][name], name + " SHA256 mismatch")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 211, in _sha256
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 211, in <lambda>
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 742, in <module>
+    main()
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 734, in main
+    outputs[name]=fit(args,name,metadata,data_info,external)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 671, in fit
+    y,prob=cache_evaluation(model,lambda e=e:DataLoader(ExternalDataset(args.data_dir,e['source'],e['selected']),shuffle=False,**common),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 538, in cache_evaluation
+    _,y,prob=run_epoch(model,loader_factory(),device)
+                             ^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 671, in <lambda>
+    y,prob=cache_evaluation(model,lambda e=e:DataLoader(ExternalDataset(args.data_dir,e['source'],e['selected']),shuffle=False,**common),
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 355, in __init__
+    self.signals, self.offsets = open_external_waveforms(root, source)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 325, in open_external_waveforms
+    _require(_sha256(directory / name) == manifest["sha256"][name], name + " SHA256 mismatch")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 211, in _sha256
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py", line 211, in <lambda>
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
++++ date -u +%FT%TZ
+++ printf 'ERROR_UTC=%s LINE=%s COMMAND=%s\n' 2026-12-04T07:45:10Z 44 '"${ECG_COMMAND[@]}" "${ECG_RESUME[@]}"'
+ERROR_UTC=2026-12-04T07:45:10Z LINE=44 COMMAND="${ECG_COMMAND[@]}" "${ECG_RESUME[@]}"
++ ECG_STATUS=1
+++ date -u +%FT%TZ
+END_UTC=2026-12-04T07:45:10Z EXIT_CODE=1 JOB_ID=3642365
++ printf 'END_UTC=%s EXIT_CODE=%s JOB_ID=%s\n' 2026-12-04T07:45:10Z 1 3642365
+srun: error: v330-007: task 0: Exited with exit code 1
+LAUNCHER_END_UTC=2026-12-04T07:45:10Z LAUNCHER_EXIT_CODE=1
+
+USER_AUTHORIZED_IO_REVISION_UTC=2026-12-04T07:46:18.859427+00:00 original_step=3642365.0 no_normalized_waveform_checksum_scans; resume_completed_resnet_without_retraining; preserve_existing_test_cache
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login2)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.95% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 77.16% allocated...OK
+TRAINING_STEP_ID=1 JOB_ID=3642365 RESUME=true
+START_UTC=2026-12-04T07:46:19Z JOB_ID=3642365 NODE=v330-007.ls6.tacc.utexas.edu
++ scontrol show job 3642365
+JobId=3642365 JobName=ecg_idev_48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3524 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=01:06:48 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-03T23:38:27 EligibleTime=2026-12-03T23:38:27
+   AccrueTime=2026-12-03T23:38:27
+   StartTime=2026-12-04T00:39:36 EndTime=2026-12-06T00:39:36 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T00:39:36 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login2:370853
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-007
+   BatchHost=v330-007
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.371071
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
++ sha256sum run_ptbxl_baselines.py baseline_models.py run_ptbxl_baselines.slurm /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
+909ae665c9377bac113568b83a2f684d5387e91e20f0c9694684ded4c1f064ac  run_ptbxl_baselines.py
+29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd  baseline_models.py
+a4b9a749f514afc4c5ec68729f1ec43bc94e55edf6e30239c03a9be3e9332662  run_ptbxl_baselines.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv
+6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
++ ECG_COMMAND=("$ECG_PREFIX/bin/python" -u "$ECG_ROOT/run_ptbxl_baselines.py" --project-dir "$ECG_ROOT" --data-dir "$ECG_DATA" --label-dir "$ECG_LABELS" --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads "$ECG_THREADS" --bootstrap 1000)
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads 8 --bootstrap 1000 --resume
+2026-12-04 07:46:51,773Z INFO START utc=2026-12-04T07:46:51.769578+00:00 command=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads 8 --bootstrap 1000 --resume trainer_sha=909ae665c9377bac113568b83a2f684d5387e91e20f0c9694684ded4c1f064ac model_sha=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd
+2026-12-04 07:46:53,436Z INFO RESUME source revision original=00f681612ef641c8f360e160e0358fa06654328522788ea0641809391f5d0810 current=909ae665c9377bac113568b83a2f684d5387e91e20f0c9694684ded4c1f064ac preserved_run_fingerprint=9014778956590c90840d073bf02936fe29bfc7faf69285a11fda5a29ceed62b5 input_policy=Reuse completed normalization manifest hashes; no waveform or NPZ hash scans, no separate full-waveform finite sweep
+2026-12-04 07:46:54,085Z INFO MODEL resnet parameters=473220 architecture={"adaptations":["Native PyTorch operators replace fastai helpers; no fastai dependency.","Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.","Use the full 2500-point input, without the reference random 2.5 s crops.","Use four-class CE/softmax instead of multilabel BCE/sigmoid.","Validation Macro-F1 selects the checkpoint; no external-data tuning."],"batchnorm":{"affine":true,"eps":1e-05,"momentum":0.1},"block_kernels":[5,3],"block_padding":[2,1],"blocks_per_stage":[1,1,1],"class_names":["Normal","CD","STTC","HYP"],"classifier":{"dimensions":[256,128,4],"dropout":[0.25,0.5],"linear_bias":true,"order":["BatchNorm","Dropout","Linear","ReLU","BatchNorm","Dropout","Linear"]},"conv_bias":false,"downsample_shortcuts":"1x1 Conv1d with stride2 then BatchNorm in stages2/3","duration_seconds":5,"feature_length_for_input2500":625,"initialization":{"batchnorm_bias":0,"batchnorm_weight":1,"conv_and_linear":"kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)","conv_and_linear_bias":0,"lstm":"PyTorch nn.LSTM defaults, untouched by reference weight_init"},"input_shape":[null,12,2500],"name":"resnet1d_wang","output":"four unnormalized logits; CE loss; evaluation softmax/argmax","pooling":"concatenate adaptive temporal max then average","reference_commit":"cdbf4e66d7e57d9b6a2657b6024716212b8d0afa","reference_license":"GPL-3.0","reference_repository":"https://github.com/helme/ecg_ptbxl_benchmarking","reference_sources":["code/models/resnet1d.py","code/models/basic_conv1d.py","code/models/fastai_model.py","code/configs/fastai_configs.py"],"reference_training":{"batch_size":128,"configuration":"fastai_resnet1d_wang","crop_seconds":2.5,"default_sampling_hz":100,"epochs":50,"loss":"binary_cross_entropy_with_logits","maximum_learning_rate":0.01,"note":"Reference defaults only; see training config for this experiment.","record_prediction_aggregation":"maximum over crops","rnn_gradient_clip_norm":null,"schedule":"fastai v1 fit_one_cycle","validation_crop_stride_fraction":0.5,"weight_decay":0.01},"sampling_hz":500,"stage_channels":[128,128,128],"stage_strides":[1,2,2],"stem":{"activation":"ReLU","batchnorm":true,"bias":false,"in_channels":12,"kernel":7,"out_channels":128,"padding":3,"pool":null,"stride":1}} environment={"cuda":"12.6","cudnn":91002,"gpu":"NVIDIA A100-PCIE-40GB","job_id":"3642365","numpy":"2.2.5","python":"3.11.18","sklearn":"1.9.1","threads":8,"torch":"2.8.0+cu126"}
+2026-12-04 07:47:04,866Z INFO RESUME resnet epoch=50
+2026-12-04 07:47:04,866Z INFO resnet training already finished at epoch 50; no train/validation waveform loading or retraining
+2026-12-04 07:47:04,914Z INFO Reusing test committed predictions, no new inference
+2026-12-04 07:47:05,216Z INFO Frozen checkpoint external evaluation chapman_shaoxing
+2026-12-04 07:47:05,598Z INFO Opening normalized external dataset directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; existing manifest hashes retained, no waveform scan
+2026-12-04 07:47:05,651Z INFO Opened normalized external dataset external1_ecg_arrhythmia shape=(225275000, 12) for requested-record inference
+2026-12-04 07:47:06,240Z INFO evaluation batch=1/69 loss=0.795789 elapsed_seconds=0.6
+2026-12-04 07:47:09,041Z INFO evaluation batch=25/69 loss=0.998556 elapsed_seconds=3.4
+2026-12-04 07:47:11,947Z INFO evaluation batch=50/69 loss=0.873933 elapsed_seconds=6.3
+2026-12-04 07:47:14,119Z INFO evaluation batch=69/69 loss=2.008395 elapsed_seconds=8.5
+2026-12-04 07:47:14,700Z INFO Frozen checkpoint external evaluation georgia
+2026-12-04 07:47:14,847Z INFO Opening normalized external dataset directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; existing manifest hashes retained, no waveform scan
+2026-12-04 07:47:14,969Z INFO Opened normalized external dataset external2_georgia shape=(51560000, 12) for requested-record inference
+2026-12-04 07:47:16,263Z INFO evaluation batch=1/67 loss=1.139238 elapsed_seconds=1.3
+2026-12-04 07:47:27,444Z INFO evaluation batch=25/67 loss=1.158539 elapsed_seconds=12.5
+2026-12-04 07:47:38,148Z INFO evaluation batch=50/67 loss=1.256341 elapsed_seconds=23.2
+2026-12-04 07:47:44,742Z INFO evaluation batch=67/67 loss=1.015532 elapsed_seconds=29.8
+2026-12-04 07:47:48,132Z INFO COMPLETE resnet internal_macro_f1=0.438848 Shaoxing_macro_f1=0.413493 Georgia_macro_f1=0.408694
+2026-12-04 07:47:49,991Z INFO MODEL bilstm parameters=2330500 architecture={"adaptations":["Native PyTorch operators replace fastai helpers; no fastai dependency.","Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.","Use the full 2500-point input, without the reference random 2.5 s crops.","Use four-class CE/softmax instead of multilabel BCE/sigmoid.","Validation Macro-F1 selects the checkpoint; no external-data tuning."],"batch_first":false,"batchnorm":{"affine":true,"eps":1e-05,"momentum":0.1},"bidirectional":true,"class_names":["Normal","CD","STTC","HYP"],"classifier":{"dimensions":[1536,128,4],"dropout":[0.25,0.5],"linear_bias":true,"order":["BatchNorm","Dropout","Linear","ReLU","BatchNorm","Dropout","Linear"]},"duration_seconds":5,"hidden_size_per_direction":256,"initialization":{"batchnorm_bias":0,"batchnorm_weight":1,"conv_and_linear":"kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)","conv_and_linear_bias":0,"lstm":"PyTorch nn.LSTM defaults, untouched by reference weight_init"},"input_shape":[null,12,2500],"input_size":12,"name":"bilstm","output":"four unnormalized logits; CE loss; evaluation softmax/argmax","pooling_features":[512,512,512],"pooling_order":["temporal_average","temporal_maximum","all_output_channels_at_last_time"],"recurrent_bias":true,"recurrent_cell":"LSTM","recurrent_dropout":0.0,"recurrent_layers":2,"reference_commit":"cdbf4e66d7e57d9b6a2657b6024716212b8d0afa","reference_license":"GPL-3.0","reference_repository":"https://github.com/helme/ecg_ptbxl_benchmarking","reference_sources":["code/models/rnn1d.py","code/models/basic_conv1d.py","code/models/fastai_model.py","code/configs/fastai_configs.py"],"reference_training":{"batch_size":128,"configuration":"fastai_lstm_bidir","crop_seconds":2.5,"default_sampling_hz":100,"epochs":50,"loss":"binary_cross_entropy_with_logits","maximum_learning_rate":0.001,"note":"Reference defaults only; see training config for this experiment.","record_prediction_aggregation":"maximum over crops","rnn_gradient_clip_norm":0.25,"schedule":"fastai v1 fit_one_cycle","validation_crop_stride_fraction":0.5,"weight_decay":0.01},"sampling_hz":500,"terminal_pooling_reference_quirk":"Upstream uses split=all512channels, making the backward-first slice empty; preserved as final-time all512channels, not corrected endpoint pooling."} environment={"cuda":"12.6","cudnn":91002,"gpu":"NVIDIA A100-PCIE-40GB","job_id":"3642365","numpy":"2.2.5","python":"3.11.18","sklearn":"1.9.1","threads":8,"torch":"2.8.0+cu126"}
+2026-12-04 07:47:49,992Z INFO Opening normalized NPZ directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz; recorded_manifest_sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a (not rescanned)
+2026-12-04 07:47:51,555Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-04 07:47:51,555Z INFO Opening normalized NPZ directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz; recorded_manifest_sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a (not rescanned)
+2026-12-04 07:47:51,748Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:48:07,545Z INFO training batch=25/110 loss=2.080884 elapsed_seconds=15.8
+2026-12-04 07:48:19,427Z INFO training batch=50/110 loss=1.871312 elapsed_seconds=27.7
+2026-12-04 07:48:31,337Z INFO training batch=75/110 loss=1.920547 elapsed_seconds=39.6
+2026-12-04 07:48:43,287Z INFO training batch=100/110 loss=1.858557 elapsed_seconds=51.5
+2026-12-04 07:48:48,247Z INFO evaluation batch=1/14 loss=1.402212 elapsed_seconds=0.2
+2026-12-04 07:48:50,544Z INFO evaluation batch=14/14 loss=1.347346 elapsed_seconds=2.5
+2026-12-04 07:48:50,812Z INFO bilstm epoch=1/50 train_loss=1.894623 train_f1=0.28808 val_f1=0.35360 val_accuracy=0.46838 seconds=58.8 best_epoch=1
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:49:02,799Z INFO training batch=25/110 loss=1.616333 elapsed_seconds=12.0
+2026-12-04 07:49:14,808Z INFO training batch=50/110 loss=1.653816 elapsed_seconds=24.0
+2026-12-04 07:49:26,854Z INFO training batch=75/110 loss=1.495482 elapsed_seconds=36.0
+2026-12-04 07:49:38,934Z INFO training batch=100/110 loss=1.392236 elapsed_seconds=48.1
+2026-12-04 07:49:43,962Z INFO evaluation batch=1/14 loss=1.219454 elapsed_seconds=0.2
+2026-12-04 07:49:46,271Z INFO evaluation batch=14/14 loss=1.251298 elapsed_seconds=2.5
+2026-12-04 07:49:46,579Z INFO bilstm epoch=2/50 train_loss=1.664903 train_f1=0.33176 val_f1=0.39573 val_accuracy=0.53833 seconds=55.5 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:49:58,668Z INFO training batch=25/110 loss=1.602600 elapsed_seconds=12.1
+2026-12-04 07:50:10,787Z INFO training batch=50/110 loss=1.536904 elapsed_seconds=24.2
+2026-12-04 07:50:22,926Z INFO training batch=75/110 loss=1.586503 elapsed_seconds=36.3
+2026-12-04 07:50:35,069Z INFO training batch=100/110 loss=1.736284 elapsed_seconds=48.5
+2026-12-04 07:50:40,108Z INFO evaluation batch=1/14 loss=1.082440 elapsed_seconds=0.2
+2026-12-04 07:50:42,419Z INFO evaluation batch=14/14 loss=1.183908 elapsed_seconds=2.5
+2026-12-04 07:50:42,589Z INFO bilstm epoch=3/50 train_loss=1.551570 train_f1=0.34496 val_f1=0.39463 val_accuracy=0.59597 seconds=55.8 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:50:54,728Z INFO training batch=25/110 loss=1.534732 elapsed_seconds=12.1
+2026-12-04 07:51:06,899Z INFO training batch=50/110 loss=1.628170 elapsed_seconds=24.3
+2026-12-04 07:51:19,085Z INFO training batch=75/110 loss=1.478567 elapsed_seconds=36.5
+2026-12-04 07:51:31,250Z INFO training batch=100/110 loss=1.242753 elapsed_seconds=48.7
+2026-12-04 07:51:36,302Z INFO evaluation batch=1/14 loss=0.971700 elapsed_seconds=0.2
+2026-12-04 07:51:38,610Z INFO evaluation batch=14/14 loss=1.153312 elapsed_seconds=2.5
+2026-12-04 07:51:38,771Z INFO bilstm epoch=4/50 train_loss=1.419139 train_f1=0.36900 val_f1=0.39341 val_accuracy=0.59821 seconds=56.0 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:51:50,915Z INFO training batch=25/110 loss=1.477997 elapsed_seconds=12.1
+2026-12-04 07:52:03,079Z INFO training batch=50/110 loss=1.349538 elapsed_seconds=24.3
+2026-12-04 07:52:15,252Z INFO training batch=75/110 loss=1.249565 elapsed_seconds=36.5
+2026-12-04 07:52:27,439Z INFO training batch=100/110 loss=0.998157 elapsed_seconds=48.7
+2026-12-04 07:52:32,508Z INFO evaluation batch=1/14 loss=0.775152 elapsed_seconds=0.2
+2026-12-04 07:52:34,830Z INFO evaluation batch=14/14 loss=1.076243 elapsed_seconds=2.5
+2026-12-04 07:52:34,997Z INFO bilstm epoch=5/50 train_loss=1.263851 train_f1=0.37936 val_f1=0.39445 val_accuracy=0.63402 seconds=56.1 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:52:47,192Z INFO training batch=25/110 loss=1.165014 elapsed_seconds=12.2
+2026-12-04 07:52:59,386Z INFO training batch=50/110 loss=1.102549 elapsed_seconds=24.4
+2026-12-04 07:53:11,582Z INFO training batch=75/110 loss=0.942407 elapsed_seconds=36.6
+2026-12-04 07:53:23,797Z INFO training batch=100/110 loss=1.029441 elapsed_seconds=48.8
+2026-12-04 07:53:28,873Z INFO evaluation batch=1/14 loss=0.713621 elapsed_seconds=0.2
+2026-12-04 07:53:31,190Z INFO evaluation batch=14/14 loss=1.045367 elapsed_seconds=2.5
+2026-12-04 07:53:31,419Z INFO bilstm epoch=6/50 train_loss=1.139915 train_f1=0.38579 val_f1=0.38193 val_accuracy=0.63962 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:53:43,613Z INFO training batch=25/110 loss=1.257606 elapsed_seconds=12.2
+2026-12-04 07:53:55,801Z INFO training batch=50/110 loss=0.858760 elapsed_seconds=24.4
+2026-12-04 07:54:07,988Z INFO training batch=75/110 loss=1.113931 elapsed_seconds=36.6
+2026-12-04 07:54:20,198Z INFO training batch=100/110 loss=1.062454 elapsed_seconds=48.8
+2026-12-04 07:54:25,279Z INFO evaluation batch=1/14 loss=0.700865 elapsed_seconds=0.2
+2026-12-04 07:54:27,602Z INFO evaluation batch=14/14 loss=0.988039 elapsed_seconds=2.5
+2026-12-04 07:54:27,781Z INFO bilstm epoch=7/50 train_loss=1.041061 train_f1=0.38346 val_f1=0.34753 val_accuracy=0.63738 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:54:39,991Z INFO training batch=25/110 loss=0.950402 elapsed_seconds=12.2
+2026-12-04 07:54:52,194Z INFO training batch=50/110 loss=0.987354 elapsed_seconds=24.4
+2026-12-04 07:55:04,388Z INFO training batch=75/110 loss=0.822351 elapsed_seconds=36.6
+2026-12-04 07:55:16,615Z INFO training batch=100/110 loss=0.926611 elapsed_seconds=48.8
+2026-12-04 07:55:21,695Z INFO evaluation batch=1/14 loss=0.698805 elapsed_seconds=0.2
+2026-12-04 07:55:24,011Z INFO evaluation batch=14/14 loss=1.011578 elapsed_seconds=2.5
+2026-12-04 07:55:24,177Z INFO bilstm epoch=8/50 train_loss=0.997155 train_f1=0.37764 val_f1=0.38319 val_accuracy=0.63402 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:55:36,372Z INFO training batch=25/110 loss=0.961825 elapsed_seconds=12.2
+2026-12-04 07:55:48,589Z INFO training batch=50/110 loss=0.898971 elapsed_seconds=24.4
+2026-12-04 07:56:00,788Z INFO training batch=75/110 loss=0.933757 elapsed_seconds=36.6
+2026-12-04 07:56:13,003Z INFO training batch=100/110 loss=0.870904 elapsed_seconds=48.8
+2026-12-04 07:56:18,076Z INFO evaluation batch=1/14 loss=0.700591 elapsed_seconds=0.2
+2026-12-04 07:56:20,396Z INFO evaluation batch=14/14 loss=0.919945 elapsed_seconds=2.5
+2026-12-04 07:56:20,570Z INFO bilstm epoch=9/50 train_loss=0.928226 train_f1=0.38797 val_f1=0.33305 val_accuracy=0.63626 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:56:32,780Z INFO training batch=25/110 loss=0.762197 elapsed_seconds=12.2
+2026-12-04 07:56:44,986Z INFO training batch=50/110 loss=0.665771 elapsed_seconds=24.4
+2026-12-04 07:56:57,170Z INFO training batch=75/110 loss=0.772907 elapsed_seconds=36.6
+2026-12-04 07:57:09,387Z INFO training batch=100/110 loss=0.967316 elapsed_seconds=48.8
+2026-12-04 07:57:14,459Z INFO evaluation batch=1/14 loss=0.625229 elapsed_seconds=0.2
+2026-12-04 07:57:16,781Z INFO evaluation batch=14/14 loss=0.999481 elapsed_seconds=2.5
+2026-12-04 07:57:16,944Z INFO bilstm epoch=10/50 train_loss=0.903878 train_f1=0.39918 val_f1=0.35833 val_accuracy=0.63682 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:57:29,164Z INFO training batch=25/110 loss=0.901737 elapsed_seconds=12.2
+2026-12-04 07:57:41,360Z INFO training batch=50/110 loss=0.777078 elapsed_seconds=24.4
+2026-12-04 07:57:53,558Z INFO training batch=75/110 loss=0.842201 elapsed_seconds=36.6
+2026-12-04 07:58:05,763Z INFO training batch=100/110 loss=0.845186 elapsed_seconds=48.8
+2026-12-04 07:58:10,832Z INFO evaluation batch=1/14 loss=0.583942 elapsed_seconds=0.2
+2026-12-04 07:58:13,150Z INFO evaluation batch=14/14 loss=0.977606 elapsed_seconds=2.5
+2026-12-04 07:58:13,347Z INFO bilstm epoch=11/50 train_loss=0.879284 train_f1=0.39299 val_f1=0.34009 val_accuracy=0.64354 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:58:25,537Z INFO training batch=25/110 loss=0.719733 elapsed_seconds=12.2
+2026-12-04 07:58:37,725Z INFO training batch=50/110 loss=1.020637 elapsed_seconds=24.4
+2026-12-04 07:58:49,911Z INFO training batch=75/110 loss=0.834956 elapsed_seconds=36.6
+2026-12-04 07:59:02,118Z INFO training batch=100/110 loss=0.952258 elapsed_seconds=48.8
+2026-12-04 07:59:07,196Z INFO evaluation batch=1/14 loss=0.693972 elapsed_seconds=0.2
+2026-12-04 07:59:09,511Z INFO evaluation batch=14/14 loss=1.041353 elapsed_seconds=2.5
+2026-12-04 07:59:09,685Z INFO bilstm epoch=12/50 train_loss=0.855132 train_f1=0.40493 val_f1=0.34964 val_accuracy=0.63346 seconds=56.2 best_epoch=2
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 07:59:21,866Z INFO training batch=25/110 loss=0.912820 elapsed_seconds=12.2
+2026-12-04 07:59:34,062Z INFO training batch=50/110 loss=0.962434 elapsed_seconds=24.4
+2026-12-04 07:59:46,253Z INFO training batch=75/110 loss=0.838312 elapsed_seconds=36.6
+2026-12-04 07:59:58,456Z INFO training batch=100/110 loss=0.842592 elapsed_seconds=48.8
+2026-12-04 08:00:03,527Z INFO evaluation batch=1/14 loss=0.624465 elapsed_seconds=0.2
+2026-12-04 08:00:05,846Z INFO evaluation batch=14/14 loss=1.022253 elapsed_seconds=2.5
+2026-12-04 08:00:06,087Z INFO bilstm epoch=13/50 train_loss=0.837504 train_f1=0.40264 val_f1=0.39899 val_accuracy=0.63794 seconds=56.2 best_epoch=13
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:00:18,292Z INFO training batch=25/110 loss=0.881600 elapsed_seconds=12.2
+2026-12-04 08:00:30,496Z INFO training batch=50/110 loss=0.800748 elapsed_seconds=24.4
+2026-12-04 08:00:42,690Z INFO training batch=75/110 loss=0.842908 elapsed_seconds=36.6
+2026-12-04 08:00:54,887Z INFO training batch=100/110 loss=0.727264 elapsed_seconds=48.8
+2026-12-04 08:00:59,966Z INFO evaluation batch=1/14 loss=0.621027 elapsed_seconds=0.2
+2026-12-04 08:01:02,281Z INFO evaluation batch=14/14 loss=0.905380 elapsed_seconds=2.5
+2026-12-04 08:01:02,575Z INFO bilstm epoch=14/50 train_loss=0.813870 train_f1=0.40918 val_f1=0.42257 val_accuracy=0.64410 seconds=56.2 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:01:14,741Z INFO training batch=25/110 loss=0.806854 elapsed_seconds=12.2
+2026-12-04 08:01:26,957Z INFO training batch=50/110 loss=0.809119 elapsed_seconds=24.4
+2026-12-04 08:01:39,154Z INFO training batch=75/110 loss=0.703029 elapsed_seconds=36.6
+2026-12-04 08:01:51,359Z INFO training batch=100/110 loss=0.710438 elapsed_seconds=48.8
+2026-12-04 08:01:56,418Z INFO evaluation batch=1/14 loss=0.652215 elapsed_seconds=0.2
+2026-12-04 08:01:58,740Z INFO evaluation batch=14/14 loss=0.935924 elapsed_seconds=2.5
+2026-12-04 08:01:58,989Z INFO bilstm epoch=15/50 train_loss=0.802880 train_f1=0.43322 val_f1=0.38833 val_accuracy=0.63794 seconds=56.2 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:02:11,166Z INFO training batch=25/110 loss=0.798723 elapsed_seconds=12.2
+2026-12-04 08:02:23,377Z INFO training batch=50/110 loss=0.889270 elapsed_seconds=24.4
+2026-12-04 08:02:35,575Z INFO training batch=75/110 loss=0.894069 elapsed_seconds=36.6
+2026-12-04 08:02:47,795Z INFO training batch=100/110 loss=0.782081 elapsed_seconds=48.8
+2026-12-04 08:02:52,873Z INFO evaluation batch=1/14 loss=0.615182 elapsed_seconds=0.2
+2026-12-04 08:02:55,192Z INFO evaluation batch=14/14 loss=0.905857 elapsed_seconds=2.5
+2026-12-04 08:02:55,444Z INFO bilstm epoch=16/50 train_loss=0.793658 train_f1=0.42710 val_f1=0.39687 val_accuracy=0.65417 seconds=56.2 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:03:07,628Z INFO training batch=25/110 loss=0.800336 elapsed_seconds=12.2
+2026-12-04 08:03:19,828Z INFO training batch=50/110 loss=0.848257 elapsed_seconds=24.4
+2026-12-04 08:03:32,046Z INFO training batch=75/110 loss=0.772445 elapsed_seconds=36.6
+2026-12-04 08:03:44,253Z INFO training batch=100/110 loss=0.754241 elapsed_seconds=48.8
+2026-12-04 08:03:49,326Z INFO evaluation batch=1/14 loss=0.643737 elapsed_seconds=0.2
+2026-12-04 08:03:51,643Z INFO evaluation batch=14/14 loss=0.911413 elapsed_seconds=2.5
+2026-12-04 08:03:51,855Z INFO bilstm epoch=17/50 train_loss=0.772311 train_f1=0.44113 val_f1=0.39634 val_accuracy=0.64578 seconds=56.2 best_epoch=14
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:04:04,012Z INFO training batch=25/110 loss=0.770745 elapsed_seconds=12.2
+2026-12-04 08:04:16,214Z INFO training batch=50/110 loss=0.911735 elapsed_seconds=24.4
+2026-12-04 08:04:28,409Z INFO training batch=75/110 loss=0.637503 elapsed_seconds=36.6
+2026-12-04 08:04:40,607Z INFO training batch=100/110 loss=0.676566 elapsed_seconds=48.8
+2026-12-04 08:04:45,671Z INFO evaluation batch=1/14 loss=0.620826 elapsed_seconds=0.2
+2026-12-04 08:04:47,992Z INFO evaluation batch=14/14 loss=0.956471 elapsed_seconds=2.5
+2026-12-04 08:04:48,270Z INFO bilstm epoch=18/50 train_loss=0.765046 train_f1=0.44883 val_f1=0.43310 val_accuracy=0.64633 seconds=56.1 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:05:00,475Z INFO training batch=25/110 loss=0.666444 elapsed_seconds=12.2
+2026-12-04 08:05:12,667Z INFO training batch=50/110 loss=0.639484 elapsed_seconds=24.4
+2026-12-04 08:05:24,907Z INFO training batch=75/110 loss=0.834347 elapsed_seconds=36.6
+2026-12-04 08:05:37,106Z INFO training batch=100/110 loss=0.922147 elapsed_seconds=48.8
+2026-12-04 08:05:42,181Z INFO evaluation batch=1/14 loss=0.607654 elapsed_seconds=0.2
+2026-12-04 08:05:44,497Z INFO evaluation batch=14/14 loss=0.874359 elapsed_seconds=2.5
+2026-12-04 08:05:44,751Z INFO bilstm epoch=19/50 train_loss=0.750360 train_f1=0.46410 val_f1=0.43170 val_accuracy=0.64689 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:05:56,949Z INFO training batch=25/110 loss=0.871073 elapsed_seconds=12.2
+2026-12-04 08:06:09,157Z INFO training batch=50/110 loss=0.847743 elapsed_seconds=24.4
+2026-12-04 08:06:21,364Z INFO training batch=75/110 loss=0.812252 elapsed_seconds=36.6
+2026-12-04 08:06:33,577Z INFO training batch=100/110 loss=0.823766 elapsed_seconds=48.8
+2026-12-04 08:06:38,660Z INFO evaluation batch=1/14 loss=0.630068 elapsed_seconds=0.2
+2026-12-04 08:06:40,983Z INFO evaluation batch=14/14 loss=0.933032 elapsed_seconds=2.5
+2026-12-04 08:06:41,161Z INFO bilstm epoch=20/50 train_loss=0.737887 train_f1=0.47982 val_f1=0.39836 val_accuracy=0.64410 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:06:53,363Z INFO training batch=25/110 loss=0.624433 elapsed_seconds=12.2
+2026-12-04 08:07:05,571Z INFO training batch=50/110 loss=0.650292 elapsed_seconds=24.4
+2026-12-04 08:07:17,773Z INFO training batch=75/110 loss=0.694770 elapsed_seconds=36.6
+2026-12-04 08:07:29,963Z INFO training batch=100/110 loss=0.592944 elapsed_seconds=48.8
+2026-12-04 08:07:35,031Z INFO evaluation batch=1/14 loss=0.601505 elapsed_seconds=0.2
+2026-12-04 08:07:37,350Z INFO evaluation batch=14/14 loss=0.986362 elapsed_seconds=2.5
+2026-12-04 08:07:37,515Z INFO bilstm epoch=21/50 train_loss=0.720849 train_f1=0.48994 val_f1=0.42347 val_accuracy=0.63962 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:07:49,712Z INFO training batch=25/110 loss=0.722744 elapsed_seconds=12.2
+2026-12-04 08:08:01,916Z INFO training batch=50/110 loss=0.693070 elapsed_seconds=24.4
+2026-12-04 08:08:14,133Z INFO training batch=75/110 loss=0.785723 elapsed_seconds=36.6
+2026-12-04 08:08:26,333Z INFO training batch=100/110 loss=0.758352 elapsed_seconds=48.8
+2026-12-04 08:08:31,407Z INFO evaluation batch=1/14 loss=0.610455 elapsed_seconds=0.2
+2026-12-04 08:08:33,722Z INFO evaluation batch=14/14 loss=0.956562 elapsed_seconds=2.5
+2026-12-04 08:08:33,887Z INFO bilstm epoch=22/50 train_loss=0.707802 train_f1=0.49747 val_f1=0.40588 val_accuracy=0.64745 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:08:46,086Z INFO training batch=25/110 loss=0.794306 elapsed_seconds=12.2
+2026-12-04 08:08:58,295Z INFO training batch=50/110 loss=0.761504 elapsed_seconds=24.4
+2026-12-04 08:09:10,504Z INFO training batch=75/110 loss=0.694558 elapsed_seconds=36.6
+2026-12-04 08:09:22,702Z INFO training batch=100/110 loss=0.707133 elapsed_seconds=48.8
+2026-12-04 08:09:27,770Z INFO evaluation batch=1/14 loss=0.614170 elapsed_seconds=0.2
+2026-12-04 08:09:30,086Z INFO evaluation batch=14/14 loss=0.904951 elapsed_seconds=2.5
+2026-12-04 08:09:30,260Z INFO bilstm epoch=23/50 train_loss=0.689152 train_f1=0.51697 val_f1=0.42331 val_accuracy=0.64242 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:09:42,455Z INFO training batch=25/110 loss=0.642133 elapsed_seconds=12.2
+2026-12-04 08:09:54,643Z INFO training batch=50/110 loss=0.833336 elapsed_seconds=24.4
+2026-12-04 08:10:06,841Z INFO training batch=75/110 loss=0.646049 elapsed_seconds=36.6
+2026-12-04 08:10:19,166Z INFO training batch=100/110 loss=0.719497 elapsed_seconds=48.9
+2026-12-04 08:10:24,240Z INFO evaluation batch=1/14 loss=0.625887 elapsed_seconds=0.2
+2026-12-04 08:10:26,561Z INFO evaluation batch=14/14 loss=0.960587 elapsed_seconds=2.5
+2026-12-04 08:10:26,785Z INFO bilstm epoch=24/50 train_loss=0.672728 train_f1=0.53147 val_f1=0.38761 val_accuracy=0.64466 seconds=56.3 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:10:38,988Z INFO training batch=25/110 loss=0.646557 elapsed_seconds=12.2
+2026-12-04 08:10:51,193Z INFO training batch=50/110 loss=0.685661 elapsed_seconds=24.4
+2026-12-04 08:11:03,389Z INFO training batch=75/110 loss=0.616360 elapsed_seconds=36.6
+2026-12-04 08:11:15,615Z INFO training batch=100/110 loss=0.849153 elapsed_seconds=48.8
+2026-12-04 08:11:20,695Z INFO evaluation batch=1/14 loss=0.622194 elapsed_seconds=0.2
+2026-12-04 08:11:23,016Z INFO evaluation batch=14/14 loss=1.019857 elapsed_seconds=2.5
+2026-12-04 08:11:23,253Z INFO bilstm epoch=25/50 train_loss=0.658057 train_f1=0.54308 val_f1=0.37462 val_accuracy=0.64522 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:11:35,425Z INFO training batch=25/110 loss=0.640923 elapsed_seconds=12.2
+2026-12-04 08:11:47,616Z INFO training batch=50/110 loss=0.674943 elapsed_seconds=24.4
+2026-12-04 08:11:59,810Z INFO training batch=75/110 loss=0.486191 elapsed_seconds=36.6
+2026-12-04 08:12:12,015Z INFO training batch=100/110 loss=0.710307 elapsed_seconds=48.8
+2026-12-04 08:12:17,093Z INFO evaluation batch=1/14 loss=0.661690 elapsed_seconds=0.2
+2026-12-04 08:12:19,407Z INFO evaluation batch=14/14 loss=0.921781 elapsed_seconds=2.5
+2026-12-04 08:12:19,595Z INFO bilstm epoch=26/50 train_loss=0.629954 train_f1=0.56434 val_f1=0.40243 val_accuracy=0.63570 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:12:31,801Z INFO training batch=25/110 loss=0.576274 elapsed_seconds=12.2
+2026-12-04 08:12:44,011Z INFO training batch=50/110 loss=0.488980 elapsed_seconds=24.4
+2026-12-04 08:12:56,227Z INFO training batch=75/110 loss=0.586050 elapsed_seconds=36.6
+2026-12-04 08:13:08,436Z INFO training batch=100/110 loss=0.582488 elapsed_seconds=48.8
+2026-12-04 08:13:13,516Z INFO evaluation batch=1/14 loss=0.669062 elapsed_seconds=0.2
+2026-12-04 08:13:15,832Z INFO evaluation batch=14/14 loss=0.987569 elapsed_seconds=2.5
+2026-12-04 08:13:16,008Z INFO bilstm epoch=27/50 train_loss=0.602359 train_f1=0.58947 val_f1=0.40545 val_accuracy=0.64130 seconds=56.2 best_epoch=18
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:13:28,205Z INFO training batch=25/110 loss=0.556047 elapsed_seconds=12.2
+2026-12-04 08:13:40,412Z INFO training batch=50/110 loss=0.591815 elapsed_seconds=24.4
+2026-12-04 08:13:52,611Z INFO training batch=75/110 loss=0.519685 elapsed_seconds=36.6
+2026-12-04 08:14:04,836Z INFO training batch=100/110 loss=0.592922 elapsed_seconds=48.8
+2026-12-04 08:14:09,902Z INFO evaluation batch=1/14 loss=0.666523 elapsed_seconds=0.2
+2026-12-04 08:14:12,223Z INFO evaluation batch=14/14 loss=0.932798 elapsed_seconds=2.5
+2026-12-04 08:14:12,477Z INFO bilstm epoch=28/50 train_loss=0.576586 train_f1=0.61713 val_f1=0.44158 val_accuracy=0.63906 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:14:24,690Z INFO training batch=25/110 loss=0.551288 elapsed_seconds=12.2
+2026-12-04 08:14:36,877Z INFO training batch=50/110 loss=0.572283 elapsed_seconds=24.4
+2026-12-04 08:14:49,102Z INFO training batch=75/110 loss=0.443328 elapsed_seconds=36.6
+2026-12-04 08:15:01,316Z INFO training batch=100/110 loss=0.591633 elapsed_seconds=48.8
+2026-12-04 08:15:06,396Z INFO evaluation batch=1/14 loss=0.652812 elapsed_seconds=0.2
+2026-12-04 08:15:08,716Z INFO evaluation batch=14/14 loss=0.963989 elapsed_seconds=2.5
+2026-12-04 08:15:08,910Z INFO bilstm epoch=29/50 train_loss=0.549424 train_f1=0.64442 val_f1=0.41933 val_accuracy=0.63850 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:15:21,144Z INFO training batch=25/110 loss=0.422781 elapsed_seconds=12.2
+2026-12-04 08:15:33,353Z INFO training batch=50/110 loss=0.438300 elapsed_seconds=24.4
+2026-12-04 08:15:45,570Z INFO training batch=75/110 loss=0.623509 elapsed_seconds=36.7
+2026-12-04 08:15:57,792Z INFO training batch=100/110 loss=0.598967 elapsed_seconds=48.9
+2026-12-04 08:16:02,878Z INFO evaluation batch=1/14 loss=0.675483 elapsed_seconds=0.2
+2026-12-04 08:16:05,196Z INFO evaluation batch=14/14 loss=1.043349 elapsed_seconds=2.5
+2026-12-04 08:16:05,386Z INFO bilstm epoch=30/50 train_loss=0.517714 train_f1=0.67149 val_f1=0.42239 val_accuracy=0.62899 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:16:17,594Z INFO training batch=25/110 loss=0.483497 elapsed_seconds=12.2
+2026-12-04 08:16:29,810Z INFO training batch=50/110 loss=0.568333 elapsed_seconds=24.4
+2026-12-04 08:16:42,010Z INFO training batch=75/110 loss=0.415294 elapsed_seconds=36.6
+2026-12-04 08:16:54,208Z INFO training batch=100/110 loss=0.527778 elapsed_seconds=48.8
+2026-12-04 08:16:59,280Z INFO evaluation batch=1/14 loss=0.738419 elapsed_seconds=0.2
+2026-12-04 08:17:01,601Z INFO evaluation batch=14/14 loss=1.070016 elapsed_seconds=2.5
+2026-12-04 08:17:01,756Z INFO bilstm epoch=31/50 train_loss=0.485128 train_f1=0.69102 val_f1=0.42318 val_accuracy=0.62731 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:17:13,973Z INFO training batch=25/110 loss=0.386680 elapsed_seconds=12.2
+2026-12-04 08:17:26,192Z INFO training batch=50/110 loss=0.458906 elapsed_seconds=24.4
+2026-12-04 08:17:38,427Z INFO training batch=75/110 loss=0.463155 elapsed_seconds=36.7
+2026-12-04 08:17:50,635Z INFO training batch=100/110 loss=0.444724 elapsed_seconds=48.9
+2026-12-04 08:17:55,720Z INFO evaluation batch=1/14 loss=0.790499 elapsed_seconds=0.2
+2026-12-04 08:17:58,042Z INFO evaluation batch=14/14 loss=1.159677 elapsed_seconds=2.5
+2026-12-04 08:17:58,237Z INFO bilstm epoch=32/50 train_loss=0.451927 train_f1=0.71829 val_f1=0.43373 val_accuracy=0.63850 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:18:10,438Z INFO training batch=25/110 loss=0.318173 elapsed_seconds=12.2
+2026-12-04 08:18:22,655Z INFO training batch=50/110 loss=0.397256 elapsed_seconds=24.4
+2026-12-04 08:18:34,862Z INFO training batch=75/110 loss=0.429462 elapsed_seconds=36.6
+2026-12-04 08:18:47,077Z INFO training batch=100/110 loss=0.459505 elapsed_seconds=48.8
+2026-12-04 08:18:52,155Z INFO evaluation batch=1/14 loss=0.851266 elapsed_seconds=0.2
+2026-12-04 08:18:54,469Z INFO evaluation batch=14/14 loss=1.177037 elapsed_seconds=2.5
+2026-12-04 08:18:54,639Z INFO bilstm epoch=33/50 train_loss=0.414708 train_f1=0.74148 val_f1=0.42120 val_accuracy=0.62899 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:19:06,846Z INFO training batch=25/110 loss=0.338075 elapsed_seconds=12.2
+2026-12-04 08:19:19,063Z INFO training batch=50/110 loss=0.435247 elapsed_seconds=24.4
+2026-12-04 08:19:31,280Z INFO training batch=75/110 loss=0.362875 elapsed_seconds=36.6
+2026-12-04 08:19:43,500Z INFO training batch=100/110 loss=0.359798 elapsed_seconds=48.9
+2026-12-04 08:19:48,567Z INFO evaluation batch=1/14 loss=0.917622 elapsed_seconds=0.2
+2026-12-04 08:19:50,889Z INFO evaluation batch=14/14 loss=1.291146 elapsed_seconds=2.5
+2026-12-04 08:19:51,123Z INFO bilstm epoch=34/50 train_loss=0.377871 train_f1=0.77071 val_f1=0.42586 val_accuracy=0.63011 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:20:03,324Z INFO training batch=25/110 loss=0.322867 elapsed_seconds=12.2
+2026-12-04 08:20:15,544Z INFO training batch=50/110 loss=0.321482 elapsed_seconds=24.4
+2026-12-04 08:20:27,763Z INFO training batch=75/110 loss=0.318742 elapsed_seconds=36.6
+2026-12-04 08:20:39,980Z INFO training batch=100/110 loss=0.409966 elapsed_seconds=48.9
+2026-12-04 08:20:45,055Z INFO evaluation batch=1/14 loss=0.868808 elapsed_seconds=0.2
+2026-12-04 08:20:47,373Z INFO evaluation batch=14/14 loss=1.330294 elapsed_seconds=2.5
+2026-12-04 08:20:47,545Z INFO bilstm epoch=35/50 train_loss=0.339211 train_f1=0.80029 val_f1=0.42434 val_accuracy=0.62843 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:20:59,748Z INFO training batch=25/110 loss=0.391885 elapsed_seconds=12.2
+2026-12-04 08:21:11,975Z INFO training batch=50/110 loss=0.282668 elapsed_seconds=24.4
+2026-12-04 08:21:24,190Z INFO training batch=75/110 loss=0.322068 elapsed_seconds=36.6
+2026-12-04 08:21:36,387Z INFO training batch=100/110 loss=0.302501 elapsed_seconds=48.8
+2026-12-04 08:21:41,468Z INFO evaluation batch=1/14 loss=0.937582 elapsed_seconds=0.2
+2026-12-04 08:21:43,787Z INFO evaluation batch=14/14 loss=1.335668 elapsed_seconds=2.5
+2026-12-04 08:21:43,984Z INFO bilstm epoch=36/50 train_loss=0.310167 train_f1=0.82233 val_f1=0.41400 val_accuracy=0.62339 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:21:56,174Z INFO training batch=25/110 loss=0.282510 elapsed_seconds=12.2
+2026-12-04 08:22:08,397Z INFO training batch=50/110 loss=0.197565 elapsed_seconds=24.4
+2026-12-04 08:22:20,614Z INFO training batch=75/110 loss=0.292215 elapsed_seconds=36.6
+2026-12-04 08:22:32,834Z INFO training batch=100/110 loss=0.324749 elapsed_seconds=48.9
+2026-12-04 08:22:37,903Z INFO evaluation batch=1/14 loss=1.013425 elapsed_seconds=0.2
+2026-12-04 08:22:40,221Z INFO evaluation batch=14/14 loss=1.528540 elapsed_seconds=2.5
+2026-12-04 08:22:40,393Z INFO bilstm epoch=37/50 train_loss=0.278608 train_f1=0.83989 val_f1=0.42154 val_accuracy=0.62619 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:22:52,587Z INFO training batch=25/110 loss=0.173972 elapsed_seconds=12.2
+2026-12-04 08:23:04,789Z INFO training batch=50/110 loss=0.258419 elapsed_seconds=24.4
+2026-12-04 08:23:17,011Z INFO training batch=75/110 loss=0.250643 elapsed_seconds=36.6
+2026-12-04 08:23:29,219Z INFO training batch=100/110 loss=0.260479 elapsed_seconds=48.8
+2026-12-04 08:23:34,295Z INFO evaluation batch=1/14 loss=1.072666 elapsed_seconds=0.2
+2026-12-04 08:23:36,614Z INFO evaluation batch=14/14 loss=1.511398 elapsed_seconds=2.5
+2026-12-04 08:23:36,784Z INFO bilstm epoch=38/50 train_loss=0.248013 train_f1=0.85742 val_f1=0.40317 val_accuracy=0.62115 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:23:48,980Z INFO training batch=25/110 loss=0.130654 elapsed_seconds=12.2
+2026-12-04 08:24:01,179Z INFO training batch=50/110 loss=0.272870 elapsed_seconds=24.4
+2026-12-04 08:24:13,409Z INFO training batch=75/110 loss=0.250430 elapsed_seconds=36.6
+2026-12-04 08:24:25,629Z INFO training batch=100/110 loss=0.289399 elapsed_seconds=48.8
+2026-12-04 08:24:30,710Z INFO evaluation batch=1/14 loss=1.043252 elapsed_seconds=0.2
+2026-12-04 08:24:33,035Z INFO evaluation batch=14/14 loss=1.538164 elapsed_seconds=2.5
+2026-12-04 08:24:33,230Z INFO bilstm epoch=39/50 train_loss=0.226514 train_f1=0.87298 val_f1=0.42486 val_accuracy=0.62899 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:24:45,431Z INFO training batch=25/110 loss=0.173134 elapsed_seconds=12.2
+2026-12-04 08:24:57,666Z INFO training batch=50/110 loss=0.194330 elapsed_seconds=24.4
+2026-12-04 08:25:09,880Z INFO training batch=75/110 loss=0.184627 elapsed_seconds=36.7
+2026-12-04 08:25:22,105Z INFO training batch=100/110 loss=0.244089 elapsed_seconds=48.9
+2026-12-04 08:25:27,189Z INFO evaluation batch=1/14 loss=1.104064 elapsed_seconds=0.2
+2026-12-04 08:25:29,513Z INFO evaluation batch=14/14 loss=1.632368 elapsed_seconds=2.5
+2026-12-04 08:25:29,683Z INFO bilstm epoch=40/50 train_loss=0.193796 train_f1=0.89286 val_f1=0.41842 val_accuracy=0.63346 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:25:41,895Z INFO training batch=25/110 loss=0.119696 elapsed_seconds=12.2
+2026-12-04 08:25:54,108Z INFO training batch=50/110 loss=0.149821 elapsed_seconds=24.4
+2026-12-04 08:26:06,326Z INFO training batch=75/110 loss=0.128688 elapsed_seconds=36.6
+2026-12-04 08:26:18,557Z INFO training batch=100/110 loss=0.195919 elapsed_seconds=48.9
+2026-12-04 08:26:23,638Z INFO evaluation batch=1/14 loss=1.080880 elapsed_seconds=0.2
+2026-12-04 08:26:25,959Z INFO evaluation batch=14/14 loss=1.728661 elapsed_seconds=2.5
+2026-12-04 08:26:26,128Z INFO bilstm epoch=41/50 train_loss=0.176829 train_f1=0.90228 val_f1=0.41985 val_accuracy=0.62339 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:26:38,329Z INFO training batch=25/110 loss=0.175257 elapsed_seconds=12.2
+2026-12-04 08:26:50,553Z INFO training batch=50/110 loss=0.127879 elapsed_seconds=24.4
+2026-12-04 08:27:02,762Z INFO training batch=75/110 loss=0.111401 elapsed_seconds=36.6
+2026-12-04 08:27:15,001Z INFO training batch=100/110 loss=0.195063 elapsed_seconds=48.9
+2026-12-04 08:27:20,097Z INFO evaluation batch=1/14 loss=1.122400 elapsed_seconds=0.2
+2026-12-04 08:27:22,419Z INFO evaluation batch=14/14 loss=1.782869 elapsed_seconds=2.5
+2026-12-04 08:27:22,582Z INFO bilstm epoch=42/50 train_loss=0.152988 train_f1=0.92163 val_f1=0.42537 val_accuracy=0.62731 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:27:34,805Z INFO training batch=25/110 loss=0.092502 elapsed_seconds=12.2
+2026-12-04 08:27:47,021Z INFO training batch=50/110 loss=0.175258 elapsed_seconds=24.4
+2026-12-04 08:27:59,240Z INFO training batch=75/110 loss=0.125139 elapsed_seconds=36.7
+2026-12-04 08:28:11,463Z INFO training batch=100/110 loss=0.200348 elapsed_seconds=48.9
+2026-12-04 08:28:16,549Z INFO evaluation batch=1/14 loss=1.090042 elapsed_seconds=0.2
+2026-12-04 08:28:18,870Z INFO evaluation batch=14/14 loss=1.799933 elapsed_seconds=2.5
+2026-12-04 08:28:19,135Z INFO bilstm epoch=43/50 train_loss=0.142621 train_f1=0.92958 val_f1=0.41541 val_accuracy=0.62563 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:28:31,342Z INFO training batch=25/110 loss=0.103175 elapsed_seconds=12.2
+2026-12-04 08:28:43,561Z INFO training batch=50/110 loss=0.179024 elapsed_seconds=24.4
+2026-12-04 08:28:55,780Z INFO training batch=75/110 loss=0.174064 elapsed_seconds=36.6
+2026-12-04 08:29:07,998Z INFO training batch=100/110 loss=0.101870 elapsed_seconds=48.9
+2026-12-04 08:29:13,082Z INFO evaluation batch=1/14 loss=1.144758 elapsed_seconds=0.2
+2026-12-04 08:29:15,401Z INFO evaluation batch=14/14 loss=1.810817 elapsed_seconds=2.5
+2026-12-04 08:29:15,684Z INFO bilstm epoch=44/50 train_loss=0.129984 train_f1=0.93655 val_f1=0.41010 val_accuracy=0.62227 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:29:27,876Z INFO training batch=25/110 loss=0.075029 elapsed_seconds=12.2
+2026-12-04 08:29:40,101Z INFO training batch=50/110 loss=0.100600 elapsed_seconds=24.4
+2026-12-04 08:29:52,320Z INFO training batch=75/110 loss=0.138636 elapsed_seconds=36.6
+2026-12-04 08:30:04,507Z INFO training batch=100/110 loss=0.081902 elapsed_seconds=48.8
+2026-12-04 08:30:09,587Z INFO evaluation batch=1/14 loss=1.148239 elapsed_seconds=0.2
+2026-12-04 08:30:11,912Z INFO evaluation batch=14/14 loss=1.835647 elapsed_seconds=2.5
+2026-12-04 08:30:12,076Z INFO bilstm epoch=45/50 train_loss=0.120013 train_f1=0.93904 val_f1=0.41844 val_accuracy=0.62227 seconds=56.2 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:30:24,289Z INFO training batch=25/110 loss=0.081685 elapsed_seconds=12.2
+2026-12-04 08:30:36,506Z INFO training batch=50/110 loss=0.118773 elapsed_seconds=24.4
+2026-12-04 08:30:48,734Z INFO training batch=75/110 loss=0.101712 elapsed_seconds=36.7
+2026-12-04 08:31:00,960Z INFO training batch=100/110 loss=0.116771 elapsed_seconds=48.9
+2026-12-04 08:31:06,037Z INFO evaluation batch=1/14 loss=1.147760 elapsed_seconds=0.2
+2026-12-04 08:31:08,352Z INFO evaluation batch=14/14 loss=1.915897 elapsed_seconds=2.5
+2026-12-04 08:31:08,527Z INFO bilstm epoch=46/50 train_loss=0.111191 train_f1=0.94459 val_f1=0.40957 val_accuracy=0.62059 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:31:20,727Z INFO training batch=25/110 loss=0.072421 elapsed_seconds=12.2
+2026-12-04 08:31:32,944Z INFO training batch=50/110 loss=0.109180 elapsed_seconds=24.4
+2026-12-04 08:31:45,195Z INFO training batch=75/110 loss=0.099262 elapsed_seconds=36.7
+2026-12-04 08:31:57,430Z INFO training batch=100/110 loss=0.131239 elapsed_seconds=48.9
+2026-12-04 08:32:02,525Z INFO evaluation batch=1/14 loss=1.150076 elapsed_seconds=0.2
+2026-12-04 08:32:04,849Z INFO evaluation batch=14/14 loss=1.926080 elapsed_seconds=2.5
+2026-12-04 08:32:05,070Z INFO bilstm epoch=47/50 train_loss=0.104850 train_f1=0.95033 val_f1=0.41747 val_accuracy=0.62395 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:32:17,295Z INFO training batch=25/110 loss=0.073785 elapsed_seconds=12.2
+2026-12-04 08:32:29,528Z INFO training batch=50/110 loss=0.107272 elapsed_seconds=24.5
+2026-12-04 08:32:41,772Z INFO training batch=75/110 loss=0.084429 elapsed_seconds=36.7
+2026-12-04 08:32:54,027Z INFO training batch=100/110 loss=0.079446 elapsed_seconds=49.0
+2026-12-04 08:32:59,108Z INFO evaluation batch=1/14 loss=1.147285 elapsed_seconds=0.2
+2026-12-04 08:33:01,431Z INFO evaluation batch=14/14 loss=1.943454 elapsed_seconds=2.5
+2026-12-04 08:33:01,686Z INFO bilstm epoch=48/50 train_loss=0.100880 train_f1=0.95279 val_f1=0.41315 val_accuracy=0.62339 seconds=56.4 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:33:13,907Z INFO training batch=25/110 loss=0.068810 elapsed_seconds=12.2
+2026-12-04 08:33:26,133Z INFO training batch=50/110 loss=0.115395 elapsed_seconds=24.4
+2026-12-04 08:33:38,356Z INFO training batch=75/110 loss=0.076321 elapsed_seconds=36.7
+2026-12-04 08:33:50,575Z INFO training batch=100/110 loss=0.095279 elapsed_seconds=48.9
+2026-12-04 08:33:55,674Z INFO evaluation batch=1/14 loss=1.151964 elapsed_seconds=0.2
+2026-12-04 08:33:57,997Z INFO evaluation batch=14/14 loss=1.960610 elapsed_seconds=2.5
+2026-12-04 08:33:58,182Z INFO bilstm epoch=49/50 train_loss=0.100218 train_f1=0.95393 val_f1=0.41324 val_accuracy=0.62507 seconds=56.3 best_epoch=28
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:93.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 08:34:10,392Z INFO training batch=25/110 loss=0.122104 elapsed_seconds=12.2
+2026-12-04 08:34:22,633Z INFO training batch=50/110 loss=0.100344 elapsed_seconds=24.5
+2026-12-04 08:34:34,865Z INFO training batch=75/110 loss=0.150972 elapsed_seconds=36.7
+2026-12-04 08:34:47,093Z INFO training batch=100/110 loss=0.152494 elapsed_seconds=48.9
+2026-12-04 08:34:52,176Z INFO evaluation batch=1/14 loss=1.161585 elapsed_seconds=0.2
+2026-12-04 08:34:54,500Z INFO evaluation batch=14/14 loss=1.934779 elapsed_seconds=2.5
+2026-12-04 08:34:54,668Z INFO bilstm epoch=50/50 train_loss=0.102514 train_f1=0.95144 val_f1=0.41664 val_accuracy=0.62283 seconds=56.3 best_epoch=28
+2026-12-04 08:34:54,718Z INFO Opening normalized NPZ directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz; recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3 (not rescanned)
+2026-12-04 08:34:56,777Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-04 08:34:57,023Z INFO evaluation batch=1/15 loss=0.918157 elapsed_seconds=0.2
+2026-12-04 08:34:59,426Z INFO evaluation batch=15/15 loss=1.128849 elapsed_seconds=2.6
+2026-12-04 08:34:59,580Z INFO Frozen checkpoint external evaluation chapman_shaoxing
+2026-12-04 08:35:00,032Z INFO Opening normalized external dataset directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; existing manifest hashes retained, no waveform scan
+2026-12-04 08:35:02,178Z INFO Opened normalized external dataset external1_ecg_arrhythmia shape=(225275000, 12) for requested-record inference
+2026-12-04 08:35:24,904Z INFO evaluation batch=1/69 loss=1.067613 elapsed_seconds=22.7
+2026-12-04 08:44:13,965Z INFO evaluation batch=25/69 loss=1.152430 elapsed_seconds=551.8
+2026-12-04 08:56:45,963Z INFO evaluation batch=50/69 loss=0.991149 elapsed_seconds=1303.8
+2026-12-04 09:02:36,765Z INFO evaluation batch=69/69 loss=2.455842 elapsed_seconds=1654.6
+2026-12-04 09:02:37,364Z INFO Frozen checkpoint external evaluation georgia
+2026-12-04 09:02:37,596Z INFO Opening normalized external dataset directly: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; existing manifest hashes retained, no waveform scan
+2026-12-04 09:02:37,760Z INFO Opened normalized external dataset external2_georgia shape=(51560000, 12) for requested-record inference
+2026-12-04 09:02:42,555Z INFO evaluation batch=1/67 loss=1.415155 elapsed_seconds=4.2
+2026-12-04 09:02:59,342Z INFO evaluation batch=25/67 loss=1.464166 elapsed_seconds=21.0
+2026-12-04 09:03:15,292Z INFO evaluation batch=50/67 loss=1.483796 elapsed_seconds=37.0
+2026-12-04 09:03:25,548Z INFO evaluation batch=67/67 loss=1.245024 elapsed_seconds=47.2
+2026-12-04 09:03:28,917Z INFO COMPLETE bilstm internal_macro_f1=0.417938 Shaoxing_macro_f1=0.418811 Georgia_macro_f1=0.407022
+2026-12-04 09:03:32,171Z INFO COMPLETE paired primary comparisons saved
+2026-12-04 09:03:32,171Z INFO END utc=2026-12-04T09:03:32.171196+00:00 exit_status=0
++ ECG_STATUS=0
+++ date -u +%FT%TZ
+END_UTC=2026-12-04T09:04:02Z EXIT_CODE=0 JOB_ID=3642365
++ printf 'END_UTC=%s EXIT_CODE=%s JOB_ID=%s\n' 2026-12-04T09:04:02Z 0 3642365
+RESUME_LAUNCHER_END_UTC=2026-12-04T09:04:02Z EXIT_CODE=0
+
+FINAL_REPORT_LAUNCH_REQUEST_UTC=2026-12-04T09:13:22.304059+00:00
+FINAL_REPORT_SRUN_COMMAND=srun -p gpu-a100-small -A MCB25081 -t 04:00:00 --jobid=3642365 --overlap --exact --nodes=1 --ntasks=1 --cpus-per-task=8 --job-name=ecg_baseline_report --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/logs/job_3642365.log bash -c 'printf "REPORT_STEP_ID=%s JOB_ID=%s\n" "$SLURM_STEP_ID" "$SLURM_JOB_ID"; exec bash ./finalize_benchmark.sh'
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login2)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.95% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 77.17% allocated...OK
+REPORT_STEP_ID=3 JOB_ID=3642365
+FINALIZE_START_UTC=2026-12-04T09:13:23Z JOB_ID=3642365 NODE=v330-007.ls6.tacc.utexas.edu THREADS=8
+ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py
+c9938f037ccb2d40ae363114415a8950548fbdebbc8f796804b61c73a2282a8a  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.sh
+FINALIZE_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --bootstrap 1000 --seed 42 
+2026-12-04 09:13:24,350 INFO START_UTC=2026-12-04T09:13:24.350417+00:00 COMMAND=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --bootstrap 1000 --seed 42 python=3.11.18 numpy=2.2.5
+2026-12-04 09:13:24,350 INFO SCOPE two completed baselines only; final statistics from saved probabilities; no training/inference/model loading
+2026-12-04 09:13:25,041 INFO INPUT_SHA256 5c58cb8e4ab401680a4a976b301a698e6e4ef46a120a4386bc07bf3e5bbbce5d resnet/results/seed42/metrics.json
+2026-12-04 09:13:25,041 INFO INPUT_SHA256 210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae resnet/results/seed42/selection.json
+2026-12-04 09:13:25,041 INFO INPUT_SHA256 874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18 resnet/results/seed42/config.json
+2026-12-04 09:13:25,041 INFO INPUT_SHA256 47a8491b3306098d4fc257dac1a1829f9c1babb955dd057757eecb67a1038a80 resnet/results/seed42/evaluation.json
+2026-12-04 09:13:25,041 INFO INPUT_SHA256 5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674 resnet/results/seed42/best.pt
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 397147124b6d24582ce5e48588173b43f55b261b3b2032d792444689e7c6c9e0 resnet/results/seed42/test_predictions.npz
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 39769d031a804edda31be82b2e8631e77a1906fc9699fb177d6e52272b7d3af1 resnet/results/seed42/chapman_shaoxing_predictions.npz
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 588c23d8c08d22244fe36b3f0ff61598632fdf22cf85827b3931f217d1f1ae86 resnet/results/seed42/georgia_predictions.npz
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 9e1b50b761a9295213e7a85b70dbe6bc3f53032063d8283869bea1bd03d5db6f bistm/results/seed42/metrics.json
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c bistm/results/seed42/selection.json
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e bistm/results/seed42/config.json
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 fd8eecc1346487088eb7dbc1812b59715bb1a265d23dc369baa5ae7b3e64f3c4 bistm/results/seed42/evaluation.json
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2 bistm/results/seed42/best.pt
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 1e9977a5425e897668c58b4024b7fa404c1d18cb4cf1230e65ffe80e19dea6e0 bistm/results/seed42/test_predictions.npz
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 4b04b41b759354a183b530689a68e7784359abd0df854edc3992e12d7af8cdbd bistm/results/seed42/chapman_shaoxing_predictions.npz
+2026-12-04 09:13:25,042 INFO INPUT_SHA256 fb205f41f64c73e8c71f3b75acfc50cbbe2b3c9c38c2d02df82c617d399dd57c bistm/results/seed42/georgia_predictions.npz
+2026-12-04 09:13:25,044 INFO REPORT_FINGERPRINT=7a8928f3a61270874a4105738f62b7f598b4a29279a7de22e02ee98043352cba PROVENANCE={"arguments":{"auprc":"non-interpolated AP","bootstrap":1000,"ci_quantiles":[0.025,0.975],"classes":["Normal","CD","STTC","HYP"],"cohorts":["test","chapman_shaoxing","georgia"],"ece_bins":15,"georgia_patient_map":null,"primary_policy":"saved primary masks","scope":["resnet","bilstm"],"seed":42},"code_sha256":"ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690","inputs":{"bistm/results/seed42/best.pt":"9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2","bistm/results/seed42/chapman_shaoxing_predictions.npz":"4b04b41b759354a183b530689a68e7784359abd0df854edc3992e12d7af8cdbd","bistm/results/seed42/config.json":"0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e","bistm/results/seed42/evaluation.json":"fd8eecc1346487088eb7dbc1812b59715bb1a265d23dc369baa5ae7b3e64f3c4","bistm/results/seed42/georgia_predictions.npz":"fb205f41f64c73e8c71f3b75acfc50cbbe2b3c9c38c2d02df82c617d399dd57c","bistm/results/seed42/metrics.json":"9e1b50b761a9295213e7a85b70dbe6bc3f53032063d8283869bea1bd03d5db6f","bistm/results/seed42/selection.json":"6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c","bistm/results/seed42/test_predictions.npz":"1e9977a5425e897668c58b4024b7fa404c1d18cb4cf1230e65ffe80e19dea6e0","resnet/results/seed42/best.pt":"5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674","resnet/results/seed42/chapman_shaoxing_predictions.npz":"39769d031a804edda31be82b2e8631e77a1906fc9699fb177d6e52272b7d3af1","resnet/results/seed42/config.json":"874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18","resnet/results/seed42/evaluation.json":"47a8491b3306098d4fc257dac1a1829f9c1babb955dd057757eecb67a1038a80","resnet/results/seed42/georgia_predictions.npz":"588c23d8c08d22244fe36b3f0ff61598632fdf22cf85827b3931f217d1f1ae86","resnet/results/seed42/metrics.json":"5c58cb8e4ab401680a4a976b301a698e6e4ef46a120a4386bc07bf3e5bbbce5d","resnet/results/seed42/selection.json":"210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae","resnet/results/seed42/test_predictions.npz":"397147124b6d24582ce5e48588173b43f55b261b3b2032d792444689e7c6c9e0"},"wrapper_sha256":"c9938f037ccb2d40ae363114415a8950548fbdebbc8f796804b61c73a2282a8a"}
+2026-12-04 09:13:25,099 INFO BOOTSTRAP_START dataset=test analysis=primary records=1798 units=1604 unit=patient (official PTB-XL patient_id) repetitions=1000 seed=10042
+2026-12-04 09:13:25,178 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=100/1000 seconds=0.1
+2026-12-04 09:13:25,259 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=200/1000 seconds=0.2
+2026-12-04 09:13:25,339 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=300/1000 seconds=0.2
+2026-12-04 09:13:25,418 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=400/1000 seconds=0.3
+2026-12-04 09:13:25,499 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=500/1000 seconds=0.4
+2026-12-04 09:13:25,578 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=600/1000 seconds=0.5
+2026-12-04 09:13:25,657 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=700/1000 seconds=0.6
+2026-12-04 09:13:25,738 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=800/1000 seconds=0.6
+2026-12-04 09:13:25,817 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=900/1000 seconds=0.7
+2026-12-04 09:13:25,898 INFO BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=1000/1000 seconds=0.8
+2026-12-04 09:13:25,916 INFO BOOTSTRAP_START dataset=chapman_shaoxing analysis=primary records=8795 units=8795 unit=patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation) repetitions=1000 seed=10043
+2026-12-04 09:13:26,105 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=100/1000 seconds=0.2
+2026-12-04 09:13:26,295 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=200/1000 seconds=0.4
+2026-12-04 09:13:26,483 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=300/1000 seconds=0.6
+2026-12-04 09:13:26,673 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=400/1000 seconds=0.8
+2026-12-04 09:13:26,863 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=500/1000 seconds=0.9
+2026-12-04 09:13:27,051 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=600/1000 seconds=1.1
+2026-12-04 09:13:27,241 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=700/1000 seconds=1.3
+2026-12-04 09:13:27,431 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=800/1000 seconds=1.5
+2026-12-04 09:13:27,618 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=900/1000 seconds=1.7
+2026-12-04 09:13:27,808 INFO BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=1000/1000 seconds=1.9
+2026-12-04 09:13:27,825 INFO BOOTSTRAP_START dataset=georgia analysis=primary records=8486 units=8486 unit=record; patient identity unavailable, NOT patient-level CI repetitions=1000 seed=10044
+2026-12-04 09:13:28,008 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=100/1000 seconds=0.2
+2026-12-04 09:13:28,189 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=200/1000 seconds=0.4
+2026-12-04 09:13:28,372 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=300/1000 seconds=0.5
+2026-12-04 09:13:28,556 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=400/1000 seconds=0.7
+2026-12-04 09:13:28,736 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=500/1000 seconds=0.9
+2026-12-04 09:13:28,920 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=600/1000 seconds=1.1
+2026-12-04 09:13:29,103 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=700/1000 seconds=1.3
+2026-12-04 09:13:29,284 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=800/1000 seconds=1.5
+2026-12-04 09:13:29,468 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=900/1000 seconds=1.6
+2026-12-04 09:13:29,651 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=1000/1000 seconds=1.8
+2026-12-04 09:13:29,668 INFO BOOTSTRAP_START dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators records=8544 units=8544 unit=record; patient identity unavailable, NOT patient-level CI repetitions=1000 seed=20044
+2026-12-04 09:13:29,852 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=100/1000 seconds=0.2
+2026-12-04 09:13:30,036 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=200/1000 seconds=0.4
+2026-12-04 09:13:30,220 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=300/1000 seconds=0.6
+2026-12-04 09:13:30,403 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=400/1000 seconds=0.7
+2026-12-04 09:13:30,587 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=500/1000 seconds=0.9
+2026-12-04 09:13:30,772 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=600/1000 seconds=1.1
+2026-12-04 09:13:30,959 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=700/1000 seconds=1.3
+2026-12-04 09:13:31,155 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=800/1000 seconds=1.5
+2026-12-04 09:13:31,346 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=900/1000 seconds=1.7
+2026-12-04 09:13:31,541 INFO BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=1000/1000 seconds=1.9
+2026-12-04 09:13:33,320 INFO Plotting final PNGs with matplotlib=3.11.2
+2026-12-04 09:13:34,951 INFO FINAL_TABLE rows=268 path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/performance_table.csv sha256=ff4d6bff7c1601bdcaced17d918198e80f64c421387a2e2062fecc649998e288
+2026-12-04 09:13:34,951 INFO FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/macro_f1_comparison.png sha256=c861821efe497f7c3f5f55cecb9fc5d04ce17fa0c58c4447cdca55b1559233c0
+2026-12-04 09:13:34,952 INFO FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/external_confusion_matrices.png sha256=f64396da20f87e499b7e3c73d6be932a14c3d95ed8c1d1d12046da0c98e86d84
+2026-12-04 09:13:34,952 INFO FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/calibration.png sha256=61ad4e35bed0c21d3e8b90b4b6223240ed119e40a175e76e94cc203eb04fe164
+2026-12-04 09:13:34,952 INFO COMPLETE_FINAL_REPORT scope=resnet,bilstm patient_level_ci_requirement_complete=false; Georgia unit=record; patient identity unavailable, NOT patient-level CI; no claim of complete Transformer interpretation or subgroup analysis
+FINALIZE_END_UTC=2026-12-04T09:13:35Z EXIT_CODE=0 JOB_ID=3642365
+REPORT_LAUNCHER_END_UTC=2026-12-04T09:13:35Z EXIT_CODE=0

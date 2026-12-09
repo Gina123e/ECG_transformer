@@ -1,0 +1,191 @@
+START_UTC=2026-12-08T09:15:50Z
+COMMAND=Chunked NumPy-only audit via Bash heredoc; source below; completed main run read-only
+# BEGIN_MAIN_FULL_IG_NUMPY_AUDIT
+
+import csv, datetime, hashlib, json, os, platform, sys
+from pathlib import Path
+import numpy as np
+root=Path('/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation')
+run=root/'attribution_overlap/runs/main_v2_input_ig_v1'
+pilot=root/'attribution_overlap/runs/main_v2_input_ig_pilot_v1'
+destination=root/'attribution_overlap/logs/full_input_ig_main_v1_independent_audit.json'
+classes=['Normal','CD','STTC','HYP']
+result={'run':str(run),'started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'audit_source_sha256':AUDIT_SOURCE_SHA256,'python':sys.version,'numpy':np.__version__,
+        'platform':platform.platform(),'cohorts':{},'checks':{}}
+def digest(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(8*1024*1024),b''): h.update(block)
+    return h.hexdigest()
+def load_npz(path):
+    with np.load(path,allow_pickle=False) as z: return {k:z[k] for k in z.files}
+def rows(path):
+    with path.open(newline='') as f: return list(csv.DictReader(f))
+def close(a,b,label,atol=3e-5,rtol=3e-5):
+    a,b=np.asarray(a),np.asarray(b)
+    np.testing.assert_allclose(a,b,atol=atol,rtol=rtol,equal_nan=True,err_msg=label)
+    finite=np.isfinite(a)&np.isfinite(b)
+    return float(np.max(np.abs(a[finite]-b[finite]))) if finite.any() else 0.
+def margin(logits):
+    a=np.asarray(logits,dtype=np.float64)
+    out=np.empty_like(a)
+    for c in range(4):
+        other=np.delete(a,c,axis=-1); mx=other.max(axis=-1)
+        out[...,c]=a[...,c]-mx-np.log(np.exp(other-mx[...,None]).sum(axis=-1))
+    return out
+plan=json.loads((run/'plan.json').read_text())
+summary=json.loads((run/'summary.json').read_text())
+manifest=json.loads((run/'manifest.json').read_text())
+result['remote_job']=plan['environment']['job_id']; result['remote_step']=plan['environment']['step_id']
+result['analyzed_source_sha256']=plan['source_sha256']['attribution_overlap/analyze.py']
+result['manifest_sha256']=digest(run/'manifest.json')
+assert summary['complete'] and not summary['pilot_only']
+assert summary['n_quantitative_total']==1200
+for relative, expected in manifest['files'].items():
+    path=run/relative
+    assert path.stat().st_size==expected['bytes'] and digest(path)==expected['sha256'],relative
+result['checks']['manifest_files_verified']=len(manifest['files'])
+for cohort,expected_n in [('test',1798),('chapman_shaoxing',8795),('georgia',8486)]:
+    co=run/'cohorts'/cohort
+    data=load_npz(co/'numerical.npz'); inputs=load_npz(co/'selected_inputs.npz'); pred=load_npz(co/'predictions.npz')
+    cache_path=root/'model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions'/f'{cohort}_predictions.npz'
+    cache=load_npz(cache_path)
+    assert digest(cache_path)==summary['cohorts'][cohort]['prediction_cache_sha256']
+    assert cache['checkpoint_sha256'].item()==plan['checkpoint_sha256']
+    assert cache['run_fingerprint'].item()==plan['selection']['run_fingerprint']
+    indices=data['source_indices']; ids=data['record_id'].astype(str); y=data['y']; n=len(y)
+    assert len(np.unique(ids))==n and np.all(np.diff(indices)>0)
+    for key in ['record_id','groups','y']:
+        np.testing.assert_array_equal(data[key],inputs[key]); np.testing.assert_array_equal(data[key],cache[key][indices])
+    np.testing.assert_array_equal(ids,pred['record_id'].astype(str))
+    np.testing.assert_array_equal(pred['cached_probabilities'],cache['probabilities'][indices])
+    cached_prediction=cache['probabilities'].argmax(1)
+    np.testing.assert_array_equal(pred['cached_predicted_class'],cached_prediction[indices])
+    np.testing.assert_array_equal(inputs['cached_predicted_class'],pred['cached_predicted_class'])
+    assert cache['primary'][indices].all() and int(cache['primary'].sum())==expected_n
+    for key in ['quantitative','showcase','target_requested']:
+        np.testing.assert_array_equal(data[key],inputs[key]); assert data[key].dtype==np.dtype(bool)
+    assert data['quantitative'].sum()==400 and data['showcase'].sum()==8
+    assert inputs['x'].shape==(n,12,2500) and inputs['x'].dtype==np.float32 and np.isfinite(inputs['x']).all()
+    candidates=rows(co/'candidate_pool.csv'); chosen=rows(co/'selected_records.csv')
+    assert len(candidates)==expected_n and len(chosen)==n
+    original_seed=json.loads((co/'showcase_verification.json').read_text())['original_selection_seed']
+    quantitative=[]; showcase=[]
+    for cls in range(4):
+        for correct in (True,False):
+            eligible=np.flatnonzero(cache['primary']&(cache['y']==cls)&((cached_prediction==cache['y'])==correct))
+            ordered=sorted(eligible,key=lambda i:hashlib.sha256(f'{plan["args"]["seed"]}:{cohort}:{cache["record_id"][i]}'.encode()).digest())
+            quantitative.extend(ordered[:plan['args']['per_stratum']])
+            showcase.append(min(eligible,key=lambda i:hashlib.sha256(f'{original_seed}:{cache["record_id"][i]}'.encode()).digest()))
+    assert set(indices)==set(quantitative)|set(showcase)
+    np.testing.assert_array_equal(data['quantitative'],np.isin(indices,quantitative))
+    np.testing.assert_array_equal(data['showcase'],np.isin(indices,showcase))
+    expected_requested=np.zeros((4,n),bool)
+    expected_requested[y,np.arange(n)]=True; expected_requested[pred['cached_predicted_class'],np.arange(n)]=True
+    expected_requested[:,data['showcase']]=True
+    np.testing.assert_array_equal(data['target_requested'],expected_requested)
+    requested=np.broadcast_to(expected_requested,(2,4,n))
+    for row in chosen:
+        i=int(row['record_axis_index'])
+        assert int(row['source_index'])==indices[i] and row['record_id']==ids[i] and row['group']==str(data['groups'][i])
+        assert row['true_class']==classes[int(y[i])] and row['cached_predicted_class']==classes[int(pred['cached_predicted_class'][i])]
+        assert (row['quantitative']=='True')==data['quantitative'][i] and (row['showcase']=='True')==data['showcase'][i]
+    raw=np.load(co/'input_ig.npy',mmap_mode='r')
+    assert raw.shape==(2,4,n,12,2500) and raw.dtype==np.float32
+    valid=np.zeros((2,4,n),bool); raw_sum=np.full((2,4,n),np.nan)
+    for bi in range(2):
+        for ci in range(4):
+            for start in range(0,n,32):
+                stop=min(start+32,n); block=np.asarray(raw[bi,ci,start:stop]); want=requested[bi,ci,start:stop]
+                finite=np.isfinite(block).all(axis=(-2,-1)); invalid=np.isnan(block).all(axis=(-2,-1))
+                np.testing.assert_array_equal(finite,want); assert invalid[~want].all()
+                valid[bi,ci,start:stop]=finite
+                raw_sum[bi,ci,start:stop]=block.astype(np.float64).sum(axis=(-2,-1))
+                for name,value in [('signed',block),('positive',np.maximum(block,0)),('negative',np.minimum(block,0)),('absolute',np.abs(block))]:
+                    patch=value.reshape(stop-start,12,100,25).sum(axis=-1)
+                    np.testing.assert_array_equal(patch,data[f'attribution_{name}_patch'][bi,ci,start:stop])
+                    np.testing.assert_array_equal(patch.sum(axis=-1),data[f'attribution_{name}_lead'][bi,ci,start:stop])
+    np.testing.assert_array_equal(data['finite'],valid); np.testing.assert_array_equal(data['target_valid'],valid)
+    for name in ['completeness_error','completeness_tolerance','endpoint_score_delta','completeness_signed_residual']:
+        assert np.isnan(data[name][~requested]).all() and np.isfinite(data[name][requested]).all()
+    endpoint=(margin(pred['fp32_logits'])[None]-margin(pred['baseline_logits'])).transpose(0,2,1)
+    endpoint_error=close(endpoint[requested],data['endpoint_score_delta'][requested],'endpoint mapping',atol=1e-4,rtol=3e-5)
+    residual_error=close(raw_sum-data['endpoint_score_delta'],data['completeness_signed_residual'],'raw sum residual')
+    close(np.abs(data['completeness_signed_residual']),data['completeness_error'],'saved completeness absolute')
+    close(.01+.01*np.abs(data['endpoint_score_delta']),data['completeness_tolerance'],'saved tolerance',atol=2e-7,rtol=2e-7)
+    np.testing.assert_array_equal(data['converged'],valid&(data['completeness_error']<=data['completeness_tolerance']))
+    assert np.isin(data['ig_steps'][requested],[128,256,512,1024]).all() and (data['ig_steps'][~requested]==0).all()
+    assert np.array_equal(data['baseline_names'],['mean','zero']) and np.array_equal(data['target_names'],classes)
+    pilot_co=pilot/'cohorts'/cohort; pilot_data=load_npz(pilot_co/'numerical.npz'); pilot_inputs=load_npz(pilot_co/'selected_inputs.npz')
+    pilot_raw=np.load(pilot_co/'input_ig.npy',mmap_mode='r')
+    comparisons=[]
+    for i in np.flatnonzero(data['showcase']):
+        p=int(np.flatnonzero(pilot_data['record_id'].astype(str)==ids[i])[0])
+        np.testing.assert_array_equal(inputs['x'][i],pilot_inputs['x'][p])
+        for bi in range(2):
+            for ci in range(4):
+                a=np.asarray(raw[bi,ci,i]); b=np.asarray(pilot_raw[bi,ci,p])
+                same_steps=bool(data['ig_steps'][bi,ci,i]==pilot_data['ig_steps'][bi,ci,p])
+                if same_steps: close(a,b,'same-node main vs pilot',atol=2e-6,rtol=2e-5)
+                af=np.load(co/'showcase_doubled_nodes'/f'baseline{bi}_target{ci}_record{i}.npy')
+                bf=np.load(pilot_co/'showcase_doubled_nodes'/f'baseline{bi}_target{ci}_record{p}.npy')
+                if same_steps: close(af,bf,'same-node fine main vs pilot',atol=2e-6,rtol=2e-5)
+                comparisons.append({'record_id':str(ids[i]),'baseline':bi,'target':ci,'same_steps':same_steps,
+                    'raw_bitwise_equal':bool(np.array_equal(a,b)),'raw_max_abs_difference':float(np.max(np.abs(a-b))),
+                    'raw_relative_l1':float(np.abs(a.astype(np.float64)-b).sum()/max(np.abs(b.astype(np.float64)).sum(),1e-20)),
+                    'fine_bitwise_equal':bool(np.array_equal(af,bf))})
+    assert len(comparisons)==64 and len(list((co/'showcase_doubled_nodes').glob('*.npy')))==64
+    failures=[{'record_id':str(ids[i]),'baseline':['mean','zero'][bi],'target':classes[ci],
+               'error':float(data['completeness_error'][bi,ci,i]),'tolerance':float(data['completeness_tolerance'][bi,ci,i]),
+               'steps':int(data['ig_steps'][bi,ci,i]),'quantitative':bool(data['quantitative'][i]),'showcase':bool(data['showcase'][i])}
+              for bi,ci,i in zip(*np.where(valid&~data['converged']))]
+    cached_changes=np.flatnonzero(pred['fp32_predicted_class']!=pred['cached_predicted_class'])
+    item={'records':n,'quantitative':int(data['quantitative'].sum()),'showcase':int(data['showcase'].sum()),
+          'showcase_only':int((data['showcase']&~data['quantitative']).sum()),
+          'requested_attributions':int(requested.sum()),'unrequested_all_nan_cells':int((~requested).sum()),
+          'quantitative_hash_and_showcase_union_verified':True,'patch_and_lead_sums_bitwise_equal':True,
+          'endpoint_score_max_abs_difference':endpoint_error,'residual_max_abs_difference':residual_error,
+          'completeness_failures':failures,'n_completeness_failed':len(failures),
+          'base_node_counts':{str(k):int((data['ig_steps'][requested]==k).sum()) for k in np.unique(data['ig_steps'][requested])},
+          'fp32_cached_argmax_changes':len(cached_changes),'fp32_changed_record_ids':ids[cached_changes].tolist(),
+          'showcase_comparison':comparisons,'showcase_raw_all_bitwise_equal':all(r['raw_bitwise_equal'] for r in comparisons),
+          'showcase_fine_all_bitwise_equal':all(r['fine_bitwise_equal'] for r in comparisons),
+          'frozen_cache_sha256':digest(cache_path)}
+    assert item['requested_attributions']==summary['cohorts'][cohort]['n_attributions']
+    assert item['n_completeness_failed']==summary['cohorts'][cohort]['n_completeness_failed']
+    assert len(cached_changes)==summary['cohorts'][cohort]['prediction_precision']['argmax_changes']
+    result['cohorts'][cohort]=item
+    print('AUDIT_COHORT',cohort,json.dumps({k:v for k,v in item.items() if k!='showcase_comparison'},sort_keys=True))
+    del raw,pilot_raw,data,inputs,pred,pilot_data,pilot_inputs
+qc_rows=rows(run/'per_target_qc.csv'); lead_rows=rows(run/'per_lead_summary.csv')
+expected_maps=sum(v['requested_attributions'] for v in result['cohorts'].values())
+assert len(qc_rows)==expected_maps and len(lead_rows)==12*expected_maps
+assert len({(r['cohort'],r['record_id'],r['baseline'],r['target_class']) for r in qc_rows})==expected_maps
+assert len({(r['cohort'],r['record_id'],r['baseline'],r['target_class'],r['lead']) for r in lead_rows})==12*expected_maps
+assert expected_maps==summary['n_attributions_total']
+assert sum(v['records'] for v in result['cohorts'].values())==summary['n_total']
+result['checks'].update(requested_attributions=expected_maps,
+    unrequested_all_nan_cells=sum(v['unrequested_all_nan_cells'] for v in result['cohorts'].values()),
+    quantitative_records=sum(v['quantitative'] for v in result['cohorts'].values()),
+    selected_records=sum(v['records'] for v in result['cohorts'].values()),
+    completeness_failed=sum(v['n_completeness_failed'] for v in result['cohorts'].values()),
+    csv_target_rows=len(qc_rows),csv_lead_rows=len(lead_rows))
+assert result['checks']['completeness_failed']==summary['n_completeness_failed_total']
+assert digest(run/'manifest.json')==result['manifest_sha256']
+for relative,expected in manifest['files'].items(): assert digest(run/relative)==expected['sha256'],relative
+result.update(status='passed_saved_array_consistency',exit_status=0,ended_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+destination.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n')
+print('AUDIT_COMPLETE',json.dumps({'checks':result['checks'],'output':str(destination)},sort_keys=True))
+
+# END_MAIN_FULL_IG_NUMPY_AUDIT
+AUDIT_COHORT test {"base_node_counts": {"1024": 3, "128": 1069, "256": 162, "512": 26}, "completeness_failures": [], "endpoint_score_max_abs_difference": 4.9564085631281785e-06, "fp32_cached_argmax_changes": 0, "fp32_changed_record_ids": [], "frozen_cache_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374", "n_completeness_failed": 0, "patch_and_lead_sums_bitwise_equal": true, "quantitative": 400, "quantitative_hash_and_showcase_union_verified": true, "records": 406, "requested_attributions": 1260, "residual_max_abs_difference": 2.628983651220551e-06, "showcase": 8, "showcase_fine_all_bitwise_equal": true, "showcase_only": 6, "showcase_raw_all_bitwise_equal": false, "unrequested_all_nan_cells": 1988}
+AUDIT_COHORT chapman_shaoxing {"base_node_counts": {"1024": 1, "128": 1056, "256": 173, "512": 32}, "completeness_failures": [], "endpoint_score_max_abs_difference": 4.6213254214499955e-06, "fp32_cached_argmax_changes": 0, "fp32_changed_record_ids": [], "frozen_cache_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71", "n_completeness_failed": 0, "patch_and_lead_sums_bitwise_equal": true, "quantitative": 400, "quantitative_hash_and_showcase_union_verified": true, "records": 407, "requested_attributions": 1262, "residual_max_abs_difference": 2.1060246027104768e-06, "showcase": 8, "showcase_fine_all_bitwise_equal": true, "showcase_only": 7, "showcase_raw_all_bitwise_equal": false, "unrequested_all_nan_cells": 1994}
+AUDIT_COHORT georgia {"base_node_counts": {"1024": 4, "128": 1075, "256": 153, "512": 32}, "completeness_failures": [], "endpoint_score_max_abs_difference": 3.879826300234868e-06, "fp32_cached_argmax_changes": 1, "fp32_changed_record_ids": ["georgia/g10/E09770"], "frozen_cache_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40", "n_completeness_failed": 0, "patch_and_lead_sums_bitwise_equal": true, "quantitative": 400, "quantitative_hash_and_showcase_union_verified": true, "records": 408, "requested_attributions": 1264, "residual_max_abs_difference": 2.5591084655829377e-06, "showcase": 8, "showcase_fine_all_bitwise_equal": true, "showcase_only": 8, "showcase_raw_all_bitwise_equal": false, "unrequested_all_nan_cells": 2000}
+AUDIT_COMPLETE {"checks": {"completeness_failed": 0, "csv_lead_rows": 45432, "csv_target_rows": 3786, "manifest_files_verified": 242, "quantitative_records": 1200, "requested_attributions": 3786, "selected_records": 1221, "unrequested_all_nan_cells": 5982}, "output": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/full_input_ig_main_v1_independent_audit.json"}
+END_UTC=2026-12-08T09:15:53Z
+EXIT_STATUS=0
+FOLLOWUP_COMMAND=NumPy read of completed audit.json plus main Georgia predictions/target mask to summarize batch precision and changed target case
+SHOWCASE_BATCH_PRECISION {"maps_compared": 192, "same_node_count": 192, "raw_bitwise_equal": 174, "fine_bitwise_equal": 192, "raw_max_abs_difference": 1.7881393432617188e-07, "raw_max_relative_l1": 7.83056965202427e-08}
+PRECISION_CHANGED_CASE {"record_id": "georgia/g10/E09770", "true_class": "STTC", "cached_prediction": "HYP", "fp32_prediction": "Normal", "cached_correct": false, "fp32_correct": false, "quantitative": true, "showcase": false, "requested_classes": ["STTC", "HYP"], "normal_computed": false, "normal_maps_all_nan": true}
+FOLLOWUP_EXIT_STATUS=0

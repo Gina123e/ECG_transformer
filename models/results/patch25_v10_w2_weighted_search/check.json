@@ -1,0 +1,300 @@
+{
+  "baseline_config": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "baseline_initial_state_sha256": "8ccef08c1c50e67d7ab210df314b4edf1e0e5891fc37cab05b7ca471e2de799c",
+  "baseline_initial_tensors_equal": true,
+  "baseline_logits_max_abs_error": 0.0,
+  "baseline_parameter_count": 2868773,
+  "completed_at_utc": "2026-12-06T08:00:50.315639+00:00",
+  "identity": {
+    "class_weight_fingerprint": "05b0a716fd21cf2dcc768e4e24bbca1ee81e29b3d164da53c8e013307c4e1709",
+    "environment": {
+      "cuda_runtime": "12.6",
+      "cudnn": 91002,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "torch": "2.8.0+cu126"
+    },
+    "model_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "source_sha256": "ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185"
+  },
+  "locality_scope": "encoder input; excludes CNN/SE/training-BatchNorm dependencies",
+  "loss_precision_policy": "PyTorch 2.8 integer-target CE: BF16 log_softmax, then FP32 weighted NLL reduction; FP32/FP64 oracles recorded separately",
+  "native_loss_source": "https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/native/LossNLL.cpp#L604-L610",
+  "parameterized_variants": [
+    {
+      "ce_output_precision": "torch.float32",
+      "cls_max_abs_change": 0.03047192096710205,
+      "cpu_fp64_oracle_delta": 0.0019551363837075897,
+      "cross_window_max_abs_error": 0.0,
+      "dropout": 0.3,
+      "encoder_shape": [
+        2,
+        101,
+        256
+      ],
+      "ffn": 2048,
+      "finite_bf16_backward": true,
+      "fp32_oracle_delta": 0.0019551515579223633,
+      "gradient_norms": {
+        "attention": 1.4796258211135864,
+        "cls": 0.1007697656750679,
+        "conv1": 2.6589155197143555
+      },
+      "logit_shape": [
+        2,
+        4
+      ],
+      "loss_diagnostic": {
+        "autocast_ce": 1.4063184261322021,
+        "autocast_manual": 1.4063184261322021,
+        "autocast_manual_denominator": 5.76261568069458,
+        "autocast_manual_numerator": 8.104072570800781,
+        "autocast_nll": [
+          1.2578125,
+          1.4375
+        ],
+        "autocast_target_weights": [
+          1.0,
+          4.76261568069458
+        ],
+        "cpu_fp64_ce": 1.4043632897484946,
+        "cpu_fp64_manual": 1.4043632897484946,
+        "disabled_fp32_ce": 1.4043632745742798,
+        "disabled_fp32_denominator": 5.76261568069458,
+        "disabled_fp32_manual": 1.4043632745742798,
+        "disabled_fp32_nll": [
+          1.2546913623809814,
+          1.435789704322815
+        ],
+        "disabled_fp32_numerator": 8.092805862426758,
+        "dropout": 0.3,
+        "dtype_autocast_ce": "torch.float32",
+        "dtype_autocast_manual": "torch.float32",
+        "dtype_autocast_nll": "torch.float32",
+        "dtype_logits": "torch.bfloat16",
+        "dtype_native_log_softmax": "torch.bfloat16",
+        "dtype_target": "torch.int64",
+        "dtype_weights": "torch.float32",
+        "ffn": 2048,
+        "logits": [
+          [
+            0.1513671875,
+            0.125,
+            -0.04345703125,
+            -0.19140625
+          ],
+          [
+            -0.05322265625,
+            0.283203125,
+            -0.1767578125,
+            -0.0283203125
+          ]
+        ],
+        "target": [
+          0,
+          3
+        ],
+        "weights": [
+          1.0,
+          6.68763542175293,
+          5.6742329597473145,
+          4.76261568069458
+        ]
+      },
+      "native_log_softmax_precision": "torch.bfloat16",
+      "native_manual_abs_error": 0.0,
+      "parameters": 2868773,
+      "patch_shape": [
+        2,
+        100,
+        256
+      ]
+    },
+    {
+      "ce_output_precision": "torch.float32",
+      "cls_max_abs_change": 0.015401303768157959,
+      "cpu_fp64_oracle_delta": 0.0015446166149204466,
+      "cross_window_max_abs_error": 0.0,
+      "dropout": 0.1,
+      "encoder_shape": [
+        2,
+        101,
+        256
+      ],
+      "ffn": 512,
+      "finite_bf16_backward": true,
+      "fp32_oracle_delta": 0.0015445947647094727,
+      "gradient_norms": {
+        "attention": 1.300031304359436,
+        "cls": 0.09237046539783478,
+        "conv1": 3.0416531562805176
+      },
+      "logit_shape": [
+        2,
+        4
+      ],
+      "loss_diagnostic": {
+        "autocast_ce": 1.2578125,
+        "autocast_manual": 1.2578125,
+        "autocast_manual_denominator": 5.76261568069458,
+        "autocast_manual_numerator": 7.248290061950684,
+        "autocast_nll": [
+          1.2578125,
+          1.2578125
+        ],
+        "autocast_target_weights": [
+          1.0,
+          4.76261568069458
+        ],
+        "cpu_fp64_ce": 1.2562678833850796,
+        "cpu_fp64_manual": 1.2562678833850796,
+        "disabled_fp32_ce": 1.2562679052352905,
+        "disabled_fp32_denominator": 5.76261568069458,
+        "disabled_fp32_manual": 1.2562679052352905,
+        "disabled_fp32_nll": [
+          1.254129409790039,
+          1.2567168474197388
+        ],
+        "disabled_fp32_numerator": 7.239388942718506,
+        "dropout": 0.1,
+        "dtype_autocast_ce": "torch.float32",
+        "dtype_autocast_manual": "torch.float32",
+        "dtype_autocast_nll": "torch.float32",
+        "dtype_logits": "torch.bfloat16",
+        "dtype_native_log_softmax": "torch.bfloat16",
+        "dtype_target": "torch.int64",
+        "dtype_weights": "torch.float32",
+        "ffn": 512,
+        "logits": [
+          [
+            0.19140625,
+            -0.2353515625,
+            0.005615234375,
+            0.212890625
+          ],
+          [
+            0.099609375,
+            -0.2578125,
+            -0.020751953125,
+            0.1279296875
+          ]
+        ],
+        "target": [
+          0,
+          3
+        ],
+        "weights": [
+          1.0,
+          6.68763542175293,
+          5.6742329597473145,
+          4.76261568069458
+        ]
+      },
+      "native_log_softmax_precision": "torch.bfloat16",
+      "native_manual_abs_error": 0.0,
+      "parameters": 1292837,
+      "patch_shape": [
+        2,
+        100,
+        256
+      ]
+    },
+    {
+      "ce_output_precision": "torch.float32",
+      "cls_max_abs_change": 0.0260162353515625,
+      "cpu_fp64_oracle_delta": -0.0027498061420154762,
+      "cross_window_max_abs_error": 0.0,
+      "dropout": 0.4,
+      "encoder_shape": [
+        2,
+        101,
+        256
+      ],
+      "ffn": 1024,
+      "finite_bf16_backward": true,
+      "fp32_oracle_delta": -0.0027496814727783203,
+      "gradient_norms": {
+        "attention": 2.1574554443359375,
+        "cls": 0.11694370955228806,
+        "conv1": 3.2661685943603516
+      },
+      "logit_shape": [
+        2,
+        4
+      ],
+      "loss_diagnostic": {
+        "autocast_ce": 1.556570291519165,
+        "autocast_manual": 1.556570291519165,
+        "autocast_manual_denominator": 5.76261568069458,
+        "autocast_manual_numerator": 8.969916343688965,
+        "autocast_nll": [
+          1.15625,
+          1.640625
+        ],
+        "autocast_target_weights": [
+          1.0,
+          4.76261568069458
+        ],
+        "cpu_fp64_ce": 1.5593200976611805,
+        "cpu_fp64_manual": 1.5593200976611805,
+        "disabled_fp32_ce": 1.5593199729919434,
+        "disabled_fp32_denominator": 5.76261568069458,
+        "disabled_fp32_manual": 1.5593199729919434,
+        "disabled_fp32_nll": [
+          1.1571009159088135,
+          1.6437734365463257
+        ],
+        "disabled_fp32_numerator": 8.985761642456055,
+        "dropout": 0.4,
+        "dtype_autocast_ce": "torch.float32",
+        "dtype_autocast_manual": "torch.float32",
+        "dtype_autocast_nll": "torch.float32",
+        "dtype_logits": "torch.bfloat16",
+        "dtype_native_log_softmax": "torch.bfloat16",
+        "dtype_target": "torch.int64",
+        "dtype_weights": "torch.float32",
+        "ffn": 1024,
+        "logits": [
+          [
+            0.0546875,
+            0.1298828125,
+            -0.5625,
+            -0.51953125
+          ],
+          [
+            0.2314453125,
+            -0.2119140625,
+            -0.1484375,
+            -0.353515625
+          ]
+        ],
+        "target": [
+          0,
+          3
+        ],
+        "weights": [
+          1.0,
+          6.68763542175293,
+          5.6742329597473145,
+          4.76261568069458
+        ]
+      },
+      "native_log_softmax_precision": "torch.bfloat16",
+      "native_manual_abs_error": 0.0,
+      "parameters": 1818149,
+      "patch_shape": [
+        2,
+        100,
+        256
+      ]
+    }
+  ],
+  "passed": true,
+  "rng_restored": true,
+  "synthetic_input_only": true,
+  "test_access": false
+}

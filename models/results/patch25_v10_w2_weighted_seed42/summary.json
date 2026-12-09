@@ -1,0 +1,2597 @@
+{
+  "artifacts_sha256": {
+    "class_weights.csv": "687b5734d615fa666cb72de4778faf1e8b78b97e0960e17df90cf19eb4a73f8c",
+    "class_weights.json": "140ef973edb44e4c0cca1aa79a06d094fe7e1bb9aa8f8775acb1541a2048154d",
+    "classwise_metrics.csv": "3b893edda4718af9ef88f14ca670b50ab9d5edd11bb03b392b598090c679ef73",
+    "summary.csv": "5c62f957da56aaa3452a80b9c5069849d3295f66ec49a0d62447c98fe5ca51ea",
+    "summary.pdf": "6e0f73ba4179ad153a33cbd2821cd31f0465204246a2b0a6d91c669596f03dfd",
+    "summary.png": "af04f4d66e46ab7311c4625e72937e515b591665ac3ae87f1cf4b9f459958717"
+  },
+  "class_weights": {
+    "augmentation": null,
+    "balanced_sampling": false,
+    "batch_reduction": "sum(w[y_i] * negative_log_probability_i) / sum(w[y_i])",
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "counts": [
+      9249,
+      1383,
+      1630,
+      1942
+    ],
+    "epoch_loss_aggregation": "sum(batch_weighted_loss * batch_target_weight_sum) / sum(all_target_weights)",
+    "fold_class_counts": {
+      "1": [
+        1143,
+        183,
+        208,
+        227
+      ],
+      "2": [
+        1174,
+        164,
+        193,
+        246
+      ],
+      "3": [
+        1165,
+        168,
+        193,
+        265
+      ],
+      "4": [
+        1147,
+        167,
+        223,
+        240
+      ],
+      "5": [
+        1156,
+        176,
+        203,
+        236
+      ],
+      "6": [
+        1152,
+        181,
+        207,
+        234
+      ],
+      "7": [
+        1147,
+        176,
+        201,
+        257
+      ],
+      "8": [
+        1165,
+        168,
+        202,
+        237
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "n_records": 14204,
+    "recorded_train_npz_sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+    "rows": [
+      {
+        "class": "Normal",
+        "class_count_over_normal": 1.0,
+        "class_index": 0,
+        "count": 9249,
+        "normal_count_over_class": 1.0,
+        "normal_minus_class_count": 0,
+        "proportion": 0.6511546043368065,
+        "training_loss_weight": 1.0,
+        "weighted_class_mass": 9249.0
+      },
+      {
+        "class": "CD",
+        "class_count_over_normal": 0.1495296788842037,
+        "class_index": 1,
+        "count": 1383,
+        "normal_count_over_class": 6.68763557483731,
+        "normal_minus_class_count": 7866,
+        "proportion": 0.09736693889045339,
+        "training_loss_weight": 6.68763557483731,
+        "weighted_class_mass": 9249.0
+      },
+      {
+        "class": "STTC",
+        "class_count_over_normal": 0.17623526867769487,
+        "class_index": 2,
+        "count": 1630,
+        "normal_count_over_class": 5.674233128834356,
+        "normal_minus_class_count": 7619,
+        "proportion": 0.1147564066460152,
+        "training_loss_weight": 5.674233128834356,
+        "weighted_class_mass": 9249.0
+      },
+      {
+        "class": "HYP",
+        "class_count_over_normal": 0.2099686452589469,
+        "class_index": 3,
+        "count": 1942,
+        "normal_count_over_class": 4.762615859938208,
+        "normal_minus_class_count": 7307,
+        "proportion": 0.13672205012672486,
+        "training_loss_weight": 4.762615859938208,
+        "weighted_class_mass": 9249.0
+      }
+    ],
+    "source": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz",
+    "source_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "source_split": "train",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "training_label_hash_encoding": "int64 little-endian, C-order, existing record order",
+    "training_labels_sha256": "e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f",
+    "waveform_access": "none for class counting; reuse recorded archive hash",
+    "weight_formula": "w_c = N_Normal / N_c; Normal weight = 1; no clipping, exponent, or smoothing",
+    "weight_scope": "training objective only; validation/test losses and all metrics are unweighted",
+    "weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ]
+  },
+  "classwise_metrics": [
+    {
+      "class": "Normal",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.003729762723010066,
+      "delta_precision_vs_unweighted_w2": -0.02569876103348867,
+      "delta_recall_vs_unweighted_w2": 0.022827041264266823,
+      "f1": 0.7893004115226337,
+      "model": "bilstm",
+      "precision": 0.7428350116189001,
+      "predicted_count": 1291,
+      "recall": 0.8419666374012291,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1139
+    },
+    {
+      "class": "CD",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.024207971384772597,
+      "delta_precision_vs_unweighted_w2": -0.03577302631578949,
+      "delta_recall_vs_unweighted_w2": -0.01704545454545453,
+      "f1": 0.27184466019417475,
+      "model": "bilstm",
+      "precision": 0.3157894736842105,
+      "predicted_count": 133,
+      "recall": 0.23863636363636365,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 176
+    },
+    {
+      "class": "STTC",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.06362451108213818,
+      "delta_precision_vs_unweighted_w2": -0.02349204866543675,
+      "delta_recall_vs_unweighted_w2": -0.09734513274336282,
+      "f1": 0.3583535108958838,
+      "model": "bilstm",
+      "precision": 0.39572192513368987,
+      "predicted_count": 187,
+      "recall": 0.3274336283185841,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 226
+    },
+    {
+      "class": "HYP",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.04113617749981391,
+      "delta_precision_vs_unweighted_w2": -0.013310089754764554,
+      "delta_recall_vs_unweighted_w2": -0.05836575875486383,
+      "f1": 0.25225225225225223,
+      "model": "bilstm",
+      "precision": 0.2994652406417112,
+      "predicted_count": 187,
+      "recall": 0.2178988326848249,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 257
+    },
+    {
+      "class": "Normal",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.002554453718379035,
+      "delta_precision_vs_unweighted_w2": -0.02408082697526559,
+      "delta_recall_vs_unweighted_w2": 0.03511852502194901,
+      "f1": 0.7955846279640229,
+      "model": "resnet",
+      "precision": 0.7444529456771232,
+      "predicted_count": 1307,
+      "recall": 0.8542581211589113,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1139
+    },
+    {
+      "class": "CD",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.041695712791913586,
+      "delta_precision_vs_unweighted_w2": 0.05319940476190477,
+      "delta_recall_vs_unweighted_w2": 0.034090909090909116,
+      "f1": 0.33774834437086093,
+      "model": "resnet",
+      "precision": 0.40476190476190477,
+      "predicted_count": 126,
+      "recall": 0.2897727272727273,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 176
+    },
+    {
+      "class": "STTC",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.007774044137680514,
+      "delta_precision_vs_unweighted_w2": -0.01611319860532817,
+      "delta_recall_vs_unweighted_w2": 0.035398230088495575,
+      "f1": 0.4297520661157025,
+      "model": "resnet",
+      "precision": 0.40310077519379844,
+      "predicted_count": 258,
+      "recall": 0.46017699115044247,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 226
+    },
+    {
+      "class": "HYP",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.10108073744437382,
+      "delta_precision_vs_unweighted_w2": 0.014327473341841979,
+      "delta_recall_vs_unweighted_w2": -0.14007782101167318,
+      "f1": 0.19230769230769232,
+      "model": "resnet",
+      "precision": 0.32710280373831774,
+      "predicted_count": 107,
+      "recall": 0.13618677042801555,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 257
+    },
+    {
+      "class": "Normal",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.012175535242181512,
+      "delta_precision_vs_unweighted_w2": 0.0029867422309579617,
+      "delta_recall_vs_unweighted_w2": 0.022827041264266823,
+      "f1": 0.8052057094878253,
+      "model": "v7",
+      "precision": 0.7715205148833467,
+      "predicted_count": 1243,
+      "recall": 0.8419666374012291,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1139
+    },
+    {
+      "class": "CD",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.019736842105263164,
+      "delta_precision_vs_unweighted_w2": -0.004623724489795922,
+      "delta_recall_vs_unweighted_w2": 0.034090909090909116,
+      "f1": 0.3157894736842105,
+      "model": "v7",
+      "precision": 0.3469387755102041,
+      "predicted_count": 147,
+      "recall": 0.2897727272727273,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 176
+    },
+    {
+      "class": "STTC",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.003742598864550084,
+      "delta_precision_vs_unweighted_w2": 0.007452692867540078,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.42572062084257206,
+      "model": "v7",
+      "precision": 0.4266666666666667,
+      "predicted_count": 225,
+      "recall": 0.4247787610619469,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 226
+    },
+    {
+      "class": "HYP",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.04338842975206614,
+      "delta_precision_vs_unweighted_w2": -0.012228882309044065,
+      "delta_recall_vs_unweighted_w2": -0.06225680933852143,
+      "f1": 0.25,
+      "model": "v7",
+      "precision": 0.3005464480874317,
+      "predicted_count": 183,
+      "recall": 0.2140077821011673,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 257
+    },
+    {
+      "class": "Normal",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.7930301742456438,
+      "model": "unweighted_w2",
+      "precision": 0.7685337726523888,
+      "predicted_count": 1214,
+      "recall": 0.8191395961369623,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1139
+    },
+    {
+      "class": "CD",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.29605263157894735,
+      "model": "unweighted_w2",
+      "precision": 0.3515625,
+      "predicted_count": 128,
+      "recall": 0.2556818181818182,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 176
+    },
+    {
+      "class": "STTC",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.421978021978022,
+      "model": "unweighted_w2",
+      "precision": 0.4192139737991266,
+      "predicted_count": 229,
+      "recall": 0.4247787610619469,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 226
+    },
+    {
+      "class": "HYP",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.29338842975206614,
+      "model": "unweighted_w2",
+      "precision": 0.31277533039647576,
+      "predicted_count": 227,
+      "recall": 0.27626459143968873,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 257
+    },
+    {
+      "class": "Normal",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.05476843598390557,
+      "delta_precision_vs_unweighted_w2": 0.08778140695363679,
+      "delta_recall_vs_unweighted_w2": -0.17032484635645306,
+      "f1": 0.7382617382617382,
+      "model": "w2_weighted",
+      "precision": 0.8563151796060255,
+      "predicted_count": 863,
+      "recall": 0.6488147497805092,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1139
+    },
+    {
+      "class": "CD",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.08836295283663709,
+      "delta_precision_vs_unweighted_w2": 0.00250448564593303,
+      "delta_recall_vs_unweighted_w2": 0.1647727272727273,
+      "f1": 0.38441558441558443,
+      "model": "w2_weighted",
+      "precision": 0.35406698564593303,
+      "predicted_count": 209,
+      "recall": 0.42045454545454547,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 176
+    },
+    {
+      "class": "STTC",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": -0.0054609663227257466,
+      "delta_precision_vs_unweighted_w2": -0.06876080159368853,
+      "delta_recall_vs_unweighted_w2": 0.08849557522123896,
+      "f1": 0.41651705565529623,
+      "model": "w2_weighted",
+      "precision": 0.3504531722054381,
+      "predicted_count": 331,
+      "recall": 0.5132743362831859,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 226
+    },
+    {
+      "class": "HYP",
+      "dataset": "test",
+      "delta_f1_vs_unweighted_w2": 0.08391218374486636,
+      "delta_precision_vs_unweighted_w2": -0.0013829253331846258,
+      "delta_recall_vs_unweighted_w2": 0.20233463035019456,
+      "f1": 0.3773006134969325,
+      "model": "w2_weighted",
+      "precision": 0.31139240506329113,
+      "predicted_count": 395,
+      "recall": 0.4785992217898833,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 257
+    },
+    {
+      "class": "Normal",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.00019547319981816358,
+      "delta_precision_vs_unweighted_w2": -0.016321507682984904,
+      "delta_recall_vs_unweighted_w2": 0.017984330484330457,
+      "f1": 0.8221665081697934,
+      "model": "bilstm",
+      "precision": 0.7990253738867418,
+      "predicted_count": 5951,
+      "recall": 0.8466880341880342,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 5616
+    },
+    {
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.03288024457278885,
+      "delta_precision_vs_unweighted_w2": -0.0621376502685651,
+      "delta_recall_vs_unweighted_w2": -0.020960698689956314,
+      "f1": 0.21697582911748173,
+      "model": "bilstm",
+      "precision": 0.30441640378548895,
+      "predicted_count": 634,
+      "recall": 0.1685589519650655,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1145
+    },
+    {
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.025418446820213658,
+      "delta_precision_vs_unweighted_w2": 0.015534689619196684,
+      "delta_recall_vs_unweighted_w2": -0.08635996771589993,
+      "f1": 0.3932020084974894,
+      "model": "bilstm",
+      "precision": 0.37703703703703706,
+      "predicted_count": 1350,
+      "recall": 0.41081517352703795,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1239
+    },
+    {
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.014653139441411445,
+      "delta_precision_vs_unweighted_w2": 0.004896657160497447,
+      "delta_recall_vs_unweighted_w2": 0.02515723270440251,
+      "f1": 0.24290030211480362,
+      "model": "bilstm",
+      "precision": 0.23372093023255813,
+      "predicted_count": 860,
+      "recall": 0.2528301886792453,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 795
+    },
+    {
+      "class": "Normal",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.00823071409920817,
+      "delta_precision_vs_unweighted_w2": -0.007323958933623476,
+      "delta_recall_vs_unweighted_w2": 0.024928774928774877,
+      "f1": 0.8302017490691834,
+      "model": "resnet",
+      "precision": 0.8080229226361032,
+      "predicted_count": 5933,
+      "recall": 0.8536324786324786,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 5616
+    },
+    {
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.0667147759340547,
+      "delta_precision_vs_unweighted_w2": -0.06695087945087946,
+      "delta_recall_vs_unweighted_w2": -0.05764192139737989,
+      "f1": 0.18314129775621588,
+      "model": "resnet",
+      "precision": 0.2996031746031746,
+      "predicted_count": 504,
+      "recall": 0.13187772925764193,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1145
+    },
+    {
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.015329768039029579,
+      "delta_precision_vs_unweighted_w2": -0.0026632972859142456,
+      "delta_recall_vs_unweighted_w2": 0.05165456012913633,
+      "f1": 0.4339502233567326,
+      "model": "resnet",
+      "precision": 0.35883905013192613,
+      "predicted_count": 1895,
+      "recall": 0.5488297013720742,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1239
+    },
+    {
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.021569897172597274,
+      "delta_precision_vs_unweighted_w2": 0.05195326472491554,
+      "delta_recall_vs_unweighted_w2": -0.06415094339622643,
+      "f1": 0.2066772655007949,
+      "model": "resnet",
+      "precision": 0.28077753779697623,
+      "predicted_count": 463,
+      "recall": 0.16352201257861634,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 795
+    },
+    {
+      "class": "Normal",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.01867965595183685,
+      "delta_precision_vs_unweighted_w2": 0.01071018271353219,
+      "delta_recall_vs_unweighted_w2": 0.027065527065527006,
+      "f1": 0.8406506909218121,
+      "model": "v7",
+      "precision": 0.8260570642832589,
+      "predicted_count": 5818,
+      "recall": 0.8557692307692307,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 5616
+    },
+    {
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.007013699308534682,
+      "delta_precision_vs_unweighted_w2": 0.03987316711796862,
+      "delta_recall_vs_unweighted_w2": -0.0017467248908296928,
+      "f1": 0.25686977299880526,
+      "model": "v7",
+      "precision": 0.4064272211720227,
+      "predicted_count": 529,
+      "recall": 0.18777292576419213,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1145
+    },
+    {
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.010288696995704616,
+      "delta_precision_vs_unweighted_w2": 0.007254911583321089,
+      "delta_recall_vs_unweighted_w2": 0.015334947538337362,
+      "f1": 0.42890915231340765,
+      "model": "v7",
+      "precision": 0.36875725900116146,
+      "predicted_count": 1722,
+      "recall": 0.5125100887812752,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1239
+    },
+    {
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.018958622993931945,
+      "delta_precision_vs_unweighted_w2": 0.030128894972016457,
+      "delta_recall_vs_unweighted_w2": 0.008805031446540879,
+      "f1": 0.24720578566732412,
+      "model": "v7",
+      "precision": 0.25895316804407714,
+      "predicted_count": 726,
+      "recall": 0.23647798742138365,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 795
+    },
+    {
+      "class": "Normal",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.8219710349699753,
+      "model": "unweighted_w2",
+      "precision": 0.8153468815697267,
+      "predicted_count": 5708,
+      "recall": 0.8287037037037037,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 5616
+    },
+    {
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.24985607369027057,
+      "model": "unweighted_w2",
+      "precision": 0.36655405405405406,
+      "predicted_count": 592,
+      "recall": 0.18951965065502183,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1145
+    },
+    {
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.41862045531770303,
+      "model": "unweighted_w2",
+      "precision": 0.3615023474178404,
+      "predicted_count": 1704,
+      "recall": 0.4971751412429379,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1239
+    },
+    {
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.22824716267339218,
+      "model": "unweighted_w2",
+      "precision": 0.22882427307206069,
+      "predicted_count": 791,
+      "recall": 0.22767295597484277,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 795
+    },
+    {
+      "class": "Normal",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.06327362396673897,
+      "delta_precision_vs_unweighted_w2": 0.06269618959132206,
+      "delta_recall_vs_unweighted_w2": -0.16079059829059827,
+      "f1": 0.7586974110032363,
+      "model": "w2_weighted",
+      "precision": 0.8780430711610487,
+      "predicted_count": 4272,
+      "recall": 0.6679131054131054,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 5616
+    },
+    {
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.001869895507817576,
+      "delta_precision_vs_unweighted_w2": -0.04541584267194021,
+      "delta_recall_vs_unweighted_w2": 0.017467248908296956,
+      "f1": 0.25172596919808815,
+      "model": "w2_weighted",
+      "precision": 0.32113821138211385,
+      "predicted_count": 738,
+      "recall": 0.20698689956331878,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1145
+    },
+    {
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": -0.0016634286045787428,
+      "delta_precision_vs_unweighted_w2": -0.03587876465140044,
+      "delta_recall_vs_unweighted_w2": 0.08232445520581116,
+      "f1": 0.4169570267131243,
+      "model": "w2_weighted",
+      "precision": 0.32562358276643993,
+      "predicted_count": 2205,
+      "recall": 0.579499596448749,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1239
+    },
+    {
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "delta_f1_vs_unweighted_w2": 0.06227915311608151,
+      "delta_precision_vs_unweighted_w2": -0.010469842692313852,
+      "delta_recall_vs_unweighted_w2": 0.20628930817610064,
+      "f1": 0.2905263157894737,
+      "model": "w2_weighted",
+      "precision": 0.21835443037974683,
+      "predicted_count": 1580,
+      "recall": 0.4339622641509434,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 795
+    },
+    {
+      "class": "Normal",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.011637982412129877,
+      "delta_precision_vs_unweighted_w2": -0.0397016641853829,
+      "delta_recall_vs_unweighted_w2": 0.03982422411425435,
+      "f1": 0.6509892594686263,
+      "model": "bilstm",
+      "precision": 0.5532282859338971,
+      "predicted_count": 5204,
+      "recall": 0.7907168360340566,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 3641
+    },
+    {
+      "class": "CD",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.0373186993055627,
+      "delta_precision_vs_unweighted_w2": -0.07801350534166496,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.35023434171282486,
+      "model": "bilstm",
+      "precision": 0.3396694214876033,
+      "predicted_count": 1210,
+      "recall": 0.36147757255936674,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1137
+    },
+    {
+      "class": "STTC",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.0747092931901076,
+      "delta_precision_vs_unweighted_w2": 0.04378464366772039,
+      "delta_recall_vs_unweighted_w2": -0.10876404494382019,
+      "f1": 0.343980343980344,
+      "model": "bilstm",
+      "precision": 0.5431619786614937,
+      "predicted_count": 1031,
+      "recall": 0.251685393258427,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 2225
+    },
+    {
+      "class": "HYP",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.01263592059580626,
+      "delta_precision_vs_unweighted_w2": 0.024651543524820907,
+      "delta_recall_vs_unweighted_w2": -0.03506405933917736,
+      "f1": 0.28288431061806657,
+      "model": "bilstm",
+      "precision": 0.34293948126801155,
+      "predicted_count": 1041,
+      "recall": 0.24072825354012137,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1483
+    },
+    {
+      "class": "Normal",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.015581484439618931,
+      "delta_precision_vs_unweighted_w2": -0.04976381176388189,
+      "delta_recall_vs_unweighted_w2": 0.049162318044493225,
+      "f1": 0.6470457574411372,
+      "model": "resnet",
+      "precision": 0.5431661383553981,
+      "predicted_count": 5363,
+      "recall": 0.8000549299642955,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 3641
+    },
+    {
+      "class": "CD",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.041910500398003536,
+      "delta_precision_vs_unweighted_w2": -0.025065477164838756,
+      "delta_recall_vs_unweighted_w2": -0.05277044854881263,
+      "f1": 0.345642540620384,
+      "model": "resnet",
+      "precision": 0.3926174496644295,
+      "predicted_count": 894,
+      "recall": 0.3087071240105541,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1137
+    },
+    {
+      "class": "STTC",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.013882976937432234,
+      "delta_precision_vs_unweighted_w2": 0.011965399524926812,
+      "delta_recall_vs_unweighted_w2": 0.014382022471910116,
+      "f1": 0.43257261410788383,
+      "model": "resnet",
+      "precision": 0.5113427345187002,
+      "predicted_count": 1631,
+      "recall": 0.3748314606741573,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 2225
+    },
+    {
+      "class": "HYP",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.08600557479868781,
+      "delta_precision_vs_unweighted_w2": 0.04626055724008693,
+      "delta_recall_vs_unweighted_w2": -0.12879298718813217,
+      "f1": 0.20951465641518502,
+      "model": "resnet",
+      "precision": 0.36454849498327757,
+      "predicted_count": 598,
+      "recall": 0.14699932569116655,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1483
+    },
+    {
+      "class": "Normal",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.014834993768790605,
+      "delta_precision_vs_unweighted_w2": 0.011947045996386851,
+      "delta_recall_vs_unweighted_w2": 0.01895083768195549,
+      "f1": 0.6774622356495468,
+      "model": "v7",
+      "precision": 0.6048769961156668,
+      "predicted_count": 4634,
+      "recall": 0.7698434496017578,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 3641
+    },
+    {
+      "class": "CD",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.024618466588804677,
+      "delta_precision_vs_unweighted_w2": 0.015456608054452647,
+      "delta_recall_vs_unweighted_w2": 0.0316622691292876,
+      "f1": 0.41217150760719223,
+      "model": "v7",
+      "precision": 0.4331395348837209,
+      "predicted_count": 1032,
+      "recall": 0.39313984168865435,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1137
+    },
+    {
+      "class": "STTC",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.028845128948385312,
+      "delta_precision_vs_unweighted_w2": 0.012183358647845144,
+      "delta_recall_vs_unweighted_w2": 0.037303370786516854,
+      "f1": 0.4475347661188369,
+      "model": "v7",
+      "precision": 0.5115606936416185,
+      "predicted_count": 1730,
+      "recall": 0.39775280898876403,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 2225
+    },
+    {
+      "class": "HYP",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.009472815745547924,
+      "delta_precision_vs_unweighted_w2": 0.019326741155891947,
+      "delta_recall_vs_unweighted_w2": -0.027646662171274455,
+      "f1": 0.2860474154683249,
+      "model": "v7",
+      "precision": 0.3376146788990826,
+      "predicted_count": 1090,
+      "recall": 0.24814565070802427,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1483
+    },
+    {
+      "class": "Normal",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.6626272418807562,
+      "model": "unweighted_w2",
+      "precision": 0.59292995011928,
+      "predicted_count": 4611,
+      "recall": 0.7508926119198023,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 3641
+    },
+    {
+      "class": "CD",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.38755304101838756,
+      "model": "unweighted_w2",
+      "precision": 0.4176829268292683,
+      "predicted_count": 984,
+      "recall": 0.36147757255936674,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1137
+    },
+    {
+      "class": "STTC",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.4186896371704516,
+      "model": "unweighted_w2",
+      "precision": 0.49937733499377335,
+      "predicted_count": 1606,
+      "recall": 0.3604494382022472,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 2225
+    },
+    {
+      "class": "HYP",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.0,
+      "delta_precision_vs_unweighted_w2": 0.0,
+      "delta_recall_vs_unweighted_w2": 0.0,
+      "f1": 0.29552023121387283,
+      "model": "unweighted_w2",
+      "precision": 0.31828793774319064,
+      "predicted_count": 1285,
+      "recall": 0.27579231287929873,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1483
+    },
+    {
+      "class": "Normal",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.04621925961911533,
+      "delta_precision_vs_unweighted_w2": 0.13509100012389252,
+      "delta_recall_vs_unweighted_w2": -0.21642405932436148,
+      "f1": 0.6164079822616408,
+      "model": "w2_weighted",
+      "precision": 0.7280209502431725,
+      "predicted_count": 2673,
+      "recall": 0.5344685525954408,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 3641
+    },
+    {
+      "class": "CD",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": -0.028997581001190653,
+      "delta_precision_vs_unweighted_w2": -0.06696804037005888,
+      "delta_recall_vs_unweighted_w2": 0.005277044854881285,
+      "f1": 0.3585554600171969,
+      "model": "w2_weighted",
+      "precision": 0.3507148864592094,
+      "predicted_count": 1189,
+      "recall": 0.36675461741424803,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1137
+    },
+    {
+      "class": "STTC",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.07548188655977323,
+      "delta_precision_vs_unweighted_w2": -0.039121421849143634,
+      "delta_recall_vs_unweighted_w2": 0.17303370786516858,
+      "f1": 0.4941715237302248,
+      "model": "w2_weighted",
+      "precision": 0.4602559131446297,
+      "predicted_count": 2579,
+      "recall": 0.5334831460674158,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 2225
+    },
+    {
+      "class": "HYP",
+      "dataset": "georgia",
+      "delta_f1_vs_unweighted_w2": 0.04631650348000471,
+      "delta_precision_vs_unweighted_w2": -0.02342241207081902,
+      "delta_recall_vs_unweighted_w2": 0.1308159136884693,
+      "f1": 0.34183673469387754,
+      "model": "w2_weighted",
+      "precision": 0.2948655256723716,
+      "predicted_count": 2045,
+      "recall": 0.406608226567768,
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+      "support": 1483
+    }
+  ],
+  "cohort_alignment": {
+    "chapman_shaoxing": {
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "group_dtype": "<U29",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "record_order_already_matches_anchor": {
+        "bilstm": true,
+        "resnet": true,
+        "unweighted_w2": true,
+        "v7": true,
+        "w2_weighted": true
+      }
+    },
+    "georgia": {
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "group_dtype": "<U18",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "record_order_already_matches_anchor": {
+        "bilstm": true,
+        "resnet": true,
+        "unweighted_w2": true,
+        "v7": true,
+        "w2_weighted": true
+      }
+    },
+    "test": {
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "group_dtype": "<U7",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "record_order_already_matches_anchor": {
+        "bilstm": true,
+        "resnet": true,
+        "unweighted_w2": true,
+        "v7": true,
+        "w2_weighted": true
+      }
+    }
+  },
+  "complete": true,
+  "completed_at_utc": "2026-12-06T05:59:38.752746+00:00",
+  "confusion_matrices": {
+    "chapman_shaoxing": {
+      "bilstm": [
+        [
+          4755,
+          231,
+          306,
+          324
+        ],
+        [
+          411,
+          193,
+          365,
+          176
+        ],
+        [
+          453,
+          118,
+          509,
+          159
+        ],
+        [
+          332,
+          92,
+          170,
+          201
+        ]
+      ],
+      "resnet": [
+        [
+          4794,
+          205,
+          494,
+          123
+        ],
+        [
+          398,
+          151,
+          465,
+          131
+        ],
+        [
+          378,
+          102,
+          680,
+          79
+        ],
+        [
+          363,
+          46,
+          256,
+          130
+        ]
+      ],
+      "unweighted_w2": [
+        [
+          4654,
+          222,
+          470,
+          270
+        ],
+        [
+          309,
+          217,
+          438,
+          181
+        ],
+        [
+          363,
+          101,
+          616,
+          159
+        ],
+        [
+          382,
+          52,
+          180,
+          181
+        ]
+      ],
+      "v7": [
+        [
+          4806,
+          157,
+          418,
+          235
+        ],
+        [
+          335,
+          215,
+          456,
+          139
+        ],
+        [
+          344,
+          96,
+          635,
+          164
+        ],
+        [
+          333,
+          61,
+          213,
+          188
+        ]
+      ],
+      "w2_weighted": [
+        [
+          3751,
+          297,
+          809,
+          759
+        ],
+        [
+          207,
+          237,
+          472,
+          229
+        ],
+        [
+          158,
+          116,
+          718,
+          247
+        ],
+        [
+          156,
+          88,
+          206,
+          345
+        ]
+      ]
+    },
+    "georgia": {
+      "bilstm": [
+        [
+          2879,
+          280,
+          236,
+          246
+        ],
+        [
+          436,
+          411,
+          87,
+          203
+        ],
+        [
+          1178,
+          252,
+          560,
+          235
+        ],
+        [
+          711,
+          267,
+          148,
+          357
+        ]
+      ],
+      "resnet": [
+        [
+          2913,
+          182,
+          397,
+          149
+        ],
+        [
+          536,
+          351,
+          136,
+          114
+        ],
+        [
+          1107,
+          167,
+          834,
+          117
+        ],
+        [
+          807,
+          194,
+          264,
+          218
+        ]
+      ],
+      "unweighted_w2": [
+        [
+          2734,
+          218,
+          414,
+          275
+        ],
+        [
+          273,
+          411,
+          141,
+          312
+        ],
+        [
+          955,
+          179,
+          802,
+          289
+        ],
+        [
+          649,
+          176,
+          249,
+          409
+        ]
+      ],
+      "v7": [
+        [
+          2803,
+          170,
+          432,
+          236
+        ],
+        [
+          322,
+          447,
+          148,
+          220
+        ],
+        [
+          890,
+          184,
+          885,
+          266
+        ],
+        [
+          619,
+          231,
+          265,
+          368
+        ]
+      ],
+      "w2_weighted": [
+        [
+          1946,
+          294,
+          782,
+          619
+        ],
+        [
+          129,
+          417,
+          247,
+          344
+        ],
+        [
+          356,
+          203,
+          1187,
+          479
+        ],
+        [
+          242,
+          275,
+          363,
+          603
+        ]
+      ]
+    },
+    "test": {
+      "bilstm": [
+        [
+          959,
+          51,
+          59,
+          70
+        ],
+        [
+          81,
+          42,
+          13,
+          40
+        ],
+        [
+          120,
+          11,
+          74,
+          21
+        ],
+        [
+          131,
+          29,
+          41,
+          56
+        ]
+      ],
+      "resnet": [
+        [
+          973,
+          45,
+          83,
+          38
+        ],
+        [
+          88,
+          51,
+          15,
+          22
+        ],
+        [
+          103,
+          7,
+          104,
+          12
+        ],
+        [
+          143,
+          23,
+          56,
+          35
+        ]
+      ],
+      "unweighted_w2": [
+        [
+          933,
+          50,
+          75,
+          81
+        ],
+        [
+          60,
+          45,
+          21,
+          50
+        ],
+        [
+          97,
+          8,
+          96,
+          25
+        ],
+        [
+          124,
+          25,
+          37,
+          71
+        ]
+      ],
+      "v7": [
+        [
+          959,
+          51,
+          69,
+          60
+        ],
+        [
+          67,
+          51,
+          17,
+          41
+        ],
+        [
+          92,
+          11,
+          96,
+          27
+        ],
+        [
+          125,
+          34,
+          43,
+          55
+        ]
+      ],
+      "w2_weighted": [
+        [
+          739,
+          89,
+          142,
+          169
+        ],
+        [
+          26,
+          74,
+          25,
+          51
+        ],
+        [
+          49,
+          9,
+          116,
+          52
+        ],
+        [
+          49,
+          37,
+          48,
+          123
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Single training seed; bootstrap conditions on frozen models and excludes training variability.",
+    "Exploratory experiment selected after prior test results were viewed; tests are not an untouched final holdout.",
+    "Intervals are descriptive and unadjusted for multiple comparisons.",
+    "Georgia lacks patient identities; its interval resamples records.",
+    "Only weighted versus unweighted D256 W2 isolates the training class-weight change; other architectures differ."
+  ],
+  "metric_definition": "argmax prediction; mean F1 over all four fixed classes, zero division = 0; metrics never class weighted",
+  "models": {
+    "bilstm": {
+      "architecture": {
+        "adaptations": [
+          "Native PyTorch operators replace fastai helpers; no fastai dependency.",
+          "Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.",
+          "Use the full 2500-point input, without the reference random 2.5 s crops.",
+          "Use four-class CE/softmax instead of multilabel BCE/sigmoid.",
+          "Validation Macro-F1 selects the checkpoint; no external-data tuning."
+        ],
+        "batch_first": false,
+        "batchnorm": {
+          "affine": true,
+          "eps": 1e-05,
+          "momentum": 0.1
+        },
+        "bidirectional": true,
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "classifier": {
+          "dimensions": [
+            1536,
+            128,
+            4
+          ],
+          "dropout": [
+            0.25,
+            0.5
+          ],
+          "linear_bias": true,
+          "order": [
+            "BatchNorm",
+            "Dropout",
+            "Linear",
+            "ReLU",
+            "BatchNorm",
+            "Dropout",
+            "Linear"
+          ]
+        },
+        "duration_seconds": 5,
+        "hidden_size_per_direction": 256,
+        "initialization": {
+          "batchnorm_bias": 0,
+          "batchnorm_weight": 1,
+          "conv_and_linear": "kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)",
+          "conv_and_linear_bias": 0,
+          "lstm": "PyTorch nn.LSTM defaults, untouched by reference weight_init"
+        },
+        "input_shape": [
+          null,
+          12,
+          2500
+        ],
+        "input_size": 12,
+        "name": "bilstm",
+        "output": "four unnormalized logits; CE loss; evaluation softmax/argmax",
+        "pooling_features": [
+          512,
+          512,
+          512
+        ],
+        "pooling_order": [
+          "temporal_average",
+          "temporal_maximum",
+          "all_output_channels_at_last_time"
+        ],
+        "recurrent_bias": true,
+        "recurrent_cell": "LSTM",
+        "recurrent_dropout": 0.0,
+        "recurrent_layers": 2,
+        "reference_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa",
+        "reference_license": "GPL-3.0",
+        "reference_repository": "https://github.com/helme/ecg_ptbxl_benchmarking",
+        "reference_sources": [
+          "code/models/rnn1d.py",
+          "code/models/basic_conv1d.py",
+          "code/models/fastai_model.py",
+          "code/configs/fastai_configs.py"
+        ],
+        "reference_training": {
+          "batch_size": 128,
+          "configuration": "fastai_lstm_bidir",
+          "crop_seconds": 2.5,
+          "default_sampling_hz": 100,
+          "epochs": 50,
+          "loss": "binary_cross_entropy_with_logits",
+          "maximum_learning_rate": 0.001,
+          "note": "Reference defaults only; see training config for this experiment.",
+          "record_prediction_aggregation": "maximum over crops",
+          "rnn_gradient_clip_norm": 0.25,
+          "schedule": "fastai v1 fit_one_cycle",
+          "validation_crop_stride_fraction": 0.5,
+          "weight_decay": 0.01
+        },
+        "sampling_hz": 500,
+        "terminal_pooling_reference_quirk": "Upstream uses split=all512channels, making the backward-first slice empty; preserved as final-time all512channels, not corrected endpoint pooling."
+      },
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/bistm/results/seed42",
+      "parameter_count": 2330500,
+      "selection": {
+        "best_checkpoint_sha256": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+        "best_epoch": 28,
+        "best_validation_macro_f1": 0.4415834089599827,
+        "run_fingerprint": "53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02"
+      },
+      "training": {
+        "batch_size": 128,
+        "crop": "first 2500 samples; no random crop or normalization",
+        "drop_last": true,
+        "early_stopping": false,
+        "epochs": 50,
+        "grad_clip": 0.25,
+        "loss": "unweighted cross entropy",
+        "max_lr": 0.001,
+        "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+        "precision": "fp32",
+        "scheduler": "fastai1 cosine OneCycle phase indexing",
+        "seed": 42,
+        "selection": "highest validation Macro-F1, earlier on ties",
+        "threads": 8,
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    },
+    "resnet": {
+      "architecture": {
+        "adaptations": [
+          "Native PyTorch operators replace fastai helpers; no fastai dependency.",
+          "Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.",
+          "Use the full 2500-point input, without the reference random 2.5 s crops.",
+          "Use four-class CE/softmax instead of multilabel BCE/sigmoid.",
+          "Validation Macro-F1 selects the checkpoint; no external-data tuning."
+        ],
+        "batchnorm": {
+          "affine": true,
+          "eps": 1e-05,
+          "momentum": 0.1
+        },
+        "block_kernels": [
+          5,
+          3
+        ],
+        "block_padding": [
+          2,
+          1
+        ],
+        "blocks_per_stage": [
+          1,
+          1,
+          1
+        ],
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "classifier": {
+          "dimensions": [
+            256,
+            128,
+            4
+          ],
+          "dropout": [
+            0.25,
+            0.5
+          ],
+          "linear_bias": true,
+          "order": [
+            "BatchNorm",
+            "Dropout",
+            "Linear",
+            "ReLU",
+            "BatchNorm",
+            "Dropout",
+            "Linear"
+          ]
+        },
+        "conv_bias": false,
+        "downsample_shortcuts": "1x1 Conv1d with stride2 then BatchNorm in stages2/3",
+        "duration_seconds": 5,
+        "feature_length_for_input2500": 625,
+        "initialization": {
+          "batchnorm_bias": 0,
+          "batchnorm_weight": 1,
+          "conv_and_linear": "kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)",
+          "conv_and_linear_bias": 0,
+          "lstm": "PyTorch nn.LSTM defaults, untouched by reference weight_init"
+        },
+        "input_shape": [
+          null,
+          12,
+          2500
+        ],
+        "name": "resnet1d_wang",
+        "output": "four unnormalized logits; CE loss; evaluation softmax/argmax",
+        "pooling": "concatenate adaptive temporal max then average",
+        "reference_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa",
+        "reference_license": "GPL-3.0",
+        "reference_repository": "https://github.com/helme/ecg_ptbxl_benchmarking",
+        "reference_sources": [
+          "code/models/resnet1d.py",
+          "code/models/basic_conv1d.py",
+          "code/models/fastai_model.py",
+          "code/configs/fastai_configs.py"
+        ],
+        "reference_training": {
+          "batch_size": 128,
+          "configuration": "fastai_resnet1d_wang",
+          "crop_seconds": 2.5,
+          "default_sampling_hz": 100,
+          "epochs": 50,
+          "loss": "binary_cross_entropy_with_logits",
+          "maximum_learning_rate": 0.01,
+          "note": "Reference defaults only; see training config for this experiment.",
+          "record_prediction_aggregation": "maximum over crops",
+          "rnn_gradient_clip_norm": null,
+          "schedule": "fastai v1 fit_one_cycle",
+          "validation_crop_stride_fraction": 0.5,
+          "weight_decay": 0.01
+        },
+        "sampling_hz": 500,
+        "stage_channels": [
+          128,
+          128,
+          128
+        ],
+        "stage_strides": [
+          1,
+          2,
+          2
+        ],
+        "stem": {
+          "activation": "ReLU",
+          "batchnorm": true,
+          "bias": false,
+          "in_channels": 12,
+          "kernel": 7,
+          "out_channels": 128,
+          "padding": 3,
+          "pool": null,
+          "stride": 1
+        }
+      },
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/resnet/results/seed42",
+      "parameter_count": 473220,
+      "selection": {
+        "best_checkpoint_sha256": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+        "best_epoch": 32,
+        "best_validation_macro_f1": 0.4436788699889871,
+        "run_fingerprint": "9014778956590c90840d073bf02936fe29bfc7faf69285a11fda5a29ceed62b5"
+      },
+      "training": {
+        "batch_size": 128,
+        "crop": "first 2500 samples; no random crop or normalization",
+        "drop_last": true,
+        "early_stopping": false,
+        "epochs": 50,
+        "grad_clip": null,
+        "loss": "unweighted cross entropy",
+        "max_lr": 0.01,
+        "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+        "precision": "fp32",
+        "scheduler": "fastai1 cosine OneCycle phase indexing",
+        "seed": 42,
+        "selection": "highest validation Macro-F1, earlier on ties",
+        "threads": 8,
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    },
+    "unweighted_w2": {
+      "architecture": {
+        "adjacent_local_support_overlap_samples": 176,
+        "attention_grouping": "fixed non-overlapping patch groups floor(j/window); identical boundaries in both layers",
+        "attention_implementation": "dense 101x101 bool mask; no sparse-compute speedup claimed",
+        "attention_mask_convention": "True blocks query-to-key attention",
+        "base_variant": "patch25_v7",
+        "cls": "learned parameter, truncated normal std=0.02; one-way global readout",
+        "cls_connectivity": "CLS queries all keys including CLS; patch queries cannot read CLS",
+        "convolutions": [
+          {
+            "bias": false,
+            "in_channels": 12,
+            "kernel": 51,
+            "out_channels": 64,
+            "padding": 25,
+            "stride": 25
+          },
+          {
+            "bias": false,
+            "in_channels": 64,
+            "kernel": 7,
+            "out_channels": 256,
+            "padding": 3,
+            "stride": 1
+          }
+        ],
+        "d_model": 256,
+        "difference_from_original_v7_cls": "original V7 lets patch queries read CLS; V10 forbids this to prevent second-layer global broadcast",
+        "dropout": 0.3,
+        "encoder_initialization": "independent cloned layers with identical initial values, as in V7",
+        "feedforward": 2048,
+        "feedforward_expansion": 8,
+        "first_convolution_centers_samples": "25*j, j=0..99",
+        "fusion_boundary": "conv1 pads 25 raw samples each side; conv2 pads three feature positions each side",
+        "global_control_definition": "all 100 patches attend all patches; same one-way CLS rule as local variants",
+        "head_dimension": 64,
+        "head_hidden_width": 128,
+        "head_input_width": 512,
+        "heads": 4,
+        "layers": 2,
+        "local_convolution_receptive_field_ms": 402,
+        "local_convolution_receptive_field_samples": 201,
+        "local_receptive_field_scope": "interior positions; excludes global SE and training BatchNorm dependencies",
+        "mask_checkpoint_policy": "nonpersistent deterministic buffer reconstructed from frozen window configuration",
+        "padding_or_truncation": null,
+        "parameter_count_expected": 2868773,
+        "patch": 51,
+        "patch_duration_ms": 102,
+        "patch_padding": 0,
+        "patch_stride_ms": 50,
+        "patches": 100,
+        "pooling": "CLS plus max over 100 post-Transformer patch tokens; CLS excluded from max",
+        "positional_encoding": "sinusoidal plus learnable global scale",
+        "raw_patch_overlap": true,
+        "se_reduction": 8,
+        "se_scope": "per-sample channel weights from global mean across 100 patches",
+        "shifted_windows": false,
+        "stem_normalization_activation": "BatchNorm1d then GELU after each convolution",
+        "stride": 25,
+        "tokens_including_cls": 101,
+        "use_se": true,
+        "variant": "patch25_v10_w2",
+        "window": "2",
+        "window1_interpretation": "patch attention is self-only; CNN and global SE still mix information before attention",
+        "window_count": 50,
+        "window_patches": 2
+      },
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42/w2_seed42",
+      "parameter_count": 2868773,
+      "selection": {
+        "best_checkpoint_sha256": "b6216dfe9536054b0c2ed3f1abbb2522d99630b08c78610f504c139dfaa5fc9a",
+        "best_epoch": 14,
+        "best_validation_macro_f1": 0.4447664398479596,
+        "epochs_completed": 26,
+        "run_fingerprint": "2606689e55c158e62378f537dfcef521df2598cc70ca0fc4dccef374bb59b310",
+        "stopping_reason": "patience"
+      },
+      "training": {
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "bootstrap": 1000,
+        "device": "cuda",
+        "drop_last": false,
+        "early_stopping": true,
+        "epochs": 100,
+        "grad_clip": null,
+        "loss": "unweighted cross entropy",
+        "lr": 0.0003,
+        "min_delta": 0.0001,
+        "optimizer": "AdamW",
+        "patience": 12,
+        "precision": "bf16",
+        "scheduler": null,
+        "seed": 42,
+        "selection": "highest validation Macro-F1, earlier on ties",
+        "shuffle": true,
+        "threads": 8,
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    },
+    "v7": {
+      "architecture": {
+        "adjacent_local_support_overlap_ms": 352,
+        "adjacent_local_support_overlap_samples": 176,
+        "center_shift_from_v6_ms": -24,
+        "center_shift_from_v6_samples": -12,
+        "cls": "learned parameter, truncated normal std=0.02; retained separate readout branch",
+        "convolutions": [
+          {
+            "bias": false,
+            "in_channels": 12,
+            "kernel": 51,
+            "out_channels": 64,
+            "padding": 25,
+            "stride": 25
+          },
+          {
+            "bias": false,
+            "in_channels": 64,
+            "kernel": 7,
+            "out_channels": 128,
+            "padding": 3,
+            "stride": 1
+          }
+        ],
+        "d_model": 128,
+        "dropout": 0.3,
+        "embedding_type": "V6 extension with first-convolution overlap and CLS+max readout",
+        "encoder_initialization": "independent cloned layers with identical initial values",
+        "feedforward": 2048,
+        "feedforward_expansion": 16,
+        "first_convolution_adjacent_overlap_ms": 52,
+        "first_convolution_adjacent_overlap_samples": 26,
+        "first_convolution_centers_samples": "25*j, j=0..99; V6 centers were 25*j+12",
+        "first_convolution_receptive_field_ms": 102,
+        "first_convolution_receptive_field_samples": 51,
+        "fused_token_local_support_overlap": true,
+        "fusion_boundary": "conv1 pads 25 raw samples each side; conv2 pads three feature positions each side; fewer real samples/neighbors at edges",
+        "head_input_width": 256,
+        "heads": 4,
+        "layers": 2,
+        "local_convolution_receptive_field_ms": 402,
+        "local_convolution_receptive_field_samples": 201,
+        "local_fusion_patch_count": 7,
+        "local_patch_fusion": "overlapping first-convolution windows; second convolution mixes j-3 through j+3",
+        "local_receptive_field_scope": "interior positions; excludes SE, training BatchNorm and attention global dependencies",
+        "padding_or_truncation": null,
+        "patch": 51,
+        "patch_duration_ms": 102,
+        "patch_stride_ms": 50,
+        "patches": 100,
+        "pooling": "CLS plus max over 100 post-Transformer patch tokens; CLS excluded from max",
+        "pooling_max_semantics": "per-feature-channel maximum activation; not a channel gate or normalized weight",
+        "positional_encoding": "sinusoidal plus learnable global scale",
+        "post_encoder_channel_gate": false,
+        "raw_patch_overlap": true,
+        "se_reduction": 8,
+        "se_scope": "per-sample channel weights from global mean across 100 patches",
+        "stem_normalization_activation": "BatchNorm1d then GELU after each convolution",
+        "stride": 25,
+        "tokens_including_cls": 101,
+        "use_se": true,
+        "variant": "patch25_v7"
+      },
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42",
+      "parameter_count": 1321237,
+      "selection": {
+        "best_checkpoint_sha256": "b33f84d5820a9fe962def73d6057491bc3270a5201b6e32370aa7aaf817376a9",
+        "best_epoch": 11,
+        "best_validation_macro_f1": 0.4637998293149541,
+        "run_fingerprint": "dafd8886cafeaeff998da2d7957259a878b5054b2d3f4d66a34e0ed8805ae4d8"
+      },
+      "training": {
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "bootstrap": 1000,
+        "device": "cuda",
+        "drop_last": false,
+        "early_stopping": true,
+        "epochs": 100,
+        "grad_clip": null,
+        "loss": "unweighted cross entropy",
+        "lr": 0.0003,
+        "min_delta": 0.0001,
+        "optimizer": "AdamW",
+        "patience": 12,
+        "precision": "bf16",
+        "scheduler": null,
+        "seed": 42,
+        "selection": "highest validation Macro-F1, earlier on ties",
+        "shuffle": true,
+        "threads": 8,
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    },
+    "w2_weighted": {
+      "architecture": {
+        "adjacent_local_support_overlap_samples": 176,
+        "attention_grouping": "fixed non-overlapping patch groups floor(j/window); identical boundaries in both layers",
+        "attention_implementation": "dense 101x101 bool mask; no sparse-compute speedup claimed",
+        "attention_mask_convention": "True blocks query-to-key attention",
+        "base_variant": "patch25_v7",
+        "cls": "learned parameter, truncated normal std=0.02; one-way global readout",
+        "cls_connectivity": "CLS queries all keys including CLS; patch queries cannot read CLS",
+        "convolutions": [
+          {
+            "bias": false,
+            "in_channels": 12,
+            "kernel": 51,
+            "out_channels": 64,
+            "padding": 25,
+            "stride": 25
+          },
+          {
+            "bias": false,
+            "in_channels": 64,
+            "kernel": 7,
+            "out_channels": 256,
+            "padding": 3,
+            "stride": 1
+          }
+        ],
+        "d_model": 256,
+        "difference_from_original_v7_cls": "original V7 lets patch queries read CLS; V10 forbids this to prevent second-layer global broadcast",
+        "dropout": 0.3,
+        "encoder_initialization": "independent cloned layers with identical initial values, as in V7",
+        "feedforward": 2048,
+        "feedforward_expansion": 8,
+        "first_convolution_centers_samples": "25*j, j=0..99",
+        "fusion_boundary": "conv1 pads 25 raw samples each side; conv2 pads three feature positions each side",
+        "global_control_definition": "all 100 patches attend all patches; same one-way CLS rule as local variants",
+        "head_dimension": 64,
+        "head_hidden_width": 128,
+        "head_input_width": 512,
+        "heads": 4,
+        "layers": 2,
+        "local_convolution_receptive_field_ms": 402,
+        "local_convolution_receptive_field_samples": 201,
+        "local_receptive_field_scope": "interior positions; excludes global SE and training BatchNorm dependencies",
+        "mask_checkpoint_policy": "nonpersistent deterministic buffer reconstructed from frozen window configuration",
+        "padding_or_truncation": null,
+        "parameter_count_expected": 2868773,
+        "patch": 51,
+        "patch_duration_ms": 102,
+        "patch_padding": 0,
+        "patch_stride_ms": 50,
+        "patches": 100,
+        "pooling": "CLS plus max over 100 post-Transformer patch tokens; CLS excluded from max",
+        "positional_encoding": "sinusoidal plus learnable global scale",
+        "raw_patch_overlap": true,
+        "se_reduction": 8,
+        "se_scope": "per-sample channel weights from global mean across 100 patches",
+        "shifted_windows": false,
+        "stem_normalization_activation": "BatchNorm1d then GELU after each convolution",
+        "stride": 25,
+        "tokens_including_cls": 101,
+        "use_se": true,
+        "variant": "patch25_v10_w2",
+        "window": "2",
+        "window1_interpretation": "patch attention is self-only; CNN and global SE still mix information before attention",
+        "window_count": 50,
+        "window_patches": 2
+      },
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_seed42/w2_seed42",
+      "parameter_count": 2868773,
+      "selection": {
+        "best_checkpoint_sha256": "3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b",
+        "best_epoch": 23,
+        "best_validation_macro_f1": 0.4913184113554533,
+        "epochs_completed": 35,
+        "run_fingerprint": "b2994c602a738b7833ce1ca200a495d6dc5d755f3e20a5ab49be4a735c7c9b45",
+        "stopping_reason": "patience"
+      },
+      "training": {
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "bootstrap": 1000,
+        "class_weight_formula": "w_c = N_Normal / N_c; Normal weight = 1; no clipping, exponent, or smoothing",
+        "class_weights": [
+          1.0,
+          6.68763557483731,
+          5.674233128834356,
+          4.762615859938208
+        ],
+        "device": "cuda",
+        "drop_last": false,
+        "early_stopping": true,
+        "epochs": 100,
+        "grad_clip": null,
+        "loss": "training: weighted cross entropy; validation/test: unweighted cross entropy",
+        "lr": 0.0003,
+        "min_delta": 0.0001,
+        "optimizer": "AdamW",
+        "patience": 12,
+        "precision": "bf16",
+        "sampling": "ordinary shuffled records; no balanced sampler",
+        "scheduler": null,
+        "seed": 42,
+        "selection": "highest validation Macro-F1, earlier on ties",
+        "shuffle": true,
+        "threads": 8,
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    }
+  },
+  "provenance": {
+    "anchor": "unweighted_w2",
+    "bootstrap_group_order": "np.unique of unweighted-W2 cache groups in original dtype; same draws across all models",
+    "bootstrap_repetitions": 1000,
+    "difference_references": [
+      "unweighted_w2",
+      "v7",
+      "bilstm",
+      "resnet"
+    ],
+    "experiment_fingerprint": "4f146408122bc9622dc6ec79edd6db4bc1b4f6a9826bd22a510314a5c6c11755",
+    "inputs": {
+      "baseline_inputs": {
+        "bistm/results/seed42/best.pt": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+        "bistm/results/seed42/chapman_shaoxing_predictions.npz": "4b04b41b759354a183b530689a68e7784359abd0df854edc3992e12d7af8cdbd",
+        "bistm/results/seed42/config.json": "0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e",
+        "bistm/results/seed42/evaluation.json": "fd8eecc1346487088eb7dbc1812b59715bb1a265d23dc369baa5ae7b3e64f3c4",
+        "bistm/results/seed42/georgia_predictions.npz": "fb205f41f64c73e8c71f3b75acfc50cbbe2b3c9c38c2d02df82c617d399dd57c",
+        "bistm/results/seed42/metrics.json": "9e1b50b761a9295213e7a85b70dbe6bc3f53032063d8283869bea1bd03d5db6f",
+        "bistm/results/seed42/selection.json": "6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c",
+        "bistm/results/seed42/test_predictions.npz": "1e9977a5425e897668c58b4024b7fa404c1d18cb4cf1230e65ffe80e19dea6e0",
+        "resnet/results/seed42/best.pt": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+        "resnet/results/seed42/chapman_shaoxing_predictions.npz": "39769d031a804edda31be82b2e8631e77a1906fc9699fb177d6e52272b7d3af1",
+        "resnet/results/seed42/config.json": "874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18",
+        "resnet/results/seed42/evaluation.json": "47a8491b3306098d4fc257dac1a1829f9c1babb955dd057757eecb67a1038a80",
+        "resnet/results/seed42/georgia_predictions.npz": "588c23d8c08d22244fe36b3f0ff61598632fdf22cf85827b3931f217d1f1ae86",
+        "resnet/results/seed42/metrics.json": "5c58cb8e4ab401680a4a976b301a698e6e4ef46a120a4386bc07bf3e5bbbce5d",
+        "resnet/results/seed42/selection.json": "210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae",
+        "resnet/results/seed42/test_predictions.npz": "397147124b6d24582ce5e48588173b43f55b261b3b2032d792444689e7c6c9e0"
+      },
+      "bilstm": {
+        "best.pt": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+        "chapman_shaoxing_predictions.npz": "4b04b41b759354a183b530689a68e7784359abd0df854edc3992e12d7af8cdbd",
+        "config.json": "0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e",
+        "evaluation.json": "fd8eecc1346487088eb7dbc1812b59715bb1a265d23dc369baa5ae7b3e64f3c4",
+        "georgia_predictions.npz": "fb205f41f64c73e8c71f3b75acfc50cbbe2b3c9c38c2d02df82c617d399dd57c",
+        "selection.json": "6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c",
+        "test_predictions.npz": "1e9977a5425e897668c58b4024b7fa404c1d18cb4cf1230e65ffe80e19dea6e0"
+      },
+      "resnet": {
+        "best.pt": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+        "chapman_shaoxing_predictions.npz": "39769d031a804edda31be82b2e8631e77a1906fc9699fb177d6e52272b7d3af1",
+        "config.json": "874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18",
+        "evaluation.json": "47a8491b3306098d4fc257dac1a1829f9c1babb955dd057757eecb67a1038a80",
+        "georgia_predictions.npz": "588c23d8c08d22244fe36b3f0ff61598632fdf22cf85827b3931f217d1f1ae86",
+        "selection.json": "210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae",
+        "test_predictions.npz": "397147124b6d24582ce5e48588173b43f55b261b3b2032d792444689e7c6c9e0"
+      },
+      "unweighted_w2": {
+        "best.pt": "b6216dfe9536054b0c2ed3f1abbb2522d99630b08c78610f504c139dfaa5fc9a",
+        "chapman_shaoxing_predictions.npz": "399166a724e5d78dbea142caaab82a773a458aed435f398a1144934786dd7c20",
+        "config.json": "6a70d11a2fbe45410273251f442953b7a0fa8e39d2b4daaa370bd26544edfd24",
+        "evaluation.json": "5be75b47a3c92b3da27e22f01a335a4d4266ba789a0bd355f3e9e4818acfb421",
+        "georgia_predictions.npz": "680fa00d7d27a9150b83cd5571e99f6d49ee04d0ff693299ce6b130b6bc274eb",
+        "selection.json": "e7c9a5cb930d66f3e3c992eae83371723a411351dc98e667576516a96b1e784b",
+        "test_predictions.npz": "1a9cd578fb7ae0f558a4e2a308d2b9e969a3955c3d82640d2099b28579794687"
+      },
+      "v7": {
+        "best.pt": "b33f84d5820a9fe962def73d6057491bc3270a5201b6e32370aa7aaf817376a9",
+        "chapman_shaoxing_predictions.npz": "cf4a76992237bd769a8d8d223447173c8b6cd3fc20e719135bff9cf547a06a88",
+        "config.json": "cd779f50fa27d1cda87e71c59b5e23fec2f91f3f565d4f0f4b8d75e9a6d000de",
+        "evaluation.json": "3cc11dd5aefcdbf8548251cb8f5273ff35a6cdaff18f09e70937b9bbce98ffd0",
+        "georgia_predictions.npz": "875dd5af81de7147019158c63f847eab5cc5bcfeb5cfb11d95c41bd57aab8d18",
+        "selection.json": "6c714234420dd945b31bc38f81a4fa0b8b374f4361057c94672737fc01973a22",
+        "test_predictions.npz": "dde1431755d2d2e4baa3d167f9fad4a0185f4d91ce07adc3f7db3904648efcde"
+      },
+      "w2_weighted": {
+        "best.pt": "3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b",
+        "chapman_shaoxing_predictions.npz": "f9ef924c0305ed50a1bc4a40eba5c77813d7af2d82c437912ff5e62b55899cf0",
+        "config.json": "4f9a5385cf5ed298bdab14559e3d022efb2480189836ab5c26bdba1c97cf15d9",
+        "evaluation.json": "00481bf7777759d415ae26fcb7470672dc070401e8370eee69f727ff8da4c410",
+        "georgia_predictions.npz": "eccb2e5dfa90d86e588b0bbc023085e72212763a26befaf3b7573b9952aad428",
+        "selection.json": "ca03cbb561e2317318feb81ceb7d374130b2968ffa76a8a53d4599245c797cf4",
+        "test_predictions.npz": "c22c52070d050217b74e7a7f50635a266226de31745fef3cbd79337e4b89e1ab"
+      }
+    },
+    "primary_policy": "same paired primary records; exclude 58 Georgia all-zero-indicator records",
+    "seed": 42,
+    "statistic_source_sha256": "1868a783d8501d2e02bdf57f3f120e4f0357559fc739b19bb5bee889c37dfb15"
+  },
+  "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793",
+  "rows": [
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.44464017434802755,
+      "ci_level": 0.95,
+      "ci_low": 0.3903107784096748,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.41793770871623614,
+      "metric": "macro_f1",
+      "model": "bilstm",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.46624901903211186,
+      "ci_level": 0.95,
+      "ci_low": 0.410748731839398,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.43884818268956965,
+      "metric": "macro_f1",
+      "model": "resnet",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.47604233404079893,
+      "ci_level": 0.95,
+      "ci_low": 0.4187013525204873,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.449178951003652,
+      "metric": "macro_f1",
+      "model": "v7",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.4765690163796512,
+      "ci_level": 0.95,
+      "ci_low": 0.42327769157747824,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.45111231438866983,
+      "metric": "macro_f1",
+      "model": "unweighted_w2",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.5051825291088958,
+      "ci_level": 0.95,
+      "ci_low": 0.45095434254477185,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.4791237479573878,
+      "metric": "macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.05862477867891306,
+      "ci_level": 0.95,
+      "ci_low": -0.0012762515872827005,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.02801143356871799,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "unweighted_w2",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.06052658269562841,
+      "ci_level": 0.95,
+      "ci_low": 0.0005210653503053015,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.02994479695373581,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "v7",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.09416400372715177,
+      "ci_level": 0.95,
+      "ci_low": 0.029723569561812182,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.06118603924115168,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "bilstm",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.07038483686386868,
+      "ci_level": 0.95,
+      "ci_low": 0.010579794443244556,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "test",
+      "estimate": 0.04027556526781817,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "resnet",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.43146582363233366,
+      "ci_level": 0.95,
+      "ci_low": 0.40749686289450676,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4188111619748921,
+      "metric": "macro_f1",
+      "model": "bilstm",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.42506768996049477,
+      "ci_level": 0.95,
+      "ci_low": 0.4009291272062841,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4134926339207317,
+      "metric": "macro_f1",
+      "model": "resnet",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.4553851474842481,
+      "ci_level": 0.95,
+      "ci_low": 0.4314925774131345,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4434088504753373,
+      "metric": "macro_f1",
+      "model": "v7",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.44122281116674783,
+      "ci_level": 0.95,
+      "ci_low": 0.4173571436854279,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.42967368166283526,
+      "metric": "macro_f1",
+      "model": "unweighted_w2",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.4400111993328819,
+      "ci_level": 0.95,
+      "ci_low": 0.4182866698287216,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4294766806759806,
+      "metric": "macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.013420271039724384,
+      "ci_level": 0.95,
+      "ci_low": -0.013906298058638371,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.00019700098685465628,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "unweighted_w2",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": -0.0015720859939166536,
+      "ci_level": 0.95,
+      "ci_low": -0.026584693228223332,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.013932169799356686,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "v7",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.023725871378506236,
+      "ci_level": 0.95,
+      "ci_low": -0.0029309668426156744,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.010665518701088506,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "bilstm",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.029508899116930803,
+      "ci_level": 0.95,
+      "ci_low": 0.0026118653954788993,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.015984046755248893,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "resnet",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.41879177347374974,
+      "ci_level": 0.95,
+      "ci_low": 0.39534001589327894,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.40702206394496543,
+      "metric": "macro_f1",
+      "model": "bilstm",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.4201331137698024,
+      "ci_level": 0.95,
+      "ci_low": 0.39762557331257514,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.40869389214614754,
+      "metric": "macro_f1",
+      "model": "resnet",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.46742070238343,
+      "ci_level": 0.95,
+      "ci_low": 0.44445981558660597,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.4558039812109752,
+      "metric": "macro_f1",
+      "model": "v7",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.452060651237164,
+      "ci_level": 0.95,
+      "ci_low": 0.42969344558299816,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.441097537820867,
+      "metric": "macro_f1",
+      "model": "unweighted_w2",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.463541129154136,
+      "ci_level": 0.95,
+      "ci_low": 0.4415356202292428,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.45274292517573506,
+      "metric": "macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.02363725366147815,
+      "ci_level": 0.95,
+      "ci_low": -0.0007714109266124252,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.011645387354868031,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "unweighted_w2",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.008555375570164225,
+      "ci_level": 0.95,
+      "ci_low": -0.015464094879846593,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": -0.0030610560352401506,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "v7",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.05840765883955307,
+      "ci_level": 0.95,
+      "ci_low": 0.03202109751078161,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.04572086123076963,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "bilstm",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.05674473458738952,
+      "ci_level": 0.95,
+      "ci_low": 0.0309553818187775,
+      "ci_method": "cluster percentile, shared draws, fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.044049033029587514,
+      "metric": "delta_macro_f1",
+      "model": "w2_weighted",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "resnet",
+      "report_fingerprint": "66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793"
+    }
+  ],
+  "validation_selection": {
+    "candidate_order": [
+      2
+    ],
+    "candidate_selection_rule": "highest fold-9 Macro-F1; supplied candidate order breaks ties",
+    "experiment_fingerprint": "4f146408122bc9622dc6ec79edd6db4bc1b4f6a9826bd22a510314a5c6c11755",
+    "selections": {
+      "w2": {
+        "best_checkpoint_sha256": "3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b",
+        "best_epoch": 23,
+        "best_validation_macro_f1": 0.4913184113554533,
+        "epochs_completed": 35,
+        "run_fingerprint": "b2994c602a738b7833ce1ca200a495d6dc5d755f3e20a5ab49be4a735c7c9b45",
+        "stopping_reason": "patience"
+      }
+    },
+    "test_results_used_for_selection": false,
+    "validation_selected_candidate": "w2"
+  }
+}

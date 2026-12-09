@@ -1,0 +1,7 @@
+END_UTC=2026-12-07T02:40:54.092471+00:00
+COMMAND=rsync -av --files-from=/private/tmp/d256_hparam_delivery_files.txt /Users/s441944/Documents/ChatGPT/ML_code/ TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/
+RSYNC_EXIT=0; 24 named files including delivery manifest synchronized.
+VERIFICATION=ssh TACC python3; read delivery JSON and recompute SHA256 for each of its 23 listed files; assert identical.
+REMOTE_VERIFICATION_EXIT=0; STATUS=PASS; VERIFIED_FILES=23
+FINAL_SELECTION=weights_5a508720514921fd; validation mean=0.482928460473336; sample SD=0.024862869223064875
+No new training, test evaluation, source search edits, GPU submission, or parent-allocation change.

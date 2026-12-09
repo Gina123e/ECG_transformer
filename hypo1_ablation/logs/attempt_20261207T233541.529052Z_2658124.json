@@ -1,0 +1,50 @@
+{
+  "arguments": {
+    "command": "figures",
+    "output": "reproduced/packaging_figures_remote"
+  },
+  "bash_log": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/logs/reproduce_20261207T233541Z_2658116.log",
+  "command": [
+    "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduce.py",
+    "figures",
+    "--output",
+    "reproduced/packaging_figures_remote"
+  ],
+  "ended_at_utc": "2026-12-07T23:35:50.654194+00:00",
+  "exit_status": 0,
+  "packages": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.11.2",
+    "numpy": "2.2.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cu126"
+  },
+  "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "project_root": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "result": {
+    "figures": [
+      "abnormal_recall_paired_difference.pdf",
+      "abnormal_recall_paired_difference.png",
+      "macro_f1_paired_difference.pdf",
+      "macro_f1_paired_difference.png"
+    ],
+    "output": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduced/packaging_figures_remote"
+  },
+  "slurm_job_id": "3649318",
+  "slurm_step_id": "10",
+  "source_sha256": {
+    "reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37",
+    "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"
+  },
+  "started_at_utc": "2026-12-07T23:35:41.563119+00:00",
+  "verification": {
+    "bytes_checked": 258121718,
+    "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+    "files_checked": 267,
+    "manifest_sha256": "8e916f2131889432113f2d443420e9aec37ea039a0d262672ac3c1f4fd1b1bf9",
+    "original_request_hash_checks": 55
+  }
+}

@@ -1,0 +1,375 @@
+START_UTC=2026-12-04T07:07:16Z JOB_ID=3642428 NODE=v330-021.ls6.tacc.utexas.edu
++ scontrol show job 3642428
+JobId=3642428 JobName=ecg_patch25_v5
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3516 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:11 TimeLimit=02:00:00 TimeMin=N/A
+   SubmitTime=2026-12-04T00:17:03 EligibleTime=2026-12-04T00:17:03
+   AccrueTime=2026-12-04T00:17:03
+   StartTime=2026-12-04T01:07:14 EndTime=2026-12-04T03:07:14 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T01:07:14 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login2:839143
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-021
+   BatchHost=v330-021
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v5.slurm
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/job_3642428.log
+   StdIn=/dev/null
+   StdOut=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/job_3642428.log
+   Power=
+   TresPerTask=cpu:8
+   
+
++ sha256sum train_patch25_transformer_v5.py train_patch25_transformer_v5.slurm patch25_transformer_v5.py /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+ac3fd436d619a62cca354fdeb07256b36c3ecccb5c02f9183f7023699a16a235  train_patch25_transformer_v5.py
+bc98056c01dc436d42a5147abd0744bfc95dc927fca9f1b76a46a4d097ac7afd  train_patch25_transformer_v5.slurm
+94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9  patch25_transformer_v5.py
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m pip freeze --all
+absl-py==2.5.1
+aiofiles==25.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+alphagenome==0.10.0
+alphagenome_research @ git+file:///work/11260/jiafeng24/CpG_pro/5.nonCDS/04_embeddings/tools/alphagenome_research@3eecf48e58d7babbbc53525a8a0cf29a179e20a6
+anndata==0.12.19
+annotated-types==0.8.0
+anyio @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_anyio_1783889660/work
+argon2-cffi @ file:///home/conda/feedstock_root/build_artifacts/argon2-cffi_1749017159514/work
+argon2-cffi-bindings @ file:///home/conda/feedstock_root/build_artifacts/argon2-cffi-bindings_1789743281938/work
+array-api-compat==1.16.0
+arrow @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_arrow_1760831179/work
+asttokens @ file:///home/conda/feedstock_root/build_artifacts/asttokens_1783975656336/work
+astunparse==1.6.3
+async-lru @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_async-lru_1773926359/work
+attrs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_attrs_1773935801/work
+babel @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_babel_1772555330/work
+backports.tarfile==1.2.0
+beautifulsoup4 @ file:///home/conda/feedstock_root/build_artifacts/beautifulsoup4_1780853104376/work
+bleach @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_bleach_1780675823/work
+boto3==1.43.67
+botocore==1.43.67
+Bottleneck @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_bottleneck_1789125811/work
+Brotli @ file:///home/task_179276475595119/croot/brotli-split_1792764794473/work
+cached-property @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_cached_property_1787678456/work
+certifi @ file:///home/conda/feedstock_root/build_artifacts/certifi_1793720052803/work/certifi
+cffi @ file:///home/task_178669697483812/croot/cffi_1786697019993/work
+charset-normalizer==3.4.9
+chex==0.1.92
+click==8.5.1
+cloudpickle==3.1.2
+comm @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_comm_1753453984/work
+contourpy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_contourpy_1769155975/work
+cryptography==50.0.0
+cycler @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_cycler_1764466758/work
+debugpy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_debugpy_hdfc3925_1793558449/work
+decorator @ file:///home/conda/feedstock_root/build_artifacts/decorator_1779115150916/work
+defusedxml @ file:///home/conda/feedstock_root/build_artifacts/defusedxml_1615232257335/work
+dm-haiku==0.0.17
+donfig==0.8.1.post1
+einshape==1.0
+entrypoints @ file:///home/conda/feedstock_root/build_artifacts/entrypoints_1733327148154/work
+et_xmlfile==2.0.0
+etils==1.15.0
+exceptiongroup @ file:///home/conda/feedstock_root/build_artifacts/exceptiongroup_1763918002538/work
+executing @ file:///home/conda/feedstock_root/build_artifacts/executing_1756729339227/work
+fastjsonschema @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-fastjsonschema_1786892280/work/dist
+filelock==4.2.9
+flatbuffers==25.12.19
+fonttools @ file:///home/conda/feedstock_root/build_artifacts/fonttools_1793164472133/work
+formulaic @ file:///home/conda/feedstock_root/build_artifacts/formulaic_1780453742147/work
+fqdn @ file:///home/conda/feedstock_root/build_artifacts/fqdn_1733327382592/work/dist
+frozenlist==1.8.0
+fsspec==2026.9.0
+gast==0.7.0
+gcsfs==2026.10.1
+google-api-core==2.44.0
+google-auth==2.62.1
+google-auth-oauthlib==1.5.0
+google-cloud-core==2.8.0
+google-cloud-storage==3.17.1
+google-cloud-storage-control==1.17.0
+google-crc32c==1.9.0
+google-pasta==0.2.0
+google-resumable-media==2.11.0
+googleapis-common-protos==1.76.0
+grpc-google-iam-v1==0.14.6
+grpcio==1.85.1
+grpcio-status==1.85.1
+grpcio-tools==1.85.1
+h11 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_h11_1767729720/work
+h2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_h2_1785796355/work
+h5py==3.14.0
+hatchling==1.33.0
+hf-xet==1.8.0
+hpack @ file:///home/conda/feedstock_root/build_artifacts/hpack_1782283902770/work
+httpcore @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_httpcore_1745602916/work
+httpcore2==2.16.0
+httpx @ file:///home/conda/feedstock_root/build_artifacts/httpx_1733663348460/work
+httpx2==2.16.0
+huggingface_hub==2.4.0
+humanize==4.16.0
+hyperframe @ file:///home/conda/feedstock_root/build_artifacts/hyperframe_1737618333194/work
+idna==3.18
+immutabledict==4.3.1
+importlib_metadata==9.0.0
+interface_meta @ file:///home/task_177867119139859/croot/interface_meta_1778671240746/work
+ipykernel @ file:///home/conda/feedstock_root/build_artifacts/ipykernel_1719845459717/work
+ipython @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_ipython_1748711175/work
+isoduration @ file:///home/conda/feedstock_root/build_artifacts/isoduration_1733493628631/work/dist
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+jax==0.10.2
+jax-cuda12-pjrt==0.10.2
+jax-cuda12-plugin==0.10.2
+jaxlib==0.10.2
+jaxtyping==0.3.11
+jedi @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jedi_1782251948/work
+jeepney==0.9.0
+Jinja2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jinja2_1764517220/work
+jmespath==1.1.0
+jmp==0.0.4
+joblib==1.6.0
+json5 @ file:///home/conda/feedstock_root/build_artifacts/json5_1781926818640/work
+jsonpointer @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jsonpointer_1774311356/work
+jsonschema @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jsonschema_1787579299/work
+jsonschema-specifications @ file:///tmp/tmptzik3dqa/src
+jupyter-events @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_events_1776861872/work
+jupyter-lsp @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter-lsp_1775136333/work/jupyter-lsp
+jupyter_builder @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter-builder_1786385602/work
+jupyter_client @ file:///home/conda/feedstock_root/build_artifacts/jupyter_client_1673615989977/work
+jupyter_core @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_core_1760643864/work
+jupyter_server @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_server_1787864637/work
+jupyter_server_terminals @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyter_server_terminals_1768574057/work
+jupyterlab @ file:///home/conda/feedstock_root/build_artifacts/jupyterlab_1786398693802/work
+jupyterlab_pygments @ file:///home/conda/feedstock_root/build_artifacts/jupyterlab_pygments_1733328101776/work
+jupyterlab_server @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_jupyterlab_server_1761145478/work
+kagglehub==1.0.3
+kagglesdk==0.1.38
+keras==3.15.1
+keyring==25.7.0
+kiwisolver @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_kiwisolver_1790082012/work
+lark @ file:///home/conda/feedstock_root/build_artifacts/lark_1761596826058/work
+legacy-api-wrap==1.5
+libclang==18.1.1
+markdown-it-py==4.2.0
+MarkupSafe @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_markupsafe_h364832d_1793707103/work
+matplotlib==3.11.2
+matplotlib-inline @ file:///home/conda/feedstock_root/build_artifacts/matplotlib-inline_1778264321245/work
+mdurl==0.1.2
+mistune @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_mistune_1784722859/work
+mkl-service==2.7.1
+mkl_fft==2.2.0
+mkl_random @ file:///home/conda/feedstock_root/build_artifacts/mkl_random_1778097982413/work
+ml_dtypes==0.6.0
+more-itertools==11.1.0
+mpmath==1.3.0
+msgpack==1.2.4
+multidict==7.2.1
+munkres==1.1.4
+namex==0.1.0
+narwhals @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_narwhals_h5ded981_1793137426/work
+natsort==8.4.0
+nbclient @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbclient_1788212974/work
+nbconvert @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbconvert-core_1775615493/work
+nbformat @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nbformat_1787133512/work
+ncls==0.0.71
+nda_tools==0.7.0
+nest-asyncio2 @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_nest-asyncio2_1770973502/work
+nest_asyncio @ file:///home/conda/feedstock_root/build_artifacts/nest-asyncio_1733325553580/work
+networkx==3.6.1
+notebook @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_notebook_1786455253/work
+notebook_shim @ file:///home/conda/feedstock_root/build_artifacts/notebook-shim_1733408315203/work
+numcodecs==0.16.6
+numexpr @ file:///home/conda/feedstock_root/build_artifacts/numexpr_1789120092487/work
+numpy @ file:///home/task_177619048080592/croot/numpy_and_numpy_base_1776190524440/work/dist/numpy-2.2.5-cp311-cp311-linux_x86_64.whl#sha256=2994a2f7390f3030f17e14600ebb1378861ce4135dc1474a942c95c3ea326a4f
+nvidia-cublas-cu12==12.6.4.1
+nvidia-cuda-cccl-cu12==12.9.27
+nvidia-cuda-cupti-cu12==12.6.80
+nvidia-cuda-nvcc-cu12==12.9.86
+nvidia-cuda-nvrtc-cu12==12.6.77
+nvidia-cuda-runtime-cu12==12.6.77
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.0.4
+nvidia-cufile-cu12==1.11.1.6
+nvidia-curand-cu12==10.3.7.77
+nvidia-cusolver-cu12==11.7.1.2
+nvidia-cusparse-cu12==12.5.4.2
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.6.85
+nvidia-nvshmem-cu12==3.8.0
+nvidia-nvtx-cu12==12.6.77
+oauthlib==4.0.1
+openpyxl==3.1.5
+opentelemetry-api==1.45.2
+opt_einsum==3.4.0
+optax==0.2.8
+optree==0.20.0
+orbax-checkpoint==0.12.9
+overrides @ file:///home/conda/feedstock_root/build_artifacts/overrides_1734587627321/work
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1785888127/work
+pandas @ file:///home/conda/feedstock_root/build_artifacts/pandas_1764614468005/work
+pandocfilters @ file:///home/conda/feedstock_root/build_artifacts/pandocfilters_1631603243851/work
+parso @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_parso_1777722955/work
+pathspec==1.1.1
+patsy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_patsy_1760998269/work
+pexpect @ file:///home/conda/feedstock_root/build_artifacts/pexpect_1733301927746/work
+pickleshare @ file:///home/conda/feedstock_root/build_artifacts/pickleshare_1733327343728/work
+pillow @ file:///home/task_177247536631345/croot/pillow_1772475405729/work
+pip @ file:///home/conda/feedstock_root/build_artifacts/pip_1793659322676/work
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_platformdirs_1784661349/work
+pluggy==1.7.0
+ply @ file:///home/conda/feedstock_root/build_artifacts/ply_1733239724146/work
+prometheus_client @ file:///home/conda/feedstock_root/build_artifacts/prometheus_client_1785015982725/work
+prompt_toolkit @ file:///home/conda/feedstock_root/build_artifacts/prompt-toolkit_1756321756983/work
+propcache==0.5.4
+proto-plus==1.29.0
+protobuf==7.36.2
+psutil @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_psutil_1789682042/work
+ptyprocess @ file:///home/conda/feedstock_root/build_artifacts/ptyprocess_1733302279685/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl#sha256=92c32ff62b5fd8cf325bec5ab90d7be3d2a8ca8c8a3813ff487a8d2002630d1f
+pure_eval @ file:///home/conda/feedstock_root/build_artifacts/pure_eval_1733569405015/work
+pyarrow==26.0.1
+pyasn1==0.6.5
+pyasn1_modules==0.4.2
+pyBigWig==0.3.29
+pycparser @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pycparser_1779293633/work
+pydantic==2.13.4
+pydantic_core==2.46.4
+pyfaidx==0.9.2.2
+Pygments @ file:///home/conda/feedstock_root/build_artifacts/pygments_1774796700044/work
+pyparsing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyparsing_1790063282/work
+PyQt6==6.10.2
+PyQt6_sip @ file:///home/task_177247745174562/croot/pyqt-split_1772477486006/work/pyqt_sip
+pyranges==0.1.7
+PySide6==6.10.2
+PySocks @ file:///home/conda/feedstock_root/build_artifacts/pysocks_1733217236728/work
+python-dateutil==2.9.0.post0
+python-json-logger @ file:///home/conda/feedstock_root/build_artifacts/python-json-logger_1786872698249/work
+pytz @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pytz_h5ded981_1793296577/work
+PyYAML @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyyaml_h108595a_1793655133/work
+pyzmq @ file:///home/conda/feedstock_root/build_artifacts/pyzmq_1666828549901/work
+referencing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_referencing_1760379115/work
+reportlab==5.1.0
+requests @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_requests_1778851103/work
+requests-oauthlib==2.0.0
+rfc3339_validator @ file:///home/conda/feedstock_root/build_artifacts/rfc3339-validator_1733599910982/work
+rfc3986-validator @ file:///home/conda/feedstock_root/build_artifacts/rfc3986-validator_1598024191506/work
+rfc3987-syntax @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_rfc3987-syntax_1752876729/work
+rich==15.0.0
+rpds-py @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_rpds-py_1791202445/work
+s3transfer==0.19.2
+scikit-learn==1.9.1
+scipy @ file:///home/task_177627758812843/croot/scipy_1776277618954/work/dist/scipy-1.15.3-cp311-cp311-linux_x86_64.whl#sha256=0223541e1f6243f4532201c152019faf62473f148a43a5068b8e82851387ff02
+scverse-misc==0.0.3
+seaborn @ file:///home/conda/feedstock_root/build_artifacts/seaborn-split_1733730015268/work
+SecretStorage==3.5.0
+Send2Trash @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_send2trash_1770937597/work
+session-info2==0.4.1
+setuptools==80.10.2
+shiboken6==6.10.2
+simplejson==4.2.0
+sip @ file:///home/conda/feedstock_root/build_artifacts/sip_1774373864388/work
+six @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_six_1753199211/work
+sniffio @ file:///home/conda/feedstock_root/build_artifacts/sniffio_1762941432086/work
+sorted_nearest==0.0.42
+soupsieve @ file:///home/conda/feedstock_root/build_artifacts/soupsieve_1786202050811/work
+stack_data @ file:///home/conda/feedstock_root/build_artifacts/stack_data_1733569443808/work
+statsmodels @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_statsmodels_1790033614/work
+sympy==1.14.0
+tabulate==0.10.0
+tensorflow==2.21.0
+tensorstore==0.1.86
+termcolor==3.3.0
+terminado @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_terminado_1766513766/work
+threadpoolctl==3.8.0
+tinycss2 @ file:///home/conda/feedstock_root/build_artifacts/tinycss2_1729802851396/work
+tomli @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_tomli_1791394576/work
+tomlkit==0.15.2
+toolz==1.2.0
+torch==2.8.0+cu126
+tornado @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_tornado_h194be0f_1793909833/work
+tqdm==4.70.0
+traitlets @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_traitlets_1780507822/work
+triton==3.4.0
+trove-classifiers==2026.9.21.13
+truststore==0.10.5
+typeguard==4.6.0
+typing-inspection==0.4.2
+typing_extensions @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_typing_extensions_1783002732/work
+typing_utils @ file:///home/conda/feedstock_root/build_artifacts/typing_utils_1733331286120/work
+tzdata @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-tzdata_h5ded981_1793205938/work
+unicodedata2 @ file:///home/conda/feedstock_root/build_artifacts/unicodedata2_1789927997476/work
+uri-template @ file:///home/conda/feedstock_root/build_artifacts/uri-template_1733323593477/work/dist
+urllib3==2.7.0
+uvloop==0.23.0
+wadler_lindig==0.1.8
+wcwidth @ file:///home/conda/feedstock_root/build_artifacts/wcwidth_1782771721065/work
+webcolors @ file:///home/conda/feedstock_root/build_artifacts/webcolors_1761899299899/work
+webencodings @ file:///home/conda/feedstock_root/build_artifacts/webencodings_1733236011802/work
+websocket-client @ file:///home/conda/feedstock_root/build_artifacts/websocket-client_1788203233944/work
+wheel==0.48.0
+wrapt @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_wrapt_h194be0f_1793358795/work
+yarl==1.25.1
+zarr==3.1.6
+zipp @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_zipp_1779159948/work
+zstandard==0.25.0
++ ECG_COMMAND=("$ECG_PREFIX/bin/python" -u "$ECG_ROOT/train_patch25_transformer_v5.py" --data-dir "$ECG_DATA" --output-dir "$ECG_ROOT/results/patch25_v5_seed42" --device cuda --precision bf16 --batch-size 64 --epochs 100 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --seed 42 --workers 0 --threads "$ECG_THREADS" --bootstrap 1000)
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v5.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v5_seed42 --device cuda --precision bf16 --batch-size 64 --epochs 100 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --seed 42 --workers 0 --threads 8 --bootstrap 1000
+2026-12-04 07:08:57,838Z INFO START time=2026-12-04T07:08:57.833737+00:00 command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v5.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v5_seed42 --device cuda --precision bf16 --batch-size 64 --epochs 100 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --seed 42 --workers 0 --threads 8 --bootstrap 1000 code_sha256=ac3fd436d619a62cca354fdeb07256b36c3ecccb5c02f9183f7023699a16a235 model_code_sha256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9
+2026-12-04 07:09:03,484Z INFO RUN fingerprint=e11a70b2dab59c2466d1153cdbc07c0bcbd460d38250cceea82f91d0329dc3b6 command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v5.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v5_seed42 --device cuda --precision bf16 --batch-size 64 --epochs 100 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --seed 42 --workers 0 --threads 8 --bootstrap 1000 environment={"cpu_count":32,"cuda_runtime":"12.6","cudnn":91002,"device":"cuda","gpu":"NVIDIA A100-PCIE-40GB","gpu_bytes":42406903808,"numpy":"2.2.5","platform":"Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28","python":"3.11.18","resources":{"OMP_NUM_THREADS":"8","SLURM_CLUSTER_NAME":"lonestar6","SLURM_COMMAND":"sbatch","SLURM_CONF":"/etc/slurm/slurm.conf","SLURM_CPUS_ON_NODE":"32","SLURM_CPUS_PER_TASK":"8","SLURM_GTIDS":"0","SLURM_JOBID":"3642428","SLURM_JOB_ACCOUNT":"MCB25081","SLURM_JOB_CPUS_PER_NODE":"32","SLURM_JOB_END_TIME":"1796375234","SLURM_JOB_GID":"828562","SLURM_JOB_ID":"3642428","SLURM_JOB_NAME":"ecg_patch25_v5","SLURM_JOB_NODELIST":"v330-021","SLURM_JOB_NUM_NODES":"1","SLURM_JOB_PARTITION":"gpu-a100-small","SLURM_JOB_QOS":"qdefault","SLURM_JOB_START_TIME":"1796368034","SLURM_JOB_UID":"906882","SLURM_JOB_USER":"jiafeng24","SLURM_LOCALID":"0","SLURM_NNODES":"1","SLURM_NODEID":"0","SLURM_NODELIST":"v330-021","SLURM_NPROCS":"1","SLURM_NTASKS":"1","SLURM_PRIO_PROCESS":"0","SLURM_PROCID":"0","SLURM_QUEUE":"gpu-a100-small","SLURM_SUBMIT_DIR":"/work/11260/jiafeng24/ML.course/transformer.EEG/models","SLURM_SUBMIT_HOST":"login2.ls6.tacc.utexas.edu","SLURM_TACC_ACCOUNT":"MCB25081","SLURM_TACC_CORES":"1","SLURM_TACC_JOBNAME":"ecg_patch25_v5","SLURM_TACC_NCORES_SET":"1","SLURM_TACC_NNODES_SET":"1","SLURM_TACC_NODES":"1","SLURM_TACC_RUNLIMIT_MINS":"120","SLURM_TASKS_PER_NODE":"1","SLURM_TASK_PID":"1784236","SLURM_TOPOLOGY_ADDR":"v330-021","SLURM_TOPOLOGY_ADDR_PATTERN":"node","SLURM_TRES_PER_TASK":"cpu:8"},"sklearn":"1.9.1","torch":"2.8.0+cu126","torch_threads":8}
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+2026-12-04 07:09:06,833Z INFO MODEL architecture={"attention_arithmetic":"explicit FP32 QK scores, softmax, value accumulation and pooling; projections follow outer autocast","attention_exports":{"cls_attention":"B x 4 x 101","patch_weights":"B x 100"},"attention_implementation_relative_to_v2":"unchanged explicit FP32 attention and pooling algorithm; pooling now reads the fourth encoder layer because it is the final layer","attention_interpretation":"soft pooling coefficients, not anomaly probabilities or causal attribution","attention_pool_dropout":"pre-dropout probabilities; attention value path retains dropout","attention_pool_features":"final encoder outputs for the 100 patch tokens","attention_pool_gradient":"fully differentiable; weights are not detached","attention_pool_reduction":"mean four heads, remove CLS key, renormalize over 100 patches","attention_pool_source":"last encoder layer, CLS query to patch keys","attention_pool_zero_mass_fallback":"uniform weights if total patch mass is zero or subnormal","base_variant":"patch25_v2","change_from_v2":"encoder depth increases from 2 to 4; feature width, heads, feedforward width, stem, SE, positions, dropout, last-layer attention-pooling rule and classifier remain unchanged","cls":"learned parameter, truncated normal std=0.02","convolutions":[{"bias":false,"in_channels":12,"kernel":25,"out_channels":64,"padding":0,"stride":25},{"bias":false,"in_channels":64,"kernel":1,"out_channels":128,"padding":0,"stride":1}],"d_model":128,"dropout":0.3,"embedding_type":"user-requested nonlinear two-convolution + SE extension","encoder_initialization":"four cloned layers with separate parameters and identical initial values; no extra per-layer reinitialization","feedforward":2048,"feedforward_expansion":16,"heads":4,"layers":4,"padding_or_truncation":null,"parameter_initialization":"retains the V2 initialization method and adds two independently trainable encoder clones; parameter count increases while each block's tensor shapes are unchanged","patch":25,"patch_duration_ms":50,"patches":100,"pooling":"CLS plus last-layer CLS-attention-weighted patch mean","positional_encoding":"sinusoidal plus learnable global scale","raw_patch_overlap":false,"se_reduction":8,"se_scope":"per-sample channel weights from global mean across 100 patches","stem_normalization_activation":"BatchNorm1d then GELU after each convolution","stride":25,"tokens_including_cls":101,"use_se":true,"variant":"patch25_v5"}
+2026-12-04 07:09:06,836Z INFO Model parameters=2438165
+2026-12-04 07:09:31,868Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz
+2026-12-04 07:16:02,262Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-04 07:16:02,272Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz
+2026-12-04 07:16:05,128Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+2026-12-04 07:16:36,075Z INFO epoch=1 train_loss=0.947895 train_f1=0.23925 val_loss=0.902934 val_f1=0.30171 val_accuracy=0.63290 seconds=30.6 best_epoch=1 patience=0/12
+2026-12-04 07:16:42,238Z INFO epoch=2 train_loss=0.854462 train_f1=0.31996 val_loss=0.869436 val_f1=0.30806 val_accuracy=0.63962 seconds=5.8 best_epoch=2 patience=0/12
+2026-12-04 07:16:48,429Z INFO epoch=3 train_loss=0.836725 train_f1=0.35142 val_loss=0.874365 val_f1=0.31817 val_accuracy=0.63850 seconds=5.9 best_epoch=3 patience=0/12
+2026-12-04 07:16:54,677Z INFO epoch=4 train_loss=0.823813 train_f1=0.36900 val_loss=0.886084 val_f1=0.32029 val_accuracy=0.64578 seconds=6.0 best_epoch=4 patience=0/12
+2026-12-04 07:17:00,897Z INFO epoch=5 train_loss=0.810685 train_f1=0.37705 val_loss=0.889599 val_f1=0.33232 val_accuracy=0.64633 seconds=6.0 best_epoch=5 patience=0/12
+2026-12-04 07:17:06,866Z INFO epoch=6 train_loss=0.803907 train_f1=0.39698 val_loss=0.853928 val_f1=0.34464 val_accuracy=0.64689 seconds=5.6 best_epoch=6 patience=0/12
+2026-12-04 07:17:17,615Z INFO epoch=7 train_loss=0.794990 train_f1=0.39622 val_loss=0.854995 val_f1=0.40869 val_accuracy=0.65249 seconds=5.5 best_epoch=7 patience=0/12
+2026-12-04 07:17:23,374Z INFO epoch=8 train_loss=0.787306 train_f1=0.41343 val_loss=0.866163 val_f1=0.35794 val_accuracy=0.65081 seconds=5.6 best_epoch=7 patience=1/12
+2026-12-04 07:17:29,449Z INFO epoch=9 train_loss=0.779662 train_f1=0.41863 val_loss=0.864430 val_f1=0.35756 val_accuracy=0.65025 seconds=5.9 best_epoch=7 patience=2/12
+2026-12-04 07:17:35,469Z INFO epoch=10 train_loss=0.768168 train_f1=0.42625 val_loss=0.895451 val_f1=0.35551 val_accuracy=0.64242 seconds=5.8 best_epoch=7 patience=3/12
+2026-12-04 07:17:41,659Z INFO epoch=11 train_loss=0.764674 train_f1=0.42939 val_loss=0.863124 val_f1=0.42172 val_accuracy=0.62955 seconds=5.9 best_epoch=11 patience=0/12
+2026-12-04 07:17:47,730Z INFO epoch=12 train_loss=0.757564 train_f1=0.44211 val_loss=0.849851 val_f1=0.40490 val_accuracy=0.65473 seconds=5.9 best_epoch=11 patience=1/12
+2026-12-04 07:17:53,750Z INFO epoch=13 train_loss=0.747403 train_f1=0.45619 val_loss=0.895094 val_f1=0.41454 val_accuracy=0.62563 seconds=5.7 best_epoch=11 patience=2/12
+2026-12-04 07:17:59,967Z INFO epoch=14 train_loss=0.743310 train_f1=0.46428 val_loss=0.897306 val_f1=0.45564 val_accuracy=0.64242 seconds=5.9 best_epoch=14 patience=0/12
+2026-12-04 07:18:06,389Z INFO epoch=15 train_loss=0.741090 train_f1=0.46405 val_loss=0.904170 val_f1=0.39248 val_accuracy=0.64298 seconds=6.0 best_epoch=14 patience=1/12
+2026-12-04 07:18:12,776Z INFO epoch=16 train_loss=0.733864 train_f1=0.47075 val_loss=0.873292 val_f1=0.38321 val_accuracy=0.64745 seconds=6.1 best_epoch=14 patience=2/12
+2026-12-04 07:18:18,969Z INFO epoch=17 train_loss=0.724061 train_f1=0.48636 val_loss=0.891065 val_f1=0.38629 val_accuracy=0.64298 seconds=6.0 best_epoch=14 patience=3/12
+2026-12-04 07:18:25,232Z INFO epoch=18 train_loss=0.721191 train_f1=0.48729 val_loss=0.891702 val_f1=0.42636 val_accuracy=0.64857 seconds=6.0 best_epoch=14 patience=4/12
+2026-12-04 07:18:31,587Z INFO epoch=19 train_loss=0.709732 train_f1=0.49944 val_loss=0.918012 val_f1=0.41864 val_accuracy=0.64913 seconds=6.0 best_epoch=14 patience=5/12
+2026-12-04 07:18:37,384Z INFO epoch=20 train_loss=0.703651 train_f1=0.50468 val_loss=0.932224 val_f1=0.42844 val_accuracy=0.63962 seconds=5.6 best_epoch=14 patience=6/12
+2026-12-04 07:18:43,532Z INFO epoch=21 train_loss=0.698277 train_f1=0.51388 val_loss=0.942514 val_f1=0.38896 val_accuracy=0.62955 seconds=5.9 best_epoch=14 patience=7/12
+2026-12-04 07:18:49,778Z INFO epoch=22 train_loss=0.685143 train_f1=0.52310 val_loss=0.919071 val_f1=0.44023 val_accuracy=0.63962 seconds=6.0 best_epoch=14 patience=8/12
+2026-12-04 07:18:55,981Z INFO epoch=23 train_loss=0.678682 train_f1=0.52799 val_loss=0.936885 val_f1=0.41184 val_accuracy=0.62451 seconds=6.0 best_epoch=14 patience=9/12
+2026-12-04 07:19:02,167Z INFO epoch=24 train_loss=0.672175 train_f1=0.53784 val_loss=0.942175 val_f1=0.44000 val_accuracy=0.62563 seconds=6.0 best_epoch=14 patience=10/12
+2026-12-04 07:19:08,370Z INFO epoch=25 train_loss=0.665612 train_f1=0.55472 val_loss=1.047633 val_f1=0.38363 val_accuracy=0.63179 seconds=6.0 best_epoch=14 patience=11/12
+2026-12-04 07:19:14,547Z INFO epoch=26 train_loss=0.662478 train_f1=0.55383 val_loss=0.971922 val_f1=0.44133 val_accuracy=0.63514 seconds=6.0 best_epoch=14 patience=12/12
+2026-12-04 07:19:17,021Z INFO Verifying complete NPZ SHA256: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz
+2026-12-04 07:19:19,859Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-04 07:19:24,603Z INFO PATCH_WEIGHTS saved records=1798 patches=100 csv=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v5_seed42/test_patch_weights.csv figure=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v5_seed42/patch_attention.png
+2026-12-04 07:19:24,615Z INFO COMPLETE best_epoch=14 test_macro_f1=0.437658 test_accuracy=0.632925
+2026-12-04 07:19:24,618Z INFO END time=2026-12-04T07:19:24.618489+00:00 exit_status=0
++ ECG_STATUS=0
+++ date -u +%FT%TZ
++ printf 'END_UTC=%s EXIT_CODE=%s JOB_ID=%s\n' 2026-12-04T07:19:36Z 0 3642428
+END_UTC=2026-12-04T07:19:36Z EXIT_CODE=0 JOB_ID=3642428

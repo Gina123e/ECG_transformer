@@ -1,0 +1,282 @@
+{
+  "architecture": {
+    "adaptations": [
+      "Native PyTorch operators replace fastai helpers; no fastai dependency.",
+      "Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.",
+      "Use the full 2500-point input, without the reference random 2.5 s crops.",
+      "Use four-class CE/softmax instead of multilabel BCE/sigmoid.",
+      "Validation Macro-F1 selects the checkpoint; no external-data tuning."
+    ],
+    "batch_first": false,
+    "batchnorm": {
+      "affine": true,
+      "eps": 1e-05,
+      "momentum": 0.1
+    },
+    "bidirectional": true,
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "classifier": {
+      "dimensions": [
+        1536,
+        128,
+        4
+      ],
+      "dropout": [
+        0.25,
+        0.5
+      ],
+      "linear_bias": true,
+      "order": [
+        "BatchNorm",
+        "Dropout",
+        "Linear",
+        "ReLU",
+        "BatchNorm",
+        "Dropout",
+        "Linear"
+      ]
+    },
+    "duration_seconds": 5,
+    "hidden_size_per_direction": 256,
+    "initialization": {
+      "batchnorm_bias": 0,
+      "batchnorm_weight": 1,
+      "conv_and_linear": "kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)",
+      "conv_and_linear_bias": 0,
+      "lstm": "PyTorch nn.LSTM defaults, untouched by reference weight_init"
+    },
+    "input_shape": [
+      null,
+      12,
+      2500
+    ],
+    "input_size": 12,
+    "name": "bilstm",
+    "output": "four unnormalized logits; CE loss; evaluation softmax/argmax",
+    "pooling_features": [
+      512,
+      512,
+      512
+    ],
+    "pooling_order": [
+      "temporal_average",
+      "temporal_maximum",
+      "all_output_channels_at_last_time"
+    ],
+    "recurrent_bias": true,
+    "recurrent_cell": "LSTM",
+    "recurrent_dropout": 0.0,
+    "recurrent_layers": 2,
+    "reference_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa",
+    "reference_license": "GPL-3.0",
+    "reference_repository": "https://github.com/helme/ecg_ptbxl_benchmarking",
+    "reference_sources": [
+      "code/models/rnn1d.py",
+      "code/models/basic_conv1d.py",
+      "code/models/fastai_model.py",
+      "code/configs/fastai_configs.py"
+    ],
+    "reference_training": {
+      "batch_size": 128,
+      "configuration": "fastai_lstm_bidir",
+      "crop_seconds": 2.5,
+      "default_sampling_hz": 100,
+      "epochs": 50,
+      "loss": "binary_cross_entropy_with_logits",
+      "maximum_learning_rate": 0.001,
+      "note": "Reference defaults only; see training config for this experiment.",
+      "record_prediction_aggregation": "maximum over crops",
+      "rnn_gradient_clip_norm": 0.25,
+      "schedule": "fastai v1 fit_one_cycle",
+      "validation_crop_stride_fraction": 0.5,
+      "weight_decay": 0.01
+    },
+    "sampling_hz": 500,
+    "terminal_pooling_reference_quirk": "Upstream uses split=all512channels, making the backward-first slice empty; preserved as final-time all512channels, not corrected endpoint pooling."
+  },
+  "code_sha256": "909ae665c9377bac113568b83a2f684d5387e91e20f0c9694684ded4c1f064ac",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/run_ptbxl_baselines.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --models resnet bilstm --seed 42 --epochs 50 --batch-size 128 --threads 8 --bootstrap 1000 --resume",
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only"
+  },
+  "environment": {
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "job_id": "3642365",
+    "numpy": "2.2.5",
+    "python": "3.11.18",
+    "sklearn": "1.9.1",
+    "threads": 8,
+    "torch": "2.8.0+cu126"
+  },
+  "external": {
+    "chapman_shaoxing": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+        "class_counts": {
+          "0": 5616,
+          "1": 1145,
+          "2": 1239,
+          "3": 795
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+        "excluded_records": 36260,
+        "exclusion_counts": {
+          "no_frozen_benchmd_reference": 34808,
+          "source_label_outside_0_1_3_6": 1452
+        },
+        "frozen_label_sensitivity_records": 8795,
+        "matched_reference_records": 10247,
+        "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+        "primary_class_counts": {
+          "CD": 1145,
+          "HYP": 795,
+          "Normal": 5616,
+          "STTC": 1239
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8795,
+        "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+        "reference_partition": "all",
+        "reference_without_usable_record": 0,
+        "selected_all_indicators_zero": 0,
+        "selected_length_counts": {
+          "5000": 8795
+        },
+        "selected_multilabel": 3917,
+        "selected_multiple_target_indicators": 3341,
+        "selected_records": 8795,
+        "selected_target_and_outside_indicators": 1247,
+        "split": "external1_ecg_arrhythmia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 45055
+      },
+      "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+      "metadata": {
+        "manifest.json": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a",
+        "records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116"
+      }
+    },
+    "georgia": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+        "class_counts": {
+          "0": 3657,
+          "1": 1154,
+          "2": 2235,
+          "3": 1498
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+        "excluded_records": 1794,
+        "exclusion_counts": {
+          "source_label_outside_0_1_3_6": 1794
+        },
+        "frozen_label_sensitivity_records": 8544,
+        "matched_reference_records": 10338,
+        "patient_basis_url": null,
+        "primary_class_counts": {
+          "CD": 1137,
+          "HYP": 1483,
+          "Normal": 3641,
+          "STTC": 2225
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8486,
+        "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+        "reference_partition": "all",
+        "reference_without_usable_record": 6,
+        "selected_all_indicators_zero": 58,
+        "selected_length_counts": {
+          "2500": 49,
+          "5000": 8495
+        },
+        "selected_multilabel": 4249,
+        "selected_multiple_target_indicators": 3501,
+        "selected_records": 8544,
+        "selected_target_and_outside_indicators": 1885,
+        "split": "external2_georgia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 10338
+      },
+      "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+      "metadata": {
+        "manifest.json": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1",
+        "records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+      }
+    }
+  },
+  "georgia_patient_map_sha256": null,
+  "input_access_policy": "Reuse completed normalization manifest hashes; no waveform or NPZ hash scans, no separate full-waveform finite sweep",
+  "model": "bilstm",
+  "model_sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+  "reference_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa",
+  "reporting": {
+    "auprc": "average_precision_score",
+    "bootstrap": 1000,
+    "confidence": 0.95,
+    "ece_bins": 15,
+    "external_protocol": "all covered four-class; zero-indicator exclusions",
+    "primary": "macro_f1"
+  },
+  "run_fingerprint": "53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02",
+  "started_at_utc": "2026-12-04T07:47:48.142933+00:00",
+  "training": {
+    "batch_size": 128,
+    "crop": "first 2500 samples; no random crop or normalization",
+    "drop_last": true,
+    "early_stopping": false,
+    "epochs": 50,
+    "grad_clip": 0.25,
+    "loss": "unweighted cross entropy",
+    "max_lr": 0.001,
+    "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+    "precision": "fp32",
+    "scheduler": "fastai1 cosine OneCycle phase indexing",
+    "seed": 42,
+    "selection": "highest validation Macro-F1, earlier on ties",
+    "threads": 8,
+    "weight_decay": 0.01,
+    "workers": 0
+  }
+}

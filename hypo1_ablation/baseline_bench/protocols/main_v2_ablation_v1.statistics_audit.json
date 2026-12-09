@@ -1,0 +1,995 @@
+{
+  "absolute_tolerance": 1e-12,
+  "all_nine_paired_macro_f1_intervals_include_zero": true,
+  "cohorts": [
+    {
+      "bootstrap_seed": 10042,
+      "cluster_count": 1604,
+      "cluster_unit": "patient",
+      "dataset": "test",
+      "identical_cluster_draws_across_models": true,
+      "primary_records": 1798,
+      "replicates": 1000
+    },
+    {
+      "bootstrap_seed": 10043,
+      "cluster_count": 8795,
+      "cluster_unit": "patient",
+      "dataset": "chapman_shaoxing",
+      "identical_cluster_draws_across_models": true,
+      "primary_records": 8795,
+      "replicates": 1000
+    },
+    {
+      "bootstrap_seed": 10044,
+      "cluster_count": 8486,
+      "cluster_unit": "record",
+      "dataset": "georgia",
+      "identical_cluster_draws_across_models": true,
+      "primary_records": 8486,
+      "replicates": 1000
+    }
+  ],
+  "cpu_threads": 1,
+  "csv_scalar_values_verified": 252,
+  "elapsed_seconds": 0.3967289589345455,
+  "ended_at_chicago": "2026-12-07T16:57:38.842979-06:00",
+  "full_minus_ablation_rows_verified": 36,
+  "gpu": false,
+  "implementation": "Independently aggregate 4x4 confusion counts per cluster/model, bootstrap summed cluster confusion matrices, calculate precision/recall and harmonic F1; compare unrounded CSV and exact six-decimal Markdown. No code imported from benchmark.py.",
+  "inline_source_sha256": "4f69141bc6c835dd455386f4bd39f769382ef0aa74fed235b104b52c21df7f61",
+  "inputs_sha256": {
+    "baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "baseline_bench/comparisons/main_v2_ablation_v1/ABLATION_SUMMARY.md": "c81ce0c7676727bfa5045fb3ebb983f474cfd4cbd619abe273cef00d67d8eb2e",
+    "baseline_bench/comparisons/main_v2_ablation_v1/manifest.json": "d705ceedec4a6f3b1a0ac02b91ff42afc92831e14ec2c8ad548494fbd1af9d14",
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv": "8c9b4fc07d494b9e3cd29d30987938893fbc983babd5dbc83fae6a02dab75104",
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/paired_differences.csv": "0cef947198dcf6af485a0f814f85bb0c65fb27b42c5711ad2929b1824df3c17e",
+    "baseline_bench/protocols/main_v2_ablation_v1_runs.json": "b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8"
+  },
+  "job_id": "local",
+  "limitations": [
+    "One fixed seed44 checkpoint per model; intervals exclude training-seed variability.",
+    "Georgia uses record rather than patient resampling.",
+    "Paired intervals are unadjusted exploratory intervals."
+  ],
+  "markdown_cells_verified": 84,
+  "maximum_absolute_csv_error": 1.1102230246251565e-16,
+  "numpy": "2.3.5",
+  "paired_macro_f1": [
+    {
+      "ablation": "no_positional",
+      "ci_high": 0.026549892001983936,
+      "ci_low": -0.024555421647978314,
+      "dataset": "test",
+      "estimate": 0.0012875104179128627,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_cnn_fusion",
+      "ci_high": 0.020950022460676544,
+      "ci_low": -0.02982668151086864,
+      "dataset": "test",
+      "estimate": -0.0039041111511504134,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_transformer_fusion",
+      "ci_high": 0.006703178578461908,
+      "ci_low": -0.03640304671226589,
+      "dataset": "test",
+      "estimate": -0.014902874708617786,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_positional",
+      "ci_high": 0.0017321910161154606,
+      "ci_low": -0.01974836781548126,
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.0091236193958672,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_cnn_fusion",
+      "ci_high": 0.006612265743065012,
+      "ci_low": -0.014305104832725981,
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.004067489665438073,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_transformer_fusion",
+      "ci_high": 0.019261374088965305,
+      "ci_low": -0.0012125586487622547,
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.009140278954198833,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_positional",
+      "ci_high": 0.014162252962787848,
+      "ci_low": -0.006582996983799211,
+      "dataset": "georgia",
+      "estimate": 0.003992143370682155,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_cnn_fusion",
+      "ci_high": 0.0014294483026535824,
+      "ci_low": -0.018260867085534694,
+      "dataset": "georgia",
+      "estimate": -0.008065973791518743,
+      "includes_zero": true
+    },
+    {
+      "ablation": "no_transformer_fusion",
+      "ci_high": 0.009791437038459291,
+      "ci_low": -0.011448883510220114,
+      "dataset": "georgia",
+      "estimate": -0.0007758466012280918,
+      "includes_zero": true
+    }
+  ],
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "primary_metric_rows_verified": 48,
+  "protocol_id": "main_v2_ablation_v1",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "reproduction_log": "baseline_bench/logs/main_v2_ablation_statistics_audit_2026-12-07.log",
+  "schema_version": 1,
+  "scope": "Independent recomputation of only macro-F1 and CD/STTC/HYP recall, plus full-minus-ablation differences, from frozen NPZ predictions; no training, inference, waveform read, or other-metric bootstrap.",
+  "started_at_chicago": "2026-12-07T16:57:38.446104-06:00",
+  "status": "passed",
+  "verified_primary_values": [
+    {
+      "ci_high": 0.47639839263140143,
+      "ci_low": 0.4264636448563374,
+      "class": "all",
+      "dataset": "test",
+      "estimate": 0.4532037303552705,
+      "max_abs_csv_error": 0.0,
+      "metric": "macro_f1",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.4438527678816113,
+      "ci_low": 0.30156206991467105,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.3693181818181818,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.7016825151113076,
+      "ci_low": 0.5726190476190476,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.6415929203539823,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.321900412243054,
+      "ci_low": 0.2165274526494999,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.26848249027237353,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.4744108228060699,
+      "ci_low": 0.42558241661750723,
+      "class": "all",
+      "dataset": "test",
+      "estimate": 0.45191621993735764,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.4821481092436975,
+      "ci_low": 0.3374074191805207,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.4090909090909091,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.6606355042016806,
+      "ci_low": 0.5324660293410293,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.5973451327433629,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.2786414374189832,
+      "ci_low": 0.1845087930493039,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.22957198443579765,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.4815984479427102,
+      "ci_low": 0.4317527877214233,
+      "class": "all",
+      "dataset": "test",
+      "estimate": 0.4571078415064209,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.392477241242826,
+      "ci_low": 0.2571167247386759,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.32386363636363635,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.614635265159991,
+      "ci_low": 0.4907999438307433,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.5530973451327433,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.35434340868681735,
+      "ci_low": 0.24606788846343874,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.29961089494163423,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.4958711544034431,
+      "ci_low": 0.44119849622459867,
+      "class": "all",
+      "dataset": "test",
+      "estimate": 0.4681066050638883,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.42529053152981516,
+      "ci_low": 0.28383634044104245,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.3522727272727273,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.6517910714285714,
+      "ci_low": 0.5258155912217491,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.588495575221239,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.27490288844621513,
+      "ci_low": 0.18098981900452488,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.22568093385214008,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.026549892001983936,
+      "ci_low": -0.024555421647978314,
+      "class": "all",
+      "dataset": "test",
+      "estimate": 0.0012875104179128627,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.02535558731455009,
+      "ci_low": -0.11322709942320855,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": -0.03977272727272729,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.11849489529615632,
+      "ci_low": -0.029588659100279906,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.04424778761061943,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.08791428571428568,
+      "ci_low": -0.009085767174002462,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.038910505836575876,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.020950022460676544,
+      "ci_low": -0.02982668151086864,
+      "class": "all",
+      "dataset": "test",
+      "estimate": -0.0039041111511504134,
+      "max_abs_csv_error": 5.204170427930421e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.11765460030165908,
+      "ci_low": -0.027061578624078625,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.04545454545454547,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.1522777508221467,
+      "ci_low": 0.021512931034482777,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.08849557522123896,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.02400483870967738,
+      "ci_low": -0.08846518987341769,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": -0.0311284046692607,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.006703178578461908,
+      "ci_low": -0.03640304671226589,
+      "class": "all",
+      "dataset": "test",
+      "estimate": -0.014902874708617786,
+      "max_abs_csv_error": 1.0581813203458523e-16,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.07386889730639734,
+      "ci_low": -0.03868120829446797,
+      "class": "CD",
+      "dataset": "test",
+      "estimate": 0.01704545454545453,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.10700693806754408,
+      "ci_low": 0.0,
+      "class": "STTC",
+      "dataset": "test",
+      "estimate": 0.053097345132743334,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.08943247603682264,
+      "ci_low": -0.004682807807807798,
+      "class": "HYP",
+      "dataset": "test",
+      "estimate": 0.04280155642023345,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.4231242479362062,
+      "ci_low": 0.4011882196607025,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.41220697976027865,
+      "max_abs_csv_error": 0.0,
+      "metric": "macro_f1",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.3139884747235019,
+      "ci_low": 0.2607437107723018,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.28820960698689957,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.6722494747576985,
+      "ci_low": 0.6187368091171125,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.6448748991121872,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.17500243190661477,
+      "ci_low": 0.12672759052050217,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.14968553459119496,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.43171472800910365,
+      "ci_low": 0.41037436540421657,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.42133059915614585,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.2909443452888575,
+      "ci_low": 0.240973184341346,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.2663755458515284,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.6383827801629945,
+      "ci_low": 0.5838611759901892,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.6109765940274415,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.195520196004115,
+      "ci_low": 0.1430202350362757,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.16855345911949685,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.4281277060218371,
+      "ci_low": 0.4050564647890318,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4162744694257167,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.20980803004778867,
+      "ci_low": 0.1656274598790307,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.18777292576419213,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.6636580963606896,
+      "ci_low": 0.6086938495926166,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.6359967715899919,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.21046937290440107,
+      "ci_low": 0.15964003446350528,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.18490566037735848,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.41394167014423394,
+      "ci_low": 0.3915344603995786,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.4030667008060798,
+      "max_abs_csv_error": 0.0,
+      "metric": "macro_f1",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.17606669428334712,
+      "ci_low": 0.13471948649739213,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.15633187772925763,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.7458485692020651,
+      "ci_low": 0.6936341906919329,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.7199354317998385,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.14988309352517987,
+      "ci_low": 0.10358541174389987,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.12830188679245283,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.0017321910161154606,
+      "ci_low": -0.01974836781548126,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.0091236193958672,
+      "max_abs_csv_error": 1.0820337681405334e-16,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.04758749067816802,
+      "ci_low": -0.0053241052942916475,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.021834061135371174,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.05644049317246342,
+      "ci_low": 0.01127056234359473,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.03389830508474567,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.006517724277210869,
+      "ci_low": -0.045237830629028676,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.018867924528301883,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.006612265743065012,
+      "ci_low": -0.014305104832725981,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.004067489665438073,
+      "max_abs_csv_error": 2.6020852139652106e-18,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.12433991173564338,
+      "ci_low": 0.07713390637428322,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.10043668122270744,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.03299570360320323,
+      "ci_low": -0.016268358917015988,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.0088781275221953,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": -0.008825581156773836,
+      "ci_low": -0.05975764375654159,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.035220125786163514,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.019261374088965305,
+      "ci_low": -0.0012125586487622547,
+      "class": "all",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.009140278954198833,
+      "max_abs_csv_error": 3.469446951953614e-18,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.15411167348098373,
+      "ci_low": 0.10958638403401041,
+      "class": "CD",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.13187772925764193,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": -0.05376137937858704,
+      "ci_low": -0.0955157403795714,
+      "class": "STTC",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.07506053268765134,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.045793497797735165,
+      "ci_low": -3.090234857849002e-05,
+      "class": "HYP",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.021383647798742134,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.4733152704493183,
+      "ci_low": 0.4524377467364272,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": 0.4629122413509019,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.6053175169890643,
+      "ci_low": 0.547461666293446,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.5760773966578716,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.6010812165023328,
+      "ci_low": 0.559688216429516,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.5806741573033708,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.24835954655248133,
+      "ci_low": 0.20589921840723635,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.227242076871207,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2"
+    },
+    {
+      "ci_high": 0.4697553754292214,
+      "ci_low": 0.4480117424517292,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": 0.45892009798021977,
+      "max_abs_csv_error": 0.0,
+      "metric": "macro_f1",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.5435040960505054,
+      "ci_low": 0.48603838190607573,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.5127528583992964,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.5341272255028653,
+      "ci_low": 0.4953092870144872,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.5155056179775281,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.2418569937565819,
+      "ci_low": 0.20067210823415021,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.22184760620364127,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.4823161089025544,
+      "ci_low": 0.4604525525499446,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": 0.47097821514242066,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.5009225518549086,
+      "ci_low": 0.447110582010582,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.4731750219876869,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.5011605967688864,
+      "ci_low": 0.46082430614567693,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.4813483146067416,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.32386102710293063,
+      "ci_low": 0.27937175994072044,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.30276466621712744,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.4750376474600041,
+      "ci_low": 0.4508580240917217,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": 0.46368808795213,
+      "max_abs_csv_error": 0.0,
+      "metric": "macro_f1",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.46020106378100784,
+      "ci_low": 0.40105559533631174,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.4291996481970097,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.5594238598938549,
+      "ci_low": 0.5173963734896079,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.5397752808988764,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.23292886222367273,
+      "ci_low": 0.19082370294735498,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.21173297370195548,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.014162252962787848,
+      "ci_low": -0.006582996983799211,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": 0.003992143370682155,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.09042735448918242,
+      "ci_low": 0.03388991802561337,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.0633245382585752,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.08412757479203976,
+      "ci_low": 0.04618192625025015,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.06516853932584266,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.02702833394322756,
+      "ci_low": -0.01571576495480111,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.005394470667565737,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_positional"
+    },
+    {
+      "ci_high": 0.0014294483026535824,
+      "ci_low": -0.018260867085534694,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": -0.008065973791518743,
+      "max_abs_csv_error": 1.1102230246251565e-16,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.13036589557488173,
+      "ci_low": 0.07557771861417412,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.1029023746701847,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.11858911729580167,
+      "ci_low": 0.08011815693539422,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.0993258426966292,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": -0.055143350692120154,
+      "ci_low": -0.0967015473451271,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": -0.07552258934592043,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_cnn_fusion"
+    },
+    {
+      "ci_high": 0.009791437038459291,
+      "ci_low": -0.011448883510220114,
+      "class": "all",
+      "dataset": "georgia",
+      "estimate": -0.0007758466012280918,
+      "max_abs_csv_error": 5.551115123125783e-17,
+      "metric": "macro_f1",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.17222402597402603,
+      "ci_low": 0.12142641996557656,
+      "class": "CD",
+      "dataset": "georgia",
+      "estimate": 0.14687774846086193,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.05867016661578755,
+      "ci_low": 0.022541926084980634,
+      "class": "STTC",
+      "dataset": "georgia",
+      "estimate": 0.04089887640449441,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    },
+    {
+      "ci_high": 0.03661036132614142,
+      "ci_low": -0.006492448723867313,
+      "class": "HYP",
+      "dataset": "georgia",
+      "estimate": 0.015509103169251526,
+      "max_abs_csv_error": 0.0,
+      "metric": "recall",
+      "model": "main_v2_minus_main_v2_no_transformer_fusion"
+    }
+  ]
+}

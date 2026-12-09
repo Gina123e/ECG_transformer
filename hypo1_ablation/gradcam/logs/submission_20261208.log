@@ -1,0 +1,21 @@
+START_UTC=2026-12-08T05:17:14Z
++ ssh -o BatchMode=yes TACC 'export HYPO1_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation; export HYPO1_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python; srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --nodes=1 --ntasks=1 --cpus-per-task=8 --gpus=1 --exact --exclusive --time=01:00:00 --job-name=hypo1_gradcam --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation bash gradcam/run.slurm run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208'
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.43% allocated...OK
+srun: error: Invalid generic resource (gres) specification
++ rc=1
+++ date -u +%FT%TZ
++ printf 'END_UTC=%s EXIT_STATUS=%s\n' 2026-12-08T05:17:15Z 1
+END_UTC=2026-12-08T05:17:15Z EXIT_STATUS=1
++ exit 1

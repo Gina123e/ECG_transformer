@@ -1,0 +1,29 @@
+START_UTC=2026-12-06T00:08:11.515236+00:00
+USER_AUTHORIZATION=Run current default model training on existing A100 Small allocation and request separate 48-hour interactive A100 Small allocation. User explicitly confirmed duration48h.
+EXISTING=3642365; node=v330-007; remaining~6h32; onlybatch step; GPU NVIDIA A100-PCIE-40GB idle0MiB/0percent, no computeprocess. Old idev tmux lives onlogin2; accessible via existingauthenticatedlogin1 SSH.
+READS=AGENTS/README/currentcodechecksums/slurm; squeue/scontrol/qlimits; idev -h; existinglaunchercode; nvidia-smi readonly.
+FAILURES_RETAINED=squeue step format T invalid (corrected format); direct login2 SSH authentication failed, existing login1->login2 successful. Logs gpu_launch_inventory/login2/options preserved.
+CHANGE=Extend existing Bash launcher with on-allocation persistent tmux+srun and separate48h idev request; add computehostguard; Pythonmodelsource unchanged.
+VALIDATION=bash -n passed.
+SHA256 token_scale_transformer.py 6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3
+SHA256 run_token_scale_transformer.slurm 52f14577dbd76449578acb84d05c0fb64bd753456a53bc11d24f3908a656edec
+Started persistent launcher eeg_token_scale_3642365 on login1; allocation=3642365
+END_UTC=2026-12-06T00:08:33Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+RETRY_UTC=2026-12-06T00:09:00Z Training srun rejected before creating step because TACC requires explicit partition even with --jobid. Added partition/account matching existing allocation; main Python unchanged. New interactive request 3646472 submitted successfully and pending. Failed launch preserved in allocation_3642365.log.
+Started persistent launcher eeg_token_scale_3642365 on login1; allocation=3642365
+END_UTC=2026-12-06T00:09:06Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+CONFIRMED_UTC=2026-12-06T00:09:53.235699+00:00
+TRAINING_STEP=3642365.17; parent=3642365; node=v330-007; startedUTC=2026-12-06T00:09:06Z; local=2026-12-05T18:09:06-06:00; sourceSHA=6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3; launcherSHA=dd2789de8dc6b4d13d0900d3b7a8d58c5f80d37574752e950ad7f15738c3089c.
+NEW_INTERACTIVE=3646472; name=ecg_idev_extra48h; partition=gpu-a100-small; account=MCB25081; nodes1/tasks1/cpu8; time48h; status=PENDING; reason=Resources; tmux=login1:eeg_a100_extra_48h; allocation_request_only,no_extra_training.
+COMMANDS=bash run_token_scale_transformer.slurm --on-allocation 3642365 train; bash run_token_scale_transformer.slurm --request-interactive; squeue/scontrol/logtails validation.
+TRAIN_PROGRESS_UTC=2026-12-06T00:11:28Z Confirmed NVIDIA A100-PCIE-40GB; loaded14204train/1787validation; epoch1 optimizer batches advancing; PyTorch memory-efficient attention backward nondeterminism warning retained (warn_only=True), no backend/code changes.
+FINAL_VERIFIED_CT=2026-12-05T18:18:33-06:00
+TRAINING_FINAL=3642365.17 COMPLETED ExitCode=0:0 Elapsed=00:07:31 StartCT=2026-12-05T18:09:06 EndCT=2026-12-05T18:16:37; PythonElapsedSeconds=374.37; device=cuda; node=v330-007; parent allocation remains RUNNING.
+TRAINING_RESULT=early_stopping; completed_epochs=47; best_epoch=35; best_validation_macro_f1=0.42999804407476794; frozen=true; test_and_external_evaluated=false.
+BEST_PT_SHA256=46739a875a1f2279044c44c5690c256e40b2121e47c937ce9f64079fe23a6c89
+CONFIG_FINGERPRINT=96c7542dafd9decd426d97337e16f65a2dd77333676680170fe34188b8e0c7b1
+DATA_FINGERPRINT=58d22acb061a10a0a717ea1b4c6391123265bbbc82e84e26c856e66b52c2e740
+FINAL_CHECKS=sacct step status and timestamps; squeue both allocations; tmux has-session/capture-pane new idev; local stdlib verified history length, best epoch/score, best.pt SHA256 and canonical config fingerprint against selection.json. All passed. No further training/inference or held-out evaluation.
+LOCAL_RESULTS=2_transformer_implementation/results/token_scale_seed42/{best.pt,config.json,history.csv,selection.json,training_labels.json,execution.log}; training and launcher logs also downloaded. last.pt/source_snapshot.py retained remotely.
+NEW_INTERACTIVE_FINAL=3646472 PENDING (Resources) at final verification; 48-hour request accepted; tmux login1:eeg_a100_extra_48h alive and waiting; no compute node allocated yet. Existing allocation and both interactive sessions preserved.
+DOCUMENTATION=README updated with actual completion, validation-only result, source/checkpoint fingerprints, runtime reproducibility limitation, new allocation status and reconnect command.

@@ -1,0 +1,81 @@
+START_UTC=2026-12-07T05:32:20Z JOB_ID=local CPU_THREADS=1 GPU=none
+COMMAND=bash baseline_bench/logs/validate_metrics_numpy_20261207.sh
+ENV {"python": "3.12.14", "numpy": "2.3.5"}
+SOURCE_SHA256 69ff13cd4f22d2db7e958e2f8d5430045e0a2886075a0cde54026a001ecb72ae
+PASS exact MetricEngine preserved from historical report
+PASS 12 weighted cases (ties and zero weights): precision/recall/F1 against weighted masks; AUC against independent positive-negative pair comparisons; AP against direct score-threshold definition
+PASS all nine real main-cache macroROC-AUC against independent pairwise ranking definition
+PASS all frozen checkpoint/cache identities, main settings and cohort alignment
+PASS deliberate wrong batch-size and target label rejected
+PASS new trainer nested prediction/audit format from both evaluation and predictions directory references
+END_UTC=2026-12-07T05:32:21Z EXIT_STATUS=0
+START_UTC=2026-12-07T07:21:51Z JOB_ID=local CPU_THREADS=1 GPU=none
+COMMAND=bash baseline_bench/logs/validate_metrics_numpy_20261207.sh
+ENV {"python": "3.12.14", "numpy": "2.3.5"}
+SOURCE_SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2
+PASS exact MetricEngine preserved from historical report
+PASS 12 weighted cases (ties and zero weights): precision/recall/F1 against weighted masks; AUC against independent positive-negative pair comparisons; AP against direct score-threshold definition
+PASS all nine real main-cache macroROC-AUC against independent pairwise ranking definition
+PASS all frozen checkpoint/cache identities, main settings and cohort alignment
+PASS deliberate wrong batch-size and target label rejected
+PASS new trainer nested prediction/audit format from both evaluation and predictions directory references
+END_UTC=2026-12-07T07:21:51Z EXIT_STATUS=0
+
+START_SEED44_EXTENSION_UTC=2026-12-07T07:22:13.395497+00:00
+COMMAND=PYTHONDONTWRITEBYTECODE=1 /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'PY'
+import importlib.util,json,tempfile,csv,contextlib,io
+from pathlib import Path
+import numpy as np
+spec=importlib.util.spec_from_file_location('bench','baseline_bench/benchmark.py')
+b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
+project=Path.cwd();protocol=json.loads(Path('baseline_bench/protocols/matched.yaml').read_text());refs=json.loads(Path('baseline_bench/protocols/main_interim_runs.json').read_text())['runs']
+assert b.expected_runs(protocol)==(b.MODELS,b.SEEDS)
+assert b.expected_runs({'models':['main_v2','bilstm','resnet'],'expected_seeds':[44]}) == (('main_v2','bilstm','resnet'),(44,))
+for invalid in [{'models':['main_v2','main_v2']},{'expected_seeds':[]},{'expected_seeds':[True]}]:
+ try:b.expected_runs(invalid)
+ except ValueError:pass
+ else:raise AssertionError('Invalid roster accepted')
+print('PASS historical defaults/new main_v2 singleton roster; invalid duplicate/empty/bool roster rejected')
+bundles,_,_=b.load_runs(refs,project,protocol);b.align_cohorts(bundles)
+points,cms=b.analyze(bundles,'test','primary',bundles[('d256_w2',42)]['test']['primary'],0,42)
+means=[r for r in points if r['aggregation']=='mean_fixed_3_seeds' and r['metric']=='macro_f1']
+singles=[r['estimate'] for r in points if r['aggregation']=='single_seed' and r['metric']=='macro_f1']
+assert len(means)==1
+np.testing.assert_allclose(means[0]['estimate'],np.mean(singles),rtol=0,atol=1e-12)
+np.testing.assert_allclose(means[0]['seed_sd'],np.std(singles,ddof=1),rtol=0,atol=1e-12)
+print('PASS real-cache historical3seed aggregate still equals original seed mean/sample SD')
+selected=[ref for ref in refs if ref['seed']==44]
+one_protocol={**protocol,'models':['d256_w2'],'expected_seeds':[44],'seeds':[44]}
+try:b.load_runs([refs[0]],project,one_protocol)
+except ValueError:pass
+else:raise AssertionError('Out-of-roster seed accepted')
+with tempfile.TemporaryDirectory(prefix='seed44_point_check_') as tmp:
+ root=Path(tmp);b.write_json(root/'protocol.json',one_protocol);b.write_json(root/'runs.json',{'runs':selected})
+ args=['--project-dir',str(project),'--protocol',str(root/'protocol.json'),'--runs',str(root/'runs.json'),'--output',str(root/'report'),'--bootstrap-repetitions','0','--skip-secondary-georgia']
+ with contextlib.redirect_stdout(io.StringIO()): assert b.main(args)==0
+ manifest=json.loads((root/'report/manifest.json').read_text())
+ assert manifest['comparison_status']=='complete' and manifest['missing_runs']==[] and manifest['exit_status']==0
+ rows=list(csv.DictReader((root/'report/reports/primary_metrics.csv').open()))
+ assert len(rows)==15 and all(r['aggregation']=='single_seed' and r['seed']=='44' and r['seed_sd']==r['ci_low']==r['ci_high']=='' for r in rows)
+ report=(root/'report/reports/README.md').read_text();assert 'seed 44' in report and 'No confidence intervals' in report and '42, 43, 44' not in report
+ align=json.loads((root/'report/cohort_alignment.json').read_text());assert [align[c]['primary_records'] for c in b.COHORTS]==[1798,8795,8486]
+ with contextlib.redirect_stdout(io.StringIO()): assert b.main(args)==0
+print('PASS real seed44 caches: complete3cohort point-only report, no false SD/CI, exact cohort counts, immutable completed-output reuse')
+small={}
+for model,index in [('main_v2',0),('bilstm',1),('resnet',2)]:
+ y=np.tile(np.arange(4),4);prob=np.full((len(y),4),.1);prob[np.arange(len(y)),(y+index)%4]=.7
+ small[(model,44)]={'test':{'y':y,'probabilities':prob,'groups':np.arange(len(y)).astype(str)}}
+rows,_=b.analyze(small,'test','primary',np.ones(16,dtype=bool),0,44,('main_v2','bilstm','resnet'),(44,))
+difference=next(r for r in rows if r['model']=='main_v2_minus_bilstm' and r['metric']=='macro_f1')
+assert difference['estimate']==1. and difference['seed']=='44' and difference['ci_low']==difference['seed_sd']==''
+assert not any(r['aggregation'].startswith('mean_fixed') for r in rows)
+print('PASS 3models seed44 paired point difference direction/value; no invented multi-seed aggregates')
+print('SOURCE_SHA256',b.sha256('baseline_bench/benchmark.py'))
+PY
+PASS historical defaults/new main_v2 singleton roster; invalid duplicate/empty/bool roster rejected
+PASS real-cache historical3seed aggregate still equals original seed mean/sample SD
+PASS real seed44 caches: complete3cohort point-only report, no false SD/CI, exact cohort counts, immutable completed-output reuse
+PASS 3models seed44 paired point difference direction/value; no invented multi-seed aggregates
+SOURCE_SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2
+
+END_SEED44_EXTENSION_UTC=2026-12-07T07:22:13.658069+00:00 EXIT_STATUS=0

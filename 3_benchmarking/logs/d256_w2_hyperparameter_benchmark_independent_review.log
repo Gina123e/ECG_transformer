@@ -1,0 +1,22 @@
+D256/W2 merged hyperparameter benchmark independent review
+START_UTC=2026-12-07T02:39:52.197596+00:00
+COMMAND=python3 inline standard-library verifier; inspect frozen trial config/selection, source plans/leaderboards, merged JSON/CSV/Markdown and hashes; no training or test file access
+PYTHON=3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+PLATFORM=macOS-26.7.3-arm64-arm-64bit
+PASS: 36 complete HP+loss configurations, 42 unique config×seed runs, 45 source rows minus 3 exact baseline references, 1195 trained epochs; seeds42/43/44 counts=36/3/3.
+PASS: R1/R2/R3 stage candidates/new configurations and source IDs map correctly; 19 HP configurations precede loss search, exactly one full shared baseline.
+FINAL weights_5a508720514921fd mean=0.482928460473336 sample_SD=0.024862869223064875 seeds=[0.5116218679645401, 0.46940549267511544, 0.46775802078035233]
+FINAL cfg_8297a439ab5f4435 mean=0.47999556449605413 sample_SD=0.009911656794233604 seeds=[0.4913184113554533, 0.4757783691146984, 0.4728899130180107]
+FINAL cfg_afff05395cea14c7 mean=0.47904746111334745 sample_SD=0.011200802706566787 seeds=[0.4918216596027322, 0.47090740123396185, 0.47441332250334833]
+PASS: JSON, 36-row config CSV and 42-row trial CSV agree exactly; final ranking independently recomputed with sample SD; three selected checkpoint byte hashes match.
+PASS: all 97 recorded source input hashes and current summary-program hash agree; executable syntax parsed; static launcher reviewed for logged local CPU-only use.
+INTERPRETATION: Fold9 validation selection only. All 36 candidates have seed42 but only 3 have all seeds; report correctly separates screening from final mean ranking. Sequential conditional search, not a full joint grid. Winner is +0.2932896 percentage points over baseline mean, with lower seeds43/44 and higher SD; no stable/significant improvement claim.
+SCOPE: Reviewed merged artifacts only; did not rerun old epoch-level audits, train any model, or read test metrics/predictions. No blocking defects found.
+STATUS=PASS
+ARTIFACT_SHA256 df9414635142e4db952e79c71975c3f9d7046b08ec5049f66da4b8b05b3654d8 3_benchmarking/summarize_hyperparameter_search.py
+ARTIFACT_SHA256 398d83e1d6d3ddfc8f252eb3321ee9288141b1adef830ca61c167c893d1f0fba 3_benchmarking/summarize_hyperparameter_search.sh
+ARTIFACT_SHA256 f6c13386714c4570b8cda6b86aec15f28ed70ed3300345eb165b0b0b5899e211 3_benchmarking/d256_w2_hyperparameter_benchmark.json
+ARTIFACT_SHA256 28d4d2010f502777907c355320a7f74b996241dc0f16001c5d6040c4bea63beb 3_benchmarking/d256_w2_hyperparameter_benchmark.md
+ARTIFACT_SHA256 b2f7fc595596f1d2d999e931ade48ba0b755a0abe154c378701758e21898499d 3_benchmarking/d256_w2_hyperparameter_benchmark_configs.csv
+ARTIFACT_SHA256 a836ec67657e49e670b050015c44d8b28bd723a3d0611acff981db1a6375ec24 3_benchmarking/d256_w2_hyperparameter_benchmark_trials.csv
+END_UTC=2026-12-07T02:39:52.244599+00:00

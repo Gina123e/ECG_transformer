@@ -1,0 +1,28 @@
+
+START_UTC=2026-12-07T06:37:54.135800+00:00
+COMMAND=['/usr/bin/python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_sequential_search.py', '-v']
+PYTHON=3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+SHA256 1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6 hypersearch_bench/sequential_search.py
+SHA256 157eeff7539b15c989cc30c44d6d1fa4fd340e3be69a7ed9cb273cdd78bb132c tests/test_sequential_search.py
+test_audit_history_checkpoint_and_config_hash_rejection (test_sequential_search.SequentialSearchTests) ... ok
+test_canonical_frozen_roundtrip_and_historical_ties (test_sequential_search.SequentialSearchTests) ... ok
+test_frozen_original_reference_evidence_is_enforced (test_sequential_search.SequentialSearchTests) ... ok
+test_hp_confirmation_pool_includes_all19_not_only_r3 (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_releases_when_body_fails (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_serializes_two_processes_without_lost_updates (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_timeout_preserves_current_owner (test_sequential_search.SequentialSearchTests) ... ok
+test_new_campaign_namespace_and_immutable_trial_config (test_sequential_search.SequentialSearchTests) ... ok
+test_peer_failure_stops_active_child_and_preserves_attempt (test_sequential_search.SequentialSearchTests) ... ok
+test_prepare_then_load_real_json_roundtrip (test_sequential_search.SequentialSearchTests) ... ok
+test_ratio_inside_top2_produces42_results (test_sequential_search.SequentialSearchTests) ... ok
+test_ratio_outside_top2_produces44_results_and_retains_ratio (test_sequential_search.SequentialSearchTests) ... ok
+test_resume_lease_and_failure_reset_keep_other_worker_waiting (test_sequential_search.SequentialSearchTests) ... ok
+test_runtime_revision_preserves_training_sources_and_both_snapshots (test_sequential_search.SequentialSearchTests) ... ok
+test_stage_barriers_replay_and_no_r1_dispatch (test_sequential_search.SequentialSearchTests) ... ok
+test_stale_heartbeat_fails_even_when_slurm_step_still_alive (test_sequential_search.SequentialSearchTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.678s
+
+OK
+END_UTC=2026-12-07T06:37:54.931625+00:00 EXIT_STATUS=0

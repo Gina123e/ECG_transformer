@@ -1,0 +1,15 @@
+START_UTC=2026-12-09T02:08:42Z JOB_ID=local HOST=hgd-587610 PID=44254 CPU_THREADS=1 GPU=none
+COMMAND=python3 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/reassess_failure_causes.py 
+PYTHON 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)] PLATFORM macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 reassess_failure_causes.py 1751455445fd5cafa24deda70c136adf9e5d67b4b36cc26a52f8983a4ea01fb7
+SOURCE_SHA256 run_failure_causes.sh 965e4370982d9b7239fc7d376f36d1c82f5360f9c477636722ce56b2329cd583
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/reassess_failure_causes.py", line 206, in <module>
+    main()
+  File "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/reassess_failure_causes.py", line 54, in main
+    check_hashes(frozen["sources"])
+  File "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/reassess_failure_causes.py", line 40, in check_hashes
+    assert sha(ROOT / name) == digest, "Input changed: " + name
+AssertionError: Input changed: subgroup_analysis/run_analysis.slurm
+END_UTC=2026-12-09T02:08:42Z EXIT_STATUS=1

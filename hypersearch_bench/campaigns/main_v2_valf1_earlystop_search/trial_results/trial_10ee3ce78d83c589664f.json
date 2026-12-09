@@ -1,0 +1,50 @@
+{
+  "best_epoch": 6,
+  "best_train_loss": 0.5444917851760832,
+  "checkpoint_path": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_10ee3ce78d83c589664f_seed42/checkpoints/best.pt",
+  "checkpoint_sha256": "66346bfed7f8b323c2110b750666416adfa1e8c4ee7eff3889505f39ffd9592e",
+  "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_10ee3ce78d83c589664f.yaml",
+  "config_sha256": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a",
+  "early_stopping_monitor": "validation_macro_f1",
+  "epochs_completed": 18,
+  "final_bad_epochs": 12,
+  "final_model_restored_from_best": true,
+  "history_sha256": "da91519a4bd34a68a6bcd0b0aca30971befd3c7156fc1b441165f85690033ab6",
+  "hp_sha256": "7d389baae5b4a56015646e46f074fe631be93acaf176fa00c85c359fb587d497",
+  "hyperparameters": {
+    "dropout": 0.2,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_10ee3ce78d83c589664f_seed42",
+  "run_fingerprint": "de6a0049a4aa918f269805e772512017929628d640ef9f81c01af2620e2c0d5e",
+  "seed": 42,
+  "selected_validation_loss": 0.8655116457677648,
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "selection_sha256": "ec28c11b6c8cdc63ca017521a69b095abbd0197a63eeea5aaab2f79f37fd4771",
+  "stopping_reason": "patience",
+  "task_key": "trial_10ee3ce78d83c589664f",
+  "test_access_for_selection": false,
+  "test_loss_observed_each_epoch": true,
+  "training_index": 23,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.47344453628835076,
+  "weight_list_sha256": "9c9b8e804dbec229eac5a32e65782414893a5f078c6ccf760c90a557524430f8",
+  "worker_index": 5
+}

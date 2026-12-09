@@ -1,0 +1,180 @@
+{
+  "checkpoint_sha256": "ccc44c8893d5e444eaf1c1f904c615dc566b4dbc8c9b7ec3144c9daf19e03437",
+  "config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2_search"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "ratio_baseline": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      },
+      "weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ]
+    },
+    "model_id": "main_v2",
+    "protocol_id": "main_v2_sequential_search_v1",
+    "schema_version": 1,
+    "search": {
+      "campaign": "hypersearch_bench/campaigns/main_v2_sequential_search",
+      "class_weight_list_sha256": "bcc41a18502cfadf25289f0f5c6d402542af5573a5391dc7d21c42880507e6a5",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "task_key": "trial_640073218b9217635774",
+      "validation_only": true
+    },
+    "seed": 44,
+    "seeds": [
+      44
+    ],
+    "source_note": "Adaptive V2 validation-only HPO; fixed candidate semantics; initialize from scratch. No test labels/waveforms/metrics or evaluation.",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+      "device": "cuda",
+      "drop_last": false,
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "loss_weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      "lr": 0.0003,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "min_delta": 0.0001,
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 44,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.001,
+      "workers": 0
+    },
+    "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "evaluation": {
+    "batch_size": 64,
+    "cohorts": [
+      "test",
+      "chapman_shaoxing",
+      "georgia"
+    ],
+    "precision": "bf16"
+  },
+  "run_fingerprint": "3fdfb29dd12dc1ca1ee13028e4451bff3bbc46fc6f3042e5f1d9bb5cbb04107f",
+  "selection_sha256": "104c5a77b79088c1600060d287df5d5e425e308baecd5a6a84c402c27b3af0bf",
+  "sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  }
+}

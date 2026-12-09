@@ -1,0 +1,196 @@
+{
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "early_stopping": {
+    "epochs": 100,
+    "initial_best": -1.0,
+    "mode": "max",
+    "monitor": "validation_macro_f1",
+    "patience": 12,
+    "patience_reset": "validation_macro_f1 > global best; ties are non-improvements; restore best"
+  },
+  "epoch_selection": "earliest strict global maximum validation Macro-F1; same decision resets patience; no delta",
+  "expected_totals": {
+    "additional_fits_after_R1": [
+      33,
+      35
+    ],
+    "distinct_config_seed_runs": [
+      42,
+      44
+    ],
+    "fresh_R1_fits": 9,
+    "imported_R1_results": 0,
+    "new_training_fits": [
+      42,
+      44
+    ],
+    "unique_configurations": 36
+  },
+  "heldout_metadata_policy": "PTB-XL train/fold9/fold10 loss is observed each epoch; test loss never participates in ranking, stopping or checkpoint selection. No external cohort inference during HPO.",
+  "historical_deviation": "None: every configuration/seed result is newly fitted in this campaign; no earlier R1 results or checkpoints are imported.",
+  "hp_grid": {
+    "dropouts": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "feedforwards": [
+      512,
+      1024,
+      2048
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "weight_decays": [
+      0.001,
+      0.01,
+      0.05
+    ]
+  },
+  "hp_tie_rule": "ascending task_key",
+  "native_six_workers": true,
+  "ranking": "descending full-precision single-run best fold9 Macro-F1, then ascending task_key; seed is a candidate parameter",
+  "ratio_weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ],
+  "schema_version": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_scope": "all fresh audited configuration/weight/seed runs in this campaign",
+  "stages": [
+    "R1: train all nine optimizer-grid seed42 configurations afresh within this campaign",
+    "R2: R1 top two x four dropouts; eight references, six new configurations",
+    "R3: R2 top two x three FFN widths; six references, four new configurations",
+    "HP seed expansion: top two across all19 seed42 configurations x seeds43/44; best single run across all23 selects HP",
+    "Weights: fix selected HP; 18 vectors at seed42, reuse selected ratio baseline",
+    "Weight seed expansion: seed42 top two union ratio baseline x seeds43/44; best single run across all42/44 selects full parameters plus seed"
+  ],
+  "test_access_for_selection": false,
+  "test_evaluation_performed": true,
+  "validation_only": true,
+  "weight_tie_rule": "ascending task_key",
+  "weight_vectors": [
+    [
+      1.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      2.0,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ]
+  ],
+  "workers": 6
+}

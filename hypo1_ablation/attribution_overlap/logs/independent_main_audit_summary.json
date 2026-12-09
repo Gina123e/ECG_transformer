@@ -1,0 +1,589 @@
+{
+  "checks": {
+    "manifest_files": 62
+  },
+  "cohorts": {
+    "chapman_shaoxing": {
+      "checks": {
+        "abs_patch_max_abs_error": 1.3317912817001343e-06,
+        "absolute_completeness_max_abs_error": 3.4853755401798026e-06,
+        "completeness_failure_count": 1,
+        "completeness_tolerance_max_abs_error": 7.152557365830425e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 1.1102230246251565e-15,
+        "independent_per_record_aopc_max_abs_error": 1.5612511283791264e-17,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 1.6653345369377348e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 1.1102230246251565e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.417062801545299e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 3.4853755401798026e-06,
+        "signed_patch_max_abs_error": 8.885835995897651e-07,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.76729719004021e-06,
+        "zero_mask_probability_max_abs_error": 1.0007548772172914e-06
+      },
+      "failure_records": [
+        {
+          "baseline": "mean",
+          "class": "CD",
+          "error": 0.027270227670669556,
+          "model": "T",
+          "record_id": "ecg-arrhythmia/10/105/JS09935",
+          "steps": 1024,
+          "tolerance": 0.01154897641390562
+        }
+      ],
+      "primary_sensitivity": {
+        "interpolate_probability_C_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.017291964768067297,
+              5.088027587194648e-06
+            ],
+            "mean": -0.008710946906382667,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.017147918582744167,
+              3.453003526179998e-07
+            ],
+            "mean": -0.00859760975498143,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "interpolate_probability_C_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.04451497481073631,
+              -0.030849895418959907
+            ],
+            "mean": -0.037919667745328435,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.044714705568844514,
+              -0.030716121912179466
+            ],
+            "mean": -0.038005225506397594,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "interpolate_probability_C_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.039039181868872265,
+              0.05080493223150116
+            ],
+            "mean": 0.04476310421528919,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.0390211780816057,
+              0.05088188317044332
+            ],
+            "mean": 0.04472300698979017,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "interpolate_probability_T_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.007765918488045178,
+              0.015782387863809304
+            ],
+            "mean": 0.00396886042533065,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.007713339612489722,
+              0.015998253207336992
+            ],
+            "mean": 0.004199880387128289,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "interpolate_probability_T_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.0409827162412998,
+              -0.02267379654564322
+            ],
+            "mean": -0.03173578741772046,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.040658821194016086,
+              -0.023120990048337953
+            ],
+            "mean": -0.03173832313935735,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "interpolate_probability_T_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.05312457543292476,
+              0.06973703490828854
+            ],
+            "mean": 0.06143795237776031,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.05299610710667646,
+              0.0697731125969083
+            ],
+            "mean": 0.06148365246730379,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "mean_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.5389384145745754,
+              0.5560294597970208
+            ],
+            "mean": 0.5475944964098499,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.5386762224571267,
+              0.5566495415888804
+            ],
+            "mean": 0.5477089511322736,
+            "n": 511
+          },
+          "excluded": 1
+        },
+        "zero_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.47233311053457105,
+              0.4866832965296461
+            ],
+            "mean": 0.47936896610444407,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.47233311053457105,
+              0.4866832965296461
+            ],
+            "mean": 0.47936896610444407,
+            "n": 512
+          },
+          "excluded": 0
+        }
+      },
+      "records": 512
+    },
+    "georgia": {
+      "checks": {
+        "abs_patch_max_abs_error": 1.691281795501709e-06,
+        "absolute_completeness_max_abs_error": 3.283401158071797e-06,
+        "completeness_failure_count": 0,
+        "completeness_tolerance_max_abs_error": 5.066394810626651e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 8.881784197001252e-16,
+        "independent_per_record_aopc_max_abs_error": 2.220446049250313e-16,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 2.220446049250313e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 2.220446049250313e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.360832944108381e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 3.283401158071797e-06,
+        "signed_patch_max_abs_error": 6.710179150104523e-07,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.217185838679583e-06,
+        "zero_mask_probability_max_abs_error": 1.1398219535441179e-06
+      },
+      "failure_records": [],
+      "primary_sensitivity": {
+        "interpolate_probability_C_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.010962535559515025,
+              0.005413880076637347
+            ],
+            "mean": -0.00278583150474268,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.010962535559515025,
+              0.005413880076637347
+            ],
+            "mean": -0.00278583150474268,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_C_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.03747096856142891,
+              -0.025992080227393015
+            ],
+            "mean": -0.031676515699786675,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.03747096856142891,
+              -0.025992080227393015
+            ],
+            "mean": -0.031676515699786675,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_C_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.041876723166141286,
+              0.05377500334599794
+            ],
+            "mean": 0.04781561564914241,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.041876723166141286,
+              0.05377500334599794
+            ],
+            "mean": 0.04781561564914241,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.015620650605442649,
+              0.008901420007965214
+            ],
+            "mean": -0.003101598064653918,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.015620650605442649,
+              0.008901420007965214
+            ],
+            "mean": -0.003101598064653918,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.0571074564834663,
+              -0.04101163669884077
+            ],
+            "mean": -0.04890299782179648,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.0571074564834663,
+              -0.04101163669884077
+            ],
+            "mean": -0.04890299782179648,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.03863267748210689,
+              0.05227633053073408
+            ],
+            "mean": 0.045459722991165304,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.03863267748210689,
+              0.05227633053073408
+            ],
+            "mean": 0.045459722991165304,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "mean_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.5976553509804163,
+              0.6138002198578435
+            ],
+            "mean": 0.6055602094483173,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.5976553509804163,
+              0.6138002198578435
+            ],
+            "mean": 0.6055602094483173,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "zero_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.49820578229160484,
+              0.5129292460657036
+            ],
+            "mean": 0.5056040395460724,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.49820578229160484,
+              0.5129292460657036
+            ],
+            "mean": 0.5056040395460724,
+            "n": 512
+          },
+          "excluded": 0
+        }
+      },
+      "records": 512
+    },
+    "test": {
+      "checks": {
+        "abs_patch_max_abs_error": 8.947099559009075e-07,
+        "absolute_completeness_max_abs_error": 2.411929291845638e-06,
+        "completeness_failure_count": 1,
+        "completeness_tolerance_max_abs_error": 6.258487700305793e-09,
+        "crossed_shuffle_controls_have_no_inferential_CI": "passed",
+        "curve_mean_max_abs_error": 1.3322676295501878e-15,
+        "independent_per_record_aopc_max_abs_error": 4.440892098500626e-16,
+        "independent_primary_paired_CI_and_mean_max_abs_error": 2.220446049250313e-16,
+        "independent_spearman_max_abs_error": 2.220446049250313e-16,
+        "independent_summary_point_estimate_max_abs_error": 2.220446049250313e-16,
+        "primary_paired_CI_and_mean_checks": 52,
+        "probability_from_margin_max_abs_error": 1.4006309412284423e-07,
+        "ranking_reconstruction_and_reciprocal_axes": "passed",
+        "sanity_map_independent_spearman_max_abs_error": 0.0,
+        "selection_and_two_cache_alignment": "passed",
+        "signed_completeness_max_abs_error": 2.411929291845638e-06,
+        "signed_patch_max_abs_error": 1.4211982488632202e-06,
+        "summary_points_checked": 380,
+        "zero_mask_margin_max_abs_error": 5.849683460290578e-06,
+        "zero_mask_probability_max_abs_error": 1.2395718591573512e-06
+      },
+      "failure_records": [
+        {
+          "baseline": "zero",
+          "class": "STTC",
+          "error": 0.013806700706481934,
+          "model": "C",
+          "record_id": "ptbxl/2293",
+          "steps": 1024,
+          "tolerance": 0.011187934316694736
+        }
+      ],
+      "primary_sensitivity": {
+        "interpolate_probability_C_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.02603980697628475,
+              -0.009289168685959293
+            ],
+            "mean": -0.01786074012162664,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.02603980697628475,
+              -0.009289168685959293
+            ],
+            "mean": -0.01786074012162664,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_C_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.05455535345542308,
+              -0.040555657624953605
+            ],
+            "mean": -0.04774213825373881,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.05455535345542308,
+              -0.040555657624953605
+            ],
+            "mean": -0.04774213825373881,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_C_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.04038402670388737,
+              0.05204962556878998
+            ],
+            "mean": 0.04616501700362105,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.04038402670388737,
+              0.05204962556878998
+            ],
+            "mean": 0.04616501700362105,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_amplitude_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.03967777262273743,
+              -0.013692491893216049
+            ],
+            "mean": -0.02653019296954167,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.03967777262273743,
+              -0.013692491893216049
+            ],
+            "mean": -0.02653019296954167,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_own_aopc": {
+          "all_records": {
+            "ci95": [
+              -0.05013089737887375,
+              -0.031212328771642563
+            ],
+            "mean": -0.04159084148951585,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              -0.05013089737887375,
+              -0.031212328771642563
+            ],
+            "mean": -0.04159084148951585,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "interpolate_probability_T_cross_minus_random_aopc": {
+          "all_records": {
+            "ci95": [
+              0.043390653289314664,
+              0.05847732284218192
+            ],
+            "mean": 0.05072738241641333,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.043390653289314664,
+              0.05847732284218192
+            ],
+            "mean": 0.05072738241641333,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "mean_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.6098660446384304,
+              0.6240921598406248
+            ],
+            "mean": 0.6173527594346585,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.6098660446384304,
+              0.6240921598406248
+            ],
+            "mean": 0.6173527594346585,
+            "n": 512
+          },
+          "excluded": 0
+        },
+        "zero_leadpatch_spearman": {
+          "all_records": {
+            "ci95": [
+              0.515675690916175,
+              0.530318972227815
+            ],
+            "mean": 0.5230135008041851,
+            "n": 512
+          },
+          "exclude_failed_related_pair": {
+            "ci95": [
+              0.5150725551829111,
+              0.5296896382983113
+            ],
+            "mean": 0.5227835062402882,
+            "n": 511
+          },
+          "excluded": 1
+        }
+      },
+      "records": 512
+    }
+  },
+  "detailed_audit": {
+    "path": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/independent_main_audit.json",
+    "sha256": "e0e4058319b7270010a87dbf9a5c8420743b61ab52110702543282d02bc75715"
+  },
+  "ended_at_utc": "2026-12-08T06:35:57.134498+00:00",
+  "interpretation": [
+    "Six interpolation probability cross-minus-random class-balanced paired CIs remain strictly positive after excluding relevant IG failures.",
+    "Six cross-minus-own paired CIs remain strictly negative; transferred rankings are less effective than the recipient-specific ranking.",
+    "Cross-minus-amplitude is negative with CIs below zero in both PTB directions; all four external-cohort direction CIs include zero. Transfer above random does not establish added value over amplitude.",
+    "Shuffled comparisons and matched-minus-shuffled controls have no inferential CI because of crossed source/target dependence."
+  ],
+  "report_replay": {
+    "report_revisions/20261208T063136201003Z": {
+      "previous_manifest_sha256": "9dcc1a44e8f2ef7e2b00dc04ea7de7c105816e4a5ad6a7f159e531636ef132a9",
+      "report_step": "21",
+      "unchanged_inference_and_source_files": 33
+    }
+  },
+  "run": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/runs/ig_overlap_v1",
+  "scope": "Independent NumPy-only reconstruction: original manifest and report replay identity; raw IG aggregation and endpoint completeness; checkpoint/cache alignment; deterministic selection; rank and reciprocal-mask checks; 1140 summary points; primary same-record similarity and paired occlusion cluster CIs; complete-case sensitivity. No model inference or remote waveform re-read. Shuffle controls deliberately have no inferential CI.",
+  "started_at_utc": "2026-12-08T06:35:53.506707+00:00",
+  "status": "passed"
+}

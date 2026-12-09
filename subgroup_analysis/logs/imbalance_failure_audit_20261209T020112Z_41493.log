@@ -1,0 +1,490 @@
+START_UTC=2026-12-09T02:01:12Z
+COMMAND=bash subgroup_analysis/logs/audit_imbalance_failure_modes_20261208.sh
+RESOURCES=CPU:1 GPU:0 JOB_ID:local_descriptive_audit
+{
+  "started_at_utc": "2026-12-09T02:01:12.752753+00:00",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "method": "Descriptive counts of frozen primary V2 predictions. Existing directed-rate bootstrap CIs reused unchanged; new subset counts have no new CI. single_target means positive_target_count==1. no_original_Normal means indicator_Normal==0. No inference, bootstrap, labels, or original results modified.",
+  "sources_sha256": {
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+    "subgroup_analysis/results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "subgroup_analysis/results/class_distribution.csv": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+    "subgroup_analysis/results/manifest.json": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/leaderboard.csv": "d1e2f91cd426488c89498c9b539055cc60558e46215f08f110fe81967caacd38",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/config.resolved.yaml": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/selection.json": "dc1a344c07351475fb867b3e1c77c30876b78cd253a1d70c6af755d002c4b9e0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/manifest.json": "f2e9f18c96407bf98f35d2958eb0c37cd14ade7e2a6743cbd11f8ea0c4b75432",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/history.csv": "e35741d357d752808d189994667fb4718585bb0095f6ab9f5380f99ba17dd09a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "subgroup_analysis/logs/audit_imbalance_failure_modes_20261208.sh": "ac5a9368c68a6f1649ef7d3d3e1a906b4fc3ec24c3ec6e43f06e584c7fb038bf"
+  },
+  "cohorts": {
+    "test": {
+      "n": 1798,
+      "true_Normal_n": 1139,
+      "predicted_Normal_n": 913,
+      "all_abnormal": {
+        "n": 659,
+        "predicted_Normal_n": 135,
+        "predicted_Normal_rate": 0.20485584218512898,
+        "Normal_indicator_also_positive_among_predictions_n": 127
+      },
+      "single_target_abnormal": {
+        "n": 55,
+        "predicted_Normal_n": 7,
+        "predicted_Normal_rate": 0.12727272727272726,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "no_original_Normal_abnormal": {
+        "n": 124,
+        "predicted_Normal_n": 8,
+        "predicted_Normal_rate": 0.06451612903225806,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "by_class": {
+        "CD": {
+          "all": {
+            "n": 176,
+            "predicted_Normal_n": 32,
+            "predicted_Normal_rate": 0.18181818181818182,
+            "Normal_indicator_also_positive_among_predictions_n": 32
+          },
+          "existing_95pct_ci": [
+            0.12628289473684212,
+            0.24456810823311748
+          ],
+          "bootstrap_unit": "patient",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 17,
+            "predicted_Normal_n": 0,
+            "predicted_Normal_rate": 0.0,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 40,
+            "predicted_Normal_n": 0,
+            "predicted_Normal_rate": 0.0,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 32,
+            "HYP": 40,
+            "STTC": 39
+          }
+        },
+        "STTC": {
+          "all": {
+            "n": 226,
+            "predicted_Normal_n": 38,
+            "predicted_Normal_rate": 0.168141592920354,
+            "Normal_indicator_also_positive_among_predictions_n": 33
+          },
+          "existing_95pct_ci": [
+            0.11794117647058823,
+            0.21845418689320387
+          ],
+          "bootstrap_unit": "patient",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 27,
+            "predicted_Normal_n": 5,
+            "predicted_Normal_rate": 0.18518518518518517,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 49,
+            "predicted_Normal_n": 5,
+            "predicted_Normal_rate": 0.10204081632653061,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 38,
+            "HYP": 20,
+            "CD": 23
+          }
+        },
+        "HYP": {
+          "all": {
+            "n": 257,
+            "predicted_Normal_n": 65,
+            "predicted_Normal_rate": 0.2529182879377432,
+            "Normal_indicator_also_positive_among_predictions_n": 62
+          },
+          "existing_95pct_ci": [
+            0.19845650532673434,
+            0.30472382213571164
+          ],
+          "bootstrap_unit": "patient",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 11,
+            "predicted_Normal_n": 2,
+            "predicted_Normal_rate": 0.18181818181818182,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 35,
+            "predicted_Normal_n": 3,
+            "predicted_Normal_rate": 0.08571428571428572,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 65,
+            "STTC": 69,
+            "CD": 54
+          }
+        }
+      }
+    },
+    "chapman_shaoxing": {
+      "n": 8795,
+      "true_Normal_n": 5616,
+      "predicted_Normal_n": 4497,
+      "all_abnormal": {
+        "n": 3179,
+        "predicted_Normal_n": 625,
+        "predicted_Normal_rate": 0.1966027052532243,
+        "Normal_indicator_also_positive_among_predictions_n": 480
+      },
+      "single_target_abnormal": {
+        "n": 1010,
+        "predicted_Normal_n": 112,
+        "predicted_Normal_rate": 0.11089108910891089,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "no_original_Normal_abnormal": {
+        "n": 1664,
+        "predicted_Normal_n": 145,
+        "predicted_Normal_rate": 0.08713942307692307,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "by_class": {
+        "CD": {
+          "all": {
+            "n": 1145,
+            "predicted_Normal_n": 201,
+            "predicted_Normal_rate": 0.17554585152838428,
+            "Normal_indicator_also_positive_among_predictions_n": 106
+          },
+          "existing_95pct_ci": [
+            0.15384615384615385,
+            0.1965069348852544
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 609,
+            "predicted_Normal_n": 84,
+            "predicted_Normal_rate": 0.13793103448275862,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 837,
+            "predicted_Normal_n": 95,
+            "predicted_Normal_rate": 0.1135005973715651,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "HYP": 114,
+            "STTC": 500,
+            "Normal": 201
+          }
+        },
+        "STTC": {
+          "all": {
+            "n": 1239,
+            "predicted_Normal_n": 167,
+            "predicted_Normal_rate": 0.13478611783696529,
+            "Normal_indicator_also_positive_among_predictions_n": 152
+          },
+          "existing_95pct_ci": [
+            0.11623779839816635,
+            0.1539721878711945
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 289,
+            "predicted_Normal_n": 6,
+            "predicted_Normal_rate": 0.020761245674740483,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 520,
+            "predicted_Normal_n": 15,
+            "predicted_Normal_rate": 0.028846153846153848,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 167,
+            "CD": 194,
+            "HYP": 79
+          }
+        },
+        "HYP": {
+          "all": {
+            "n": 795,
+            "predicted_Normal_n": 257,
+            "predicted_Normal_rate": 0.3232704402515723,
+            "Normal_indicator_also_positive_among_predictions_n": 222
+          },
+          "existing_95pct_ci": [
+            0.2899096706920801,
+            0.3577486000339386
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 112,
+            "predicted_Normal_n": 22,
+            "predicted_Normal_rate": 0.19642857142857142,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 307,
+            "predicted_Normal_n": 35,
+            "predicted_Normal_rate": 0.11400651465798045,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 257,
+            "STTC": 288,
+            "CD": 131
+          }
+        }
+      }
+    },
+    "georgia": {
+      "n": 8486,
+      "true_Normal_n": 3641,
+      "predicted_Normal_n": 2832,
+      "all_abnormal": {
+        "n": 4845,
+        "predicted_Normal_n": 800,
+        "predicted_Normal_rate": 0.1651186790505676,
+        "Normal_indicator_also_positive_among_predictions_n": 183
+      },
+      "single_target_abnormal": {
+        "n": 2267,
+        "predicted_Normal_n": 484,
+        "predicted_Normal_rate": 0.21349801499779444,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "no_original_Normal_abnormal": {
+        "n": 3804,
+        "predicted_Normal_n": 617,
+        "predicted_Normal_rate": 0.16219768664563616,
+        "Normal_indicator_also_positive_among_predictions_n": 0
+      },
+      "by_class": {
+        "CD": {
+          "all": {
+            "n": 1137,
+            "predicted_Normal_n": 140,
+            "predicted_Normal_rate": 0.12313104661389622,
+            "Normal_indicator_also_positive_among_predictions_n": 39
+          },
+          "existing_95pct_ci": [
+            0.10472104634755236,
+            0.142981012833576
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 471,
+            "predicted_Normal_n": 70,
+            "predicted_Normal_rate": 0.14861995753715498,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 882,
+            "predicted_Normal_n": 101,
+            "predicted_Normal_rate": 0.1145124716553288,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "STTC": 212,
+            "HYP": 130,
+            "Normal": 140
+          }
+        },
+        "STTC": {
+          "all": {
+            "n": 2225,
+            "predicted_Normal_n": 361,
+            "predicted_Normal_rate": 0.16224719101123594,
+            "Normal_indicator_also_positive_among_predictions_n": 68
+          },
+          "existing_95pct_ci": [
+            0.14732951591814872,
+            0.17776209673666832
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 1212,
+            "predicted_Normal_n": 237,
+            "predicted_Normal_rate": 0.19554455445544555,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 1779,
+            "predicted_Normal_n": 293,
+            "predicted_Normal_rate": 0.16469926925238898,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "CD": 384,
+            "Normal": 361,
+            "HYP": 188
+          }
+        },
+        "HYP": {
+          "all": {
+            "n": 1483,
+            "predicted_Normal_n": 299,
+            "predicted_Normal_rate": 0.20161834120026972,
+            "Normal_indicator_also_positive_among_predictions_n": 76
+          },
+          "existing_95pct_ci": [
+            0.18205511382628425,
+            0.22405578686904462
+          ],
+          "bootstrap_unit": "record",
+          "bootstrap_repetitions": 1000,
+          "single_target": {
+            "n": 584,
+            "predicted_Normal_n": 177,
+            "predicted_Normal_rate": 0.3030821917808219,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "no_original_Normal": {
+            "n": 1143,
+            "predicted_Normal_n": 223,
+            "predicted_Normal_rate": 0.19510061242344706,
+            "Normal_indicator_also_positive_among_predictions_n": 0
+          },
+          "all_error_destinations": {
+            "Normal": 299,
+            "STTC": 451,
+            "CD": 396
+          }
+        }
+      }
+    }
+  },
+  "class_weights_review": {
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "current_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "all_candidate_weight_vectors": [
+      "[1.0,2.0,2.0,2.0]",
+      "[1.0,2.0,2.0,4.762615859938208]",
+      "[1.0,2.0,5.0,2.0]",
+      "[1.0,2.0,5.0,4.762615859938208]",
+      "[1.0,2.0,5.674233128834356,2.0]",
+      "[1.0,2.0,5.674233128834356,4.762615859938208]",
+      "[1.0,5.0,2.0,2.0]",
+      "[1.0,5.0,2.0,4.762615859938208]",
+      "[1.0,5.0,5.0,2.0]",
+      "[1.0,5.0,5.0,4.762615859938208]",
+      "[1.0,5.0,5.674233128834356,2.0]",
+      "[1.0,5.0,5.674233128834356,4.762615859938208]",
+      "[1.0,6.68763557483731,2.0,2.0]",
+      "[1.0,6.68763557483731,2.0,4.762615859938208]",
+      "[1.0,6.68763557483731,5.0,2.0]",
+      "[1.0,6.68763557483731,5.0,4.762615859938208]",
+      "[1.0,6.68763557483731,5.674233128834356,2.0]",
+      "[1.0,6.68763557483731,5.674233128834356,4.762615859938208]"
+    ],
+    "unweighted_candidates": 0,
+    "same_seed_architecture_hyperparameters_pair": [
+      {
+        "rank": "6",
+        "run_id": "run_023",
+        "origin_kind": "fresh_hpo",
+        "seed": "44",
+        "lr": "0.0003",
+        "weight_decay": "0.001",
+        "dropout": "0.3",
+        "feedforward": "2048",
+        "loss_weights": "[1.0,6.68763557483731,5.674233128834356,4.762615859938208]",
+        "validation_macro_f1": "0.48143753342921436",
+        "best_epoch": "2",
+        "stop_epoch": "14",
+        "stopping_reason": "patience",
+        "original_task_key": "trial_11b049da7ccc35abfa90",
+        "original_run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_11b049da7ccc35abfa90_seed44",
+        "config_path": "configs/run_023.yaml",
+        "checkpoint_path": "runs/run_023/checkpoints/best.pt",
+        "checkpoint_sha256": "87a008784865bdc307315229ae01ddbbf9ecb843d37088577379d1b8d27ad9d5",
+        "run_fingerprint": "514a069c72fb65be0d441c1c395830ca38e270a62d438480692d3b6bbfa4d502"
+      },
+      {
+        "rank": "1",
+        "run_id": "run_043",
+        "origin_kind": "prior_compatible_retraining",
+        "seed": "44",
+        "lr": "0.0003",
+        "weight_decay": "0.001",
+        "dropout": "0.3",
+        "feedforward": "2048",
+        "loss_weights": "[1.0,2.0,5.0,2.0]",
+        "validation_macro_f1": "0.4954673944381526",
+        "best_epoch": "11",
+        "stop_epoch": "23",
+        "stopping_reason": "patience",
+        "original_task_key": "",
+        "original_run_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+        "config_path": "configs/run_043.yaml",
+        "checkpoint_path": "runs/run_043/checkpoints/best.pt",
+        "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+        "run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc"
+      }
+    ],
+    "training_config_differences": {
+      "initialization": [
+        "from scratch per candidate and seed; no warm start or imported result",
+        "from scratch; seed44; no warm start or checkpoint reuse"
+      ],
+      "loss_weights": [
+        [
+          1.0,
+          6.68763557483731,
+          5.674233128834356,
+          4.762615859938208
+        ],
+        [
+          1.0,
+          2.0,
+          5.0,
+          2.0
+        ]
+      ]
+    },
+    "limitation": "Matched weight pair available for validation aggregate metrics; no existing run_023 prediction/confusion file found locally. This comparison cannot establish effects on abnormal-to-Normal directed errors. No unweighted matched counterfactual in 43-run roster."
+  },
+  "conclusion": "Abnormal-to-Normal errors recur, especially HYP-to-Normal. Class imbalance remains a possible contributor, not established cause: global predicted Normal share is below true Normal share in all three cohorts; current training uses class weights; and many internal HYP-to-Normal errors also carry an original Normal indicator. Single-target and no-original-Normal subsets expose different error composition but are descriptive, with small PTB supports.",
+  "ended_at_utc": "2026-12-09T02:01:12.851226+00:00",
+  "status": "COMPLETE",
+  "exit_code": 0
+}
+OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/logs/imbalance_failure_audit_20261209T020112Z_41493.json
+END_UTC=2026-12-09T02:01:12Z
+EXIT_STATUS=0

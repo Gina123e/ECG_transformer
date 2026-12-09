@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "model": "main_v2",
+      "seed": 44,
+      "evaluation_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/evaluations/frozen_test",
+      "training_config": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/config.resolved.yaml",
+      "selection": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/selection.json",
+      "checkpoint": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/checkpoints/best.pt"
+    },
+    {
+      "model": "bilstm",
+      "seed": 44,
+      "evaluation_dir": "model/runs/bilstm/matched_main_v2_best_seed44/evaluations/frozen_test",
+      "training_config": "model/runs/bilstm/matched_main_v2_best_seed44/config.resolved.yaml",
+      "selection": "model/runs/bilstm/matched_main_v2_best_seed44/selection.json",
+      "checkpoint": "model/runs/bilstm/matched_main_v2_best_seed44/checkpoints/best.pt"
+    },
+    {
+      "model": "resnet",
+      "seed": 44,
+      "evaluation_dir": "model/runs/resnet/matched_main_v2_best_seed44/evaluations/frozen_test",
+      "training_config": "model/runs/resnet/matched_main_v2_best_seed44/config.resolved.yaml",
+      "selection": "model/runs/resnet/matched_main_v2_best_seed44/selection.json",
+      "checkpoint": "model/runs/resnet/matched_main_v2_best_seed44/checkpoints/best.pt"
+    }
+  ]
+}

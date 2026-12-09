@@ -1,0 +1,1001 @@
+{
+  "gradient_checks": [
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.00011086463928222656,
+          "epsilon": 0.01,
+          "expected": 0.7217800617218018,
+          "observed": 0.7216691970825195
+        },
+        {
+          "absolute_error": 3.212690353393555e-05,
+          "epsilon": 0.001,
+          "expected": 0.7217800617218018,
+          "observed": 0.7218121886253357
+        },
+        {
+          "absolute_error": 0.0006282329559326172,
+          "epsilon": 0.0001,
+          "expected": 0.7217800617218018,
+          "observed": 0.7224082946777344
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "georgia/g1/E00795",
+        "georgia/g11/E10313"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        0,
+        2
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.002146005630493164,
+          "epsilon": 0.01,
+          "expected": 1.2541768550872803,
+          "observed": 1.2563228607177734
+        },
+        {
+          "absolute_error": 0.00032198429107666016,
+          "epsilon": 0.001,
+          "expected": 1.2541768550872803,
+          "observed": 1.254498839378357
+        },
+        {
+          "absolute_error": 0.0018832683563232422,
+          "epsilon": 0.0001,
+          "expected": 1.2541768550872803,
+          "observed": 1.252293586730957
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "georgia/g3/E02892",
+        "georgia/g4/E03482"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        2,
+        1
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.014930963516235352,
+          "epsilon": 0.01,
+          "expected": 3.2125234603881836,
+          "observed": 3.227454423904419
+        },
+        {
+          "absolute_error": 0.0001666545867919922,
+          "epsilon": 0.001,
+          "expected": 3.2125234603881836,
+          "observed": 3.2126901149749756
+        },
+        {
+          "absolute_error": 0.0019550323486328125,
+          "epsilon": 0.0001,
+          "expected": 3.2125234603881836,
+          "observed": 3.2144784927368164
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "georgia/g4/E03550",
+        "georgia/g5/E04066"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        0,
+        1
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.000926971435546875,
+          "epsilon": 0.01,
+          "expected": 0.8033485412597656,
+          "observed": 0.8024215698242188
+        },
+        {
+          "absolute_error": 0.00012201070785522461,
+          "epsilon": 0.001,
+          "expected": 0.8033485412597656,
+          "observed": 0.8034705519676208
+        },
+        {
+          "absolute_error": 0.002262115478515625,
+          "epsilon": 0.0001,
+          "expected": 0.8033485412597656,
+          "observed": 0.80108642578125
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "georgia/g5/E04631",
+        "georgia/g6/E05172"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        3,
+        3
+      ]
+    }
+  ],
+  "map_convergence": [
+    {
+      "absolute_patch_spearman": 0.9999772360953029,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004410982131958008,
+      "fine_completeness_tolerance": 0.04617171734571457,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999786019325256,
+      "signed_raw_relative_l1": 0.005967260804027319,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999647569199701,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.007326185703277588,
+      "fine_completeness_tolerance": 0.01044991984963417,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999797344207764,
+      "signed_raw_relative_l1": 0.006980464793741703,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999974097204234,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.000467836856842041,
+      "fine_completeness_tolerance": 0.018547363579273224,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999974370002747,
+      "signed_raw_relative_l1": 0.002144767204299569,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999891805480421,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0009648799896240234,
+      "fine_completeness_tolerance": 0.02503925748169422,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999909996986389,
+      "signed_raw_relative_l1": 0.004212723579257727,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999897986040268,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.013877511024475098,
+      "fine_completeness_tolerance": 0.02806049957871437,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999948740005493,
+      "signed_raw_relative_l1": 0.0036620425526052713,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999993965273587,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.007294416427612305,
+      "fine_completeness_tolerance": 0.04823826998472214,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999877214431763,
+      "signed_raw_relative_l1": 0.004472488537430763,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999993756940109,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0018143653869628906,
+      "fine_completeness_tolerance": 0.03569531440734863,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999943375587463,
+      "signed_raw_relative_l1": 0.004066736903041601,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999882777696374,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0036126375198364258,
+      "fine_completeness_tolerance": 0.02728196606040001,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.999977707862854,
+      "signed_raw_relative_l1": 0.005734605249017477,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.99997669442826,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 1.1444091796875e-05,
+      "fine_completeness_tolerance": 0.060147225856781006,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999738931655884,
+      "signed_raw_relative_l1": 0.007134708575904369,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999792985967352,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00021255016326904297,
+      "fine_completeness_tolerance": 0.010881501249969006,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999907612800598,
+      "signed_raw_relative_l1": 0.004859638400375843,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999857013789593,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.009437322616577148,
+      "fine_completeness_tolerance": 0.04916886240243912,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999869465827942,
+      "signed_raw_relative_l1": 0.0060487836599349976,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999891666591435,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005231738090515137,
+      "fine_completeness_tolerance": 0.028710048645734787,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999909996986389,
+      "signed_raw_relative_l1": 0.004300924949347973,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999968888867284,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.003523409366607666,
+      "fine_completeness_tolerance": 0.011663376353681087,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999995231628418,
+      "signed_raw_relative_l1": 0.0010355126578360796,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999949444409336,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.007687568664550781,
+      "fine_completeness_tolerance": 0.025471113622188568,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999914765357971,
+      "signed_raw_relative_l1": 0.003889848478138447,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999930694396315,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.003289461135864258,
+      "fine_completeness_tolerance": 0.022471878677606583,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999890327453613,
+      "signed_raw_relative_l1": 0.004518879111856222,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999805277642554,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005430936813354492,
+      "fine_completeness_tolerance": 0.04368043690919876,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999954700469971,
+      "signed_raw_relative_l1": 0.005180777050554752,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999804097086179,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004615306854248047,
+      "fine_completeness_tolerance": 0.036034174263477325,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999911785125732,
+      "signed_raw_relative_l1": 0.00449934508651495,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999935486066309,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.010620594024658203,
+      "fine_completeness_tolerance": 0.02026590332388878,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999962449073792,
+      "signed_raw_relative_l1": 0.002940849168226123,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999991701383126,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.006617069244384766,
+      "fine_completeness_tolerance": 0.052690498530864716,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999925494194031,
+      "signed_raw_relative_l1": 0.004243943374603987,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999895902705488,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.008928775787353516,
+      "fine_completeness_tolerance": 0.03420960530638695,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999962449073792,
+      "signed_raw_relative_l1": 0.0026943667326122522,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999994590274021,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.011665105819702148,
+      "fine_completeness_tolerance": 0.038464032113552094,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999987483024597,
+      "signed_raw_relative_l1": 0.0019277172395959496,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999946458296152,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002144336700439453,
+      "fine_completeness_tolerance": 0.07272911071777344,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999926686286926,
+      "signed_raw_relative_l1": 0.003908293321728706,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999960069416715,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002802133560180664,
+      "fine_completeness_tolerance": 0.01537911407649517,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999908804893494,
+      "signed_raw_relative_l1": 0.003726598108187318,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999914652718509,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0055179595947265625,
+      "fine_completeness_tolerance": 0.03604612499475479,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999848008155823,
+      "signed_raw_relative_l1": 0.0050786337815225124,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999833680440056,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0028972625732421875,
+      "fine_completeness_tolerance": 0.030649861320853233,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999850392341614,
+      "signed_raw_relative_l1": 0.005321150179952383,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999852361008584,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005802273750305176,
+      "fine_completeness_tolerance": 0.01546717993915081,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999894499778748,
+      "signed_raw_relative_l1": 0.005222238600254059,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999847777672067,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0048716068267822266,
+      "fine_completeness_tolerance": 0.025703569874167442,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999657869338989,
+      "signed_raw_relative_l1": 0.008023200556635857,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999850763785253,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0035439729690551758,
+      "fine_completeness_tolerance": 0.023865172639489174,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999826550483704,
+      "signed_raw_relative_l1": 0.005724448710680008,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999923472169078,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004619598388671875,
+      "fine_completeness_tolerance": 0.011316182091832161,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999969005584717,
+      "signed_raw_relative_l1": 0.0028112982399761677,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.999988359366896,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 8.726119995117188e-05,
+      "fine_completeness_tolerance": 0.02252298966050148,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999769926071167,
+      "signed_raw_relative_l1": 0.006276422645896673,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999936249955729,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0015652179718017578,
+      "fine_completeness_tolerance": 0.04883921146392822,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999953508377075,
+      "signed_raw_relative_l1": 0.00391515763476491,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999750069270882,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0012565851211547852,
+      "fine_completeness_tolerance": 0.01728423312306404,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999763369560242,
+      "signed_raw_relative_l1": 0.008028101176023483,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999697291456452,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.02472829818725586,
+      "fine_completeness_tolerance": 0.046591080725193024,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999878406524658,
+      "signed_raw_relative_l1": 0.0054757422767579556,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999844791558883,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.002496182918548584,
+      "fine_completeness_tolerance": 0.01637505181133747,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999860525131226,
+      "signed_raw_relative_l1": 0.004880240187048912,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999980138875096,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0024144649505615234,
+      "fine_completeness_tolerance": 0.022481465712189674,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.999996542930603,
+      "signed_raw_relative_l1": 0.0019139287760481238,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999890972146508,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0011049509048461914,
+      "fine_completeness_tolerance": 0.01181095652282238,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999846816062927,
+      "signed_raw_relative_l1": 0.0047599924728274345,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999921597167776,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.008577704429626465,
+      "fine_completeness_tolerance": 0.023496869951486588,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999946355819702,
+      "signed_raw_relative_l1": 0.0032895023468881845,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999880069361159,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.017990708351135254,
+      "fine_completeness_tolerance": 0.02972407080233097,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.999997615814209,
+      "signed_raw_relative_l1": 0.0024790558964014053,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999976618039318,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.01104724407196045,
+      "fine_completeness_tolerance": 0.010709856636822224,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999951124191284,
+      "signed_raw_relative_l1": 0.0038597406819462776,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999978958318722,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.006900906562805176,
+      "fine_completeness_tolerance": 0.02419964224100113,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999976754188538,
+      "signed_raw_relative_l1": 0.0019396345596760511,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999929930506897,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.009001731872558594,
+      "fine_completeness_tolerance": 0.03392757475376129,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999978542327881,
+      "signed_raw_relative_l1": 0.0024582911282777786,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999878819360292,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0034914016723632812,
+      "fine_completeness_tolerance": 0.039266154170036316,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999931454658508,
+      "signed_raw_relative_l1": 0.0033114452380687,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999969652756703,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0020585060119628906,
+      "fine_completeness_tolerance": 0.017605861648917198,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999986886978149,
+      "signed_raw_relative_l1": 0.001501589547842741,
+      "steps_fine": 1024,
+      "steps_original": 512,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999842291557147,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.00934290885925293,
+      "fine_completeness_tolerance": 0.04173056036233902,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999886751174927,
+      "signed_raw_relative_l1": 0.004760338459163904,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999954791635272,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0008170604705810547,
+      "fine_completeness_tolerance": 0.03468810021877289,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999994039535522,
+      "signed_raw_relative_l1": 0.001365347532555461,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999967361088445,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0015649795532226562,
+      "fine_completeness_tolerance": 0.022093629464507103,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999974966049194,
+      "signed_raw_relative_l1": 0.0019831752870231867,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999826874879775,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.03667497634887695,
+      "fine_completeness_tolerance": 0.014711632393300533,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.99998539686203,
+      "signed_raw_relative_l1": 0.00485364580526948,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.999991729160923,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.01748180389404297,
+      "fine_completeness_tolerance": 0.02758275531232357,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999874830245972,
+      "signed_raw_relative_l1": 0.004732376895844936,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999781735959539,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.027889251708984375,
+      "fine_completeness_tolerance": 0.06585472077131271,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999930262565613,
+      "signed_raw_relative_l1": 0.004375167191028595,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999930624951823,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.015403270721435547,
+      "fine_completeness_tolerance": 0.0428115651011467,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999973773956299,
+      "signed_raw_relative_l1": 0.0023678995203226805,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999968611089314,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.002636551856994629,
+      "fine_completeness_tolerance": 0.021123452112078667,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.999995768070221,
+      "signed_raw_relative_l1": 0.002168364590033889,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999950347187742,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.008557319641113281,
+      "fine_completeness_tolerance": 0.05583622306585312,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999976754188538,
+      "signed_raw_relative_l1": 0.0024109010118991137,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999979097207706,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0032042860984802246,
+      "fine_completeness_tolerance": 0.016123279929161072,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999996423721313,
+      "signed_raw_relative_l1": 0.0010623688576743007,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999894861038098,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.016848087310791016,
+      "fine_completeness_tolerance": 0.026931466534733772,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999958872795105,
+      "signed_raw_relative_l1": 0.0031342364381998777,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999839999888889,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.005373477935791016,
+      "fine_completeness_tolerance": 0.07071885466575623,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999930262565613,
+      "signed_raw_relative_l1": 0.0038080259691923857,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999971944424961,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.006451606750488281,
+      "fine_completeness_tolerance": 0.020189080387353897,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999979734420776,
+      "signed_raw_relative_l1": 0.0018118290463462472,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999814652649064,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.017038583755493164,
+      "fine_completeness_tolerance": 0.012062985450029373,
+      "record_id": "georgia/g1/E00795",
+      "signed_raw_cosine": 0.9999950528144836,
+      "signed_raw_relative_l1": 0.0036865188740193844,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999801458195458,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.009972572326660156,
+      "fine_completeness_tolerance": 0.037884652614593506,
+      "record_id": "georgia/g11/E10313",
+      "signed_raw_cosine": 0.9999825358390808,
+      "signed_raw_relative_l1": 0.005236472003161907,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.99998759026916,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0013030171394348145,
+      "fine_completeness_tolerance": 0.01571176014840603,
+      "record_id": "georgia/g3/E02892",
+      "signed_raw_cosine": 0.9999937415122986,
+      "signed_raw_relative_l1": 0.003478163154795766,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999888124922309,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0057849884033203125,
+      "fine_completeness_tolerance": 0.030230721458792686,
+      "record_id": "georgia/g4/E03482",
+      "signed_raw_cosine": 0.9999879598617554,
+      "signed_raw_relative_l1": 0.004268082324415445,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999955208302228,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0052831172943115234,
+      "fine_completeness_tolerance": 0.030418040230870247,
+      "record_id": "georgia/g4/E03550",
+      "signed_raw_cosine": 0.9999977946281433,
+      "signed_raw_relative_l1": 0.0020058455411344767,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.99998569443451,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0011806488037109375,
+      "fine_completeness_tolerance": 0.015368137508630753,
+      "record_id": "georgia/g5/E04066",
+      "signed_raw_cosine": 0.9999877214431763,
+      "signed_raw_relative_l1": 0.004930523224174976,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999809513756607,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.022131919860839844,
+      "fine_completeness_tolerance": 0.050746604800224304,
+      "record_id": "georgia/g5/E04631",
+      "signed_raw_cosine": 0.9999758005142212,
+      "signed_raw_relative_l1": 0.005196868907660246,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999880277694637,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.013733386993408203,
+      "fine_completeness_tolerance": 0.024107489734888077,
+      "record_id": "georgia/g6/E05172",
+      "signed_raw_cosine": 0.9999858140945435,
+      "signed_raw_relative_l1": 0.0050973230972886086,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    }
+  ],
+  "prediction_precision": {
+    "argmax_changes": 1,
+    "cached_logits_available": false,
+    "changed_record_ids": [
+      "georgia/g10/E09770"
+    ],
+    "max_abs_probability_difference": 0.006292849779129028,
+    "mean_abs_probability_difference": 0.0005123793962411582
+  },
+  "showcase_verification": {
+    "files_verified": {
+      "examples/georgia.npz": {
+        "bytes": 4076628,
+        "sha256": "1ba8cd6758a916b7a7b205e0b8cad5587ed4e2a5a652280a9a6005aa5d360029"
+      },
+      "manifest.json": {
+        "bytes": 5666,
+        "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+      },
+      "plan.json": {
+        "bytes": 4057,
+        "sha256": "360ae3a5cd539c1a350b76a265245ceeb5c7645f23894ef66ae2dbad71d46da3"
+      },
+      "results/georgia.npz": {
+        "bytes": 76259381,
+        "sha256": "cbc18df919c695de91b3b106a298193da9a52dfe6e74277aae7f9a7304bf4327"
+      }
+    },
+    "original_selection_seed": 44,
+    "run": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "started_at_utc": "2026-12-08T05:27:58.526321+00:00",
+  "run": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_independent_result_audit.py",
+  "scope": "Read-only saved-result audit; no model forward or remote waveform access.",
+  "tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-06
+  },
+  "cohorts": {
+    "test": {
+      "n_records": 1798,
+      "n_cache_records": 1798,
+      "excluded_primary": 0,
+      "unique_groups": 1604,
+      "target_class_counts": [
+        913,
+        217,
+        411,
+        257
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 0,
+          "example_reconstruction_max_abs": {
+            "alpha": 1.862645149230957e-09,
+            "signed": 9.313225746154785e-09,
+            "cam": 9.313225746154785e-09,
+            "normalized": 3.2782554626464844e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 29,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 2.7939677238464355e-09,
+            "cam": 9.313225746154785e-10,
+            "normalized": 2.980232238769531e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 27,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.820766091346741e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 2.384185791015625e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 1769,
+          "mean_spearman": 0.4388075792362676
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 1771,
+          "mean_spearman": 0.48127952992794093
+        }
+      },
+      "fp32_prediction_changes": 1,
+      "status": "passed"
+    },
+    "chapman_shaoxing": {
+      "n_records": 8795,
+      "n_cache_records": 8795,
+      "excluded_primary": 0,
+      "unique_groups": 8795,
+      "target_class_counts": [
+        4497,
+        1043,
+        2472,
+        783
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 5,
+          "example_reconstruction_max_abs": {
+            "alpha": 2.3283064365386963e-09,
+            "signed": 8.381903171539307e-09,
+            "cam": 8.381903171539307e-09,
+            "normalized": 3.8743019104003906e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 94,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 1.862645149230957e-09,
+            "cam": 1.1641532182693481e-09,
+            "normalized": 3.8743019104003906e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 87,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.820766091346741e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.3969838619232178e-09,
+            "normalized": 2.384185791015625e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 8700,
+          "mean_spearman": 0.4225162085511542
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 8706,
+          "mean_spearman": 0.4595964462240024
+        }
+      },
+      "fp32_prediction_changes": 11,
+      "status": "passed"
+    },
+    "georgia": {
+      "n_records": 8486,
+      "n_cache_records": 8544,
+      "excluded_primary": 58,
+      "unique_groups": 8486,
+      "target_class_counts": [
+        2832,
+        1847,
+        2778,
+        1029
+      ],
+      "examples": 8,
+      "layers": {
+        "cnn": {
+          "zero_maps": 10,
+          "example_reconstruction_max_abs": {
+            "alpha": 1.862645149230957e-09,
+            "signed": 8.381903171539307e-09,
+            "cam": 8.381903171539307e-09,
+            "normalized": 2.4586915969848633e-07
+          }
+        },
+        "transformer": {
+          "zero_maps": 168,
+          "example_reconstruction_max_abs": {
+            "alpha": 7.275957614183426e-12,
+            "signed": 1.862645149230957e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 1.7881393432617188e-07,
+            "cls_dot": 1.1920928955078125e-07
+          }
+        },
+        "transformer_input": {
+          "zero_maps": 154,
+          "example_reconstruction_max_abs": {
+            "alpha": 5.093170329928398e-11,
+            "signed": 3.725290298461914e-09,
+            "cam": 1.862645149230957e-09,
+            "normalized": 1.7881393432617188e-07,
+            "cls_dot": 2.384185791015625e-07
+          }
+        }
+      },
+      "similarity": {
+        "cnn_vs_transformer": {
+          "n_valid": 8318,
+          "mean_spearman": 0.39191371448805573
+        },
+        "cnn_vs_transformer_input": {
+          "n_valid": 8331,
+          "mean_spearman": 0.42850898265443726
+        }
+      },
+      "fp32_prediction_changes": 21,
+      "status": "passed"
+    }
+  },
+  "manifest": {
+    "status": "passed",
+    "files_checked": 33,
+    "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+  },
+  "status": "passed",
+  "n_records": 19079,
+  "n_examples": 24,
+  "n_example_layer_reconstructions": 72,
+  "limitations": [
+    "Example waveform-to-original-source matching not independently repeated locally; raw waveforms are remote.",
+    "Saved cluster confidence intervals not recomputed in this independent audit; cohort Spearman point estimates were independently reconstructed."
+  ],
+  "ended_at_utc": "2026-12-08T05:27:59.744918+00:00",
+  "audit_source_sha256": "89f19cd79bbde25ab224317a18cfbf24944a184dfade2189ff42bb92c5ce944e"
+}

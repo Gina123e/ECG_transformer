@@ -1,0 +1,365 @@
+{
+  "verified_at_chicago": "2026-12-07T04:20:59.288695-06:00",
+  "status": "passed",
+  "executed_tests": 6,
+  "skipped_tests": 0,
+  "job_step": "3648681.20",
+  "node": "v330-004",
+  "slurm": {
+    "returncode": 0,
+    "stdout": "JobID|State|ExitCode|Elapsed|NodeList\n3648681.20|COMPLETED|0:0|00:01:16|v330-004\n",
+    "stderr": ""
+  },
+  "test_log": "model/reports/validation/synthetic_20261207T101916Z_3648681_20_2608359.log",
+  "test_log_sha256": "16340dc9e56792a80c3d4ce822f413fca2a3a16c39ba4bc54413f8876396bb59",
+  "source_manifest": "model/architectures/vendor/source_manifest.json",
+  "source_manifest_sha256": "f3a0841e870b2b3f69c04be9ad011386051bb765b50d523c3858be7b94f26b4c",
+  "evidence": [
+    {
+      "adapter_sha256": "50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382",
+      "device": "cpu",
+      "frozen_port_sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+      "input_kind": "synthetic; no dataset or training checkpoint access",
+      "kind": "environment",
+      "mkldnn_enabled": true,
+      "numerical_atol": 2e-06,
+      "numerical_rtol": 2e-05,
+      "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+      "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+      "source_manifest_sha256": "f3a0841e870b2b3f69c04be9ad011386051bb765b50d523c3858be7b94f26b4c",
+      "test_sha256": "616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5",
+      "threads": 1,
+      "torch": "2.8.0+cu126",
+      "update_atol": 1e-07,
+      "update_rtol": 1e-06,
+      "upstream_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "fastai_v1/LICENSE",
+      "sha256": "f586cb64edd3544ca004eddb59ad56c00e769025cdee871fb234c4282741edcc",
+      "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/LICENSE"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "fastai_v1/fastai/core.py",
+      "sha256": "0ddeeb2d92175829d4e924a238b2dfa807cf9644d91528b24c32c5d19c936acf",
+      "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/fastai/core.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "fastai_v1/fastai/layers.py",
+      "sha256": "516bf0c5dccd98e136f259afc5eb0dcab2546d1d949fb05ff8d2dd8a28a37cec",
+      "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/fastai/layers.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/LICENSE",
+      "sha256": "e6578626d3157e87fe844beb4ac72eb7703b075a6d9cbfaf968a61cade89d803",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/LICENSE"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/code/configs/fastai_configs.py",
+      "sha256": "d85026c7c7f8a7be7faa3dd967d06bc11e37cce49495297716b003cb219cf8ac",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/configs/fastai_configs.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/code/models/basic_conv1d.py",
+      "sha256": "c802ee9aedf00ae7f4f2395d60ad8b5177fde5647d976538c49b7936275561ef",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/basic_conv1d.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/code/models/fastai_model.py",
+      "sha256": "134ac943236d07ada5cebab649dfe125c7f45b497e6278915a1fbcc1757f2420",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/fastai_model.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/code/models/resnet1d.py",
+      "sha256": "f7daf632caed66a7d2f4ebcf5773828a3b92fbc2701d57a685c04d8eac21e659",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/resnet1d.py"
+    },
+    {
+      "kind": "vendor_source",
+      "path": "ptbxl_benchmarking/code/models/rnn1d.py",
+      "sha256": "a2cf77b43db17155c8f595616e8952d6d182da632099fd3e602a2e20d08518a9",
+      "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/rnn1d.py"
+    },
+    {
+      "class_name": "RNN1d",
+      "executed_source": "model/architectures/vendor/ptbxl_benchmarking/code/models/rnn1d.py",
+      "kind": "official_constructor",
+      "model": "bilstm",
+      "sha256": "a2cf77b43db17155c8f595616e8952d6d182da632099fd3e602a2e20d08518a9"
+    },
+    {
+      "class_name": "ResNet1d",
+      "executed_source": "model/architectures/vendor/ptbxl_benchmarking/code/models/resnet1d.py",
+      "kind": "official_constructor",
+      "model": "resnet1d_wang",
+      "sha256": "f7daf632caed66a7d2f4ebcf5773828a3b92fbc2701d57a685c04d8eac21e659"
+    },
+    {
+      "all_bitwise_equal": true,
+      "kind": "same_seed_initialization",
+      "model": "bilstm",
+      "tensor_count": 30
+    },
+    {
+      "all_bitwise_equal": true,
+      "kind": "state_roundtrip",
+      "model": "bilstm",
+      "tensor_count": 30
+    },
+    {
+      "all_bitwise_equal": true,
+      "kind": "same_seed_initialization",
+      "model": "resnet1d_wang",
+      "tensor_count": 68
+    },
+    {
+      "all_bitwise_equal": true,
+      "kind": "state_roundtrip",
+      "model": "resnet1d_wang",
+      "tensor_count": 68
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_25",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_101",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_2500",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_25",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_101",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "eval_length_2500",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "train_logits_same_rng",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "weighted_ce",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "input_gradients",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 24,
+      "kind": "all_parameter_gradients",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 24
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 6,
+      "kind": "train_batchnorm_buffers",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 2e-05,
+      "tensor_count": 6
+    },
+    {
+      "atol": 1e-07,
+      "exact_tensor_count": 30,
+      "kind": "adamw_one_step_state",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "bilstm",
+      "rtol": 1e-06,
+      "tensor_count": 30
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "train_logits_same_rng",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "weighted_ce",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 1,
+      "kind": "input_gradients",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 1
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 35,
+      "kind": "all_parameter_gradients",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 35
+    },
+    {
+      "atol": 2e-06,
+      "exact_tensor_count": 33,
+      "kind": "train_batchnorm_buffers",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 2e-05,
+      "tensor_count": 33
+    },
+    {
+      "atol": 1e-07,
+      "exact_tensor_count": 68,
+      "kind": "adamw_one_step_state",
+      "largest_error_tensor": null,
+      "max_absolute_error": 0.0,
+      "model": "resnet1d_wang",
+      "rtol": 1e-06,
+      "tensor_count": 68
+    },
+    {
+      "direction": "port_to_official",
+      "faults": [
+        "missing",
+        "extra",
+        "shape",
+        "dtype"
+      ],
+      "kind": "invalid_state_rejected",
+      "model": "bilstm"
+    },
+    {
+      "direction": "official_to_port",
+      "faults": [
+        "missing",
+        "extra",
+        "shape",
+        "dtype"
+      ],
+      "kind": "invalid_state_rejected",
+      "model": "bilstm"
+    },
+    {
+      "direction": "port_to_official",
+      "faults": [
+        "missing",
+        "extra",
+        "shape",
+        "dtype"
+      ],
+      "kind": "invalid_state_rejected",
+      "model": "resnet1d_wang"
+    },
+    {
+      "direction": "official_to_port",
+      "faults": [
+        "missing",
+        "extra",
+        "shape",
+        "dtype"
+      ],
+      "kind": "invalid_state_rejected",
+      "model": "resnet1d_wang"
+    },
+    {
+      "bidirectional": false,
+      "current_comparison_changed": false,
+      "kind": "unidirectional_lstm_smoke",
+      "shape": [
+        2,
+        4
+      ]
+    }
+  ],
+  "reproduction_command": "cd /work/11260/jiafeng24/ML.course/transformer.EEG && srun --jobid=3648681 --partition=gpu-a100-small --account=MCB25081 --nodelist=v330-004 --exact --nodes=1 --ntasks=1 --cpus-per-task=1 --time=00:09:00 env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm test_ptbxl_official.py",
+  "scope": "CPU FP32 synthetic sampled equivalence; forward lengths25/101/2500, backward/update length25. No A100 BF16 or long-training-trajectory claim. Existing baseline runs used the native PyTorch port, not the original upstream files. Frozen run provenance and predictions remain untouched."
+}

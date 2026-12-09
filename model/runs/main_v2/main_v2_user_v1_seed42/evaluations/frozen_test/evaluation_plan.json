@@ -1,0 +1,156 @@
+{
+  "checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+  "config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "formula": "N_train_Normal / N_train_class; Normal=1; no clipping, no fold-count multiplier",
+      "scope": "PTB-XL training folds1-8 only; no validation/test counts",
+      "source_manifest": "data/manifests/original/data_normalized_500hz/training_npz_manifest.json",
+      "source_manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      }
+    },
+    "model_id": "main_v2",
+    "protocol_id": "main_v2_user_v1",
+    "schema_version": 1,
+    "seed": 42,
+    "seeds": [
+      42
+    ],
+    "source_note": "User-specified V2 training: seed42, AdamW lr0.001, batch64, patience12, min_delta0.0001, max100epochs, Normal-relative inverse training-frequency class weights. Other existing defaults retained, including weight_decay0.01 and BF16. This is not matched_main_v1 and no historical checkpoint/score belongs to V2; initialize from scratch.",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+      "device": "cuda",
+      "drop_last": false,
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "lr": 0.001,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "min_delta": 0.0001,
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 42,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); w[c]=training_Normal_count/training_class_count[c], no cap",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.01,
+      "workers": 0
+    },
+    "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "evaluation": {
+    "batch_size": 64,
+    "cohorts": [
+      "test",
+      "chapman_shaoxing",
+      "georgia"
+    ],
+    "precision": "bf16"
+  },
+  "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405",
+  "selection_sha256": "e53abab7ef01f11187b117a9fe5e948b1958d1e11e543f6d1ef604a3742f9caa",
+  "sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  }
+}

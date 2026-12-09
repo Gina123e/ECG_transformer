@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecg-four-class-benchmarks"
+version = "0.1.0"
+description = "Reproducible ECG architecture, hyperparameter, and matched-training benchmarks"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy==2.2.5", "scikit-learn==1.9.1", "torch==2.8.0", "PyYAML==6.0.3"]
+
+[project.optional-dependencies]
+plots = ["matplotlib==3.11.2", "pandas==2.3.3"]
+
+[tool.setuptools.packages.find]
+include = ["model", "model.architectures", "model.common"]
+

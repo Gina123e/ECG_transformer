@@ -1,0 +1,46 @@
+{
+  "best_epoch": 5,
+  "best_train_loss": 0.04348883040646375,
+  "checkpoint_path": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_3f374e09afad9093d4ba_seed42/checkpoints/best.pt",
+  "checkpoint_sha256": "3bee3f4bed102051ddd4a05c5913d9c6d3c80e5fa1a3887fcfbc0d2e4f6874f3",
+  "config_path": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_3f374e09afad9093d4ba.yaml",
+  "config_sha256": "67c0fe2534598cfe2b5abc352061e9f07538407f7a3294e86b9075f18ed3b37d",
+  "early_stopping_monitor": "train_loss",
+  "epochs_completed": 100,
+  "history_sha256": "d1fd52970731a198617554966df8d27281d2be29ff8a19557c12a139f54bc0a4",
+  "hp_sha256": "ce87de11e83082ce35bf72ff00032c2144d233ccd0a20ab60f45090734583975",
+  "hyperparameters": {
+    "dropout": 0.2,
+    "feedforward": 1024,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_3f374e09afad9093d4ba_seed42",
+  "run_fingerprint": "63b3d47ec2c1fe94ae483be586a8c68ef05d4c83a185f46918a11448388d062a",
+  "seed": 42,
+  "selected_validation_loss": 0.9818781948516538,
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "selection_sha256": "c842070e56c8b920ba371c4d57a3edf7219009c513a0e50616c162e0cba434e5",
+  "task_key": "trial_3f374e09afad9093d4ba",
+  "test_access_for_selection": false,
+  "training_index": 16,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.47066037881615624,
+  "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+  "worker_index": 0
+}

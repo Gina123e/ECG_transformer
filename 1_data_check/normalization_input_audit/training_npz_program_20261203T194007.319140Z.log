@@ -1,0 +1,32 @@
+2026-12-03 13:40:07,320 INFO START args={'project_root': '/work/11260/jiafeng24/ML.course/transformer.EEG', 'source_root': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'output_dir': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'label_csv': '/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv', 'compression': 'stored', 'verify': False} python=3.9.7 numpy=1.21.2 job=3638952 program_sha256=e8a50b42c48fbe93939511b67a61b1c740ad4e91dab7d20a83aee7e1cb604b9f
+2026-12-03 13:40:07,594 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/offsets.npy 6501409378901ad0700ad39bb1862b6f458ae960b338931d497299ddbea8960d
+2026-12-03 13:40:19,288 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/records.jsonl b6f4054b1d7e700b74dff57591b53567f66182a0deb637ac950ebed85bfe41ad
+2026-12-03 13:40:33,088 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/signals.npy 8dd8c0bb197ba0009188ff91abae8e26a6b0b5fb139b073819509930e785e1d6
+2026-12-03 13:40:33,670 INFO SELECT train source=17418 retained=14204 excluded=3214
+2026-12-03 13:40:33,674 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/offsets.npy fee6bc499c8f5a42e7f54e7befe8a34677de62b245eb185ebb2e4ee6c89ca493
+2026-12-03 13:40:33,741 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/records.jsonl e897bfab51298acf71d7bda174a73fe5046ef25454041c4930f8a79b8aa88d50
+2026-12-03 13:40:39,234 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/signals.npy f6c00bcad2ec570507eec973be47f2ef271513230df0e2cde03d1f973c1afec7
+2026-12-03 13:40:39,382 INFO SELECT validation source=2183 retained=1787 excluded=396
+2026-12-03 13:40:39,385 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/offsets.npy cfe84d041d0b11137e57c607522d8e0bcdeab5c6e2080a0033156d5b70d44667
+2026-12-03 13:40:39,430 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/records.jsonl 055f0e421b791530330226b2bb9b3eb71a4aaccdad415d07e3aae6354bb96f42
+2026-12-03 13:40:43,598 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/signals.npy 1c76a5db36eb69a5579331de1eda8a460d6d661f822d0152666d1ebaf9df01f3
+2026-12-03 13:40:43,677 INFO SELECT test source=2198 retained=1798 excluded=400
+2026-12-03 13:40:44,738 INFO WRITE train 2000/14204
+2026-12-03 13:40:45,321 INFO WRITE train 4000/14204
+2026-12-03 13:40:45,908 INFO WRITE train 6000/14204
+2026-12-03 13:40:46,482 INFO WRITE train 8000/14204
+2026-12-03 13:40:47,043 INFO WRITE train 10000/14204
+2026-12-03 13:40:47,596 INFO WRITE train 12000/14204
+2026-12-03 13:40:48,151 INFO WRITE train 14000/14204
+2026-12-03 13:40:48,590 INFO VALIDATE .train.5bc3stp0.npz 2000/14204
+2026-12-03 13:40:48,938 INFO VALIDATE .train.5bc3stp0.npz 4000/14204
+2026-12-03 13:40:49,259 INFO VALIDATE .train.5bc3stp0.npz 6000/14204
+2026-12-03 13:40:49,581 INFO VALIDATE .train.5bc3stp0.npz 8000/14204
+2026-12-03 13:40:49,901 INFO VALIDATE .train.5bc3stp0.npz 10000/14204
+2026-12-03 13:40:50,220 INFO VALIDATE .train.5bc3stp0.npz 12000/14204
+2026-12-03 13:40:50,539 INFO VALIDATE .train.5bc3stp0.npz 14000/14204
+2026-12-03 13:40:51,827 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz records=14204 bytes=1713178123 sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a
+2026-12-03 13:40:52,968 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz records=1787 bytes=215546087 sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a
+2026-12-03 13:40:54,008 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz records=1798 bytes=216800919 sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3
+2026-12-03 13:40:54,068 INFO COMPLETE run_id=1b6c2da2d325d65e8644b79c769eb1e8529d0224177a871b5f9820a9cea7bcf4 retained=17789 excluded=4010
+2026-12-03 13:40:54,176 INFO END EXIT_STATUS=0

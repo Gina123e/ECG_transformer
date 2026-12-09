@@ -1,0 +1,102 @@
+LAUNCH_REQUEST_UTC=2026-12-06T00:08:33Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=train
+STEP_REQUEST_UTC=2026-12-06T00:08:33Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm train
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+--> Submission error: all jobs must have a queue name specified with "-p"
+
+ERROR_UTC=2026-12-06T00:08:33Z LINE=99 COMMAND="${ECG_SRUN_COMMAND[@]}"
+END_UTC=2026-12-06T00:08:33Z EXIT_CODE=1 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:09:06Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=train
+STEP_REQUEST_UTC=2026-12-06T00:09:06Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm train
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:16:37Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:16:37Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:20:39Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=test
+STEP_REQUEST_UTC=2026-12-06T00:20:39Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_test_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_test_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm test --cohorts test chapman_shaoxing georgia --bootstrap 1000
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:22:21Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:22:21Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:28:10Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=check
+STEP_REQUEST_UTC=2026-12-06T00:28:10Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_check_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_check_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm check --readout cls --device cuda --check-data --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/check_cls_3642365
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:28:39Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:28:39Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:28:58Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=train
+STEP_REQUEST_UTC=2026-12-06T00:28:58Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm train --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:32:39Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:32:39Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:33:08Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=test
+STEP_REQUEST_UTC=2026-12-06T00:33:09Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_test_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_test_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm test --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:34:04Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:34:04Z EXIT_CODE=0 JOB_ID=none STEP_ID=none

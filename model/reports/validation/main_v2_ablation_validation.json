@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "cpu_threads": 1,
+    "cuda_available": false,
+    "cuda_runtime": "12.6",
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "resources": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "ECG_TEST_DEVICE": "cpu",
+      "ECG_TEST_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "SLURM_CPUS_PER_TASK": "1",
+      "SLURM_JOB_ID": "3646472",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_NODELIST": "v330-001",
+      "SLURM_STEP_ID": "26"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126"
+  },
+  "job_id": "3646472",
+  "log_path": "model/reports/validation/synthetic_20261207T224310Z_3646472_26_697740.log",
+  "log_sha256": "c4a44c94da343fb9cf27f820c77479d0d4dcb8e1764ade122d7b323ed01e8c54",
+  "node": "v330-001",
+  "passed_utc": "2026-12-07T22:45:20Z",
+  "resources": "1 CPU; GPU hidden; synthetic only",
+  "skipped": 0,
+  "source_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "tests/test_main_v2_ablation.py": "67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716",
+    "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"
+  },
+  "status": "passed",
+  "step_id": "26",
+  "test_seconds": 18.45,
+  "tests_run": 7
+}

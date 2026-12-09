@@ -1,0 +1,1354 @@
+{
+  "audit_environment": {
+    "executable": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "cohort_alignment_verified": true,
+  "completed_at_chicago": "2026-12-07T16:55:42.815084-06:00",
+  "completed_at_utc": "2026-12-07T22:55:42.814827+00:00",
+  "exit_status": 0,
+  "input_sha256": {
+    "baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "baseline_bench/benchmark.slurm": "e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782",
+    "baseline_bench/protocols/main_v2_ablation_v1.request.json": "401d3ce58f095ca732ece89d6358679eb4489221644ee37df6389fcf32e7c716",
+    "baseline_bench/protocols/main_v2_ablation_v1.slurm_completion.txt": "5290da49cd9cc274650bc5200a4abb92a4be7cadb65509f25832bdd4107747e3",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/benchmark.slurm": "e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/baseline_bench/run_main_v2_ablation.sh": "7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/requirements.lock": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/test_main_v2_ablation.py": "67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716",
+    "baseline_bench/protocols/main_v2_ablation_v1.sources/tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383",
+    "baseline_bench/protocols/main_v2_ablation_v1.yaml": "da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e",
+    "baseline_bench/protocols/main_v2_ablation_v1_runs.json": "b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7",
+    "baseline_bench/run_main_v2_ablation.sh": "7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/ablations/main_v2_no_cnn_fusion.yaml": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+    "model/configs/ablations/main_v2_no_positional.yaml": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+    "model/configs/ablations/main_v2_no_transformer_fusion.yaml": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+    "model/configs/best_hyperpara.selection.json": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653",
+    "model/configs/best_hyperpara.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/hyper_best_checkpoint.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "model/reports/validation/main_v2_ablation_validation.json": "d40d992c7c50848bf63b05f766d86ee0ff3b6007b84aefdc75ae481a934cd8a8",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/command.sh": "a8b81b63e2ad2ea4008315c5e9e8f7261e7ffe2d271ced30fd6fd470f283e48e",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/environment.json": "4bacdcac9bda1316739264bfb758455864ceb373f026069dd6c9fc38a2b21864",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/georgia_cohort.json": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json": "14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json": "d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/initialization.json": "5995f8e528a96772d7c80381b40eedc7361886786429cfe08b373b784cdc6d06",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/attempt.json": "017758b6285eb1b6c5f0e74d6dd0f7a951d4c579813eac3d8f8dc085596b0008",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/train.log": "b45fe5fdc341b320498b3e69f83e878f7c315a0ae414afd8a7a735e8a437b911",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/progress.json": "5bfb45be5983a9291a2ae8d3208700b6bd962594f2d5042af2d9c05f3a5080b8",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/command.sh": "752a5eb0e07932946fefa1a29f5e8d5c60f89179dc3ea22c169074509fd07190",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/environment.json": "a9d1f14aa0bb0aaaa29767b61fa595ed7f59f3aae14c4dd9f902c9569294d911",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "35356e0070d3d6cbffe1c742073952ad7e424ed61577134fae343cf960b1a013",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "63681be207a9fdb6eeb6c6f9e2c0abbf06cabd8d2d87406e575916d42ecd5d14",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "d18c094a1b3d55a81c57ceb2d8d20a0c33f2cb6c1473a9576dd96bdf5b04b05d",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "8bc1357f4863b7f3d17a82348160413b7d300455c5a87a5f6c71f9bf8ca58abc",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/history.csv": "9d8c7f76e5341ca27493d475921d355655716716eb4bef4f4e5eeba9c3dac361",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/initialization.json": "85f63e0794556e316fc5fa98f95f849d437b2bc5709612f71d44093397c86a46",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/attempt.json": "e0e8cb80dbd9686e4772dbb74316e4a022e940115d49aabcedeb8131df9a1d7a",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/train.log": "0c761cff552ab9966b3afa4a104848d54c0103494300cf7af4eedd7b36c8c90d",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/manifest.json": "23e3df665222095e5ac1b05853d9684fbda17f8581301a188c1fb3a583e74eae",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/progress.json": "7a3d3d0b8c56684f1a9be6a26c1cebbf1c0fad0c66afe386dd768d586e805800",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json": "0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/command.sh": "18a95109b7028cb26ab8a2391005611545bc8dcc82d02bfbb07579f79602b91f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/environment.json": "0c58a6da92aa1a6d41e68de1f140f899a9172f10b7f52fe57222e02330cb5690",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "7a47e9197af978c56c8ec6897e84c3797126f9b4ac1902610b785433f7ad2711",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "030214934998e64a6e8b91a999fca9996fc9628db1df58c93bc42aa83adf4e53",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "d6b9ec66e5e2abcdddf54375760360682a3a30d05c2db274ab1a1ed50b55057a",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "c538b14da623422fe6c970ceb4bb6e22cb30f0e7168cc9ef01c42eadebb337b5",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/history.csv": "90f32f58bb2f00ee489006f74cf7952ba8e2946c8f11d76b6dace63bfcbec42f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/initialization.json": "0717b518a80e02e2c97a578843cc7d352176f932b107799d4846a441947d7f49",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/attempt.json": "de82f53018d97868ccc454d16a87cbd393d1a99806c2a52114a27f6f0fcd915f",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/train.log": "a2a8c7445369a38a80bc8a675731819276da67bb6984837a7d836062e18923df",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/manifest.json": "bac18e2db1aac388af24aa0dddcf5ae5ab97f9cda07f668eebf657f8d49ff615",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/progress.json": "2229d1e03c1c9cc106aea3868a066f6d32bba785994746394f36988a23a2ab43",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json": "152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/command.sh": "224271502786d4b94eb7016f743effac57f775ca42070b78790efe81dfe3aa4a",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/environment.json": "29b29c65e89a9b89a4516bfa3c7139afef4b9df0cf53b61dcdf8b57db1cb39b0",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/chapman_shaoxing_cohort.json": "640a5275637611b87960f76d9c59b36176690dac6e72d5e599fca982a6e72b80",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json": "c0445178ee33fb9431589e7d31dd095d46acc64a3b12d3dbb0db929eada20f0b",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/georgia_cohort.json": "85129aff8bebbfbee053733fcbe55aee7388a4e88b443b9b425e9cc1684a34d6",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json": "0f0ba58d11de22a0cb3360fdb8d4daa7f0fb3fbc378e6982b883345084198c8e",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json": "de6f83d06deaac4329f043f893685df393e2a65c88ab11e1ce092149f2d4e4e0",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json": "d00a7a4b618f34458b395eaedc65fdd5e9eebe85615303a537ba7ffddff79080",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/history.csv": "97828fa4c8432a1f011f5f8a0489807123ec60282d6b235de7f085b03f1917da",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/initialization.json": "e912e9caf2b808a0d2d2ebfe24e8db323e7deb3ebd7c23a83b9e0bf501b1f8fc",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/attempt.json": "9773d6e70afb1fdd5a57995df60f94baad41a8a2503ee9658f7d5bdef0b9793b",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/train.log": "89741a285b81f7f4db688e49de33bf37533953c8f4be596a819d37d3537e3863",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/manifest.json": "2add6c8e94fb16462d03e16174c1a4db4679f8c951a7fed3cd7d1bcfeabc84f8",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/progress.json": "bdd7311a3aa1c55cb2f31b61129726afebaf56a7a445cb35fef5999b2fb6b30a",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json": "467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/source_snapshot/model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "requirements.lock": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae",
+    "tests/test_main_v2_ablation.py": "67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716",
+    "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"
+  },
+  "limits": [
+    "One seed44 per model; no training-seed uncertainty assessed.",
+    "No confidence intervals recomputed in this audit.",
+    "Tests were previously inspected; per-epoch PTB test loss observed but never stopping/selection input.",
+    "Best restoration is verified from selection/progress, exact checkpoint identity, source and tests; no new forward pass.",
+    "Georgia primary excludes58 of8544 cached records and uses record bootstrap in the separate report.",
+    "No-transformer variant retains original CLS+Max head; CLS lacks sample-dependent context."
+  ],
+  "method": {
+    "alignment": "Exact record_id/y/groups/primary equality after lexical record-ID sorting across all four models.",
+    "checkpoint": "Whole-file SHA and restricted metadata-only unpickler; tensor storage values never read or executed.",
+    "confusion": "Integer bincount of 4*truth+argmax(probabilities), four fixed labels.",
+    "history": "Independent strict global validation-F1 maximum and patience12 replay from initial best=-1.",
+    "macro_f1": "Arithmetic mean of per-class 2*TP/(true_support+predicted_support), zero denominator=0.",
+    "recall": "TP/true_support, zero denominator=0. CD/STTC/HYP reported separately."
+  },
+  "models": {
+    "main_v2": {
+      "attempts": [
+        {
+          "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_valf1_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_valf1_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+          "ended_at_utc": "2026-12-07T17:14:28.982887+00:00",
+          "exit_code": 0,
+          "job_id": "3648681",
+          "mode": "train",
+          "path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/logs/attempt_20261207T171211Z_2613230/attempt.json",
+          "started_at_utc": "2026-12-07T17:12:11.348456+00:00",
+          "status": "completed",
+          "step_id": "26"
+        }
+      ],
+      "bad_epoch_sequence": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "best_epoch": 11,
+      "best_restore_record_verified": true,
+      "checkpoint_scalar_metadata": {
+        "epoch": 11,
+        "run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "validation_loss": 0.9577554755192198,
+        "validation_macro_f1": 0.4954673944381526
+      },
+      "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "checkpoint_tensor_descriptor_count": 46,
+      "config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "evaluation_fingerprint": "f743827b6c13380978319133c9fa3fa88be199ffa2248526344e6da622df76fa",
+      "history_sha256": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+      "parameter_count": 3250853,
+      "point_metrics": {
+        "chapman_shaoxing": {
+          "accuracy": 0.5821489482660602,
+          "balanced_accuracy": 0.4430571825372428,
+          "confusion_matrix": [
+            [
+              3872,
+              388,
+              885,
+              471
+            ],
+            [
+              201,
+              330,
+              500,
+              114
+            ],
+            [
+              167,
+              194,
+              799,
+              79
+            ],
+            [
+              257,
+              131,
+              288,
+              119
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.41220697976027865,
+          "n_cache_records": 8795,
+          "n_groups": 8795,
+          "n_records": 8795,
+          "prediction_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+          "recall": {
+            "CD": 0.28820960698689957,
+            "HYP": 0.14968553459119496,
+            "Normal": 0.6894586894586895,
+            "STTC": 0.6448748991121872
+          },
+          "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+          "support": {
+            "CD": 1145,
+            "HYP": 795,
+            "Normal": 5616,
+            "STTC": 1239
+          }
+        },
+        "georgia": {
+          "accuracy": 0.5086024039594627,
+          "balanced_accuracy": 0.4855205170187413,
+          "confusion_matrix": [
+            [
+              2032,
+              412,
+              823,
+              374
+            ],
+            [
+              140,
+              655,
+              212,
+              130
+            ],
+            [
+              361,
+              384,
+              1292,
+              188
+            ],
+            [
+              299,
+              396,
+              451,
+              337
+            ]
+          ],
+          "excluded_records": 58,
+          "macro_f1": 0.462912241350902,
+          "n_cache_records": 8544,
+          "n_groups": 8486,
+          "n_records": 8486,
+          "prediction_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+          "recall": {
+            "CD": 0.5760773966578716,
+            "HYP": 0.227242076871207,
+            "Normal": 0.5580884372425158,
+            "STTC": 0.5806741573033708
+          },
+          "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+          "support": {
+            "CD": 1137,
+            "HYP": 1483,
+            "Normal": 3641,
+            "STTC": 2225
+          }
+        },
+        "test": {
+          "accuracy": 0.5878754171301446,
+          "balanced_accuracy": 0.4906122260303618,
+          "confusion_matrix": [
+            [
+              778,
+              75,
+              158,
+              128
+            ],
+            [
+              32,
+              65,
+              39,
+              40
+            ],
+            [
+              38,
+              23,
+              145,
+              20
+            ],
+            [
+              65,
+              54,
+              69,
+              69
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4532037303552705,
+          "n_cache_records": 1798,
+          "n_groups": 1604,
+          "n_records": 1798,
+          "prediction_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+          "recall": {
+            "CD": 0.3693181818181818,
+            "HYP": 0.26848249027237353,
+            "Normal": 0.6830553116769096,
+            "STTC": 0.6415929203539823
+          },
+          "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6",
+          "support": {
+            "CD": 176,
+            "HYP": 257,
+            "Normal": 1139,
+            "STTC": 226
+          }
+        }
+      },
+      "run_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+      "run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+      "seed": 44,
+      "slurm": null,
+      "source_snapshot_verified": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "stop_epoch": 23,
+      "strict_first_patience12_stop_verified": true,
+      "training_environment": {
+        "cpu_count": 32,
+        "cuda_runtime": "12.6",
+        "cudnn": 91002,
+        "device": "cuda",
+        "gpu": "NVIDIA A100-PCIE-40GB",
+        "gpu_bytes": 42406903808,
+        "numpy": "2.2.5",
+        "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "python": "3.11.18",
+        "resources": {
+          "OMP_NUM_THREADS": "8",
+          "SLURM_COMMAND": "srun",
+          "SLURM_CONF": "/etc/slurm/slurm.conf",
+          "SLURM_CPUS_ON_NODE": "8",
+          "SLURM_CPUS_PER_TASK": "8",
+          "SLURM_DISTRIBUTION": "cyclic",
+          "SLURM_GTIDS": "0",
+          "SLURM_JOBID": "3648681",
+          "SLURM_JOB_CPUS_PER_NODE": "32",
+          "SLURM_JOB_END_TIME": "1796779898",
+          "SLURM_JOB_GID": "828562",
+          "SLURM_JOB_ID": "3648681",
+          "SLURM_JOB_NAME": "ecg_matched",
+          "SLURM_JOB_NODELIST": "v330-004",
+          "SLURM_JOB_PARTITION": "gpu-a100-small",
+          "SLURM_JOB_START_TIME": "1796607098",
+          "SLURM_JOB_UID": "906882",
+          "SLURM_JOB_USER": "jiafeng24",
+          "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+          "SLURM_LOCALID": "0",
+          "SLURM_NNODES": "1",
+          "SLURM_NODEID": "0",
+          "SLURM_NODELIST": "v330-004",
+          "SLURM_NPROCS": "1",
+          "SLURM_NTASKS": "1",
+          "SLURM_PRIO_PROCESS": "19",
+          "SLURM_PROCID": "0",
+          "SLURM_QUEUE": "gpu-a100-small",
+          "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+          "SLURM_SRUN_COMM_PORT": "35071",
+          "SLURM_STEPID": "26",
+          "SLURM_STEP_ID": "26",
+          "SLURM_STEP_LAUNCHER_PORT": "35071",
+          "SLURM_STEP_NODELIST": "v330-004",
+          "SLURM_STEP_NUM_NODES": "1",
+          "SLURM_STEP_NUM_TASKS": "1",
+          "SLURM_STEP_TASKS_PER_NODE": "1",
+          "SLURM_TACC_ACCOUNT": "MCB25081",
+          "SLURM_TACC_CORES": "1",
+          "SLURM_TACC_JOBNAME": "ecg_matched",
+          "SLURM_TACC_NCORES_SET": "1",
+          "SLURM_TACC_NNODES_SET": "1",
+          "SLURM_TACC_NODES": "1",
+          "SLURM_TACC_RUNLIMIT_MINS": "720",
+          "SLURM_TASKS_PER_NODE": "1",
+          "SLURM_TASK_PID": "2613213",
+          "SLURM_TOPOLOGY_ADDR": "v330-004",
+          "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+          "SLURM_TRES_PER_TASK": "cpu:8",
+          "SLURM_UMASK": "0077"
+        },
+        "sklearn": "1.9.1",
+        "torch": "2.8.0+cu126",
+        "torch_threads": 8
+      },
+      "validation_macro_f1": 0.4954673944381526
+    },
+    "main_v2_no_cnn_fusion": {
+      "attempts": [
+        {
+          "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+          "ended_at_utc": "2026-12-07T22:52:38.722082+00:00",
+          "exit_code": 0,
+          "job_id": "3648681",
+          "mode": "train",
+          "path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2617912/attempt.json",
+          "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+          "status": "completed",
+          "step_id": "30"
+        }
+      ],
+      "bad_epoch_sequence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "best_epoch": 11,
+      "best_restore_record_verified": true,
+      "checkpoint_scalar_metadata": {
+        "epoch": 11,
+        "run_fingerprint": "fed56cc8c2d2f3c58b7b6e40a7a24076990d0960e37fae8c34244d86babc79fd",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "validation_loss": 0.9358927974436759,
+        "validation_macro_f1": 0.49243458904041754
+      },
+      "checkpoint_sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+      "checkpoint_tensor_descriptor_count": 36,
+      "config_sha256": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+      "evaluation_fingerprint": "a365c6d60472df0ded5e887ad2dc076e6b06cf9af9552a70088619f53c14791c",
+      "history_sha256": "9d8c7f76e5341ca27493d475921d355655716716eb4bef4f4e5eeba9c3dac361",
+      "parameter_count": 2774917,
+      "point_metrics": {
+        "chapman_shaoxing": {
+          "accuracy": 0.6110289937464468,
+          "balanced_accuracy": 0.4402030274670737,
+          "confusion_matrix": [
+            [
+              4224,
+              241,
+              685,
+              466
+            ],
+            [
+              331,
+              215,
+              461,
+              138
+            ],
+            [
+              240,
+              120,
+              788,
+              91
+            ],
+            [
+              300,
+              90,
+              258,
+              147
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4162744694257167,
+          "n_cache_records": 8795,
+          "n_groups": 8795,
+          "n_records": 8795,
+          "prediction_sha256": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63",
+          "recall": {
+            "CD": 0.18777292576419213,
+            "HYP": 0.18490566037735848,
+            "Normal": 0.7521367521367521,
+            "STTC": 0.6359967715899919
+          },
+          "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+          "support": {
+            "CD": 1145,
+            "HYP": 795,
+            "Normal": 5616,
+            "STTC": 1239
+          }
+        },
+        "georgia": {
+          "accuracy": 0.5214470893235919,
+          "balanced_accuracy": 0.4768460325622683,
+          "confusion_matrix": [
+            [
+              2367,
+              297,
+              566,
+              411
+            ],
+            [
+              218,
+              538,
+              167,
+              214
+            ],
+            [
+              580,
+              296,
+              1071,
+              278
+            ],
+            [
+              379,
+              287,
+              368,
+              449
+            ]
+          ],
+          "excluded_records": 58,
+          "macro_f1": 0.4709782151424206,
+          "n_cache_records": 8544,
+          "n_groups": 8486,
+          "n_records": 8486,
+          "prediction_sha256": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474",
+          "recall": {
+            "CD": 0.4731750219876869,
+            "HYP": 0.30276466621712744,
+            "Normal": 0.6500961274375172,
+            "STTC": 0.4813483146067416
+          },
+          "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+          "support": {
+            "CD": 1137,
+            "HYP": 1483,
+            "Normal": 3641,
+            "STTC": 2225
+          }
+        },
+        "test": {
+          "accuracy": 0.6012235817575083,
+          "balanced_accuracy": 0.47456439140976686,
+          "confusion_matrix": [
+            [
+              822,
+              56,
+              123,
+              138
+            ],
+            [
+              49,
+              57,
+              23,
+              47
+            ],
+            [
+              58,
+              12,
+              125,
+              31
+            ],
+            [
+              79,
+              38,
+              63,
+              77
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4571078415064209,
+          "n_cache_records": 1798,
+          "n_groups": 1604,
+          "n_records": 1798,
+          "prediction_sha256": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418",
+          "recall": {
+            "CD": 0.32386363636363635,
+            "HYP": 0.29961089494163423,
+            "Normal": 0.7216856892010536,
+            "STTC": 0.5530973451327433
+          },
+          "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6",
+          "support": {
+            "CD": 176,
+            "HYP": 257,
+            "Normal": 1139,
+            "STTC": 226
+          }
+        }
+      },
+      "run_dir": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44",
+      "run_fingerprint": "fed56cc8c2d2f3c58b7b6e40a7a24076990d0960e37fae8c34244d86babc79fd",
+      "seed": 44,
+      "slurm": {
+        "End": "2026-12-07T16:52:50",
+        "ExitCode": "0:0",
+        "JobID": "3648681.30",
+        "Start": "2026-12-07T16:46:06",
+        "State": "COMPLETED"
+      },
+      "source_snapshot_verified": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "stop_epoch": 23,
+      "strict_first_patience12_stop_verified": true,
+      "training_environment": {
+        "cpu_count": 32,
+        "cuda_runtime": "12.6",
+        "cudnn": 91002,
+        "device": "cuda",
+        "gpu": "NVIDIA A100-PCIE-40GB",
+        "gpu_bytes": 42406903808,
+        "numpy": "2.2.5",
+        "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "python": "3.11.18",
+        "resources": {
+          "OMP_NUM_THREADS": "8",
+          "SLURM_COMMAND": "srun",
+          "SLURM_CONF": "/etc/slurm/slurm.conf",
+          "SLURM_CPUS_ON_NODE": "8",
+          "SLURM_CPUS_PER_TASK": "8",
+          "SLURM_DISTRIBUTION": "cyclic",
+          "SLURM_GTIDS": "0",
+          "SLURM_JOBID": "3648681",
+          "SLURM_JOB_CPUS_PER_NODE": "32",
+          "SLURM_JOB_END_TIME": "1796779898",
+          "SLURM_JOB_GID": "828562",
+          "SLURM_JOB_ID": "3648681",
+          "SLURM_JOB_NAME": "ecg_matched",
+          "SLURM_JOB_NODELIST": "v330-004",
+          "SLURM_JOB_PARTITION": "gpu-a100-small",
+          "SLURM_JOB_START_TIME": "1796607098",
+          "SLURM_JOB_UID": "906882",
+          "SLURM_JOB_USER": "jiafeng24",
+          "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+          "SLURM_LOCALID": "0",
+          "SLURM_NNODES": "1",
+          "SLURM_NODEID": "0",
+          "SLURM_NODELIST": "v330-004",
+          "SLURM_NPROCS": "1",
+          "SLURM_NTASKS": "1",
+          "SLURM_PRIO_PROCESS": "19",
+          "SLURM_PROCID": "0",
+          "SLURM_QUEUE": "gpu-a100-small",
+          "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+          "SLURM_SRUN_COMM_PORT": "38047",
+          "SLURM_STEPID": "30",
+          "SLURM_STEP_ID": "30",
+          "SLURM_STEP_LAUNCHER_PORT": "38047",
+          "SLURM_STEP_NODELIST": "v330-004",
+          "SLURM_STEP_NUM_NODES": "1",
+          "SLURM_STEP_NUM_TASKS": "1",
+          "SLURM_STEP_TASKS_PER_NODE": "1",
+          "SLURM_TACC_ACCOUNT": "MCB25081",
+          "SLURM_TACC_CORES": "1",
+          "SLURM_TACC_JOBNAME": "ecg_matched",
+          "SLURM_TACC_NCORES_SET": "1",
+          "SLURM_TACC_NNODES_SET": "1",
+          "SLURM_TACC_NODES": "1",
+          "SLURM_TACC_RUNLIMIT_MINS": "720",
+          "SLURM_TASKS_PER_NODE": "1",
+          "SLURM_TASK_PID": "2617895",
+          "SLURM_TOPOLOGY_ADDR": "v330-004",
+          "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+          "SLURM_TRES_PER_TASK": "cpu:8",
+          "SLURM_UMASK": "0077"
+        },
+        "sklearn": "1.9.1",
+        "torch": "2.8.0+cu126",
+        "torch_threads": 8
+      },
+      "validation_macro_f1": 0.49243458904041754
+    },
+    "main_v2_no_positional": {
+      "attempts": [
+        {
+          "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+          "ended_at_utc": "2026-12-07T22:51:34.122035+00:00",
+          "exit_code": 0,
+          "job_id": "3646472",
+          "mode": "train",
+          "path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/logs/attempt_20261207T224749Z_697879/attempt.json",
+          "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+          "status": "completed",
+          "step_id": "27"
+        }
+      ],
+      "bad_epoch_sequence": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "best_epoch": 16,
+      "best_restore_record_verified": true,
+      "checkpoint_scalar_metadata": {
+        "epoch": 16,
+        "run_fingerprint": "2b82705dac6a51fb448bb717219ec43c0f9ac4bc0b30268cd0853c945bc7bbc6",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "validation_loss": 0.9690135922189125,
+        "validation_macro_f1": 0.49165845819934567
+      },
+      "checkpoint_sha256": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+      "checkpoint_tensor_descriptor_count": 44,
+      "config_sha256": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f",
+      "evaluation_fingerprint": "f20b96f9624cee1074981a7105f53dede28fbce81c970ea411fd0c56e80053bd",
+      "history_sha256": "90f32f58bb2f00ee489006f74cf7952ba8e2946c8f11d76b6dace63bfcbec42f",
+      "parameter_count": 3250852,
+      "point_metrics": {
+        "chapman_shaoxing": {
+          "accuracy": 0.6035247299602047,
+          "balanced_accuracy": 0.4445248327980498,
+          "confusion_matrix": [
+            [
+              4112,
+              422,
+              684,
+              398
+            ],
+            [
+              250,
+              305,
+              479,
+              111
+            ],
+            [
+              224,
+              150,
+              757,
+              108
+            ],
+            [
+              279,
+              131,
+              251,
+              134
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4213305991561458,
+          "n_cache_records": 8795,
+          "n_groups": 8795,
+          "n_records": 8795,
+          "prediction_sha256": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f",
+          "recall": {
+            "CD": 0.2663755458515284,
+            "HYP": 0.16855345911949685,
+            "Normal": 0.7321937321937322,
+            "STTC": 0.6109765940274415
+          },
+          "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+          "support": {
+            "CD": 1145,
+            "HYP": 795,
+            "Normal": 5616,
+            "STTC": 1239
+          }
+        },
+        "georgia": {
+          "accuracy": 0.5137874145651662,
+          "balanced_accuracy": 0.47051883045011506,
+          "confusion_matrix": [
+            [
+              2301,
+              393,
+              598,
+              349
+            ],
+            [
+              186,
+              583,
+              239,
+              129
+            ],
+            [
+              595,
+              243,
+              1147,
+              240
+            ],
+            [
+              407,
+              327,
+              420,
+              329
+            ]
+          ],
+          "excluded_records": 58,
+          "macro_f1": 0.45892009798021977,
+          "n_cache_records": 8544,
+          "n_groups": 8486,
+          "n_records": 8486,
+          "prediction_sha256": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231",
+          "recall": {
+            "CD": 0.5127528583992964,
+            "HYP": 0.22184760620364127,
+            "Normal": 0.6319692392199945,
+            "STTC": 0.5155056179775281
+          },
+          "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+          "support": {
+            "CD": 1137,
+            "HYP": 1483,
+            "Normal": 3641,
+            "STTC": 2225
+          }
+        },
+        "test": {
+          "accuracy": 0.5906562847608454,
+          "balanced_accuracy": 0.48371666855171414,
+          "confusion_matrix": [
+            [
+              796,
+              103,
+              120,
+              120
+            ],
+            [
+              46,
+              72,
+              27,
+              31
+            ],
+            [
+              48,
+              15,
+              135,
+              28
+            ],
+            [
+              79,
+              52,
+              67,
+              59
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4519162199373577,
+          "n_cache_records": 1798,
+          "n_groups": 1604,
+          "n_records": 1798,
+          "prediction_sha256": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368",
+          "recall": {
+            "CD": 0.4090909090909091,
+            "HYP": 0.22957198443579765,
+            "Normal": 0.6988586479367866,
+            "STTC": 0.5973451327433629
+          },
+          "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6",
+          "support": {
+            "CD": 176,
+            "HYP": 257,
+            "Normal": 1139,
+            "STTC": 226
+          }
+        }
+      },
+      "run_dir": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44",
+      "run_fingerprint": "2b82705dac6a51fb448bb717219ec43c0f9ac4bc0b30268cd0853c945bc7bbc6",
+      "seed": 44,
+      "slurm": {
+        "End": "2026-12-07T16:51:37",
+        "ExitCode": "0:0",
+        "JobID": "3646472.27",
+        "Start": "2026-12-07T16:46:04",
+        "State": "COMPLETED"
+      },
+      "source_snapshot_verified": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "stop_epoch": 28,
+      "strict_first_patience12_stop_verified": true,
+      "training_environment": {
+        "cpu_count": 32,
+        "cuda_runtime": "12.6",
+        "cudnn": 91002,
+        "device": "cuda",
+        "gpu": "NVIDIA A100-PCIE-40GB",
+        "gpu_bytes": 42406903808,
+        "numpy": "2.2.5",
+        "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "python": "3.11.18",
+        "resources": {
+          "OMP_NUM_THREADS": "8",
+          "SLURM_COMMAND": "srun",
+          "SLURM_CONF": "/etc/slurm/slurm.conf",
+          "SLURM_CPUS_ON_NODE": "8",
+          "SLURM_CPUS_PER_TASK": "8",
+          "SLURM_DISTRIBUTION": "cyclic",
+          "SLURM_GTIDS": "0",
+          "SLURM_JOBID": "3646472",
+          "SLURM_JOB_CPUS_PER_NODE": "32",
+          "SLURM_JOB_END_TIME": "1796689301",
+          "SLURM_JOB_GID": "828562",
+          "SLURM_JOB_ID": "3646472",
+          "SLURM_JOB_NAME": "ecg_matched",
+          "SLURM_JOB_NODELIST": "v330-001",
+          "SLURM_JOB_PARTITION": "gpu-a100-small",
+          "SLURM_JOB_START_TIME": "1796516501",
+          "SLURM_JOB_UID": "906882",
+          "SLURM_JOB_USER": "jiafeng24",
+          "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+          "SLURM_LOCALID": "0",
+          "SLURM_NNODES": "1",
+          "SLURM_NODEID": "0",
+          "SLURM_NODELIST": "v330-001",
+          "SLURM_NPROCS": "1",
+          "SLURM_NTASKS": "1",
+          "SLURM_PRIO_PROCESS": "19",
+          "SLURM_PROCID": "0",
+          "SLURM_QUEUE": "gpu-a100-small",
+          "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+          "SLURM_SRUN_COMM_PORT": "44909",
+          "SLURM_STEPID": "27",
+          "SLURM_STEP_ID": "27",
+          "SLURM_STEP_LAUNCHER_PORT": "44909",
+          "SLURM_STEP_NODELIST": "v330-001",
+          "SLURM_STEP_NUM_NODES": "1",
+          "SLURM_STEP_NUM_TASKS": "1",
+          "SLURM_STEP_TASKS_PER_NODE": "1",
+          "SLURM_TACC_ACCOUNT": "MCB25081",
+          "SLURM_TACC_CORES": "1",
+          "SLURM_TACC_JOBNAME": "ecg_matched",
+          "SLURM_TACC_NCORES_SET": "1",
+          "SLURM_TACC_NNODES_SET": "1",
+          "SLURM_TACC_NODES": "1",
+          "SLURM_TACC_RUNLIMIT_MINS": "720",
+          "SLURM_TASKS_PER_NODE": "1",
+          "SLURM_TASK_PID": "697862",
+          "SLURM_TOPOLOGY_ADDR": "v330-001",
+          "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+          "SLURM_TRES_PER_TASK": "cpu:8",
+          "SLURM_UMASK": "0077"
+        },
+        "sklearn": "1.9.1",
+        "torch": "2.8.0+cu126",
+        "torch_threads": 8
+      },
+      "validation_macro_f1": 0.49165845819934567
+    },
+    "main_v2_no_transformer_fusion": {
+      "attempts": [
+        {
+          "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+          "ended_at_utc": "2026-12-07T22:51:34.111592+00:00",
+          "exit_code": 0,
+          "job_id": "3649318",
+          "mode": "train",
+          "path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/logs/attempt_20261207T224909Z_2657489/attempt.json",
+          "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+          "status": "completed",
+          "step_id": "8"
+        }
+      ],
+      "bad_epoch_sequence": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "best_epoch": 6,
+      "best_restore_record_verified": true,
+      "checkpoint_scalar_metadata": {
+        "epoch": 6,
+        "run_fingerprint": "046196d6b9ef641dca28f8768552bbabdbccd9318e93a1f911a9b4aa4e298e67",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "validation_loss": 0.8887053137393923,
+        "validation_macro_f1": 0.45939186740794097
+      },
+      "checkpoint_sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+      "checkpoint_tensor_descriptor_count": 22,
+      "config_sha256": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+      "evaluation_fingerprint": "967809f2010a9340550a7a07e0e1bc45546220642ce186aef30b4108d2ad46f2",
+      "history_sha256": "97828fa4c8432a1f011f5f8a0489807123ec60282d6b235de7f085b03f1917da",
+      "parameter_count": 620709,
+      "point_metrics": {
+        "chapman_shaoxing": {
+          "accuracy": 0.6146674246731098,
+          "balanced_accuracy": 0.4395771281402163,
+          "confusion_matrix": [
+            [
+              4233,
+              215,
+              945,
+              223
+            ],
+            [
+              239,
+              179,
+              605,
+              122
+            ],
+            [
+              187,
+              94,
+              892,
+              66
+            ],
+            [
+              300,
+              73,
+              320,
+              102
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.4030667008060798,
+          "n_cache_records": 8795,
+          "n_groups": 8795,
+          "n_records": 8795,
+          "prediction_sha256": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291",
+          "recall": {
+            "CD": 0.15633187772925763,
+            "HYP": 0.12830188679245283,
+            "Normal": 0.7537393162393162,
+            "STTC": 0.7199354317998385
+          },
+          "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+          "support": {
+            "CD": 1145,
+            "HYP": 795,
+            "Normal": 5616,
+            "STTC": 1239
+          }
+        },
+        "georgia": {
+          "accuracy": 0.5292246052321471,
+          "balanced_accuracy": 0.4660091646585376,
+          "confusion_matrix": [
+            [
+              2488,
+              206,
+              707,
+              240
+            ],
+            [
+              255,
+              488,
+              213,
+              181
+            ],
+            [
+              603,
+              177,
+              1201,
+              244
+            ],
+            [
+              474,
+              260,
+              435,
+              314
+            ]
+          ],
+          "excluded_records": 58,
+          "macro_f1": 0.46368808795213,
+          "n_cache_records": 8544,
+          "n_groups": 8486,
+          "n_records": 8486,
+          "prediction_sha256": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0",
+          "recall": {
+            "CD": 0.4291996481970097,
+            "HYP": 0.21173297370195548,
+            "Normal": 0.6833287558363087,
+            "STTC": 0.5397752808988764
+          },
+          "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+          "support": {
+            "CD": 1137,
+            "HYP": 1483,
+            "Normal": 3641,
+            "STTC": 2225
+          }
+        },
+        "test": {
+          "accuracy": 0.6290322580645161,
+          "balanced_accuracy": 0.48432521514447213,
+          "confusion_matrix": [
+            [
+              878,
+              58,
+              131,
+              72
+            ],
+            [
+              46,
+              62,
+              32,
+              36
+            ],
+            [
+              64,
+              8,
+              133,
+              21
+            ],
+            [
+              104,
+              31,
+              64,
+              58
+            ]
+          ],
+          "excluded_records": 0,
+          "macro_f1": 0.46810660506388824,
+          "n_cache_records": 1798,
+          "n_groups": 1604,
+          "n_records": 1798,
+          "prediction_sha256": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8",
+          "recall": {
+            "CD": 0.3522727272727273,
+            "HYP": 0.22568093385214008,
+            "Normal": 0.7708516242317822,
+            "STTC": 0.588495575221239
+          },
+          "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6",
+          "support": {
+            "CD": 176,
+            "HYP": 257,
+            "Normal": 1139,
+            "STTC": 226
+          }
+        }
+      },
+      "run_dir": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44",
+      "run_fingerprint": "046196d6b9ef641dca28f8768552bbabdbccd9318e93a1f911a9b4aa4e298e67",
+      "seed": 44,
+      "slurm": {
+        "End": "2026-12-07T16:51:45",
+        "ExitCode": "0:0",
+        "JobID": "3649318.8",
+        "Start": "2026-12-07T16:46:08",
+        "State": "COMPLETED"
+      },
+      "source_snapshot_verified": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+        "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "stop_epoch": 18,
+      "strict_first_patience12_stop_verified": true,
+      "training_environment": {
+        "cpu_count": 32,
+        "cuda_runtime": "12.6",
+        "cudnn": 91002,
+        "device": "cuda",
+        "gpu": "NVIDIA A100-PCIE-40GB",
+        "gpu_bytes": 42406903808,
+        "numpy": "2.2.5",
+        "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "python": "3.11.18",
+        "resources": {
+          "OMP_NUM_THREADS": "8",
+          "SLURM_COMMAND": "srun",
+          "SLURM_CONF": "/etc/slurm/slurm.conf",
+          "SLURM_CPUS_ON_NODE": "8",
+          "SLURM_CPUS_PER_TASK": "8",
+          "SLURM_DISTRIBUTION": "cyclic",
+          "SLURM_GTIDS": "0",
+          "SLURM_JOBID": "3649318",
+          "SLURM_JOB_CPUS_PER_NODE": "32",
+          "SLURM_JOB_END_TIME": "1796804039",
+          "SLURM_JOB_GID": "828562",
+          "SLURM_JOB_ID": "3649318",
+          "SLURM_JOB_NAME": "ecg_matched",
+          "SLURM_JOB_NODELIST": "v330-008",
+          "SLURM_JOB_PARTITION": "gpu-a100-small",
+          "SLURM_JOB_START_TIME": "1796631239",
+          "SLURM_JOB_UID": "906882",
+          "SLURM_JOB_USER": "jiafeng24",
+          "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+          "SLURM_LOCALID": "0",
+          "SLURM_NNODES": "1",
+          "SLURM_NODEID": "0",
+          "SLURM_NODELIST": "v330-008",
+          "SLURM_NPROCS": "1",
+          "SLURM_NTASKS": "1",
+          "SLURM_PRIO_PROCESS": "19",
+          "SLURM_PROCID": "0",
+          "SLURM_QUEUE": "gpu-a100-small",
+          "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+          "SLURM_SRUN_COMM_PORT": "35533",
+          "SLURM_STEPID": "8",
+          "SLURM_STEP_ID": "8",
+          "SLURM_STEP_LAUNCHER_PORT": "35533",
+          "SLURM_STEP_NODELIST": "v330-008",
+          "SLURM_STEP_NUM_NODES": "1",
+          "SLURM_STEP_NUM_TASKS": "1",
+          "SLURM_STEP_TASKS_PER_NODE": "1",
+          "SLURM_TACC_ACCOUNT": "MCB25081",
+          "SLURM_TACC_CORES": "1",
+          "SLURM_TACC_JOBNAME": "ecg_matched",
+          "SLURM_TACC_NCORES_SET": "1",
+          "SLURM_TACC_NNODES_SET": "1",
+          "SLURM_TACC_NODES": "1",
+          "SLURM_TACC_RUNLIMIT_MINS": "720",
+          "SLURM_TASKS_PER_NODE": "1",
+          "SLURM_TASK_PID": "2657472",
+          "SLURM_TOPOLOGY_ADDR": "v330-008",
+          "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+          "SLURM_TRES_PER_TASK": "cpu:8",
+          "SLURM_UMASK": "0077"
+        },
+        "sklearn": "1.9.1",
+        "torch": "2.8.0+cu126",
+        "torch_threads": 8
+      },
+      "validation_macro_f1": 0.45939186740794097
+    }
+  },
+  "new_prediction_caches_verified": 9,
+  "protocol_id": "main_v2_ablation_v1",
+  "reference_prediction_caches_verified": 3,
+  "reproduction_log": "baseline_bench/logs/main_v2_ablation_independent_audit_2026-12-07.log",
+  "schema_version": 1,
+  "scope": "Independent local artifact/hash/history/point-metric audit; no training, inference, waveform loading or bootstrap.",
+  "started_at_utc": "2026-12-07T22:55:42.692431+00:00",
+  "status": "passed"
+}

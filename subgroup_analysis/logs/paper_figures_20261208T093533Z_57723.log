@@ -1,0 +1,36 @@
+START_UTC=2026-12-08T09:35:33Z JOB_ID=local HOST=hgd-587610 PID=57723 CPU_THREADS=1 GPU=none
+INPUT=frozen_statistics_and_captions OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/*_paper.*
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/render_paper_figures.py 
+PYTHON_VERSION 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] PLATFORM macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 render_paper_figures.py 63dcc2b9c74bb606f40573dfe392fcd5a83ac0e5bacdb1f5a1755f1b570c12f2
+SOURCE_SHA256 run_paper_figures.sh e9df30beeae68115627977c6fad17c21f668f6e6607c210cd6150c7bf0170331
+SOURCE_SHA256 analyze.py d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545
+SOURCE_SHA256 FIGURE_CAPTIONS.md 4e675b7ada6454b98d30dd63a442f6ecd65861eb1b906f15970e1898bb191574
+2026-12-08 03:35:33,361 INFO START command=['/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/render_paper_figures.py'] pid=57738 environment={'python': '3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]', 'numpy': '2.3.5', 'matplotlib': '3.10.7'}
+2026-12-08 03:35:33,364 INFO SHA256 63dcc2b9c74bb606f40573dfe392fcd5a83ac0e5bacdb1f5a1755f1b570c12f2 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/render_paper_figures.py
+2026-12-08 03:35:33,366 INFO SHA256 d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py
+2026-12-08 03:35:33,368 INFO SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py
+2026-12-08 03:35:33,371 INFO SHA256 7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_metrics.csv
+2026-12-08 03:35:33,373 INFO SHA256 3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/confusion_matrices.json
+2026-12-08 03:35:33,624 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion_paper.png SHA256=ff3ef4c46136f64cb06079f97d0d187eb06363d86158b70c83db1d052db03d04
+2026-12-08 03:35:33,895 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion_paper.pdf SHA256=c63aee92c8f866850c6231ecccc3dd9355a0cd59b3c43fa2015680cdde18500d
+2026-12-08 03:35:34,017 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error_paper.png SHA256=41d8be3057bac8e75ad188b3031feaf35c71bf136397db8d13923bf8d2abff4b
+2026-12-08 03:35:34,077 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error_paper.pdf SHA256=11686181f9509057776c03855621f7dd998ceea502817a324047ef1c7392b547
+2026-12-08 03:35:34,233 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall_paper.png SHA256=bbc92749e46f106c79b8f96d9ac1a17988589d5ddd35cba377222bc29013152f
+2026-12-08 03:35:34,317 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall_paper.pdf SHA256=e0d3a0596738e48ccbb039a3c6cfd878b794c2d20ada7e03540643984f5afcd2
+2026-12-08 03:35:34,409 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error_paper.png SHA256=abd8ad5a04cc64f6f74ec08ea893a92162a8bac6e911627ce0a117dd95380e44
+2026-12-08 03:35:34,458 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error_paper.pdf SHA256=666e5656131c6230683ba016ed417b2672814607348d0008576c7fe57c225c88
+2026-12-08 03:35:34,562 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall_paper.png SHA256=6db6334c1d5ee204f30e07da436c68424e3768ea0fe51aeaca7f0470825ce68c
+2026-12-08 03:35:34,618 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall_paper.pdf SHA256=989c7a5c986b517c0dc742e0669b2f01ed5c1682623e43f45745a2d839fc60c6
+2026-12-08 03:35:34,790 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations_paper.png SHA256=f5fad722e661fabc6f198790949cbda5dbc6f35c2d3eb58525b95a9ab036a98d
+2026-12-08 03:35:34,913 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations_paper.pdf SHA256=532993c56cd0738004c6fdb752351ef33856e9944eafecf4b9beb341c01f743e
+2026-12-08 03:35:35,023 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site_paper.png SHA256=c5fd429b00744e9dab21791297080438dc9dc8a6dd2ea26ea7a1a29b24dd7ed0
+2026-12-08 03:35:35,072 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site_paper.pdf SHA256=7753e90cb192aba2dc5be7f95d48f42207908965e2bc6405c6b60dd7170442d1
+2026-12-08 03:35:35,186 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device_paper.png SHA256=d20a2dc17a04fe2afb8c257a0057512284184a396ee571485935812022667b2c
+2026-12-08 03:35:35,253 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device_paper.pdf SHA256=77c8e30db0c14c98bfc5be4d4283c0a392b82856a56f5b4823c9ed89fd11d848
+2026-12-08 03:35:35,341 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity_paper.png SHA256=8a6c4870821ff93b336ba8aa9346293bb6b5990b0a3e8d5ae7c1ebf8775942b3
+2026-12-08 03:35:35,391 INFO SAVED /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity_paper.pdf SHA256=94fde9577a445433120500a45f3c391c10ad743afb80d26badcc42390bd4dbdc
+2026-12-08 03:35:35,400 INFO COMPLETE figures=9 files=18 protected=29 exit_status=0
+PAPER_PACKAGE_PASS 38 files plus manifest; original 30 outputs unchanged
+BUNDLE_SHA256 c924a721229fa43048b297666ee6b6c1e8611729833ec6ed11308ab3456e1126
+END_UTC=2026-12-08T09:35:35Z EXIT_STATUS=0

@@ -1,0 +1,20 @@
+START_UTC=2026-12-07T02:39:46Z JOB_ID=local CPU_THREADS=1 GPU=none
+PROJECT_DIR=/Users/s441944/Documents/ChatGPT/ML_code PYTHON=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 MAKE_WORKBOOK=1
+INPUTS=two frozen D256/W2 validation-only search directories
+OUTPUT_PREFIX=/Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/d256_w2_hyperparameter_benchmark
+Python 3.12.14
+df9414635142e4db952e79c71975c3f9d7046b08ec5049f66da4b8b05b3654d8  /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/summarize_hyperparameter_search.py
+398d83e1d6d3ddfc8f252eb3321ee9288141b1adef830ca61c167c893d1f0fba  /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/summarize_hyperparameter_search.sh
++ /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/summarize_hyperparameter_search.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code
+{"status": "PASS", "counts": {"unique_configurations": 36, "unique_training_runs": 42, "source_result_rows": 45, "reused_records_removed": 3, "three_seed_configurations": 3, "training_epochs": 1195}, "selected": {"config_id": "weights_5a508720514921fd", "hyperparameters": {"lr": 0.0003, "weight_decay": 0.01, "dropout": 0.3, "feedforward": 2048}, "loss_weights": [1.0, 5.0, 2.0, 4.762615859938208], "mean": 0.482928460473336, "std": 0.024862869223064875, "delta_vs_original_baseline": 0.0029328959772818575, "checkpoints": [{"seed": 42, "path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt", "sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec", "best_epoch": 19}, {"seed": 43, "path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/best.pt", "sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb", "best_epoch": 9}, {"seed": 44, "path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/best.pt", "sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004", "best_epoch": 3}]}, "output_prefix": "/Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/d256_w2_hyperparameter_benchmark"}
++ [[ 1 == 1 ]]
++ /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node --version
+v24.22.3
++ shasum -a 256 /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/build_hyperparameter_workbook.mjs
+2eb73b20bd235d51597017ac929eb5780aa8840c3fcc2ee3b395e8ba19def7ba  /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/build_hyperparameter_workbook.mjs
++ /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/build_hyperparameter_workbook.mjs /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/d256_w2_hyperparameter_benchmark.json
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/d256_w2_hyperparameter_benchmark.xlsx.inspect.ndjson
+{"workbook":"/Users/s441944/Documents/ChatGPT/ML_code/3_benchmarking/d256_w2_hyperparameter_benchmark.xlsx","checks":84,"configurations":36,"runs":42,"status":"PASS"}
++ set +x
+END_UTC=2026-12-07T02:39:47Z EXIT_STATUS=0

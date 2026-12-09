@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "requested_at_utc": "2026-12-07T08:11:22.667247+00:00",
+  "authorization": "User explicitly requested an email when this task finishes.",
+  "recipient": "Jiafeng.Liao@UTSouthwestern.edu",
+  "recipient_provenance": "models/logs/a100_request_3649318_email_delivery.json; existing user notification recipient",
+  "transport": "TACC /usr/bin/mail (version12.5); reuse existing successful project mail submission method",
+  "subject": "ECG V2 and baseline comparison completed (single selected seed)",
+  "status": "deferred_until_baseline_and_patch_size_comparisons_complete",
+  "completion_gate": "Verified fresh HPO completion with all six workers/steps exit0, then single validation-best configuration+seed frozen; three model fits each evaluated on three aligned test cohorts; three downstream attempts/steps exit0; final statistics report completed with hashes and9 cohort-metric sets verified and synchronized; additionally authorized patch5 run completed with train-loss-history audit, best-validation checkpoint and all three evaluations verified, actual Slurm3648681.22 and attempt exit0; patch5-versus-patch25 report completed with no missing runs, six cohorts, paired95%CI, alignment and hashes verified and synchronized. Send exactly one combined email after both comparison reports.",
+  "body_contents": [
+    "completion time America/Chicago",
+    "single validation-selected best lr,weight_decay,dropout,FFN,class weights and seed",
+    "validation Macro-F1 selection evidence, no seed comparison",
+    "unchanged baseline architecture, same common training settings",
+    "train-loss strict-decrease patience12,max100,no delta;validation Macro-F1 checkpoint selection",
+    "three test cohorts x three models Macro-F1 and Macro-AUROC with95% paired bootstrap CI",
+    "local and remote report paths",
+    "patch5 versus patch25 on three test cohorts, Macro-F1 and Macro-AUROC95% paired CI and key Recall differences",
+    "Patch5 has500 tokens versus100 for patch25; fixed W2/k7 in tokens means physical spans differ; exploratory comparison after reviewing earlier tests"
+  ],
+  "body_file": "baseline_bench/comparisons/matched_main_v2_trainloss_best/notifications/completion_email.txt",
+  "delivery_record": "baseline_bench/comparisons/matched_main_v2_trainloss_best/notifications/completion_email_delivery.json",
+  "idempotency": "campaign path + downstream single-run best selection SHA256 + baseline report manifest SHA256 + patch-size report manifest SHA256 + recipient; exclusive-create existing combined delivery record location; never blindly resend pending/unknown/succeeded",
+  "delivery_semantics": "mail command exit0 records mail_command_succeeded,not confirmed inbox delivery;timeouts/disconnects after possible submission are unknown and must not be blindly retried",
+  "send_command_template": [
+    "/usr/bin/mail",
+    "-v",
+    "-s",
+    "ECG V2 and baseline comparison completed (single selected seed)",
+    "Jiafeng.Liao@UTSouthwestern.edu"
+  ],
+  "body_stdin": "read saved UTF-8 body file through subprocess input;do not interpolate body as shell code",
+  "send_now": false,
+  "updated_for_third_worker_at_utc": "2026-12-07T08:22:46.715496+00:00",
+  "expected_worker_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "updated_for_two_tasks_per_node_at_chicago": "2026-12-07T02:48:11.604929-06:00",
+  "previous_search_completion_gate": "state complete/failure null; final selection and artifacts hashes verified;36 configurations,42 or44 fresh fits,zero imports;all six latest workers0/1/2/3/4/5 and their Slurm steps completed0;both runtime extensions and source hashes verified;lightweight final reports synchronized",
+  "previous_subject": "ECG V2 hyperparameter search completed (train-loss early stopping)",
+  "updated_for_single_selected_seed_at_chicago": "2026-12-07T03:05:40.378353-06:00",
+  "previous_baseline_only_completion_gate": "Verified fresh HPO completion with all six workers/steps exit0, then single validation-best configuration+seed frozen; three model fits each evaluated on three aligned test cohorts; three downstream attempts/steps exit0; final statistics report completed with hashes and9 cohort-metric sets verified and synchronized",
+  "previous_baseline_only_idempotency": "campaign path + downstream single-run best selection SHA256 + report manifest SHA256 + recipient; exclusive-create delivery record; never blindly resend pending/unknown/succeeded",
+  "updated_for_patch5_benchmark_at_chicago": "2026-12-07T04:50:36.611646-06:00",
+  "required_additional_report": "baseline_bench/comparisons/main_v2_patch_size_benchmark/manifest.json"
+}

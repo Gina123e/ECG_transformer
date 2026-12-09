@@ -1,0 +1,597 @@
+{
+  "audit_type": "independent frozen prediction and training provenance audit",
+  "class_recall_paired_differences": {
+    "chapman_shaoxing": {
+      "CD": {
+        "ci_high": -0.1130077476437836,
+        "ci_low": -0.16195880954415842,
+        "estimate": -0.137117903930131
+      },
+      "HYP": {
+        "ci_high": 0.14951124300152696,
+        "ci_low": 0.08951120844806354,
+        "estimate": 0.1169811320754717
+      },
+      "Normal": {
+        "ci_high": -0.0036049749512077544,
+        "ci_low": -0.026642743567032633,
+        "estimate": -0.015135327635327656
+      },
+      "STTC": {
+        "ci_high": -0.0567608225880854,
+        "ci_low": -0.11173870864638806,
+        "estimate": -0.08393866020984664
+      }
+    },
+    "georgia": {
+      "CD": {
+        "ci_high": -0.19446818985206643,
+        "ci_low": -0.2533386944181646,
+        "estimate": -0.22427440633245382
+      },
+      "HYP": {
+        "ci_high": 0.14106412343338437,
+        "ci_low": 0.09364247732248983,
+        "estimate": 0.11732973701955496
+      },
+      "Normal": {
+        "ci_high": 0.08144674980544252,
+        "ci_low": 0.052486110006793374,
+        "estimate": 0.06673990661906071
+      },
+      "STTC": {
+        "ci_high": -0.12835451645464283,
+        "ci_low": -0.17316953598297904,
+        "estimate": -0.15101123595505617
+      }
+    },
+    "test": {
+      "CD": {
+        "ci_high": -0.04541881074899948,
+        "ci_low": -0.18920629490249743,
+        "estimate": -0.11931818181818182
+      },
+      "HYP": {
+        "ci_high": 0.20301531837893488,
+        "ci_low": 0.09280632911392403,
+        "estimate": 0.14785992217898836
+      },
+      "Normal": {
+        "ci_high": 0.025179121971687143,
+        "ci_low": -0.017518344454543453,
+        "estimate": 0.0035118525021948788
+      },
+      "STTC": {
+        "ci_high": -0.061713569464661236,
+        "ci_low": -0.21031197675089977,
+        "estimate": -0.13716814159292035
+      }
+    }
+  },
+  "commands_and_complete_results": {
+    "audit_output_at_chicago": "2026-12-07T05:05:46.929527-06:00",
+    "log_path": "baseline_bench/logs/main_v2_patch_size_benchmark_2026-12-07.log",
+    "log_sha256_at_capture": "82262675ef53ab9676690684fdcbea4160cff1d0d5f708f8622d03981af6806d",
+    "original_section": "INDEPENDENT_PATCH5_AUDIT / STDIN_SCRIPT_BEGIN / AUDIT_STDOUT / AUDIT_EXIT_CODE=0"
+  },
+  "conclusions": {
+    "class_tradeoff": "Do not generalize to every class: HYP Recall increases on all three cohorts; retain all class results.",
+    "counterexamples_to_these_macro_claims": [],
+    "macro_auc_declines_all_three_CIs_below_zero": true,
+    "macro_f1_declines_external_two_CIs_below_zero_PTB_contains_zero": true,
+    "macro_recall_declines_external_two_CIs_below_zero_PTB_contains_zero": true
+  },
+  "created_at_chicago": "2026-12-07T05:06:51.750529-06:00",
+  "frozen_report": {
+    "manifest_path": "baseline_bench/comparisons/main_v2_patch_size_benchmark/manifest.json",
+    "manifest_sha256": "2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81",
+    "output_sha256": {
+      "reports/README.md": "2ea378093a0d12c3b818c346c19ea4a1f7643e3f816f9d86353da9fd8e1bb7ca",
+      "reports/confusion_matrices.json": "eb9fe2eb2c3846e0b7035c3ca9719dc6a4aba6db98511ce4b3f22953c266d179",
+      "reports/metrics.csv": "f272347e7f7534a7cf982ca81f162fdeddeb52740ba01ad3b4ef50bde9a91e23",
+      "reports/paired_differences.csv": "d24769fb09be5a89875a3bbb00134cb67265ed1fe09ad780afe00f76adc05ce4",
+      "reports/primary_metrics.csv": "eeec513b9d4ab455964b706c5a85459fa830e807959dea45919ddcaef09f0116"
+    },
+    "report_fingerprint": "aae873da63c81bd28fa47ca885116009fa517cde9ced63cfd19a39dc91af64c5"
+  },
+  "frozen_report_cross_checks_passed": 39,
+  "independent_audit": {
+    "at_chicago": "2026-12-07T05:05:46.929527-06:00",
+    "best_checkpoint_sha256": "52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833",
+    "checks_passed": 681,
+    "cohorts": {
+      "chapman_shaoxing": {
+        "bootstrap_units": 8795,
+        "delta_patch5_minus_patch25": {
+          "accuracy": -0.028766344513928344,
+          "balanced_accuracy": -0.02980268992495838,
+          "macro_auroc": -0.0284765076083785,
+          "macro_f1": -0.028331037361772116
+        },
+        "full_records": 8795,
+        "patch25_reference": {
+          "accuracy": 0.5821489482660602,
+          "balanced_accuracy": 0.4430571825372428,
+          "class_auroc": [
+            0.8235549813188221,
+            0.7163790278848075,
+            0.7634985116243697,
+            0.6215860849056604
+          ],
+          "class_recall": [
+            0.6894586894586895,
+            0.28820960698689957,
+            0.6448748991121872,
+            0.14968553459119496
+          ],
+          "confusion_matrix": [
+            [
+              3872,
+              388,
+              885,
+              471
+            ],
+            [
+              201,
+              330,
+              500,
+              114
+            ],
+            [
+              167,
+              194,
+              799,
+              79
+            ],
+            [
+              257,
+              131,
+              288,
+              119
+            ]
+          ],
+          "macro_auroc": 0.731254651433415,
+          "macro_f1": 0.41220697976027865
+        },
+        "patch5": {
+          "accuracy": 0.5533826037521319,
+          "balanced_accuracy": 0.4132544926122844,
+          "class_auroc": [
+            0.8045641962164454,
+            0.6132999971458744,
+            0.7613286492334236,
+            0.6319197327044025
+          ],
+          "class_recall": [
+            0.6743233618233618,
+            0.15109170305676856,
+            0.5609362389023406,
+            0.26666666666666666
+          ],
+          "confusion_matrix": [
+            [
+              3787,
+              253,
+              790,
+              786
+            ],
+            [
+              261,
+              173,
+              466,
+              245
+            ],
+            [
+              216,
+              106,
+              695,
+              222
+            ],
+            [
+              239,
+              88,
+              256,
+              212
+            ]
+          ],
+          "macro_auroc": 0.7027781438250364,
+          "macro_f1": 0.38387594239850653
+        },
+        "prediction_sha256": "1623add31d83680d5e2701e9fe23ff48d68bb3204187c4a57de2d2d94cc17cc2",
+        "primary_records": 8795
+      },
+      "georgia": {
+        "bootstrap_units": 8486,
+        "delta_patch5_minus_patch25": {
+          "accuracy": -0.0205043601225548,
+          "balanced_accuracy": -0.047803999662223595,
+          "macro_auroc": -0.024045714511350735,
+          "macro_f1": -0.02347092898524189
+        },
+        "full_records": 8544,
+        "patch25_reference": {
+          "accuracy": 0.5086024039594627,
+          "balanced_accuracy": 0.4855205170187413,
+          "class_auroc": [
+            0.7619141476969805,
+            0.8059988297966937,
+            0.7299720222745048,
+            0.6525086204746661
+          ],
+          "class_recall": [
+            0.5580884372425158,
+            0.5760773966578716,
+            0.5806741573033708,
+            0.227242076871207
+          ],
+          "confusion_matrix": [
+            [
+              2032,
+              412,
+              823,
+              374
+            ],
+            [
+              140,
+              655,
+              212,
+              130
+            ],
+            [
+              361,
+              384,
+              1292,
+              188
+            ],
+            [
+              299,
+              396,
+              451,
+              337
+            ]
+          ],
+          "macro_auroc": 0.7375984050607113,
+          "macro_f1": 0.462912241350902
+        },
+        "patch5": {
+          "accuracy": 0.48809804383690786,
+          "balanced_accuracy": 0.43771651735651773,
+          "class_auroc": [
+            0.7410797621062042,
+            0.7584147108127001,
+            0.7195083170473898,
+            0.6352079722311477
+          ],
+          "class_recall": [
+            0.6248283438615765,
+            0.3518029903254178,
+            0.42966292134831463,
+            0.34457181389076197
+          ],
+          "confusion_matrix": [
+            [
+              2275,
+              214,
+              570,
+              582
+            ],
+            [
+              249,
+              400,
+              181,
+              307
+            ],
+            [
+              631,
+              187,
+              956,
+              451
+            ],
+            [
+              427,
+              199,
+              346,
+              511
+            ]
+          ],
+          "macro_auroc": 0.7135526905493605,
+          "macro_f1": 0.4394413123656601
+        },
+        "prediction_sha256": "07b155a3b287dfce08fd71e5e3c17123ed8ef0cb330db6b2ef4133ca30cf723b",
+        "primary_records": 8486
+      },
+      "test": {
+        "bootstrap_units": 1604,
+        "delta_patch5_minus_patch25": {
+          "accuracy": -0.005561735261401579,
+          "balanced_accuracy": -0.026278637182479747,
+          "macro_auroc": -0.024508817545014328,
+          "macro_f1": -0.009282155036566597
+        },
+        "full_records": 1798,
+        "patch25_reference": {
+          "accuracy": 0.5878754171301446,
+          "balanced_accuracy": 0.4906122260303618,
+          "class_auroc": [
+            0.8079905302550889,
+            0.8064608788252438,
+            0.8453016280483686,
+            0.7123728338513826
+          ],
+          "class_recall": [
+            0.6830553116769096,
+            0.3693181818181818,
+            0.6415929203539823,
+            0.26848249027237353
+          ],
+          "confusion_matrix": [
+            [
+              778,
+              75,
+              158,
+              128
+            ],
+            [
+              32,
+              65,
+              39,
+              40
+            ],
+            [
+              38,
+              23,
+              145,
+              20
+            ],
+            [
+              65,
+              54,
+              69,
+              69
+            ]
+          ],
+          "macro_auroc": 0.793031467745021,
+          "macro_f1": 0.4532037303552705
+        },
+        "patch5": {
+          "accuracy": 0.582313681868743,
+          "balanced_accuracy": 0.46433358884788206,
+          "class_auroc": [
+            0.76961394935525,
+            0.781785954489407,
+            0.8067424395955775,
+            0.7159482573597922
+          ],
+          "class_recall": [
+            0.6865671641791045,
+            0.25,
+            0.504424778761062,
+            0.4163424124513619
+          ],
+          "confusion_matrix": [
+            [
+              782,
+              45,
+              137,
+              175
+            ],
+            [
+              41,
+              44,
+              26,
+              65
+            ],
+            [
+              54,
+              12,
+              114,
+              46
+            ],
+            [
+              66,
+              34,
+              50,
+              107
+            ]
+          ],
+          "macro_auroc": 0.7685226502000067,
+          "macro_f1": 0.4439215753187039
+        },
+        "prediction_sha256": "d6fe99d0675f1d50d6b3e2c3ecc5b3a495e00fc235f8996c919f9b80ea5da5ec",
+        "primary_records": 1798
+      }
+    },
+    "evaluation_fingerprint": "3619056f4e93d4faf718765dccdb593cc937f2378e83dc404e4a18c3c02d2ef8",
+    "history_sha256": "8e388be351606f575cc2aa777c0c93a11fc3bd5ea9fe08b0f552384eddca7295",
+    "note": "GPU nondeterminism assessed from actual frozen caches only. No rerun or favorable-result selection.",
+    "passed": true,
+    "request_sha256": "1e178df2559167287410810d8c0b8014788cbb6f317d0c04dad02ed5c3cc1884",
+    "run_fingerprint": "5e5e0684fd67c01c76cd2542f0ff44c6fd359fbd2b402b3347dcb010493d7b55",
+    "scope": "Local read-only metadata/byte-hash/cache audit; independent confusion-matrix metrics and tie-aware ascending-rank-sum OvR AUROC; no model import/training/inference/bootstrap/test selection. Slurm completion supplied by root; local attempt/manifest verified.",
+    "selection_sha256": "e41a8926dc3a2a98a99215b5e80704ddaf5e8b602b1ae0de88fdcbc0c6eac9e1",
+    "training": {
+      "best_epoch": 18,
+      "best_validation_macro_f1": 0.47407059889184583,
+      "epochs": 100,
+      "final_bad_epochs": 0,
+      "global_min_reset_epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        63,
+        65,
+        66,
+        67,
+        68,
+        70,
+        71,
+        72,
+        74,
+        75,
+        76,
+        78,
+        79,
+        81,
+        84,
+        85,
+        87,
+        91,
+        95,
+        100
+      ],
+      "global_min_train_loss": 0.09856498765662858,
+      "maximum_consecutive_nonimprovements": 4,
+      "stopping_reason": "epoch_limit"
+    }
+  },
+  "initial_independent_checks_passed": 681,
+  "limits": [
+    "Nominal paired95%percentile bootstrap intervals are from the frozen report and are not multiplicity-adjusted.",
+    "Test-sampling uncertainty conditional on fixed seed44 fits, not training-seed uncertainty; Georgia uses record-level resampling.",
+    "No training, inference, bootstrap or favorable-outcome selection was repeated.",
+    "This separate supplement does not modify or join the frozen report output manifest.",
+    "Slurm success was supplied by root; this audit independently verifies the synchronized run/attempt metadata and bytes, without SSH."
+  ],
+  "paired_differences": {
+    "chapman_shaoxing": {
+      "macro_auroc": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.02227870396458907,
+        "ci_low": -0.03490778513756397,
+        "estimate_patch5_minus_patch25": -0.0284765076083785,
+        "valid_replicates": 1000
+      },
+      "macro_f1": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.01742976633041574,
+        "ci_low": -0.03893795156870549,
+        "estimate_patch5_minus_patch25": -0.028331037361772116,
+        "valid_replicates": 1000
+      },
+      "macro_recall": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.017299258419630523,
+        "ci_low": -0.04210155606246463,
+        "estimate_patch5_minus_patch25": -0.02980268992495838,
+        "valid_replicates": 1000
+      }
+    },
+    "georgia": {
+      "macro_auroc": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.018299957158519065,
+        "ci_low": -0.029920844238389675,
+        "estimate_patch5_minus_patch25": -0.024045714511350735,
+        "valid_replicates": 1000
+      },
+      "macro_f1": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.012249854834126248,
+        "ci_low": -0.03378377215953655,
+        "estimate_patch5_minus_patch25": -0.02347092898524189,
+        "valid_replicates": 1000
+      },
+      "macro_recall": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.0363100358403762,
+        "ci_low": -0.05859410163181543,
+        "estimate_patch5_minus_patch25": -0.047803999662223595,
+        "valid_replicates": 1000
+      }
+    },
+    "test": {
+      "macro_auroc": {
+        "ci_excludes_zero_below": true,
+        "ci_high": -0.010716023325854583,
+        "ci_low": -0.03875403523972598,
+        "estimate_patch5_minus_patch25": -0.024508817545014328,
+        "valid_replicates": 1000
+      },
+      "macro_f1": {
+        "ci_excludes_zero_below": false,
+        "ci_high": 0.01744156068747448,
+        "ci_low": -0.03461300565267138,
+        "estimate_patch5_minus_patch25": -0.009282155036566597,
+        "valid_replicates": 1000
+      },
+      "macro_recall": {
+        "ci_excludes_zero_below": false,
+        "ci_high": 0.0032770759917585,
+        "ci_low": -0.05537272713003751,
+        "estimate_patch5_minus_patch25": -0.026278637182479747,
+        "valid_replicates": 1000
+      }
+    }
+  },
+  "passed": true,
+  "schema_version": 1,
+  "source_artifacts_sha256": {
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/checkpoints/best.pt": "52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/config.resolved.yaml": "ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/environment.json": "c3d6ddf09f3343e5ffbb7671e9d33cedfe9aa9a1627d49d911ac462c2693bbb2",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/evaluation_plan.json": "9b38c5617e0da7f8e339c4a56c114accc5eb3c622ab91eab2d26e7727a916afe",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/manifest.json": "94c32dd2bbeb753aadbadbee0cd91d2b5cf91f6cda5813927d24667893909e16",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/metrics.json": "ee2549e2a1236ad7520d2652baf5a8040559e35d4ff511312aff4a46ae04d74e",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1623add31d83680d5e2701e9fe23ff48d68bb3204187c4a57de2d2d94cc17cc2",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/evaluation.json": "57f2c313f29f072ae4b9975b348ff3df328488ab37bff25ea398449e06bfff72",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "07b155a3b287dfce08fd71e5e3c17123ed8ef0cb330db6b2ef4133ca30cf723b",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "d6fe99d0675f1d50d6b3e2c3ecc5b3a495e00fc235f8996c919f9b80ea5da5ec",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/history.csv": "8e388be351606f575cc2aa777c0c93a11fc3bd5ea9fe08b0f552384eddca7295",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/initialization.json": "3c3524eef3891c1862f498194ac092eb0f88c6ca74f50869fca93830189b4378",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/logs/attempt_20261207T105031Z_2608755/attempt.json": "c1d575ca445cdcf57716f8e6773b7100ab1eda1b80d79540647fbc95070f8702",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/manifest.json": "b4908bdf04446e2c44ce146905079736069f790d37f26e04cac9d4300d7427c2",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/progress.json": "9da7426bf4916c3d6d3f29fd149fd4e65467e44debe713e9a53ee8d22b5f9c24",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/selection.json": "e41a8926dc3a2a98a99215b5e80704ddaf5e8b602b1ae0de88fdcbc0c6eac9e1"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "additional_training_fits_after_R1": 35,
+  "complete": true,
+  "distinct_configuration_seed_results": 44,
+  "finalist_summary": [
+    {
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      "mean_validation_macro_f1": 0.48702094003189494,
+      "seed_scores": {
+        "42": 0.48220326545000786,
+        "43": 0.4833921602075242,
+        "44": 0.4954673944381526
+      },
+      "std_validation_macro_f1": 0.007338958489721488,
+      "task_keys": [
+        "trial_1123a584144afa6064b8",
+        "trial_c50d74b9c88cb112de04",
+        "trial_640073218b9217635774"
+      ]
+    },
+    {
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "mean_validation_macro_f1": 0.48147693866809743,
+      "seed_scores": {
+        "42": 0.4813847384305181,
+        "43": 0.4816085441445599,
+        "44": 0.48143753342921436
+      },
+      "std_validation_macro_f1": 0.0001169907220595468,
+      "task_keys": [
+        "trial_e2f5b696244b2fbe5ba7",
+        "trial_f9363871d7b2df2b5761",
+        "trial_11b049da7ccc35abfa90"
+      ]
+    },
+    {
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        5.0,
+        5.0,
+        4.762615859938208
+      ],
+      "mean_validation_macro_f1": 0.47813354757745596,
+      "seed_scores": {
+        "42": 0.4822326688740822,
+        "43": 0.47613720227924705,
+        "44": 0.4760307715790385
+      },
+      "std_validation_macro_f1": 0.003550342015472337,
+      "task_keys": [
+        "trial_aa7bf151d5820d23dc82",
+        "trial_464b4f716e74510c20f5",
+        "trial_009d5f0b6468da4c5e40"
+      ]
+    }
+  ],
+  "heldout_metadata_policy": "No test waveforms, labels, predictions, or metrics are read for training/selection. Unchanged common trainer inspects heldout identifiers/provenance for split-leakage checks.",
+  "imported_R1_results": 9,
+  "interpretation": "Freeze the winning HP/weight configuration and all three seed checkpoints; no best-seed selection, ensemble, or test evaluation.",
+  "mean_validation_macro_f1": 0.48702094003189494,
+  "new_search_fits_excluding_original_reference": 43,
+  "plan_sha256": "bcbe8af6bb25c0e1b011d48dad2ab4075c2687acaa52a0d76206989f9fba0a9f",
+  "ratio_baseline_always_in_mean_comparison": true,
+  "ratio_baseline_in_seed42_top_two": false,
+  "runtime_revision_sha256": "ef4395a429f516cb7ecd395014dc945de6c23d62304f6ebe81b004051e5a9d52",
+  "selected_checkpoints": [
+    {
+      "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_1123a584144afa6064b8_seed42/checkpoints/best.pt",
+      "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_1123a584144afa6064b8_seed42",
+      "run_fingerprint": "a696bee0c2259f4f75fc39640a4fe171a69424be24f2989d25d60a631824b38e",
+      "seed": 42,
+      "selection_sha256": "b5f7ed583cb4483aef5b7f63fab3aa3f3f53deeffa94fec310f09d86dca320b3",
+      "sha256": "23cd0d39943602070d3d6014be6b3ea83dc1d3f70552ff12b354c07b64d82823",
+      "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_1123a584144afa6064b8.yaml",
+      "training_config_sha256": "1c3b26f78bf7630da468906dedf541878f84a37939ba242329f6b840a6d24e3c"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_c50d74b9c88cb112de04_seed43/checkpoints/best.pt",
+      "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_c50d74b9c88cb112de04_seed43",
+      "run_fingerprint": "4a7d9fd9e68aa78e256d0c7b72d3762a497a14f28fb967e1caee0b99c36a062c",
+      "seed": 43,
+      "selection_sha256": "8581c7cf10036c33cb25dc2e488f8390334cec383c019179cef0e0482f9a3813",
+      "sha256": "4b315da12bb48abd9ebd7eb453e403b452d699932a6e1d68e5e24e10123d1227",
+      "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_c50d74b9c88cb112de04.yaml",
+      "training_config_sha256": "2fccdbf965d1d320e3fa54dc857e5406e33ef3a73948cc419c220f81449c599f"
+    },
+    {
+      "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+      "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44",
+      "run_fingerprint": "3fdfb29dd12dc1ca1ee13028e4451bff3bbc46fc6f3042e5f1d9bb5cbb04107f",
+      "seed": 44,
+      "selection_sha256": "104c5a77b79088c1600060d287df5d5e425e308baecd5a6a84c402c27b3af0bf",
+      "sha256": "ccc44c8893d5e444eaf1c1f904c615dc566b4dbc8c9b7ec3144c9daf19e03437",
+      "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_640073218b9217635774.yaml",
+      "training_config_sha256": "7bee6935db2d20ad7e9fcfe60e9177d7df8df10b776f2f299bbf9c4a9bf14a00"
+    }
+  ],
+  "selected_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "selected_loss_weights": [
+    1.0,
+    2.0,
+    5.0,
+    2.0
+  ],
+  "selected_seed": null,
+  "selected_seed_set": [
+    42,
+    43,
+    44
+  ],
+  "std_validation_macro_f1": 0.007338958489721488,
+  "test_access_for_selection": false,
+  "test_evaluation_performed": false,
+  "unique_configurations": 36
+}

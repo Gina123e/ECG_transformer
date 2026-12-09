@@ -1,0 +1,47 @@
+START 2026-12-08T18:34:21.513019-06:00
+COMMAND ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path; import hashlib,json; r=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"'"'"'"'"'"'"'); names=['"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'model/configs/best_hyperpara.selection.json'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/format_metrics_by_model.sh'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/all_41_metrics.csv'"'"'"'"'"'"'"'"']; print(json.dumps({n:hashlib.sha256((r/n).read_bytes()).hexdigest() for n in names}))'"'"''
+To access the system:
+
+1) If not using ssh-keys, please enter your TACC password at the password prompt
+2) At the TACC Token prompt, enter your 6-digit code followed by <return>.
+jiafeng24@login2.ls6.tacc.utexas.edu: Permission denied (publickey,keyboard-interactive).
+
+EXIT_STATUS=255
+RETRY 2026-12-08T18:34:48.395745-06:00 USING_EXISTING_LOGIN1_CONTROL_SOCKET
+COMMAND ssh -S /Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path; import hashlib,json; r=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"'"'"'"'"'"'"'); names=['"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'model/configs/best_hyperpara.selection.json'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/format_metrics_by_model.sh'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/all_41_metrics.csv'"'"'"'"'"'"'"'"']; print(json.dumps({n:hashlib.sha256((r/n).read_bytes()).hexdigest() for n in names}))'"'"''
+{"model/README.md": "274651f0f9efb25d52f126bfc308df4b4e7c0c1cb832c4fd16f96fb98b3e2de9", "model/configs/best_hyperpara.selection.json": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653", "baseline_bench/comparisons/matched_best_hyperpara_valf1/format_metrics_by_model.sh": "a0a177e0874c0a17ccd2540f23ce8637c7c14375a8be9305986db759bb184e10", "baseline_bench/comparisons/matched_best_hyperpara_valf1/all_41_metrics.csv": "bc640beec07b4827857daad3eed2969f216d02d94f7b760f5b5b710ae49640fa"}
+
+EXIT_STATUS=0
+SYNC_START 2026-12-08T18:37:10.278373-06:00
+COMMAND ssh -S /Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path
+from zoneinfo import ZoneInfo
+import datetime,hashlib,json,sys,tarfile,subprocess
+root=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"'"'"'"'"'"'"')
+with tarfile.open(fileobj=sys.stdin.buffer,mode='"'"'"'"'"'"'"'"'r|gz'"'"'"'"'"'"'"'"') as tar:payload={m.name:tar.extractfile(m).read() for m in tar if m.isfile()}
+expected=json.loads(payload.pop('"'"'"'"'"'"'"'"'_expected_remote.json'"'"'"'"'"'"'"'"'));section=payload.pop('"'"'"'"'"'"'"'"'_readme_section.txt'"'"'"'"'"'"'"'"').decode();index=json.loads(payload.pop('"'"'"'"'"'"'"'"'_transfer_index.json'"'"'"'"'"'"'"'"'))
+assert set(index)==set(payload)
+for rel,want in expected.items():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,'"'"'"'"'"'"'"'"'Remote changed before sync: '"'"'"'"'"'"'"'"'+rel
+base='"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/'"'"'"'"'"'"'"'"'
+provenance=json.loads(payload[base+'"'"'"'"'"'"'"'"'best_model_metrics.provenance.json'"'"'"'"'"'"'"'"'])
+for rel,want in provenance['"'"'"'"'"'"'"'"'input_sha256'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,rel
+for rel,data in payload.items():
+ assert not Path(rel).is_absolute() and '"'"'"'"'"'"'"'"'..'"'"'"'"'"'"'"'"' not in Path(rel).parts
+ assert hashlib.sha256(data).hexdigest()==index[rel],rel
+readme=root/'"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"';original=readme.read_text();assert '"'"'"'"'"'"'"'"'## Best-model metrics: concise reporting'"'"'"'"'"'"'"'"' not in original
+header=original.splitlines()[0]+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"';assert original.startswith(header)
+for rel,data in payload.items():
+ p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+ assert hashlib.sha256(p.read_bytes()).hexdigest()==index[rel],rel
+readme.write_text(header+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"'+section+original[len(header):])
+for rel,want in provenance['"'"'"'"'"'"'"'"'output_sha256'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/base/rel).read_bytes()).hexdigest()==want,rel
+subprocess.run(['"'"'"'"'"'"'"'"'bash'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-n'"'"'"'"'"'"'"'"',str(root/base/'"'"'"'"'"'"'"'"'format_metrics_by_model.sh'"'"'"'"'"'"'"'"')],check=True)
+event={'"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'COMPLETE'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'time_chicago'"'"'"'"'"'"'"'"':datetime.datetime.now(ZoneInfo('"'"'"'"'"'"'"'"'America/Chicago'"'"'"'"'"'"'"'"')).isoformat(),'"'"'"'"'"'"'"'"'destination'"'"'"'"'"'"'"'"':str(root/base),'"'"'"'"'"'"'"'"'transferred_files_checked'"'"'"'"'"'"'"'"':len(index),'"'"'"'"'"'"'"'"'selected_rows'"'"'"'"'"'"'"'"':45,'"'"'"'"'"'"'"'"'tables'"'"'"'"'"'"'"'"':2,'"'"'"'"'"'"'"'"'metrics_profile'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'required'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'original_input_hashes_unchanged'"'"'"'"'"'"'"'"':True,'"'"'"'"'"'"'"'"'readme_update'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'Inserted only the concise best-model section; all existing server text preserved.'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'remote_readme_sha256'"'"'"'"'"'"'"'"':hashlib.sha256(readme.read_bytes()).hexdigest(),'"'"'"'"'"'"'"'"'exit_status'"'"'"'"'"'"'"'"':0}
+log=root/'"'"'"'"'"'"'"'"'baseline_bench/logs/best_model_required_metrics_sync_20261208.log'"'"'"'"'"'"'"'"'
+with log.open('"'"'"'"'"'"'"'"'a'"'"'"'"'"'"'"'"') as f:f.write('"'"'"'"'"'"'"'"'\nREMOTE_COMPLETE '"'"'"'"'"'"'"'"'+json.dumps(event,ensure_ascii=False,sort_keys=True)+'"'"'"'"'"'"'"'"'\nEXIT_STATUS=0\n'"'"'"'"'"'"'"'"')
+receipt=root/'"'"'"'"'"'"'"'"'baseline_bench/logs/best_model_required_metrics_remote_receipt_20261208.json'"'"'"'"'"'"'"'"';receipt.write_text(json.dumps(event,ensure_ascii=False,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+print(json.dumps({'"'"'"'"'"'"'"'"'event'"'"'"'"'"'"'"'"':event,'"'"'"'"'"'"'"'"'sync_log_sha256'"'"'"'"'"'"'"'"':hashlib.sha256(log.read_bytes()).hexdigest()}))
+'"'"''
+INPUT=checksum-indexed tar of concise reports/source/provenance/logs; guarded section-only README update
+
+REMOTE_COMPLETE {"destination": "/work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/matched_best_hyperpara_valf1", "exit_status": 0, "metrics_profile": "required", "original_input_hashes_unchanged": true, "readme_update": "Inserted only the concise best-model section; all existing server text preserved.", "remote_readme_sha256": "9ca9bd96a1f332e431c85394034dd8392942063c375206e1d0cbaac6f9736b45", "selected_rows": 45, "status": "COMPLETE", "tables": 2, "time_chicago": "2026-12-08T18:37:11.903702-06:00", "transferred_files_checked": 11}
+EXIT_STATUS=0

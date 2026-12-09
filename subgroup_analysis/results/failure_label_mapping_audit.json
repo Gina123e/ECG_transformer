@@ -1,0 +1,7780 @@
+{
+  "purpose": "Audit cross-dataset diagnosis-to-class mappings, not within-record label overlap; do not alter frozen evaluation labels.",
+  "source": {
+    "url": "https://github.com/rajpurkarlab/BenchMD/blob/2d1fe92290c65b685ad524b2f3c42306c704e212/src/datasets/ecg/generate_labels.py",
+    "sha256": "2acc4d41b995da85a0019980cf8c32796723b06d11a51a4259c1f04632a05371",
+    "extraction": "ast.parse; ast.literal_eval literal assignments only; no execution of upstream code",
+    "line_ranges": {
+      "ptbxl": {
+        "start_line": 89,
+        "end_line": 178
+      },
+      "ga": {
+        "start_line": 252,
+        "end_line": 469
+      },
+      "cpsc": {
+        "start_line": 540,
+        "end_line": 586
+      },
+      "cs": {
+        "start_line": 658,
+        "end_line": 737
+      }
+    }
+  },
+  "mappings": {
+    "ptbxl": {
+      "233917008": {
+        "source_name": "_AVB",
+        "classes": []
+      },
+      "270492004": {
+        "source_name": "AVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195042002": {
+        "source_name": "2AVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "27885002": {
+        "source_name": "3AVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164951009": {
+        "source_name": "HVOLT",
+        "classes": [
+          "other"
+        ]
+      },
+      "164889003": {
+        "source_name": "AFIB",
+        "classes": [
+          "afib"
+        ]
+      },
+      "164890007": {
+        "source_name": "AFLT",
+        "classes": [
+          "afib"
+        ]
+      },
+      "39732003": {
+        "source_name": "LAD",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "164865005": {
+        "source_name": "PMI",
+        "classes": [
+          "mi"
+        ]
+      },
+      "54329005": {
+        "source_name": "AMI",
+        "classes": [
+          "mi"
+        ]
+      },
+      "428750005": {
+        "source_name": "STTC",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "47665007": {
+        "source_name": "RAD",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251200008": {
+        "source_name": "SAG",
+        "classes": [
+          "other"
+        ]
+      },
+      "11157007": {
+        "source_name": "BIGU",
+        "classes": [
+          "other"
+        ]
+      },
+      "65778007": {
+        "source_name": "CD",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164909002": {
+        "source_name": "CLBBB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "713427006": {
+        "source_name": "CRBBB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "266249003": {
+        "source_name": "SEHYP",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251120003": {
+        "source_name": "ILBBB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "59931005": {
+        "source_name": "INVT",
+        "classes": [
+          "mi"
+        ]
+      },
+      "713426002": {
+        "source_name": "IRBBB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164861001": {
+        "source_name": "ISCIL",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "426434006": {
+        "source_name": "ISCAN",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "425419005": {
+        "source_name": "ISCIN",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "425623009": {
+        "source_name": "ISCLA",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "698252002": {
+        "source_name": "IVCD",
+        "classes": [
+          "cd"
+        ]
+      },
+      "445118002": {
+        "source_name": "LAFB/LPFB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "67741000119109": {
+        "source_name": "LAO/LAE",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "111975006": {
+        "source_name": "LNGQT",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164934002": {
+        "source_name": "TAB_",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "445211001": {
+        "source_name": "LPFB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164947007": {
+        "source_name": "LPR",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164873001": {
+        "source_name": "VCLVH",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251146004": {
+        "source_name": "LVOLT",
+        "classes": [
+          "other"
+        ]
+      },
+      "426783006": {
+        "source_name": "SR",
+        "classes": [
+          "normal"
+        ]
+      },
+      "55930002": {
+        "source_name": "NST_",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "284470004": {
+        "source_name": "PAC",
+        "classes": [
+          "other"
+        ]
+      },
+      "10370003": {
+        "source_name": "PACE",
+        "classes": [
+          "other"
+        ]
+      },
+      "164884008": {
+        "source_name": "PVC",
+        "classes": [
+          "other"
+        ]
+      },
+      "67198005": {
+        "source_name": "PSVT",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164917005": {
+        "source_name": "QWAVE",
+        "classes": [
+          "other"
+        ]
+      },
+      "446358003": {
+        "source_name": "RAO/RAE",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "89792004": {
+        "source_name": "RVH",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "427393009": {
+        "source_name": "SARRH",
+        "classes": [
+          "normal"
+        ]
+      },
+      "426177001": {
+        "source_name": "SBRAD",
+        "classes": [
+          "normal"
+        ]
+      },
+      "427084000": {
+        "source_name": "STACH",
+        "classes": [
+          "normal"
+        ]
+      },
+      "429622005": {
+        "source_name": "STD_",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164931005": {
+        "source_name": "STE_",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "63593006": {
+        "source_name": "SVARR",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426761007": {
+        "source_name": "SVTAC",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251180001": {
+        "source_name": "TRIGU",
+        "classes": [
+          "other"
+        ]
+      },
+      "74390002": {
+        "source_name": "WPW",
+        "classes": [
+          "cd"
+        ]
+      }
+    },
+    "ga": {
+      "270492004": {
+        "source_name": "1st degree av block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195042002": {
+        "source_name": "2nd degree av block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164951009": {
+        "source_name": "abnormal QRS",
+        "classes": []
+      },
+      "61277005": {
+        "source_name": "accelerated idioventricular rhythm",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426664006": {
+        "source_name": "accelerated junctional rhythm",
+        "classes": [
+          "cd"
+        ]
+      },
+      "57054005": {
+        "source_name": "acute myocardial infarction",
+        "classes": []
+      },
+      "413444003": {
+        "source_name": "acute myocardial ischemia",
+        "classes": []
+      },
+      "426434006": {
+        "source_name": "anterior ischemia",
+        "classes": []
+      },
+      "54329005": {
+        "source_name": "anterior myocardial infarction",
+        "classes": []
+      },
+      "251173003": {
+        "source_name": "atrial bigeminy",
+        "classes": []
+      },
+      "164889003": {
+        "source_name": "atrial fibrillation",
+        "classes": []
+      },
+      "195080001": {
+        "source_name": "atrial fibrillation and flutter",
+        "classes": []
+      },
+      "164890007": {
+        "source_name": "atrial flutter",
+        "classes": []
+      },
+      "195126007": {
+        "source_name": "atrial hypertrophy",
+        "classes": []
+      },
+      "251268003": {
+        "source_name": "atrial pacing pattern",
+        "classes": []
+      },
+      "713422000": {
+        "source_name": "atrial tachycardia",
+        "classes": []
+      },
+      "233917008": {
+        "source_name": "av block",
+        "classes": []
+      },
+      "251170000": {
+        "source_name": "blocked premature atrial contraction\u00a0",
+        "classes": []
+      },
+      "74615001": {
+        "source_name": "brady tachy syndrome",
+        "classes": []
+      },
+      "426627000": {
+        "source_name": "bradycardia",
+        "classes": []
+      },
+      "418818005": {
+        "source_name": "brugada syndrome",
+        "classes": []
+      },
+      "6374002": {
+        "source_name": "bundle branch block",
+        "classes": []
+      },
+      "698247007": {
+        "source_name": "cardiac dysrhythmia",
+        "classes": []
+      },
+      "426749004": {
+        "source_name": "chronic atrial fibrillation",
+        "classes": [
+          "afib"
+        ]
+      },
+      "413844008": {
+        "source_name": "chronic myocardial ischemia",
+        "classes": [
+          "mi"
+        ]
+      },
+      "78069008": {
+        "source_name": "chronic rheumatic pericarditis",
+        "classes": [
+          "other"
+        ]
+      },
+      "27885002": {
+        "source_name": "complete heart block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "713427006": {
+        "source_name": "complete right bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "204384007": {
+        "source_name": "congenital incomplete atrioventricular heart block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "53741008": {
+        "source_name": "coronary heart disease",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "77867006": {
+        "source_name": "decreased qt interval",
+        "classes": [
+          "other"
+        ]
+      },
+      "82226007": {
+        "source_name": "diffuse intraventricular block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "428417006": {
+        "source_name": "early repolarization",
+        "classes": [
+          "other"
+        ]
+      },
+      "251143007": {
+        "source_name": "ecg artefacts",
+        "classes": [
+          "other"
+        ]
+      },
+      "29320008": {
+        "source_name": "ectopic rhythm",
+        "classes": [
+          "cd"
+        ]
+      },
+      "423863005": {
+        "source_name": "electrical alternans",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "13640000": {
+        "source_name": "fusion beats",
+        "classes": [
+          "other"
+        ]
+      },
+      "84114007": {
+        "source_name": "heart failure",
+        "classes": [
+          "other"
+        ]
+      },
+      "368009": {
+        "source_name": "heart valve disorder",
+        "classes": []
+      },
+      "251259000": {
+        "source_name": "high t voltage",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "49260003": {
+        "source_name": "idioventricular rhythm",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251120003": {
+        "source_name": "incomplete left bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "713426002": {
+        "source_name": "incomplete right bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251200008": {
+        "source_name": "indeterminate cardiac axis",
+        "classes": [
+          "other"
+        ]
+      },
+      "425419005": {
+        "source_name": "inferior ischaemia",
+        "classes": [
+          "mi"
+        ]
+      },
+      "704997005": {
+        "source_name": "inferior st segment depression",
+        "classes": [
+          "mi"
+        ]
+      },
+      "50799005": {
+        "source_name": "isorhythmic dissociation",
+        "classes": [
+          "other"
+        ]
+      },
+      "426995002": {
+        "source_name": "junctional escape",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251164006": {
+        "source_name": "junctional premature complex",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426648003": {
+        "source_name": "junctional tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "425623009": {
+        "source_name": "lateral ischaemia",
+        "classes": [
+          "mi"
+        ]
+      },
+      "445118002": {
+        "source_name": "left anterior fascicular block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "253352002": {
+        "source_name": "left atrial abnormality",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "67741000119109": {
+        "source_name": "left atrial enlargement",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "446813000": {
+        "source_name": "left atrial hypertrophy",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "39732003": {
+        "source_name": "left axis deviation",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "164909002": {
+        "source_name": "left bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "445211001": {
+        "source_name": "left posterior fascicular block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164873001": {
+        "source_name": "left ventricular hypertrophy",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "370365005": {
+        "source_name": "left ventricular strain",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251146004": {
+        "source_name": "low qrs voltages",
+        "classes": [
+          "other"
+        ]
+      },
+      "251147008": {
+        "source_name": "low qrs voltages in the limb leads",
+        "classes": [
+          "other"
+        ]
+      },
+      "251148003": {
+        "source_name": "low qrs voltages in the precordial leads",
+        "classes": [
+          "other"
+        ]
+      },
+      "28189009": {
+        "source_name": "mobitz type 2 second degree atrioventricular block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "54016002": {
+        "source_name": "mobitz type i wenckebach atrioventricular block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "713423005": {
+        "source_name": "multifocal atrial tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164865005": {
+        "source_name": "myocardial infarction",
+        "classes": [
+          "mi"
+        ]
+      },
+      "164861001": {
+        "source_name": "myocardial ischemia",
+        "classes": [
+          "mi"
+        ]
+      },
+      "65778007": {
+        "source_name": "non-specific interatrial conduction block",
+        "classes": [
+          "other"
+        ]
+      },
+      "698252002": {
+        "source_name": "nonspecific intraventricular conduction disorder",
+        "classes": [
+          "other"
+        ]
+      },
+      "428750005": {
+        "source_name": "nonspecific st t abnormality",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164867002": {
+        "source_name": "old myocardial infarction",
+        "classes": [
+          "mi"
+        ]
+      },
+      "10370003": {
+        "source_name": "pacing rhythm",
+        "classes": [
+          "other"
+        ]
+      },
+      "251182009": {
+        "source_name": "paired ventricular premature complexes",
+        "classes": [
+          "other"
+        ]
+      },
+      "282825002": {
+        "source_name": "paroxysmal atrial fibrillation",
+        "classes": [
+          "afib"
+        ]
+      },
+      "67198005": {
+        "source_name": "paroxysmal supraventricular tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "425856008": {
+        "source_name": "paroxysmal ventricular tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164903001": {
+        "source_name": "partial atrioventricular block 2:1",
+        "classes": [
+          "cd"
+        ]
+      },
+      "284470004": {
+        "source_name": "premature atrial contraction",
+        "classes": [
+          "other"
+        ]
+      },
+      "164884008": {
+        "source_name": "premature ventricular complexes",
+        "classes": [
+          "other"
+        ]
+      },
+      "427172004": {
+        "source_name": "premature ventricular contractions",
+        "classes": [
+          "other"
+        ]
+      },
+      "164947007": {
+        "source_name": "prolonged pr interval",
+        "classes": [
+          "cd"
+        ]
+      },
+      "111975006": {
+        "source_name": "prolonged qt interval",
+        "classes": [
+          "other"
+        ]
+      },
+      "164917005": {
+        "source_name": "qwave abnormal",
+        "classes": [
+          "other"
+        ]
+      },
+      "164921003": {
+        "source_name": "r wave abnormal",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "314208002": {
+        "source_name": "rapid atrial fibrillation",
+        "classes": [
+          "afib"
+        ]
+      },
+      "253339007": {
+        "source_name": "right atrial abnormality",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "446358003": {
+        "source_name": "right atrial hypertrophy",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "47665007": {
+        "source_name": "right axis deviation",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "59118001": {
+        "source_name": "right bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "89792004": {
+        "source_name": "right ventricular hypertrophy",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "55930002": {
+        "source_name": "s t changes",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "49578007": {
+        "source_name": "shortened pr interval",
+        "classes": [
+          "cd"
+        ]
+      },
+      "427393009": {
+        "source_name": "sinus arrhythmia",
+        "classes": [
+          "normal"
+        ]
+      },
+      "426177001": {
+        "source_name": "sinus bradycardia",
+        "classes": [
+          "normal"
+        ]
+      },
+      "60423000": {
+        "source_name": "sinus node dysfunction",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426783006": {
+        "source_name": "sinus rhythm",
+        "classes": [
+          "normal"
+        ]
+      },
+      "427084000": {
+        "source_name": "sinus tachycardia",
+        "classes": [
+          "normal"
+        ]
+      },
+      "429622005": {
+        "source_name": "st depression",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164931005": {
+        "source_name": "st elevation",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164930006": {
+        "source_name": "st interval abnormal",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "251168009": {
+        "source_name": "supraventricular bigeminy",
+        "classes": [
+          "cd"
+        ]
+      },
+      "63593006": {
+        "source_name": "supraventricular premature beats",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426761007": {
+        "source_name": "supraventricular tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251139008": {
+        "source_name": "suspect arm ecg leads reversed",
+        "classes": [
+          "other"
+        ]
+      },
+      "164934002": {
+        "source_name": "t wave abnormal",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "59931005": {
+        "source_name": "t wave inversion",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "251242005": {
+        "source_name": "tall u wave",
+        "classes": [
+          "other"
+        ]
+      },
+      "266257000": {
+        "source_name": "transient ischemic attack",
+        "classes": [
+          "other"
+        ]
+      },
+      "164937009": {
+        "source_name": "u wave abnormal",
+        "classes": [
+          "other"
+        ]
+      },
+      "11157007": {
+        "source_name": "ventricular bigeminy",
+        "classes": [
+          "other"
+        ]
+      },
+      "17338001": {
+        "source_name": "ventricular ectopic beats",
+        "classes": [
+          "cd"
+        ]
+      },
+      "75532003": {
+        "source_name": "ventricular escape beat",
+        "classes": [
+          "cd"
+        ]
+      },
+      "81898007": {
+        "source_name": "ventricular escape rhythm",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164896001": {
+        "source_name": "ventricular fibrillation",
+        "classes": [
+          "cd"
+        ]
+      },
+      "111288001": {
+        "source_name": "ventricular flutter",
+        "classes": [
+          "cd"
+        ]
+      },
+      "266249003": {
+        "source_name": "ventricular hypertrophy",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251266004": {
+        "source_name": "ventricular pacing pattern",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195060002": {
+        "source_name": "ventricular pre excitation",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164895002": {
+        "source_name": "ventricular tachycardia",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251180001": {
+        "source_name": "ventricular trigeminy",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195101003": {
+        "source_name": "wandering atrial pacemaker",
+        "classes": [
+          "cd"
+        ]
+      },
+      "74390002": {
+        "source_name": "wolff parkinson white pattern",
+        "classes": [
+          "cd"
+        ]
+      }
+    },
+    "cpsc": {
+      "270492004": {
+        "source_name": "1st degree av block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164889003": {
+        "source_name": "atrial fibrillation",
+        "classes": [
+          "cd",
+          "afib"
+        ]
+      },
+      "164909002": {
+        "source_name": "left bundle branch block",
+        "classes": []
+      },
+      "284470004": {
+        "source_name": "premature atrial contraction",
+        "classes": [
+          "other"
+        ]
+      },
+      "59118001": {
+        "source_name": "right bundle branch block",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426783006": {
+        "source_name": "sinus rhythm",
+        "classes": [
+          "normal"
+        ]
+      },
+      "429622005": {
+        "source_name": "st depression",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164931005": {
+        "source_name": "st elevation",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164884008": {
+        "source_name": "ventricular ectopics",
+        "classes": [
+          "cd"
+        ]
+      }
+    },
+    "cs": {
+      "251199005": {
+        "source_name": "Counterclockwise cardiac rotation",
+        "classes": []
+      },
+      "270492004": {
+        "source_name": "1AVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195042002": {
+        "source_name": "2AVB2",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251173003": {
+        "source_name": "ABI",
+        "classes": [
+          "other"
+        ]
+      },
+      "164890007": {
+        "source_name": "AF",
+        "classes": [
+          "afib"
+        ]
+      },
+      "164889003": {
+        "source_name": "AFIB",
+        "classes": [
+          "afib"
+        ]
+      },
+      "39732003": {
+        "source_name": "ALS",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "284470004": {
+        "source_name": "APB",
+        "classes": [
+          "other"
+        ]
+      },
+      "164917005": {
+        "source_name": "AQW",
+        "classes": [
+          "other"
+        ]
+      },
+      "47665007": {
+        "source_name": "ARS",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "713422000": {
+        "source_name": "AT",
+        "classes": [
+          "cd"
+        ]
+      },
+      "233917008": {
+        "source_name": "AVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251166008": {
+        "source_name": "AVNRT",
+        "classes": [
+          "cd"
+        ]
+      },
+      "27885002": {
+        "source_name": "CAVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164909002": {
+        "source_name": "CLBBB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251198002": {
+        "source_name": "CR",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "428417006": {
+        "source_name": "ERV",
+        "classes": [
+          "other"
+        ]
+      },
+      "164942001": {
+        "source_name": "FQRS",
+        "classes": [
+          "other"
+        ]
+      },
+      "54016002": {
+        "source_name": "IIAVBI",
+        "classes": [
+          "cd"
+        ]
+      },
+      "698252002": {
+        "source_name": "IVB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426995002": {
+        "source_name": "JEB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251164006": {
+        "source_name": "JPT",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164873001": {
+        "source_name": "LVH",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "55827005": {
+        "source_name": "LVHV",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "251146004": {
+        "source_name": "PRWP",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164865005": {
+        "source_name": "MILW",
+        "classes": [
+          "mi"
+        ]
+      },
+      "59118001": {
+        "source_name": "nonspecific BBB",
+        "classes": []
+      },
+      "164947007": {
+        "source_name": "PRIE",
+        "classes": [
+          "cd"
+        ]
+      },
+      "111975006": {
+        "source_name": "PTW",
+        "classes": [
+          "other"
+        ]
+      },
+      "164912004": {
+        "source_name": "PWC",
+        "classes": [
+          "cd"
+        ]
+      },
+      "446358003": {
+        "source_name": "RAH",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "67751000119106": {
+        "source_name": "RAHV",
+        "classes": []
+      },
+      "233897008": {
+        "source_name": "RAVC",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "89792004": {
+        "source_name": "RVH",
+        "classes": [
+          "hyp"
+        ]
+      },
+      "17366009": {
+        "source_name": "SAAWR",
+        "classes": [
+          "cd"
+        ]
+      },
+      "426177001": {
+        "source_name": "SB",
+        "classes": [
+          "normal"
+        ]
+      },
+      "426783006": {
+        "source_name": "SR",
+        "classes": [
+          "normal"
+        ]
+      },
+      "427084000": {
+        "source_name": "ST",
+        "classes": [
+          "normal"
+        ]
+      },
+      "429622005": {
+        "source_name": "STDD",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164930006": {
+        "source_name": "STE",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "428750005": {
+        "source_name": "STTC",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164931005": {
+        "source_name": "STTU",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "426761007": {
+        "source_name": "SVT",
+        "classes": [
+          "cd"
+        ]
+      },
+      "164934002": {
+        "source_name": "TTW",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "59931005": {
+        "source_name": "TWO",
+        "classes": [
+          "sttc"
+        ]
+      },
+      "164937009": {
+        "source_name": "UW",
+        "classes": [
+          "other"
+        ]
+      },
+      "11157007": {
+        "source_name": "VB",
+        "classes": [
+          "other"
+        ]
+      },
+      "75532003": {
+        "source_name": "VEB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "251180001": {
+        "source_name": "VET",
+        "classes": [
+          "cd"
+        ]
+      },
+      "13640000": {
+        "source_name": "VFW",
+        "classes": []
+      },
+      "17338001": {
+        "source_name": "VPB",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195060002": {
+        "source_name": "VPE",
+        "classes": [
+          "cd"
+        ]
+      },
+      "195101003": {
+        "source_name": "WAVN",
+        "classes": [
+          "cd"
+        ]
+      },
+      "74390002": {
+        "source_name": "WPW",
+        "classes": [
+          "cd"
+        ]
+      }
+    }
+  },
+  "cohorts": {
+    "chapman_shaoxing": {
+      "primary_n": 8795,
+      "header_to_frozen_all7_indicator_mismatches": [],
+      "unknown_external_codes": {},
+      "mapping_difference_code_counts": [
+        {
+          "snomed_code": "251146004",
+          "ptb": {
+            "source_name": "LVOLT",
+            "classes": [
+              "other"
+            ]
+          },
+          "external": {
+            "source_name": "PRWP",
+            "classes": [
+              "cd"
+            ]
+          },
+          "n_primary_records": 212,
+          "all_errors": 141
+        },
+        {
+          "snomed_code": "59931005",
+          "ptb": {
+            "source_name": "INVT",
+            "classes": [
+              "mi"
+            ]
+          },
+          "external": {
+            "source_name": "TWO",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "n_primary_records": 130,
+          "all_errors": 85
+        },
+        {
+          "snomed_code": "233917008",
+          "ptb": {
+            "source_name": "_AVB",
+            "classes": []
+          },
+          "external": {
+            "source_name": "AVB",
+            "classes": [
+              "cd"
+            ]
+          },
+          "n_primary_records": 102,
+          "all_errors": 69
+        },
+        {
+          "snomed_code": "111975006",
+          "ptb": {
+            "source_name": "LNGQT",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "external": {
+            "source_name": "PTW",
+            "classes": [
+              "other"
+            ]
+          },
+          "n_primary_records": 30,
+          "all_errors": 24
+        },
+        {
+          "snomed_code": "251180001",
+          "ptb": {
+            "source_name": "TRIGU",
+            "classes": [
+              "other"
+            ]
+          },
+          "external": {
+            "source_name": "VET",
+            "classes": [
+              "cd"
+            ]
+          },
+          "n_primary_records": 7,
+          "all_errors": 6
+        }
+      ],
+      "comparison_definition": {
+        "affected": "Original Dx includes a known PTB mapping to target class but no external mapping to that class.",
+        "all_remaining_same_true_class": "All records in the same frozen true class not in affected group.",
+        "remaining_with_external_target_indicator_negative": "Same frozen true class, external original target indicator=0, no known conflicting PTB-positive mapping."
+      },
+      "comparisons": [
+        {
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 6,
+            "directed_errors": 3,
+            "directed_error_rate": 0.5,
+            "all_errors": 5,
+            "all_error_rate": 0.8333333333333334
+          },
+          "all_remaining_same_true_class": {
+            "n": 5610,
+            "directed_errors": 882,
+            "directed_error_rate": 0.1572192513368984,
+            "all_errors": 1739,
+            "all_error_rate": 0.30998217468805705
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 4942,
+            "directed_errors": 478,
+            "directed_error_rate": 0.09672197490894374,
+            "all_errors": 1210,
+            "all_error_rate": 0.24484014569000404
+          }
+        },
+        {
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 2,
+            "directed_errors": 1,
+            "directed_error_rate": 0.5,
+            "all_errors": 2,
+            "all_error_rate": 1.0
+          },
+          "all_remaining_same_true_class": {
+            "n": 1143,
+            "directed_errors": 499,
+            "directed_error_rate": 0.43657042869641294,
+            "all_errors": 813,
+            "all_error_rate": 0.7112860892388452
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 895,
+            "directed_errors": 340,
+            "directed_error_rate": 0.37988826815642457,
+            "all_errors": 621,
+            "all_error_rate": 0.693854748603352
+          }
+        },
+        {
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 3,
+            "directed_errors": 1,
+            "directed_error_rate": 0.3333333333333333,
+            "all_errors": 3,
+            "all_error_rate": 1.0
+          },
+          "all_remaining_same_true_class": {
+            "n": 792,
+            "directed_errors": 287,
+            "directed_error_rate": 0.36237373737373735,
+            "all_errors": 673,
+            "all_error_rate": 0.8497474747474747
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 547,
+            "directed_errors": 112,
+            "directed_error_rate": 0.20475319926873858,
+            "all_errors": 445,
+            "all_error_rate": 0.8135283363802559
+          }
+        },
+        {
+          "true_class": "ALL_NON_TARGET",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 11,
+            "directed_errors": 5,
+            "directed_error_rate": 0.45454545454545453,
+            "all_errors": 10,
+            "all_error_rate": 0.9090909090909091
+          },
+          "all_remaining_same_true_class": {
+            "n": 7545,
+            "directed_errors": 1668,
+            "directed_error_rate": 0.22107355864811135,
+            "all_errors": 3225,
+            "all_error_rate": 0.4274353876739563
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 6384,
+            "directed_errors": 930,
+            "directed_error_rate": 0.14567669172932332,
+            "all_errors": 2276,
+            "all_error_rate": 0.35651629072681706
+          }
+        }
+      ],
+      "mapping_disagreement_records": [
+        {
+          "record_id": "ecg-arrhythmia/02/027/JS01815",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "164890007",
+            "47665007",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "afib",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/02/028/JS01928",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/03/036/JS02780",
+          "true_class": "Normal",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/03/037/JS02859",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426177001",
+            "251146004",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/04/040/JS03148",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426783006",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/04/041/JS03299",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426783006",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/04/047/JS03961",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/05/050/JS04233",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "427084000",
+            "270492004",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/06/062/JS05462",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "164890007",
+            "47665007",
+            "233917008",
+            "111975006",
+            "59118001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/07/076/JS06945",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "ecg-arrhythmia/08/087/JS08102",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426177001",
+            "55827005",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        }
+      ],
+      "mapping_supported_error_n": 5
+    },
+    "georgia": {
+      "primary_n": 8486,
+      "header_to_frozen_all7_indicator_mismatches": [],
+      "unknown_external_codes": {},
+      "mapping_difference_code_counts": [
+        {
+          "snomed_code": "111975006",
+          "ptb": {
+            "source_name": "LNGQT",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "external": {
+            "source_name": "prolonged qt interval",
+            "classes": [
+              "other"
+            ]
+          },
+          "n_primary_records": 750,
+          "all_errors": 396
+        },
+        {
+          "snomed_code": "59931005",
+          "ptb": {
+            "source_name": "INVT",
+            "classes": [
+              "mi"
+            ]
+          },
+          "external": {
+            "source_name": "t wave inversion",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "n_primary_records": 648,
+          "all_errors": 381
+        },
+        {
+          "snomed_code": "425623009",
+          "ptb": {
+            "source_name": "ISCLA",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "external": {
+            "source_name": "lateral ischaemia",
+            "classes": [
+              "mi"
+            ]
+          },
+          "n_primary_records": 489,
+          "all_errors": 279
+        },
+        {
+          "snomed_code": "164889003",
+          "ptb": {
+            "source_name": "AFIB",
+            "classes": [
+              "afib"
+            ]
+          },
+          "external": {
+            "source_name": "atrial fibrillation",
+            "classes": []
+          },
+          "n_primary_records": 354,
+          "all_errors": 165
+        },
+        {
+          "snomed_code": "425419005",
+          "ptb": {
+            "source_name": "ISCIN",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "external": {
+            "source_name": "inferior ischaemia",
+            "classes": [
+              "mi"
+            ]
+          },
+          "n_primary_records": 249,
+          "all_errors": 139
+        },
+        {
+          "snomed_code": "426434006",
+          "ptb": {
+            "source_name": "ISCAN",
+            "classes": [
+              "sttc"
+            ]
+          },
+          "external": {
+            "source_name": "anterior ischemia",
+            "classes": []
+          },
+          "n_primary_records": 204,
+          "all_errors": 109
+        },
+        {
+          "snomed_code": "164890007",
+          "ptb": {
+            "source_name": "AFLT",
+            "classes": [
+              "afib"
+            ]
+          },
+          "external": {
+            "source_name": "atrial flutter",
+            "classes": []
+          },
+          "n_primary_records": 125,
+          "all_errors": 63
+        },
+        {
+          "snomed_code": "698252002",
+          "ptb": {
+            "source_name": "IVCD",
+            "classes": [
+              "cd"
+            ]
+          },
+          "external": {
+            "source_name": "nonspecific intraventricular conduction disorder",
+            "classes": [
+              "other"
+            ]
+          },
+          "n_primary_records": 91,
+          "all_errors": 49
+        },
+        {
+          "snomed_code": "251180001",
+          "ptb": {
+            "source_name": "TRIGU",
+            "classes": [
+              "other"
+            ]
+          },
+          "external": {
+            "source_name": "ventricular trigeminy",
+            "classes": [
+              "cd"
+            ]
+          },
+          "n_primary_records": 1,
+          "all_errors": 0
+        }
+      ],
+      "comparison_definition": {
+        "affected": "Original Dx includes a known PTB mapping to target class but no external mapping to that class.",
+        "all_remaining_same_true_class": "All records in the same frozen true class not in affected group.",
+        "remaining_with_external_target_indicator_negative": "Same frozen true class, external original target indicator=0, no known conflicting PTB-positive mapping."
+      },
+      "comparisons": [
+        {
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "mapping_disagreement": {
+            "n": 19,
+            "directed_errors": 8,
+            "directed_error_rate": 0.42105263157894735,
+            "all_errors": 13,
+            "all_error_rate": 0.6842105263157895
+          },
+          "all_remaining_same_true_class": {
+            "n": 3622,
+            "directed_errors": 404,
+            "directed_error_rate": 0.11154058531198233,
+            "all_errors": 1596,
+            "all_error_rate": 0.4406405300938708
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 3339,
+            "directed_errors": 238,
+            "directed_error_rate": 0.07127882599580712,
+            "all_errors": 1354,
+            "all_error_rate": 0.4055106319257263
+          }
+        },
+        {
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "mapping_disagreement": {
+            "n": 41,
+            "directed_errors": 13,
+            "directed_error_rate": 0.3170731707317073,
+            "all_errors": 18,
+            "all_error_rate": 0.43902439024390244
+          },
+          "all_remaining_same_true_class": {
+            "n": 2184,
+            "directed_errors": 371,
+            "directed_error_rate": 0.16987179487179488,
+            "all_errors": 915,
+            "all_error_rate": 0.41895604395604397
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 1875,
+            "directed_errors": 222,
+            "directed_error_rate": 0.1184,
+            "all_errors": 721,
+            "all_error_rate": 0.38453333333333334
+          }
+        },
+        {
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "mapping_disagreement": {
+            "n": 8,
+            "directed_errors": 3,
+            "directed_error_rate": 0.375,
+            "all_errors": 7,
+            "all_error_rate": 0.875
+          },
+          "all_remaining_same_true_class": {
+            "n": 1475,
+            "directed_errors": 393,
+            "directed_error_rate": 0.2664406779661017,
+            "all_errors": 1139,
+            "all_error_rate": 0.7722033898305085
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 1137,
+            "directed_errors": 167,
+            "directed_error_rate": 0.1468777484608619,
+            "all_errors": 847,
+            "all_error_rate": 0.7449428320140721
+          }
+        },
+        {
+          "true_class": "ALL_NON_TARGET",
+          "predicted_class": "CD",
+          "mapping_disagreement": {
+            "n": 68,
+            "directed_errors": 24,
+            "directed_error_rate": 0.35294117647058826,
+            "all_errors": 38,
+            "all_error_rate": 0.5588235294117647
+          },
+          "all_remaining_same_true_class": {
+            "n": 7281,
+            "directed_errors": 1168,
+            "directed_error_rate": 0.1604175250652383,
+            "all_errors": 3650,
+            "all_error_rate": 0.5013047658288696
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 6351,
+            "directed_errors": 627,
+            "directed_error_rate": 0.09872461029759093,
+            "all_errors": 2922,
+            "all_error_rate": 0.4600850259801606
+          }
+        },
+        {
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 39,
+            "directed_errors": 14,
+            "directed_error_rate": 0.358974358974359,
+            "all_errors": 30,
+            "all_error_rate": 0.7692307692307693
+          },
+          "all_remaining_same_true_class": {
+            "n": 3602,
+            "directed_errors": 809,
+            "directed_error_rate": 0.2245974458634092,
+            "all_errors": 1579,
+            "all_error_rate": 0.43836757357023876
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 3079,
+            "directed_errors": 495,
+            "directed_error_rate": 0.16076648262422866,
+            "all_errors": 1133,
+            "all_error_rate": 0.36797661578434554
+          }
+        },
+        {
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 64,
+            "directed_errors": 13,
+            "directed_error_rate": 0.203125,
+            "all_errors": 27,
+            "all_error_rate": 0.421875
+          },
+          "all_remaining_same_true_class": {
+            "n": 1073,
+            "directed_errors": 199,
+            "directed_error_rate": 0.18546132339235788,
+            "all_errors": 455,
+            "all_error_rate": 0.424044734389562
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 754,
+            "directed_errors": 74,
+            "directed_error_rate": 0.09814323607427056,
+            "all_errors": 275,
+            "all_error_rate": 0.3647214854111406
+          }
+        },
+        {
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 53,
+            "directed_errors": 17,
+            "directed_error_rate": 0.32075471698113206,
+            "all_errors": 43,
+            "all_error_rate": 0.8113207547169812
+          },
+          "all_remaining_same_true_class": {
+            "n": 1430,
+            "directed_errors": 434,
+            "directed_error_rate": 0.3034965034965035,
+            "all_errors": 1103,
+            "all_error_rate": 0.7713286713286713
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 942,
+            "directed_errors": 184,
+            "directed_error_rate": 0.19532908704883228,
+            "all_errors": 699,
+            "all_error_rate": 0.7420382165605095
+          }
+        },
+        {
+          "true_class": "ALL_NON_TARGET",
+          "predicted_class": "STTC",
+          "mapping_disagreement": {
+            "n": 156,
+            "directed_errors": 44,
+            "directed_error_rate": 0.28205128205128205,
+            "all_errors": 100,
+            "all_error_rate": 0.6410256410256411
+          },
+          "all_remaining_same_true_class": {
+            "n": 6105,
+            "directed_errors": 1442,
+            "directed_error_rate": 0.2361998361998362,
+            "all_errors": 3137,
+            "all_error_rate": 0.5138411138411139
+          },
+          "remaining_with_external_target_indicator_negative": {
+            "n": 4775,
+            "directed_errors": 753,
+            "directed_error_rate": 0.15769633507853403,
+            "all_errors": 2107,
+            "all_error_rate": 0.4412565445026178
+          }
+        }
+      ],
+      "mapping_disagreement_records": [
+        {
+          "record_id": "georgia/g1/E00010",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00030",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "164873001",
+            "266249003",
+            "284470004",
+            "67741000119109"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00076",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "426434006",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00128",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00153",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "164873001",
+            "284470004",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00178",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "47665007",
+            "426434006",
+            "164917005",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "426434006",
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00259",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "89792004",
+            "164889003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00303",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00346",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "253352002",
+            "111975006",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00358",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426995002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00400",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "427084000",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00408",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "426664006",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00411",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "251180001",
+            "39732003"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00414",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "253352002",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00468",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "253352002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00487",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00495",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "427084000",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00511",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "164896001",
+            "164889003",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00540",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "17338001",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00630",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00720",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "59931005",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00746",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "425623009",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00814",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00940",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "59931005",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g1/E00942",
+          "true_class": "Normal",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "164873001",
+            "425623009",
+            "427393009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09008",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "164889003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09199",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "284470004",
+            "39732003",
+            "426177001",
+            "698252002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "other"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09246",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09276",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "425623009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09276",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "425623009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "425623009",
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09379",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713427006",
+            "59118001",
+            "425419005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09400",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713427006",
+            "59118001",
+            "425419005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09438",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09460",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "426434006",
+            "164917005",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "426434006",
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09485",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "427393009",
+            "164890007",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09510",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "270492004",
+            "39732003",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09514",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09523",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "164921003"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09529",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "67741000119109",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09548",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "67741000119109",
+            "39732003",
+            "425623009",
+            "427084000",
+            "251146004"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09638",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09711",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "67741000119109",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09790",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "67741000119109",
+            "164889003",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09807",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "111975006",
+            "284470004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g10/E09917",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10007",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "164889003",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10074",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10085",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "17338001",
+            "164909002",
+            "39732003",
+            "6374002",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10110",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10193",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "17338001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10224",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "429622005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10235",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "270492004",
+            "426177001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10250",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "111975006",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10271",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006",
+            "47665007"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10275",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "253339007",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g11/E10310",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "89792004",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01017",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01131",
+          "true_class": "Normal",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "111975006",
+            "164930006",
+            "426177001",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01145",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "425419005",
+            "426177001",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01158",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "164889003",
+            "111975006",
+            "164930006",
+            "164890007"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01162",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01212",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "164889003",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01234",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01330",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "111975006",
+            "164930006"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01333",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "427084000",
+            "425623009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01333",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "427084000",
+            "425623009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "425623009",
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01336",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "89792004",
+            "270492004",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01349",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01359",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01414",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01488",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "39732003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01490",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01547",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01586",
+          "true_class": "STTC",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "164890007"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01643",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01784",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "164889003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01934",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "425419005",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g2/E01973",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001",
+            "426434006",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02047",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "17338001",
+            "425419005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02086",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713427006",
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02093",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "39732003",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02143",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "59118001",
+            "426177001",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02146",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164917005",
+            "284470004",
+            "425623009",
+            "427084000",
+            "67741000119109"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02170",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "426177001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02197",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "270492004",
+            "427084000",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02206",
+          "true_class": "STTC",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "425419005",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02208",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "47665007",
+            "164934002",
+            "426434006",
+            "425419005",
+            "59931005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02209",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02325",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02330",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "427084000",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02489",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "17338001",
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02549",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02576",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02603",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02637",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02672",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "164889003",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02716",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "425623009",
+            "251146004",
+            "164934002",
+            "164890007"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02736",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "39732003",
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02789",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "67741000119109",
+            "270492004",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g3/E02999",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03147",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "270492004",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03154",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "39732003",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03166",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03215",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "67741000119109",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03266",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03284",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03409",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03410",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "427084000",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03442",
+          "true_class": "HYP",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "67741000119109",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03447",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "39732003",
+            "426177001",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03490",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03545",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03567",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "39732003",
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03616",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009",
+            "251268003"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03625",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03705",
+          "true_class": "STTC",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "164889003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03710",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "445118002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03718",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03732",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03776",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03780",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03814",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03820",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "427393009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03859",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03902",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "39732003",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03963",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03972",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "67741000119109",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g4/E03973",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "426177001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04010",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "425623009",
+            "426177001",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04038",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001",
+            "164890007"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04049",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04101",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "427084000",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04136",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04187",
+          "true_class": "Normal",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04213",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "427393009",
+            "425623009",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04221",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "426177001",
+            "59931005",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04230",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "17338001",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04242",
+          "true_class": "STTC",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "427084000",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04249",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "427084000",
+            "59931005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04311",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "17338001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04410",
+          "true_class": "STTC",
+          "predicted_class": "HYP",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04454",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "39732003",
+            "164934002",
+            "251268003"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04466",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "164917005",
+            "284470004",
+            "39732003",
+            "426434006",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04497",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "39732003",
+            "425623009",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04550",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04561",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04737",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "67741000119109",
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04776",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04874",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "111975006",
+            "164930006",
+            "59931005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04956",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "164890007",
+            "39732003",
+            "425623009",
+            "164917005",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04956",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "164890007",
+            "39732003",
+            "425623009",
+            "164917005",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g5/E04970",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "111975006",
+            "164930006",
+            "426177001",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05030",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "164889003",
+            "39732003",
+            "425623009",
+            "425419005",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05040",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05100",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05206",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "195126007",
+            "425623009",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05328",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "284470004",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05460",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05466",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05479",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05512",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05520",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05523",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "67741000119109",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05555",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "39732003",
+            "426177001",
+            "59931005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05591",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05616",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "67741000119109",
+            "270492004",
+            "111975006",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05641",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "59931005",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "other"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05675",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "67741000119109",
+            "111975006",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05715",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "427084000",
+            "425623009",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05744",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05880",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "47665007",
+            "427084000",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05931",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "164909002",
+            "270492004",
+            "425623009",
+            "427084000",
+            "251139008"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05969",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "39732003",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05971",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "39732003",
+            "427393009",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05971",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "39732003",
+            "427393009",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05983",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "111975006",
+            "164930006",
+            "39732003",
+            "425623009",
+            "164934002",
+            "164890007"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g6/E05998",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "164889003",
+            "427084000",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06095",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "67741000119109",
+            "426177001",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06325",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06518",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06527",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06536",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "89792004",
+            "427084000",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06591",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "164889003",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06636",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "164873001",
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06653",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "17338001",
+            "425623009",
+            "426177001",
+            "251146004"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06671",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06687",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "425623009",
+            "251266004"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06891",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "59931005",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06907",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "59931005",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "mi",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g7/E06953",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164917005",
+            "164934002",
+            "284470004",
+            "425623009",
+            "698252002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07026",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07034",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "67741000119109",
+            "426177001",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07141",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "39732003",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07157",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07159",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "427084000",
+            "425623009",
+            "164917005",
+            "17338001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07162",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "164873001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07197",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "425623009",
+            "164934002",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "mi",
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07275",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "17338001",
+            "164889003",
+            "39732003",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "afib",
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07321",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07419",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07455",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "427084000"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07461",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "17338001",
+            "111975006",
+            "39732003"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07533",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "426177001",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07562",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07608",
+          "true_class": "CD",
+          "predicted_class": "Normal",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "253352002",
+            "111975006",
+            "270492004"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07646",
+          "true_class": "HYP",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "253352002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07730",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "445118002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07754",
+          "true_class": "Normal",
+          "predicted_class": "Normal",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "427393009"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07762",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "253352002",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07814",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "427084000",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07881",
+          "true_class": "STTC",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "164934002"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g8/E07952",
+          "true_class": "Normal",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "427393009",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "111975006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08082",
+          "true_class": "Normal",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "713426002",
+            "59118001",
+            "427084000",
+            "425419005"
+          ],
+          "conflicting_codes": [
+            "425419005"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08090",
+          "true_class": "STTC",
+          "predicted_class": "STTC",
+          "target_class": "CD",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "698252002",
+            "428750005",
+            "111975006"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "other",
+            "sttc"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08117",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "CD",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "698252002",
+            "39732003",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "698252002"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "normal"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08157",
+          "true_class": "CD",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08341",
+          "true_class": "CD",
+          "predicted_class": "HYP",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "59118001",
+            "67741000119109",
+            "425623009"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08473",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "67741000119109",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08477",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "270492004",
+            "426177001",
+            "426434006",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08749",
+          "true_class": "CD",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "270492004",
+            "426177001",
+            "426434006",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08790",
+          "true_class": "Normal",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "270492004",
+            "426177001",
+            "426434006",
+            "164917005"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "normal",
+            "other",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "normal",
+            "other"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08837",
+          "true_class": "HYP",
+          "predicted_class": "STTC",
+          "target_class": "STTC",
+          "directed_error": true,
+          "diagnosis_codes": [
+            "713426002",
+            "59118001",
+            "67741000119109",
+            "426434006"
+          ],
+          "conflicting_codes": [
+            "426434006"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08864",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "39732003",
+            "425623009",
+            "426177001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "hyp",
+            "normal",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "hyp",
+            "mi",
+            "normal"
+          ]
+        },
+        {
+          "record_id": "georgia/g9/E08914",
+          "true_class": "HYP",
+          "predicted_class": "CD",
+          "target_class": "STTC",
+          "directed_error": false,
+          "diagnosis_codes": [
+            "270492004",
+            "39732003",
+            "425623009",
+            "164873001"
+          ],
+          "conflicting_codes": [
+            "425623009"
+          ],
+          "ptb_original_classes": [
+            "cd",
+            "hyp",
+            "sttc"
+          ],
+          "external_original_classes": [
+            "cd",
+            "hyp",
+            "mi"
+          ]
+        }
+      ],
+      "mapping_supported_error_n": 68
+    }
+  },
+  "limitations": [
+    "Mappings are from the frozen benchmark implementation, not proof of clinical annotation error.",
+    "PTB rules are applied only to diagnoses with an explicit matching SNOMED code; absent mappings are unknown, not negative clinical diagnoses.",
+    "Associations with error do not prove which waveform feature caused a prediction.",
+    "Comparator is exploratory and not adjusted for co-diagnoses, age, sex, or signal morphology.",
+    "Other/MI/AFIB are outside the final four-class prediction space; mapping differences may affect cohort selection and frozen targets."
+  ],
+  "training_mapping_checks": {
+    "LNGQT": {
+      "n": 82,
+      "source_target_indicator": "sttc",
+      "source_indicator_positive": 82,
+      "frozen_label_counts": {
+        "normal": 28,
+        "sttc": 40,
+        "hyp": 10,
+        "cd": 4
+      },
+      "note": "PTB native SCP metadata corroborates target indicator among retained fold1-8 training records; confidence value is not used to reassign labels."
+    },
+    "IVCD": {
+      "n": 470,
+      "source_target_indicator": "cd",
+      "source_indicator_positive": 470,
+      "frozen_label_counts": {
+        "sttc": 65,
+        "cd": 196,
+        "normal": 146,
+        "hyp": 63
+      },
+      "note": "PTB native SCP metadata corroborates target indicator among retained fold1-8 training records; confidence value is not used to reassign labels."
+    }
+  },
+  "input_sha256": {
+    "subgroup_analysis/logs/benchmd_generate_labels_2d1fe922.py": "2acc4d41b995da85a0019980cf8c32796723b06d11a51a4259c1f04632a05371",
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+    "data/manifests/ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+    "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json": "f9b1a79866f3d8a0c0303d121fad2364d5d083bc1706186f5a228b42c232ba33",
+    "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9",
+    "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+    "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+    "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+    "data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+  },
+  "execution": {
+    "start_utc": "2026-12-09T02:02:24.998311+00:00",
+    "end_utc": "2026-12-09T02:02:25.654645+00:00",
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "cpu": 1,
+    "gpu": 0,
+    "job_id": null,
+    "exit_status": 0
+  }
+}

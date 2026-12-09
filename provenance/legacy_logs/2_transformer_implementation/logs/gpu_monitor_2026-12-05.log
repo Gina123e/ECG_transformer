@@ -1,0 +1,70 @@
+2026-12-06T00:10:07Z
+3642365.17 ecg_token_scale 1:01 v330-007
+3642365.batch batch 1-17:30:31 v330-007
+START_UTC=2026-12-06T00:09:06Z JOB_ID=3642365 STEP_ID=17 NODE=v330-007.ls6.tacc.utexas.edu
+MODE=train PARTITION=gpu-a100-small NODES=1 TASKS=1 CPUS_PER_TASK=8 DEFAULT_DEVICE=cuda
+INPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz DEFAULT_OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42
+POLICY=folds1-8_train; fold9_validation; fold10_internal_test; frozen_external_cohorts; no_repeat_normalization
+6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py
+dd2789de8dc6b4d13d0900d3b7a8d58c5f80d37574752e950ad7f15738c3089c  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+ENVIRONMENT {'python': '3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]', 'executable': '/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python', 'platform': 'Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28', 'packages': {'torch': '2.8.0+cu126', 'numpy': '2.2.5', 'scikit-learn': '1.9.1'}}
+COMMAND: /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py train --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8
+3646472 PENDING 2-00:00:00 (Resources)
+2026-12-06T00:11:12Z
+3642365.17 ecg_token_scale 2:06 v330-007
+3642365.batch batch 1-17:31:36 v330-007
+2026-12-05 18:10:11,950 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3 job_id=3642365 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 18:10:11,950 INFO ARGUMENTS {'mode': 'train', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42'), 'device': 'cuda', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': False}
+2026-12-05 18:10:12,274 INFO GPU NVIDIA A100-PCIE-40GB
+2026-12-05 18:10:14,131 INFO Loading existing normalized train.npz; no normalization or waveform prescan
+2026-12-05 18:10:22,899 INFO Loaded split=train records=14204 class_counts=[9249, 1383, 1630, 1942]
+2026-12-05 18:10:23,046 INFO Loading existing normalized validation.npz; no normalization or waveform prescan
+2026-12-05 18:10:25,247 INFO Loaded split=validation records=1787 class_counts=[1130, 173, 224, 260]
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-05 18:11:09,475 INFO PROGRESS train epoch=1 batches=1/222 seconds=22.1
+2026-12-05 18:11:10,261 INFO PROGRESS train epoch=1 batches=25/222 seconds=22.9
+2026-12-05 18:11:10,979 INFO PROGRESS train epoch=1 batches=50/222 seconds=23.7
+2026-12-05 18:11:11,694 INFO PROGRESS train epoch=1 batches=75/222 seconds=24.4
+2026-12-05 18:11:12,410 INFO PROGRESS train epoch=1 batches=100/222 seconds=25.1
+2026-12-06T00:12:19Z
+3642365.17 ecg_token_scale 3:13 v330-007
+3642365.batch batch 1-17:32:43 v330-007
+2026-12-05 18:12:18,065 INFO PROGRESS train epoch=11 batches=25/222 seconds=0.7
+2026-12-05 18:12:18,776 INFO PROGRESS train epoch=11 batches=50/222 seconds=1.4
+bash: rg: command not found
+2026-12-05 18:11:50,474 INFO EPOCH 6 train_loss=0.831537 validation_macro_f1=0.353880 best_epoch=6 patience=0/12
+2026-12-05 18:11:57,203 INFO EPOCH 7 train_loss=0.819671 validation_macro_f1=0.366689 best_epoch=7 patience=0/12
+2026-12-05 18:12:03,961 INFO EPOCH 8 train_loss=0.811036 validation_macro_f1=0.360380 best_epoch=7 patience=1/12
+2026-12-05 18:12:10,656 INFO EPOCH 9 train_loss=0.804133 validation_macro_f1=0.321070 best_epoch=7 patience=2/12
+2026-12-05 18:12:17,350 INFO EPOCH 10 train_loss=0.794108 validation_macro_f1=0.340991 best_epoch=7 patience=3/12
+2026-12-05 18:12:24,044 INFO EPOCH 11 train_loss=0.789344 validation_macro_f1=0.384482 best_epoch=11 patience=0/12
+10,0.4175548460737484,0.6764995775837792,0.6764995775837792,0.39193751591737774,0.7941080113257599,6.350640930235386,0.3409909947638028,0.6429770565193061,0.6429770565193061,0.33137363357587213,0.888350735980836,0.24891431629657745,7,3
+11,0.4257920414108951,0.6787524640946212,0.6787524640946212,0.39942906856364346,0.7893444215435607,6.342810047790408,0.3844824353867361,0.6368214885282597,0.6368214885282597,0.3706756504084692,0.8622516595790288,0.2503801453858614,11,0
+2026-12-06T00:13:34Z
+3642365.17 ecg_token_scale 4:28 v330-007
+3642365.batch batch 1-17:33:58 v330-007
+2026-12-05 18:13:11,171 INFO EPOCH 18 train_loss=0.745905 validation_macro_f1=0.364841 best_epoch=14 patience=4/12
+2026-12-05 18:13:17,930 INFO EPOCH 19 train_loss=0.739799 validation_macro_f1=0.383432 best_epoch=14 patience=5/12
+2026-12-05 18:13:24,608 INFO EPOCH 20 train_loss=0.731709 validation_macro_f1=0.389388 best_epoch=14 patience=6/12
+2026-12-05 18:13:31,272 INFO EPOCH 21 train_loss=0.727319 validation_macro_f1=0.353529 best_epoch=14 patience=7/12
+2026-12-06T00:14:30Z
+3642365.17      RUNNING      0:0   00:05:24 
+2026-12-05 18:13:58,109 INFO EPOCH 25 train_loss=0.703824 validation_macro_f1=0.360727 best_epoch=24 patience=1/12
+2026-12-05 18:14:04,889 INFO EPOCH 26 train_loss=0.695034 validation_macro_f1=0.407700 best_epoch=26 patience=0/12
+2026-12-05 18:14:11,582 INFO EPOCH 27 train_loss=0.685139 validation_macro_f1=0.371660 best_epoch=26 patience=1/12
+2026-12-05 18:14:18,383 INFO EPOCH 28 train_loss=0.677953 validation_macro_f1=0.389768 best_epoch=26 patience=2/12
+2026-12-05 18:14:25,087 INFO EPOCH 29 train_loss=0.669523 validation_macro_f1=0.362726 best_epoch=26 patience=3/12
+2026-12-06T00:15:35Z
+3642365.17      RUNNING      0:0   00:06:29 
+2026-12-05 18:15:12,344 INFO EPOCH 36 train_loss=0.610286 validation_macro_f1=0.378817 best_epoch=35 patience=1/12
+2026-12-05 18:15:19,047 INFO EPOCH 37 train_loss=0.603092 validation_macro_f1=0.418595 best_epoch=35 patience=2/12
+2026-12-05 18:15:25,742 INFO EPOCH 38 train_loss=0.592462 validation_macro_f1=0.322893 best_epoch=35 patience=3/12
+2026-12-05 18:15:32,569 INFO EPOCH 39 train_loss=0.587726 validation_macro_f1=0.381678 best_epoch=35 patience=4/12
+2026-12-06T00:16:27Z
+3642365.17      RUNNING      0:0   00:07:21 
+2026-12-05 18:16:19,591 INFO EPOCH 46 train_loss=0.526456 validation_macro_f1=0.373437 best_epoch=35 patience=11/12
+2026-12-05 18:16:26,283 INFO EPOCH 47 train_loss=0.519858 validation_macro_f1=0.392778 best_epoch=35 patience=12/12
+2026-12-05 18:16:26,308 INFO Selection frozen. No test/external waveform was loaded. Invoke test separately.
+2026-12-05 18:16:26,314 INFO END utc=2026-12-06T00:16:26.313922+00:00 exit_status=0 elapsed_seconds=374.37

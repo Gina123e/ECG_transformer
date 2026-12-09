@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "status": "all_launchers_succeeded",
+  "started_at_chicago": "2026-12-07T02:46:00.462615-06:00",
+  "manifest_sha256": "bf600ab531deac0579568fd5fb2d447b2bac2429efa82f242d7a2411287a8ff9",
+  "original_workers": {
+    "0": {
+      "attempt_id": "node_v330-001_worker_0_job_3646472_step_19_20261207T075800.361177Z_686172",
+      "child_pid": 687054,
+      "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 0",
+      "current_action": "train",
+      "current_task": "trial_3f374e09afad9093d4ba",
+      "heartbeat_at_utc": "2026-12-07T08:45:59.099777+00:00",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_id": "3646472",
+      "pid": 686172,
+      "runtime_revision_sha256": null,
+      "started_at_utc": "2026-12-07T07:58:00.361552+00:00",
+      "status": "running",
+      "step_id": "19",
+      "worker_index": 0
+    },
+    "1": {
+      "attempt_id": "node_v330-004_worker_1_job_3648681_step_14_20261207T075745.976549Z_2605893",
+      "child_pid": 2606687,
+      "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 1",
+      "current_action": "train",
+      "current_task": "trial_f49b03317404e30819b6",
+      "heartbeat_at_utc": "2026-12-07T08:45:59.135545+00:00",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "job_id": "3648681",
+      "pid": 2605893,
+      "runtime_revision_sha256": null,
+      "started_at_utc": "2026-12-07T07:57:45.976811+00:00",
+      "status": "running",
+      "step_id": "14",
+      "worker_index": 1
+    },
+    "2": {
+      "attempt_id": "node_v330-008_worker_2_job_3649318_step_0_20261207T082315.841479Z_2646212",
+      "child_pid": 2646607,
+      "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 2",
+      "current_action": "train",
+      "current_task": "trial_ef7899a0ae4c0ce1c96a",
+      "heartbeat_at_utc": "2026-12-07T08:45:59.210908+00:00",
+      "hostname": "v330-008.ls6.tacc.utexas.edu",
+      "job_id": "3649318",
+      "pid": 2646212,
+      "runtime_extension_sha256": "7c003147c15e8ce83b62a06339de5e476ffc3fe08b829b09e49ea2e70a8e5de7",
+      "runtime_revision_sha256": null,
+      "scheduler_source": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.py",
+      "scheduler_source_sha256": "40929f9da8aacbf68b8cc6ccd5bf9189a230f5fc9c911c150583115084742a04",
+      "started_at_utc": "2026-12-07T08:23:15.844640+00:00",
+      "status": "running",
+      "step_id": "0",
+      "worker_index": 2
+    }
+  },
+  "launches": [
+    {
+      "worker_index": 3,
+      "job_id": "3646472",
+      "node": "v330-001",
+      "command": [
+        "bash",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm",
+        "--on-allocation",
+        "3646472",
+        "worker",
+        "--campaign",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+        "--worker-index",
+        "3"
+      ],
+      "command_display": "bash hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 3",
+      "started_at_chicago": "2026-12-07T02:46:00.466130-06:00",
+      "status": "launcher_succeeded",
+      "exit_code": 0,
+      "stdout": "START_UTC=2026-12-07T08:46:00Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=3 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_3_job_3646472_step_nostep_20261207T084600Z_3533789.log\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 3 \nRESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small\nab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7  hypersearch_bench/sequential_search.py\n74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17  hypersearch_bench/sequential_search.slurm\n4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c  model/train.py\n472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm\n26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py\n3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py\nb3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 ab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7 hypersearch_bench/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17 hypersearch_bench/sequential_search.slurm\nVERIFIED_RUNTIME_SOURCE_SHA256 9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 0f1ecd07645e6f382db488211a7029d8927b1fa2abfe127496a068f423cb85ac hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm\nRUNTIME_EXTENSION_SHA256 bf600ab531deac0579568fd5fb2d447b2bac2429efa82f242d7a2411287a8ff9 /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/runtime_extension.json\n2026-12-07 08:46:00,720Z INFO [node_login1_worker_3_job_local_step_none] START mode=launch-check command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py launch-check --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 3 --allocation-id 3646472 --node v330-001 --active-steps '3646472.19|ecg_v2_full_search|v330-001' python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 job=None step=None hostname=login1.ls6.tacc.utexas.edu log=hypersearch_bench/campaigns/main_v2_loss_earlystop_search/logs/login1/orchestrator_launch-check_node_login1_worker_3_job_local_step_none_20261207T084600.712471Z_3533820.log\n2026-12-07 08:46:00,739Z INFO [node_login1_worker_3_job_local_step_none] SHARED_PLACEMENT_CHECK_PASSED worker=3 allocation=3646472 node=v330-001\n2026-12-07 08:46:00,739Z INFO [node_login1_worker_3_job_local_step_none] END mode=launch-check exit_status=0\nQUEUED_UTC=2026-12-07T08:46:00Z TMUX=ecg_v2_sequential_3646472_worker_3 ALLOCATION=3646472 NODE=v330-001\nEND_UTC=2026-12-07T08:46:00Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n",
+      "stderr": "",
+      "ended_at_chicago": "2026-12-07T02:46:00.771200-06:00"
+    },
+    {
+      "worker_index": 4,
+      "job_id": "3648681",
+      "node": "v330-004",
+      "command": [
+        "bash",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm",
+        "--on-allocation",
+        "3648681",
+        "worker",
+        "--campaign",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+        "--worker-index",
+        "4"
+      ],
+      "command_display": "bash hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 4",
+      "started_at_chicago": "2026-12-07T02:46:00.773721-06:00",
+      "status": "launcher_succeeded",
+      "exit_code": 0,
+      "stdout": "START_UTC=2026-12-07T08:46:00Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=4 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_4_job_3648681_step_nostep_20261207T084600Z_3533843.log\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 4 \nRESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small\nab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7  hypersearch_bench/sequential_search.py\n74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17  hypersearch_bench/sequential_search.slurm\n4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c  model/train.py\n472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm\n26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py\n3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py\nb3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 ab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7 hypersearch_bench/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17 hypersearch_bench/sequential_search.slurm\nVERIFIED_RUNTIME_SOURCE_SHA256 9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 0f1ecd07645e6f382db488211a7029d8927b1fa2abfe127496a068f423cb85ac hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm\nRUNTIME_EXTENSION_SHA256 bf600ab531deac0579568fd5fb2d447b2bac2429efa82f242d7a2411287a8ff9 /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/runtime_extension.json\n2026-12-07 08:46:01,005Z INFO [node_login1_worker_4_job_local_step_none] START mode=launch-check command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py launch-check --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 4 --allocation-id 3648681 --node v330-004 --active-steps '3648681.14|ecg_v2_full_search|v330-004' python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 job=None step=None hostname=login1.ls6.tacc.utexas.edu log=hypersearch_bench/campaigns/main_v2_loss_earlystop_search/logs/login1/orchestrator_launch-check_node_login1_worker_4_job_local_step_none_20261207T084601.003807Z_3533892.log\n2026-12-07 08:46:01,018Z INFO [node_login1_worker_4_job_local_step_none] SHARED_PLACEMENT_CHECK_PASSED worker=4 allocation=3648681 node=v330-004\n2026-12-07 08:46:01,019Z INFO [node_login1_worker_4_job_local_step_none] END mode=launch-check exit_status=0\nQUEUED_UTC=2026-12-07T08:46:01Z TMUX=ecg_v2_sequential_3648681_worker_4 ALLOCATION=3648681 NODE=v330-004\nEND_UTC=2026-12-07T08:46:01Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n",
+      "stderr": "",
+      "ended_at_chicago": "2026-12-07T02:46:01.050798-06:00"
+    },
+    {
+      "worker_index": 5,
+      "job_id": "3649318",
+      "node": "v330-008",
+      "command": [
+        "bash",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm",
+        "--on-allocation",
+        "3649318",
+        "worker",
+        "--campaign",
+        "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+        "--worker-index",
+        "5"
+      ],
+      "command_display": "bash hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3649318 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 5",
+      "started_at_chicago": "2026-12-07T02:46:01.053317-06:00",
+      "status": "launcher_succeeded",
+      "exit_code": 0,
+      "stdout": "START_UTC=2026-12-07T08:46:01Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=5 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_5_job_3649318_step_nostep_20261207T084601Z_3533915.log\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm --on-allocation 3649318 worker --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 5 \nRESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small\nab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7  hypersearch_bench/sequential_search.py\n74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17  hypersearch_bench/sequential_search.slurm\n4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c  model/train.py\n472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm\n26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py\n3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py\nb3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 ab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7 hypersearch_bench/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17 hypersearch_bench/sequential_search.slurm\nVERIFIED_RUNTIME_SOURCE_SHA256 9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py\nVERIFIED_RUNTIME_SOURCE_SHA256 0f1ecd07645e6f382db488211a7029d8927b1fa2abfe127496a068f423cb85ac hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm\nRUNTIME_EXTENSION_SHA256 bf600ab531deac0579568fd5fb2d447b2bac2429efa82f242d7a2411287a8ff9 /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/runtime_extension.json\n2026-12-07 08:46:01,266Z INFO [node_login1_worker_5_job_local_step_none] START mode=launch-check command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py launch-check --campaign hypersearch_bench/campaigns/main_v2_loss_earlystop_search --worker-index 5 --allocation-id 3649318 --node v330-008 --active-steps '3649318.0|ecg_v2_full_search|v330-008' python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6 job=None step=None hostname=login1.ls6.tacc.utexas.edu log=hypersearch_bench/campaigns/main_v2_loss_earlystop_search/logs/login1/orchestrator_launch-check_node_login1_worker_5_job_local_step_none_20261207T084601.264592Z_3533987.log\n2026-12-07 08:46:01,276Z INFO [node_login1_worker_5_job_local_step_none] SHARED_PLACEMENT_CHECK_PASSED worker=5 allocation=3649318 node=v330-008\n2026-12-07 08:46:01,276Z INFO [node_login1_worker_5_job_local_step_none] END mode=launch-check exit_status=0\nQUEUED_UTC=2026-12-07T08:46:01Z TMUX=ecg_v2_sequential_3649318_worker_5 ALLOCATION=3649318 NODE=v330-008\nEND_UTC=2026-12-07T08:46:01Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n",
+      "stderr": "",
+      "ended_at_chicago": "2026-12-07T02:46:01.304471-06:00"
+    }
+  ],
+  "environment": {
+    "ECG_PROJECT_ROOT": "/work/11260/jiafeng24/ML.course/transformer.EEG",
+    "ECG_PYTHON": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python",
+    "ECG_ACCOUNT": "MCB25081",
+    "ECG_PARTITION": "gpu-a100-small",
+    "ECG_SCHEDULER_SOURCE": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py",
+    "ECG_RUNTIME_EXTENSION": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/runtime_extension.json",
+    "ECG_RUNTIME_EXTENSION_SHA256": "bf600ab531deac0579568fd5fb2d447b2bac2429efa82f242d7a2411287a8ff9",
+    "ECG_SHARED_ALLOCATION": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "ended_at_chicago": "2026-12-07T02:46:01.307185-06:00"
+}

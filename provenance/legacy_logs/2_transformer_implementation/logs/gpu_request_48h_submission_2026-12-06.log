@@ -1,0 +1,10 @@
+LAUNCH_START_UTC=2026-12-07T01:24:52Z HOST=login1.ls6.tacc.utexas.edu
++ tmux new-session -d -s eeg_a100_48h_dec06 -c /work/11260/jiafeng24/ML.course/transformer.EEG/models bash
+SESSION=eeg_a100_48h_dec06 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log
+LAUNCH_END_UTC=2026-12-07T01:24:52Z EXIT_STATUS=0
++ printf -v ECG_PIPE 'cat >> %q' /work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log
++ tmux pipe-pane -o -t eeg_a100_48h_dec06:0 'cat >> /work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log'
++ printf -v ECG_START '%q ' env ECG_JOB_NAME=ecg_idev_48h_dec06 ECG_SESSION=eeg_a100_48h_dec06 ECG_REQUEST_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/request_a100_idev.sh
++ tmux send-keys -t eeg_a100_48h_dec06:0 -l 'env ECG_JOB_NAME=ecg_idev_48h_dec06 ECG_SESSION=eeg_a100_48h_dec06 ECG_REQUEST_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/request_a100_idev.sh '
++ tmux send-keys -t eeg_a100_48h_dec06:0 C-m
++ set +x

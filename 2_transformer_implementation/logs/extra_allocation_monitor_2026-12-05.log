@@ -1,0 +1,452 @@
+
+START_UTC=2026-12-06T00:10:39.979134+00:00
+MODE=read_only JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -35\n"]
+CHECK_UTC=2026-12-06T00:10:41Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:10:39 Scheduler=Backfill:*
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementatio
+n/run_token_scale_transformer.slurm --interactive-shell
+bash: __vsc_prompt_cmd_original: command not found
+login1.ls6(589)$ bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transfor
+mer_implementation/run_token_scale_transformer.slurm --interactive-shell
+INTERACTIVE_START_UTC=2026-12-06T00:08:35Z HOST=login1.ls6.tacc.utexas.edu
+52f14577dbd76449578acb84d05c0fb64bd753456a53bc11d24f3908a656edec  /work/11260/ji
+afeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_t
+ransformer.slurm
+COMMAND: idev -A MCB25081 -p gpu-a100-small -N 1 -n 1 -t 48:00:00 -r none -- --c
+pus-per-task=8 --job-name=ecg_idev_extra48h --mail-type=NONE
+
+ -> NOTE: "->" are idev statements. "-->" are TACC/SLURM filter statements.
+ -> Reservation      : none  -- disregard any reservation
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    -   PD    2:5
+END_UTC=2026-12-06T00:10:41.262530+00:00 EXIT_CODE=0
+
+START_UTC=2026-12-06T00:11:53.602908+00:00
+MODE=read_only JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -12\n"]
+CHECK_UTC=2026-12-06T00:11:54Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:11:42 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    \   PD    3:18
+END_UTC=2026-12-06T00:11:54.829464+00:00 EXIT_CODE=0
+
+START_UTC=2026-12-06T00:13:06.912453+00:00
+MODE=read_only JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -12\n"]
+CHECK_UTC=2026-12-06T00:13:08Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:13:01 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    |   PD    4:32
+END_UTC=2026-12-06T00:13:08.207705+00:00 EXIT_CODE=0
+
+START_UTC=2026-12-06T00:14:19.835312+00:00
+MODE=read_only JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -12\n"]
+CHECK_UTC=2026-12-06T00:14:21Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:14:12 Scheduler=Backfill:*
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    |   PD    5:45
+END_UTC=2026-12-06T00:14:21.178192+00:00 EXIT_CODE=0
+
+START_UTC=2026-12-06T00:15:32.518614+00:00
+MODE=read_only JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -12\n"]
+CHECK_UTC=2026-12-06T00:15:35Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:15:16 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    /   PD    6:59
+END_UTC=2026-12-06T00:15:35.084385+00:00 EXIT_CODE=0
+
+START_UTC=2026-12-06T00:16:41.813926+00:00
+MODE=read_only FINAL_CHECK=true JOB_ID=3646472 ENVIRONMENT_PYTHON=3.12.14
+COMMAND=['ssh', '-o', 'BatchMode=yes', 'TACC', "date -u '+CHECK_UTC=%Y-%m-%dT%H:%M:%SZ'\nsqueue -j 3646472 -o '%.18i %.12P %.20j %.8u %.2t %.10M %.10l %.6D %R'\nscontrol show job 3646472\ntmux capture-pane -p -t eeg_a100_extra_48h -S -12\n"]
+CHECK_UTC=2026-12-06T00:16:43Z
+             JOBID    PARTITION                 NAME     USER ST       TIME TIME_LIMIT  NODES NODELIST(REASON)
+           3646472 gpu-a100-sma    ecg_idev_extra48h jiafeng2 PD       0:00 2-00:00:00      1 (Resources)
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3107 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:16:13 Scheduler=Backfill:*
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    /   PD    8:6
+END_UTC=2026-12-06T00:16:43.031204+00:00 EXIT_CODE=0

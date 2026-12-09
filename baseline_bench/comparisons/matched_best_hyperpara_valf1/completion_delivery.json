@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "completed_at_chicago": "2026-12-07T14:31:05.030156-06:00",
+  "remote_verification": {
+    "status": "remote_verified",
+    "time_chicago": "2026-12-07T14:30:04.288269-06:00",
+    "delivery_files": 46,
+    "input_files": 32,
+    "base_fingerprint": "01274d81814c51983358515703e047cf9aaf2a4b2194c679883374e128ba7406",
+    "supplement_fingerprint": "1146e447ef4b22bb150db7d0ca1837331faaa3b5909b461e8f47dd884f114d0f",
+    "delivery_manifest_sha256": "538d39ea9ed79935047b48ffe723fb56d297ba28c989574fcc11f1fe2b69ec1a",
+    "sacct": "3648681.29|COMPLETED|0:0|v330-004\n3649318.7|COMPLETED|0:0|v330-008\n",
+    "README_sha256": {
+      "baseline_bench/README.md": "6406113b7e63e2c4526dcd07da83c12ca4e26107209719ac78ab106d0a38d371",
+      "model/README.md": "f5499738dca7b604b8f121afde81dfb6f9cfd2d17ad3625345623029d9341a90"
+    }
+  },
+  "automation": {
+    "id": "v2",
+    "status": "PAUSED",
+    "verified": true,
+    "thread_retained": true,
+    "archived": false
+  },
+  "email_sent": false,
+  "parent_allocations_cancelled": false,
+  "single_training_seed": 44,
+  "models": {
+    "main_v2": {
+      "best_epoch": 11,
+      "stop_epoch": 23,
+      "val_macro_f1": 0.4954673944381526
+    },
+    "bilstm": {
+      "best_epoch": 40,
+      "stop_epoch": 52,
+      "val_macro_f1": 0.4911180638690305
+    },
+    "resnet": {
+      "best_epoch": 28,
+      "stop_epoch": 40,
+      "val_macro_f1": 0.4870267794731745
+    }
+  },
+  "local_readme_sha256": {
+    "baseline_bench/README.md": "6417f8db59efc8e6b10c1eff7ad613b05246ea5b933207a6ee53e6dfaf53bf69",
+    "model/README.md": "6f8fe969214a9e474eeac7de3ab7ea6d0e90126ceac12049b74751111d1e6af6"
+  },
+  "final_log_sha256": "218155f2fffa2e9014dbc030756e37a3d93d9c912ac7f254db405abe661207a8",
+  "final_log": "logs/local_followup_final.log",
+  "notes": [
+    "First remote readback used nonexistent inputs.input_sha256 key; original KeyError retained. Corrected read-only check uses authoritative inputs.files and passed. No report or training artifact was changed by this diagnostic correction.",
+    "Source statistics manifests and generated outputs remain immutable; delivery summary and combined metric tables are separate hashed artifacts."
+  ]
+}

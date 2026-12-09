@@ -1,0 +1,87 @@
+START_UTC 2026-12-09T02:14:24.164192+00:00 JOB_ID=local CPU_THREADS=1 GPU=none
+ENVIRONMENT 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)]
+SOURCE_SHA256 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py c89afe32a5cc51b7824652058291e58c630207752e3add54b2a7c47c149e3793
+SOURCE_SHA256 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.sh 7918af7212a2e419bd4a452233d63f929d74e3cce51e10e8a14ef67acc783664
+PYTHON_AST=passed
+BASH_SYNTAX=passed
+COMMAND ["/Library/Developer/CommandLineTools/usr/bin/python3", "/Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py", "--help"]
+usage: audit_repository.py [-h] [--project-root PROJECT_ROOT]
+                           [--output-dir OUTPUT_DIR] [--checks [{standard}]]
+
+Inventory Git publish candidates and run optional metadata-only checks. Only
+Git's tracked/nonignored candidates are inspected; ignored data and model
+payloads are untouched. Reports describe this checkout, not a training replay.
+Each invocation keeps a separate output directory and subprocess logs.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --output-dir OUTPUT_DIR
+  --checks [{standard}]
+                        run standard metadata checks; omit this option for
+                        inventory only
+COMMAND ["/Library/Developer/CommandLineTools/usr/bin/python3", "/Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py", "--checks", "--help"]
+usage: audit_repository.py [-h] [--project-root PROJECT_ROOT]
+                           [--output-dir OUTPUT_DIR] [--checks [{standard}]]
+
+Inventory Git publish candidates and run optional metadata-only checks. Only
+Git's tracked/nonignored candidates are inspected; ignored data and model
+payloads are untouched. Reports describe this checkout, not a training replay.
+Each invocation keeps a separate output directory and subprocess logs.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --output-dir OUTPUT_DIR
+  --checks [{standard}]
+                        run standard metadata checks; omit this option for
+                        inventory only
+COMMAND ["/Library/Developer/CommandLineTools/usr/bin/python3", "/Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py", "--checks", "standard", "--help"]
+usage: audit_repository.py [-h] [--project-root PROJECT_ROOT]
+                           [--output-dir OUTPUT_DIR] [--checks [{standard}]]
+
+Inventory Git publish candidates and run optional metadata-only checks. Only
+Git's tracked/nonignored candidates are inspected; ignored data and model
+payloads are untouched. Reports describe this checkout, not a training replay.
+Each invocation keeps a separate output directory and subprocess logs.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --output-dir OUTPUT_DIR
+  --checks [{standard}]
+                        run standard metadata checks; omit this option for
+                        inventory only
+COMMAND ["/Library/Developer/CommandLineTools/usr/bin/python3", "/Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py", "--project-root", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_auditor_validation_q677l7zw/fixture", "--output-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_auditor_validation_q677l7zw/output"]
+INVENTORY_START CANDIDATES=10 OUTPUT=/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_auditor_validation_q677l7zw/output/20261209T021424Z_46178
+{"exit_status": 1, "files": 10, "findings": 7, "report": "/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_auditor_validation_q677l7zw/output/20261209T021424Z_46178/report.json", "status": "issues_found"}
+EXPECTED_FINDINGS_VALIDATED ['bash_syntax', 'broken_symlink', 'external_symlink', 'oversized_publish_file', 'possible_secret', 'python_parse', 'symlink_target_not_publishable'] IGNORED_INPUTS_UNTOUCHED=passed INTERNAL_SYMLINK_PARSE=passed
+COMMAND ["bash", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_auditor_validation_q677l7zw/slurm_script", "--help"] SLURM_SUBMIT_DIR /Users/s441944/Documents/ChatGPT/ML_code ECG_PYTHON /Library/Developer/CommandLineTools/usr/bin/python3
+START_UTC=2026-12-09T02:14:24Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+RESOURCES=1_CPU_0_GPU MEMORY=4GB TIME_LIMIT=15min PROJECT=/Users/s441944/Documents/ChatGPT/ML_code PYTHON=/Library/Developer/CommandLineTools/usr/bin/python3 LOG=/Users/s441944/Documents/ChatGPT/ML_code/provenance/logs/repository_audit_20261209T021424Z_46184.log
+WRAPPER_COMMAND=bash /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.sh --help 
+ENVIRONMENT python=3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)] platform=macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 7918af7212a2e419bd4a452233d63f929d74e3cce51e10e8a14ef67acc783664 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.sh
+SOURCE_SHA256 c89afe32a5cc51b7824652058291e58c630207752e3add54b2a7c47c149e3793 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py
+git version 2.50.1 (Apple Git-155)
+GIT_REVISION=unborn; source SHA256 is authoritative
+PYTHON_COMMAND=/Library/Developer/CommandLineTools/usr/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py --project-root /Users/s441944/Documents/ChatGPT/ML_code --help 
+usage: audit_repository.py [-h] [--project-root PROJECT_ROOT]
+                           [--output-dir OUTPUT_DIR] [--checks [{standard}]]
+
+Inventory Git publish candidates and run optional metadata-only checks. Only
+Git's tracked/nonignored candidates are inspected; ignored data and model
+payloads are untouched. Reports describe this checkout, not a training replay.
+Each invocation keeps a separate output directory and subprocess logs.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --output-dir OUTPUT_DIR
+  --checks [{standard}]
+                        run standard metadata checks; omit this option for
+                        inventory only
+END_UTC=2026-12-09T02:14:24Z EXIT_STATUS=0 JOB_ID=local STEP_ID=none
+SLURM_SPOOL_CANONICAL_SCRIPT=passed ECG_PYTHON_SELECTION=passed
+END_UTC 2026-12-09T02:14:24.622311+00:00 EXIT_STATUS=0

@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "completed_at_chicago": "2026-12-07T05:14:44.404150-06:00",
+  "report_manifest_sha256": {
+    "matched_main_v2_trainloss_best": "527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d",
+    "main_v2_patch_size_benchmark": "2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81"
+  },
+  "input_output_summary_audit_hashes_all_passed": true,
+  "readme_append_only": true,
+  "sacct_command": [
+    "sacct",
+    "-n",
+    "-P",
+    "-j",
+    "3646472.23,3648681.19,3649318.4,3648681.22",
+    "--format=JobIDRaw,State,ExitCode"
+  ],
+  "sacct_stdout": "3646472.23|COMPLETED|0:0\n3648681.19|COMPLETED|0:0\n3648681.22|COMPLETED|0:0\n3649318.4|COMPLETED|0:0\n",
+  "sacct_stderr": "",
+  "sacct_exit_status": 0,
+  "steps": {
+    "3646472.23": {
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    "3648681.19": {
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    "3648681.22": {
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    "3649318.4": {
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  },
+  "completion_verification_sha256": "a05ff8c0deabd1bc34340cb5efadcd5fd4e5821b153cf449fab5b15c4ba6060c"
+}

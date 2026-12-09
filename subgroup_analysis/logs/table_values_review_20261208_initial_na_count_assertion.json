@@ -1,0 +1,234 @@
+{
+  "status": "fail",
+  "started_at_utc": "2026-12-08T09:20:38.356023+00:00",
+  "ended_at_utc": "2026-12-08T09:20:38.455394+00:00",
+  "method": "Independent Python stdlib csv + zipfile + ElementTree parsing, without spreadsheet author libraries. Reconstructed every exported value from frozen source CSV rows, then inspected raw XLSX cell types and number formats.",
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "command": "python3 /private/tmp/subgroup_table_value_review.py",
+  "review_code_sha256": "6aa04db5001af62be77256971b6d0509efbfc9eb65d22d9c7b28222248c73509",
+  "workbook_sha256": "20e865fd954fad24780a06307c9a34bd60fcc5e31f623750e1c7013069f63386",
+  "html_sha256": "148df9c660230989239b6a8f47fd6a441b9f6f7c3eb5b33afa75352caea4805e",
+  "csv_sha256": {
+    "subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24"
+  },
+  "checked": {
+    "all_cells": 1227,
+    "numeric_cells": 681,
+    "percentage_cells": 430,
+    "difference_pp_cells": 12,
+    "na_cells": 26,
+    "status_cells": 142
+  },
+  "checks": {
+    "all_exported_rows_and_cells_checked": true,
+    "site_raw_codes_remain_exact_strings": true,
+    "device_names_internal_spaces_preserved": true,
+    "failure_rate_denominators_equal_true_class_support": true,
+    "alternate_denominators_equal_all_errors": true,
+    "numeric_percent_storage_zero_to_one": true,
+    "difference_values_scaled_to_percentage_points": true,
+    "sparse_and_absent_flags_match_csv_with_empty_group_special_case": true,
+    "empty_groups_remain_na_not_zero": false
+  },
+  "tables": [
+    {
+      "table": "overall",
+      "sheet": "Overall",
+      "data_range": "B8:J10",
+      "rows": 3,
+      "checked_cells": 27,
+      "numeric_cells": 24,
+      "result": "pass"
+    },
+    {
+      "table": "balanced",
+      "sheet": "Overall",
+      "data_range": "B18:H20",
+      "rows": 3,
+      "checked_cells": 21,
+      "numeric_cells": 15,
+      "result": "pass"
+    },
+    {
+      "table": "class_recall",
+      "sheet": "Overall",
+      "data_range": "B28:H39",
+      "rows": 12,
+      "checked_cells": 84,
+      "numeric_cells": 48,
+      "result": "pass"
+    },
+    {
+      "table": "age",
+      "sheet": "Demographics",
+      "data_range": "B8:I22",
+      "rows": 15,
+      "checked_cells": 120,
+      "numeric_cells": 69,
+      "result": "pass"
+    },
+    {
+      "table": "sex",
+      "sheet": "Demographics",
+      "data_range": "B30:I38",
+      "rows": 9,
+      "checked_cells": 72,
+      "numeric_cells": 36,
+      "result": "pass"
+    },
+    {
+      "table": "sex_difference",
+      "sheet": "Demographics",
+      "data_range": "B46:H48",
+      "rows": 3,
+      "checked_cells": 21,
+      "numeric_cells": 15,
+      "result": "pass"
+    },
+    {
+      "table": "age_recall",
+      "sheet": "Demographics",
+      "data_range": "B56:I107",
+      "rows": 52,
+      "checked_cells": 416,
+      "numeric_cells": 208,
+      "result": "pass"
+    },
+    {
+      "table": "sex_recall",
+      "sheet": "Demographics",
+      "data_range": "B115:I138",
+      "rows": 24,
+      "checked_cells": 192,
+      "numeric_cells": 96,
+      "result": "pass"
+    },
+    {
+      "table": "quality",
+      "sheet": "Acquisition",
+      "data_range": "B8:I9",
+      "rows": 2,
+      "checked_cells": 16,
+      "numeric_cells": 10,
+      "result": "pass"
+    },
+    {
+      "table": "quality_difference",
+      "sheet": "Acquisition",
+      "data_range": "B17:H17",
+      "rows": 1,
+      "checked_cells": 7,
+      "numeric_cells": 5,
+      "result": "pass"
+    },
+    {
+      "table": "artifact_types",
+      "sheet": "Acquisition",
+      "data_range": "B25:H28",
+      "rows": 4,
+      "checked_cells": 28,
+      "numeric_cells": 18,
+      "result": "pass"
+    },
+    {
+      "table": "site",
+      "sheet": "Acquisition",
+      "data_range": "B36:I38",
+      "rows": 3,
+      "checked_cells": 24,
+      "numeric_cells": 15,
+      "result": "pass"
+    },
+    {
+      "table": "device",
+      "sheet": "Acquisition",
+      "data_range": "B46:I50",
+      "rows": 5,
+      "checked_cells": 40,
+      "numeric_cells": 25,
+      "result": "pass"
+    },
+    {
+      "table": "failure_modes",
+      "sheet": "Failures",
+      "data_range": "B8:I13",
+      "rows": 6,
+      "checked_cells": 48,
+      "numeric_cells": 30,
+      "result": "pass"
+    },
+    {
+      "table": "multiplicity",
+      "sheet": "Failures",
+      "data_range": "B21:I29",
+      "rows": 9,
+      "checked_cells": 72,
+      "numeric_cells": 36,
+      "result": "pass"
+    },
+    {
+      "table": "alternate",
+      "sheet": "Failures",
+      "data_range": "B37:H39",
+      "rows": 3,
+      "checked_cells": 21,
+      "numeric_cells": 15,
+      "result": "pass"
+    },
+    {
+      "table": "sensitivity",
+      "sheet": "Failures",
+      "data_range": "B47:J48",
+      "rows": 2,
+      "checked_cells": 18,
+      "numeric_cells": 16,
+      "result": "pass"
+    }
+  ],
+  "exported_group_size_extrema": {
+    "age": {
+      "min_n": 0,
+      "max_n": 3900,
+      "rows_checked": 15
+    },
+    "sex": {
+      "min_n": 0,
+      "max_n": 4852,
+      "rows_checked": 9
+    },
+    "quality": {
+      "min_n": 405,
+      "max_n": 1393,
+      "rows_checked": 2
+    },
+    "site": {
+      "min_n": 434,
+      "max_n": 687,
+      "rows_checked": 3
+    },
+    "device": {
+      "min_n": 134,
+      "max_n": 545,
+      "rows_checked": 5
+    },
+    "multiplicity": {
+      "min_n": 0,
+      "max_n": 5454,
+      "rows_checked": 9
+    }
+  },
+  "edge_cases": [
+    "All empty age, sex and zero-target groups preserve n.a. rates and CIs; display flag Empty group summarizes N=0, missing classes and unavailable CI.",
+    "Georgia Unknown age N=58 error rate and class Recall values checked; its Macro-F1 CI is unavailable in source CSV but this metric is not part of the exported demographics tables.",
+    "Specific quality annotations include smallest electrode group N=2 and largest static-noise N=239, with N<50/Class absent flags preserved.",
+    "Only prespecified site/device N>=100 groups exported: site N=434..687, device N=134..545. Smaller original groups stay in source CSV and are not falsely represented as exported.",
+    "Class-specific recall includes sparse PTB under-40 and Georgia Unknown-age class supports.",
+    "Difference values and 95% CIs are numeric percentage points, not fractions displayed with percent style."
+  ],
+  "errors": []
+}

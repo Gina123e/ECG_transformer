@@ -1,0 +1,29 @@
+{
+  "allocation": "3649318",
+  "command": [
+    "bash",
+    "model/train.slurm",
+    "--on-allocation",
+    "3649318",
+    "evaluate",
+    "--config",
+    "model/configs/main_v2_trainloss_best.yaml",
+    "--seed",
+    "44",
+    "--device",
+    "cuda",
+    "--run-dir",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44",
+    "--data-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "--label-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels",
+    "--evaluation-id",
+    "frozen_test"
+  ],
+  "model": "main_v2",
+  "registered_selection_sha256": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+  "started_at_chicago": "2026-12-07T03:32:25.313911-06:00",
+  "started_at_utc": "2026-12-07T09:32:25.313927+00:00",
+  "status": "submission_pending"
+}

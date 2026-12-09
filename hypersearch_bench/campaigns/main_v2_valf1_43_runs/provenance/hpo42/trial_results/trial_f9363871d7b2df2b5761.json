@@ -1,0 +1,50 @@
+{
+  "best_epoch": 14,
+  "best_train_loss": 0.4800936472113883,
+  "checkpoint_path": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_f9363871d7b2df2b5761_seed43/checkpoints/best.pt",
+  "checkpoint_sha256": "cfc3526ccf44c09fce137112100716c1c88ce243b7d265112813832f5353399f",
+  "config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_f9363871d7b2df2b5761.yaml",
+  "config_sha256": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e",
+  "early_stopping_monitor": "validation_macro_f1",
+  "epochs_completed": 26,
+  "final_bad_epochs": 12,
+  "final_model_restored_from_best": true,
+  "history_sha256": "5bf2b9290b725f0a37308f154ed2aafddae9e3431dbda2d1ba021e3860d918e4",
+  "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_f9363871d7b2df2b5761_seed43",
+  "run_fingerprint": "062dbc63e25d23b9cf2216d81ac5d8f9bad989ca88a11af90e48f07c85ab03b9",
+  "seed": 43,
+  "selected_validation_loss": 1.037302078984607,
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "selection_sha256": "124c87446175965bcfd07a9185c7b09b98967008eb13a00c3192bbf35a89f7cd",
+  "stopping_reason": "patience",
+  "task_key": "trial_f9363871d7b2df2b5761",
+  "test_access_for_selection": false,
+  "test_loss_observed_each_epoch": true,
+  "training_index": 21,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.4816085441445599,
+  "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+  "worker_index": 3
+}

@@ -1,0 +1,58 @@
+START_UTC=2026-12-07T23:35:41Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=10
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/logs/reproduce_20261207T233541Z_2658116.log
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduce.py figures --output reproduced/packaging_figures_remote 
+ATTEMPT={"arguments": {"command": "figures", "output": "reproduced/packaging_figures_remote"}, "bash_log": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/logs/reproduce_20261207T233541Z_2658116.log", "command": ["/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python", "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduce.py", "figures", "--output", "reproduced/packaging_figures_remote"], "packages": {"PyYAML": "6.0.3", "matplotlib": "3.11.2", "numpy": "2.2.5", "scikit-learn": "1.9.1", "scipy": "1.15.3", "torch": "2.8.0+cu126"}, "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "project_root": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "slurm_job_id": "3649318", "slurm_step_id": "10", "source_sha256": {"reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37", "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"}, "started_at_utc": "2026-12-07T23:35:41.563119+00:00"}
+BUNDLE_VERIFY={"bytes_checked": 258121718, "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a", "files_checked": 267, "manifest_sha256": "8e916f2131889432113f2d443420e9aec37ea039a0d262672ac3c1f4fd1b1bf9", "original_request_hash_checks": 55}
+SUBPROCESS_START=2026-12-07T23:35:44.130438+00:00
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/figures/plot_results.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduced/packaging_figures_remote
+{
+  "status": "pass",
+  "start_utc": "2026-12-07T23:35:48Z",
+  "end_utc": "2026-12-07T23:35:50Z",
+  "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/figures/plot_results.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduced/packaging_figures_remote",
+  "working_directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation",
+  "resources": "1 CPU thread; no GPU; no inference; no bootstrap recomputation",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "numpy": "2.2.5",
+  "matplotlib": "3.11.2",
+  "program_sha256": "9cfc20720756794c447150d4ed4c68aca63c7540ac2833e31165eb599de8a05d",
+  "inputs": {
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv": "8c9b4fc07d494b9e3cd29d30987938893fbc983babd5dbc83fae6a02dab75104",
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/paired_differences.csv": "0cef947198dcf6af485a0f814f85bb0c65fb27b42c5711ad2929b1824df3c17e"
+  },
+  "report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+  "plotted_contrasts": 36,
+  "contrast_point_checks": 36,
+  "archival_table_validation": {
+    "status": "not_present"
+  },
+  "direction": "full V2 minus ablation; recall scaled by 100 to percentage points",
+  "ci_scope": "single fitted seed44; 1000 paired bootstrap draws; test sampling only; unadjusted",
+  "outputs": [
+    {
+      "file": "macro_f1_paired_difference.png",
+      "sha256": "cd322a94b9f3d760ffd3e0253fa390430e8261ca46a1180f0267061a26abb714"
+    },
+    {
+      "file": "macro_f1_paired_difference.pdf",
+      "sha256": "78065e105549c051a2aa7d0ea3798242468139372f604125e299509221e2e461"
+    },
+    {
+      "file": "abnormal_recall_paired_difference.png",
+      "sha256": "4a8bcc3e2aaeda2e5bb56a53866c4d3fe84b7c26d1b8e525832f0a47e34a9464"
+    },
+    {
+      "file": "abnormal_recall_paired_difference.pdf",
+      "sha256": "04f7618e30b90a88eb27f283dd3177d1d7b807047dbb86b4b57533191bd85498"
+    },
+    {
+      "file": "plotted_contrasts.csv",
+      "sha256": "8cf49e638909751acc9b8f0e70cbcb9cd1414cd68c2708d10cb962cd3e865065"
+    }
+  ]
+}
+SUBPROCESS_END=2026-12-07T23:35:50.643860+00:00 EXIT_STATUS=0
+ATTEMPT_RECORD=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/logs/attempt_20261207T233541.529052Z_2658124.json
+END_UTC=2026-12-07T23:35:50.654194+00:00 EXIT_STATUS=0
+END_UTC=2026-12-07T23:35:50Z EXIT_STATUS=0

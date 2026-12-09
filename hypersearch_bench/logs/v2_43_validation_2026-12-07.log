@@ -1,0 +1,200 @@
+{"archive": "/tmp/ecg_v2_43_archive_review", "archive_manifest_sha256": "e67c32c0f273b7b4dca1b2ad0f06aa8acb4922c8a84dacc18a2463855e568d44", "argv": ["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/test_v2_training_archive.py"], "cwd": "/Users/s441944/Documents/ChatGPT/ML_code", "event": "START", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "resources": "1 CPU; metadata and checkpoint hashing only; no model computation", "source_hashes": {"hypersearch_bench/v2_training_archive.py": "daca7bff7359d6d96ceab697a91e47565602f3da27e8d702a7f04c0baad7312d", "tests/test_v2_training_archive.py": "ca79e4f7c9fcd271ea3bd1baff4716f70f739879b3c0de5147d797400d8c4adf"}, "time_chicago": "2026-12-07T12:58:02.529658-06:00"}
+test_01_real_counts_and_single_run_maximum (__main__.PortableV2TrainingArchiveTests.test_01_real_counts_and_single_run_maximum) ... ok
+test_02_relocated_cli_without_original_model_runs (__main__.PortableV2TrainingArchiveTests.test_02_relocated_cli_without_original_model_runs) ... ok
+test_03_report_rebuild_is_byte_identical (__main__.PortableV2TrainingArchiveTests.test_03_report_rebuild_is_byte_identical) ... ok
+test_04_history_byte_tampering_rejected (__main__.PortableV2TrainingArchiveTests.test_04_history_byte_tampering_rejected) ... ok
+test_05_manifest_path_escape_rejected (__main__.PortableV2TrainingArchiveTests.test_05_manifest_path_escape_rejected) ... ok
+test_06_external_symlink_rejected_even_for_identical_bytes (__main__.PortableV2TrainingArchiveTests.test_06_external_symlink_rejected_even_for_identical_bytes) ... ok
+test_07_all_checkpoint_policy_refuses_missing_weights (__main__.PortableV2TrainingArchiveTests.test_07_all_checkpoint_policy_refuses_missing_weights) ... ok
+test_08_available_checkpoint_policy_hashes_two_unique_runs (__main__.PortableV2TrainingArchiveTests.test_08_available_checkpoint_policy_hashes_two_unique_runs) ... ok
+test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output) ... FAIL
+test_10_replay_worker_refuses_non_slurm_before_subprocess (__main__.PortableV2TrainingArchiveTests.test_10_replay_worker_refuses_non_slurm_before_subprocess) ... ok
+
+======================================================================
+FAIL: test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 182, in test_09_plan_has_exactly_43_commands_and_creates_no_output
+    self.assertEqual(command[command.index("--config") + 1], str(self.copy / row["config_path"]))
+AssertionError: '/private/var/folders/5w/vk8w36ms7lg4857_5b[131 chars]yaml' != '/var/folders/5w/vk8w36ms7lg4857_5bhcjncm00[123 chars]yaml'
+- /private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_62kdt_6q/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_001.yaml
+? --------
++ /var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_62kdt_6q/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_001.yaml
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.922s
+
+FAILED (failures=1)
+{"event": "END", "time_chicago": "2026-12-07T12:58:05.524103-06:00", "exit_code": 1}
+{"archive": "/tmp/ecg_v2_43_archive_review", "archive_manifest_sha256": "e67c32c0f273b7b4dca1b2ad0f06aa8acb4922c8a84dacc18a2463855e568d44", "argv": ["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/test_v2_training_archive.py"], "cwd": "/Users/s441944/Documents/ChatGPT/ML_code", "event": "RETRY_START", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "reason": "Normalize macOS /var versus /private/var in test expected path; archive code unchanged for this fix", "resources": "1 CPU; metadata and checkpoint hashing only; no model computation", "source_hashes": {"hypersearch_bench/v2_training_archive.py": "daca7bff7359d6d96ceab697a91e47565602f3da27e8d702a7f04c0baad7312d", "tests/test_v2_training_archive.py": "bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994"}, "time_chicago": "2026-12-07T12:58:19.966835-06:00"}
+test_01_real_counts_and_single_run_maximum (__main__.PortableV2TrainingArchiveTests.test_01_real_counts_and_single_run_maximum) ... ok
+test_02_relocated_cli_without_original_model_runs (__main__.PortableV2TrainingArchiveTests.test_02_relocated_cli_without_original_model_runs) ... ok
+test_03_report_rebuild_is_byte_identical (__main__.PortableV2TrainingArchiveTests.test_03_report_rebuild_is_byte_identical) ... ok
+test_04_history_byte_tampering_rejected (__main__.PortableV2TrainingArchiveTests.test_04_history_byte_tampering_rejected) ... ok
+test_05_manifest_path_escape_rejected (__main__.PortableV2TrainingArchiveTests.test_05_manifest_path_escape_rejected) ... ok
+test_06_external_symlink_rejected_even_for_identical_bytes (__main__.PortableV2TrainingArchiveTests.test_06_external_symlink_rejected_even_for_identical_bytes) ... ok
+test_07_all_checkpoint_policy_refuses_missing_weights (__main__.PortableV2TrainingArchiveTests.test_07_all_checkpoint_policy_refuses_missing_weights) ... ok
+test_08_available_checkpoint_policy_hashes_two_unique_runs (__main__.PortableV2TrainingArchiveTests.test_08_available_checkpoint_policy_hashes_two_unique_runs) ... ok
+test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output) ... ok
+test_10_replay_worker_refuses_non_slurm_before_subprocess (__main__.PortableV2TrainingArchiveTests.test_10_replay_worker_refuses_non_slurm_before_subprocess) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.972s
+
+OK
+{"event": "END", "time_chicago": "2026-12-07T12:58:23.008152-06:00", "exit_code": 0}
+{"event": "FINAL_DEPLOYED_ARCHIVE_TEST", "time_chicago": "2026-12-07T12:59:47.433014-06:00", "command": ["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/test_v2_training_archive.py"], "sources": {"hypersearch_bench/v2_training_archive.py": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "hypersearch_bench/reproduce_v2_43.slurm": "1a31e4ac48db9174938abe2e99b6cd3d47d973668d4e84f2f56a4f7eb73437d3", "tests/test_v2_training_archive.py": "bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994"}}
+test_01_real_counts_and_single_run_maximum (__main__.PortableV2TrainingArchiveTests.test_01_real_counts_and_single_run_maximum) ... ERROR
+test_02_relocated_cli_without_original_model_runs (__main__.PortableV2TrainingArchiveTests.test_02_relocated_cli_without_original_model_runs) ... FAIL
+test_03_report_rebuild_is_byte_identical (__main__.PortableV2TrainingArchiveTests.test_03_report_rebuild_is_byte_identical) ... FAIL
+test_04_history_byte_tampering_rejected (__main__.PortableV2TrainingArchiveTests.test_04_history_byte_tampering_rejected) ... FAIL
+test_05_manifest_path_escape_rejected (__main__.PortableV2TrainingArchiveTests.test_05_manifest_path_escape_rejected) ... ok
+test_06_external_symlink_rejected_even_for_identical_bytes (__main__.PortableV2TrainingArchiveTests.test_06_external_symlink_rejected_even_for_identical_bytes) ... ok
+test_07_all_checkpoint_policy_refuses_missing_weights (__main__.PortableV2TrainingArchiveTests.test_07_all_checkpoint_policy_refuses_missing_weights) ... FAIL
+test_08_available_checkpoint_policy_hashes_two_unique_runs (__main__.PortableV2TrainingArchiveTests.test_08_available_checkpoint_policy_hashes_two_unique_runs) ... ERROR
+test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output) ... FAIL
+test_10_replay_worker_refuses_non_slurm_before_subprocess (__main__.PortableV2TrainingArchiveTests.test_10_replay_worker_refuses_non_slurm_before_subprocess) ... ok
+
+======================================================================
+ERROR: test_01_real_counts_and_single_run_maximum (__main__.PortableV2TrainingArchiveTests.test_01_real_counts_and_single_run_maximum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 100, in test_01_real_counts_and_single_run_maximum
+    result = self.quiet(archive_api.verify, self.copy, "none")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 78, in quiet
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+======================================================================
+ERROR: test_08_available_checkpoint_policy_hashes_two_unique_runs (__main__.PortableV2TrainingArchiveTests.test_08_available_checkpoint_policy_hashes_two_unique_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 162, in test_08_available_checkpoint_policy_hashes_two_unique_runs
+    result = self.quiet(archive_api.verify, self.copy, "available")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 78, in quiet
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+======================================================================
+FAIL: test_02_relocated_cli_without_original_model_runs (__main__.PortableV2TrainingArchiveTests.test_02_relocated_cli_without_original_model_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 114, in test_02_relocated_cli_without_original_model_runs
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : ARCHIVE_OPERATION {"mode": "verify", "started_at_chicago": "2026-12-07T12:59:48.245876-06:00", "argv": ["/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", "--project-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project", "--archive", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "verify", "--checkpoints", "available"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "archive": "/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+Traceback (most recent call last):
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 593, in <module>
+    main()
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 582, in main
+    verify(archive, args.checkpoints)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+
+======================================================================
+FAIL: test_03_report_rebuild_is_byte_identical (__main__.PortableV2TrainingArchiveTests.test_03_report_rebuild_is_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 123, in test_03_report_rebuild_is_byte_identical
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : ARCHIVE_OPERATION {"mode": "report", "started_at_chicago": "2026-12-07T12:59:48.295623-06:00", "argv": ["/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", "--project-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project", "--archive", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "report", "--checkpoints", "none"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "archive": "/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+Traceback (most recent call last):
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 593, in <module>
+    main()
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 584, in main
+    report(archive, args.checkpoints)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 450, in report
+    verification = verify(archive, policy, check_reports=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+
+======================================================================
+FAIL: test_04_history_byte_tampering_rejected (__main__.PortableV2TrainingArchiveTests.test_04_history_byte_tampering_rejected)
+----------------------------------------------------------------------
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 132, in test_04_history_byte_tampering_rejected
+    with self.assertRaisesRegex(ValueError, "Artifact SHA mismatch: .*history.csv"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Artifact SHA mismatch: .*history.csv" does not match "Artifact SHA mismatch: environment/requirements.lock"
+
+======================================================================
+FAIL: test_07_all_checkpoint_policy_refuses_missing_weights (__main__.PortableV2TrainingArchiveTests.test_07_all_checkpoint_policy_refuses_missing_weights)
+----------------------------------------------------------------------
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 158, in test_07_all_checkpoint_policy_refuses_missing_weights
+    with self.assertRaisesRegex(ValueError, "Missing checkpoint"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Missing checkpoint" does not match "Artifact SHA mismatch: environment/requirements.lock"
+
+======================================================================
+FAIL: test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/s441944/Documents/ChatGPT/ML_code/tests/test_v2_training_archive.py", line 175, in test_09_plan_has_exactly_43_commands_and_creates_no_output
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : ARCHIVE_OPERATION {"mode": "plan", "started_at_chicago": "2026-12-07T12:59:48.393220-06:00", "argv": ["/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", "--project-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project", "--archive", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "plan", "--output-root", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/future replay with spaces"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "archive": "/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+Traceback (most recent call last):
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 593, in <module>
+    main()
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 586, in main
+    plan(archive, args.output_root)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 489, in plan
+    verify(archive, "none")
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_v2_43_validation_wig_qr4c/independent_project/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.048s
+
+FAILED (failures=5, errors=2)
+{"event": "FINAL_TEST_END", "exit_code": 1, "time_chicago": "2026-12-07T12:59:48.588858-06:00"}
+{"event": "FINAL_DEPLOYED_ARCHIVE_RETRY", "reason": "restore requirements.lock excluded by overbroad sync; no source changes", "time_chicago": "2026-12-07T13:00:39.911250-06:00", "command": ["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "tests/test_v2_training_archive.py"], "sources": {"hypersearch_bench/v2_training_archive.py": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "hypersearch_bench/reproduce_v2_43.slurm": "1a31e4ac48db9174938abe2e99b6cd3d47d973668d4e84f2f56a4f7eb73437d3", "tests/test_v2_training_archive.py": "bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994"}}
+test_01_real_counts_and_single_run_maximum (__main__.PortableV2TrainingArchiveTests.test_01_real_counts_and_single_run_maximum) ... ok
+test_02_relocated_cli_without_original_model_runs (__main__.PortableV2TrainingArchiveTests.test_02_relocated_cli_without_original_model_runs) ... ok
+test_03_report_rebuild_is_byte_identical (__main__.PortableV2TrainingArchiveTests.test_03_report_rebuild_is_byte_identical) ... ok
+test_04_history_byte_tampering_rejected (__main__.PortableV2TrainingArchiveTests.test_04_history_byte_tampering_rejected) ... ok
+test_05_manifest_path_escape_rejected (__main__.PortableV2TrainingArchiveTests.test_05_manifest_path_escape_rejected) ... ok
+test_06_external_symlink_rejected_even_for_identical_bytes (__main__.PortableV2TrainingArchiveTests.test_06_external_symlink_rejected_even_for_identical_bytes) ... ok
+test_07_all_checkpoint_policy_refuses_missing_weights (__main__.PortableV2TrainingArchiveTests.test_07_all_checkpoint_policy_refuses_missing_weights) ... ok
+test_08_available_checkpoint_policy_hashes_two_unique_runs (__main__.PortableV2TrainingArchiveTests.test_08_available_checkpoint_policy_hashes_two_unique_runs) ... ok
+test_09_plan_has_exactly_43_commands_and_creates_no_output (__main__.PortableV2TrainingArchiveTests.test_09_plan_has_exactly_43_commands_and_creates_no_output) ... ok
+test_10_replay_worker_refuses_non_slurm_before_subprocess (__main__.PortableV2TrainingArchiveTests.test_10_replay_worker_refuses_non_slurm_before_subprocess) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.060s
+
+OK
+{"event": "FINAL_TEST_END", "exit_code": 0, "time_chicago": "2026-12-07T13:00:43.059424-06:00"}

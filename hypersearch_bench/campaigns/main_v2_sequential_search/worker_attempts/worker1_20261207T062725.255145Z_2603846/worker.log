@@ -1,0 +1,8 @@
+2026-12-07 06:27:25,538Z ERROR WORKER_FAILED worker=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 780, in worker
+    heartbeat(campaign, index, attempt['attempt_id'], current_action='resume_audit')
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 545, in heartbeat
+    worker = state['workers'][str(index)]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '1'

@@ -1,0 +1,80 @@
+START_UTC=2026-12-03T10:53:27Z JOB_ID=3636120 NODE=c304-005.ls6.tacc.utexas.edu
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz SAMPLING_RATE=500 CPU_COUNT=4
+POLICY=PTB-XL_train_only_per_lead_zscore; external_quarantine_103_user_approved
+PYTHON=3.9.7 NUMPY=1.21.2 SCIPY=1.6.1
+99916abf5886a415b19f68fe3a2b46108dc0e3f90860ec06afbcecdb501b81df  /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/normalize_ecg.py
+dbbb44fe636fed2687424c3a058a723e7e7792c1d19ba752fe822cd2a53363e0  /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/run_normalization.slurm
+40b02de7965699331f12e65b4cae51b8c69f2ca0768ff1d62d1b218707108236  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/quarantine_plan.json
+d5ecadc7e34c343291a408b9a9aeb8289831dbc3b5c9d3fb0bcbef53edc8a114  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/header_repairs/header_repairs.json
+Reusing completed source audit; normalization still verifies source hashes on read.
+COMMAND: /opt/apps/intel19/python3/3.9.7/bin/python3 -u /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization/normalize_ecg.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --sampling-rate 500 --challenge-sources georgia --source-manifest-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/official_manifests --header-repairs /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/header_repairs/header_repairs.json --quarantine-plan /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/quarantine_plan.json
+2026-12-03T04:53:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T04:57:13 Explicit external quarantine: 103 recordings; original source files retained
+2026-12-03T04:57:13 Inventory ptbxl_train: 17418 recordings, 87090000 timepoints
+2026-12-03T04:57:13 Inventory ptbxl_validation: 2183 recordings, 10915000 timepoints
+2026-12-03T04:57:13 Inventory ptbxl_test: 2198 recordings, 10990000 timepoints
+2026-12-03T04:57:13 Inventory external1_ecg_arrhythmia: 45055 recordings, 225275000 timepoints
+2026-12-03T04:57:13 Inventory external2_georgia: 10338 recordings, 51560000 timepoints
+2026-12-03T04:57:13 Reusing frozen PTB-XL train statistics: 3c968356da643758
+2026-12-03T04:57:13 Validating existing split: ptbxl_train
+2026-12-03T04:57:31 Validating existing split: ptbxl_validation
+2026-12-03T04:57:35 Validating existing split: ptbxl_test
+2026-12-03T04:57:45 Write external1_ecg_arrhythmia: 1000/45055 recordings
+2026-12-03T04:57:50 Write external1_ecg_arrhythmia: 2000/45055 recordings
+2026-12-03T04:57:55 Write external1_ecg_arrhythmia: 3000/45055 recordings
+2026-12-03T04:58:00 Write external1_ecg_arrhythmia: 4000/45055 recordings
+2026-12-03T04:58:04 Write external1_ecg_arrhythmia: 5000/45055 recordings
+2026-12-03T04:58:09 Write external1_ecg_arrhythmia: 6000/45055 recordings
+2026-12-03T04:58:14 Write external1_ecg_arrhythmia: 7000/45055 recordings
+2026-12-03T04:58:18 Write external1_ecg_arrhythmia: 8000/45055 recordings
+2026-12-03T04:58:23 Write external1_ecg_arrhythmia: 9000/45055 recordings
+2026-12-03T04:58:28 Write external1_ecg_arrhythmia: 10000/45055 recordings
+2026-12-03T04:58:33 Write external1_ecg_arrhythmia: 11000/45055 recordings
+2026-12-03T04:58:37 Write external1_ecg_arrhythmia: 12000/45055 recordings
+2026-12-03T04:58:42 Write external1_ecg_arrhythmia: 13000/45055 recordings
+2026-12-03T04:58:47 Write external1_ecg_arrhythmia: 14000/45055 recordings
+2026-12-03T04:58:51 Write external1_ecg_arrhythmia: 15000/45055 recordings
+2026-12-03T04:58:56 Write external1_ecg_arrhythmia: 16000/45055 recordings
+2026-12-03T04:59:01 Write external1_ecg_arrhythmia: 17000/45055 recordings
+2026-12-03T04:59:06 Write external1_ecg_arrhythmia: 18000/45055 recordings
+2026-12-03T04:59:11 Write external1_ecg_arrhythmia: 19000/45055 recordings
+2026-12-03T04:59:16 Write external1_ecg_arrhythmia: 20000/45055 recordings
+2026-12-03T04:59:20 Write external1_ecg_arrhythmia: 21000/45055 recordings
+2026-12-03T04:59:25 Write external1_ecg_arrhythmia: 22000/45055 recordings
+2026-12-03T04:59:30 Write external1_ecg_arrhythmia: 23000/45055 recordings
+2026-12-03T04:59:35 Write external1_ecg_arrhythmia: 24000/45055 recordings
+2026-12-03T04:59:40 Write external1_ecg_arrhythmia: 25000/45055 recordings
+2026-12-03T04:59:45 Write external1_ecg_arrhythmia: 26000/45055 recordings
+2026-12-03T04:59:49 Write external1_ecg_arrhythmia: 27000/45055 recordings
+2026-12-03T04:59:54 Write external1_ecg_arrhythmia: 28000/45055 recordings
+2026-12-03T04:59:59 Write external1_ecg_arrhythmia: 29000/45055 recordings
+2026-12-03T05:00:04 Write external1_ecg_arrhythmia: 30000/45055 recordings
+2026-12-03T05:00:09 Write external1_ecg_arrhythmia: 31000/45055 recordings
+2026-12-03T05:00:13 Write external1_ecg_arrhythmia: 32000/45055 recordings
+2026-12-03T05:00:18 Write external1_ecg_arrhythmia: 33000/45055 recordings
+2026-12-03T05:00:23 Write external1_ecg_arrhythmia: 34000/45055 recordings
+2026-12-03T05:00:28 Write external1_ecg_arrhythmia: 35000/45055 recordings
+2026-12-03T05:00:32 Write external1_ecg_arrhythmia: 36000/45055 recordings
+2026-12-03T05:00:37 Write external1_ecg_arrhythmia: 37000/45055 recordings
+2026-12-03T05:00:42 Write external1_ecg_arrhythmia: 38000/45055 recordings
+2026-12-03T05:00:46 Write external1_ecg_arrhythmia: 39000/45055 recordings
+2026-12-03T05:00:51 Write external1_ecg_arrhythmia: 40000/45055 recordings
+2026-12-03T05:00:56 Write external1_ecg_arrhythmia: 41000/45055 recordings
+2026-12-03T05:01:00 Write external1_ecg_arrhythmia: 42000/45055 recordings
+2026-12-03T05:01:05 Write external1_ecg_arrhythmia: 43000/45055 recordings
+2026-12-03T05:01:10 Write external1_ecg_arrhythmia: 44000/45055 recordings
+2026-12-03T05:01:14 Write external1_ecg_arrhythmia: 45000/45055 recordings
+2026-12-03T05:01:15 Write external1_ecg_arrhythmia: 45055/45055 recordings
+2026-12-03T05:01:44 Write external2_georgia: 1000/10338 recordings
+2026-12-03T05:01:49 Write external2_georgia: 2000/10338 recordings
+2026-12-03T05:01:54 Write external2_georgia: 3000/10338 recordings
+2026-12-03T05:01:58 Write external2_georgia: 4000/10338 recordings
+2026-12-03T05:02:03 Write external2_georgia: 5000/10338 recordings
+2026-12-03T05:02:08 Write external2_georgia: 6000/10338 recordings
+2026-12-03T05:02:12 Write external2_georgia: 7000/10338 recordings
+2026-12-03T05:02:17 Write external2_georgia: 8000/10338 recordings
+2026-12-03T05:02:22 Write external2_georgia: 9000/10338 recordings
+2026-12-03T05:02:26 Write external2_georgia: 10000/10338 recordings
+2026-12-03T05:02:28 Write external2_georgia: 10338/10338 recordings
+2026-12-03T05:02:46 Complete: normalized datasets and aggregate validation saved in /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz
+END_UTC=2026-12-03T11:02:47Z EXIT_CODE=0 JOB_ID=3636120

@@ -1,0 +1,27 @@
+model_id,description,implementation,historical_records,local_checkpoints,configs,run_ids
+d256_w2,Current selected D256/W2 single-scale CNN Transformer,local,44,8,model/configs/main_d256_w2.yaml;model/configs/alternatives/v10_unweighted_w2.yaml;model/configs/alternatives/v10_frequency_weighted_w2.yaml,cfg_0001889c5faff33d_seed42;cfg_070397437a4852c6_seed42;cfg_18ca73bdd1124d02_seed42;cfg_1b7757e643a8da21_seed42;cfg_2ba4dec1c2cdb3bb_seed42;cfg_46768416a352e011_seed42;cfg_5d2f90f38f0205cb_seed42;cfg_5d69aec3a5765897_seed42;cfg_6235ae681436d78b_seed42;cfg_7d92c6e20a03a038_seed42;cfg_8297a439ab5f4435_seed42;cfg_8297a439ab5f4435_seed43;cfg_8297a439ab5f4435_seed44;cfg_90d228f2a98e462e_seed42;cfg_a0f2128be4fbc2ee_seed42;cfg_a5be217e74f4f281_seed42;cfg_afff05395cea14c7_seed42;cfg_afff05395cea14c7_seed43;cfg_afff05395cea14c7_seed44;cfg_c113a09539d6c0e3_seed42;cfg_ded915165ac8c627_seed42;cfg_e090e0f2fa1d0874_seed42;cfg_f550bc21e54dbc56_seed42;weights_026d840bfb303811_seed42;weights_11cfeb7d1a36a092_seed42;weights_243f4e6fcd6fe10c_seed42;weights_2a5332cd173b3587_seed42;weights_5a508720514921fd_seed42;weights_5a508720514921fd_seed43;weights_5a508720514921fd_seed44;weights_60f2a6a420be4352_seed42;weights_7a2a15fe40507c28_seed42;weights_825d0237e53c6c14_seed42;weights_86851292e07192dd_seed42;weights_8a8372b4f118ac6e_seed42;weights_9b136c77ada30866_seed42;weights_9f63eaae9141743d_seed42;weights_b536e371f600d218_seed42;weights_c688691138e03db3_seed42;weights_e229d384ba748416_seed42;weights_ea93111845c8a35b_seed42;weights_fd163e581ca5f05d_seed42;v10_unweighted_w2_seed42;v10_frequency_weighted_w2_seed42
+main_v2,Main model V2: independent D256 patch encoding; early PE; CNN then W2 Transformer fusion; seed42 trained and evaluated on three test sets,local,1,2,model/configs/main_v2.yaml,main_v2_user_v1_seed42
+v0_reference_pe,V0 D160 overlapped-patch CNN Transformer with PE,local,1,0,model/configs/alternatives/v0_reference_pe.yaml,v0_reference_pe_seed42
+v0_nope,V0 without explicit positional encoding,local,1,0,model/configs/alternatives/v0_nope.yaml,cnn_transformer_nope_seed42
+v1_cls_mean,V1 D128 non-overlapping 25-sample patches; CLS+mean,local,1,0,model/configs/alternatives/v1_cls_mean.yaml,patch25_seed42
+v2_cls_attention,V2 internal CLS attention weighted patch pooling,local,1,0,model/configs/alternatives/v2_cls_attention.yaml,patch25_v2_seed42
+v3_nope,V3 V1 without explicit positional encoding,local,1,0,model/configs/alternatives/v3_nope.yaml,patch25_v3_seed42
+v4_d160,V4 V2 widened to D160,local,1,0,model/configs/alternatives/v4_d160.yaml,patch25_v4_seed42
+v5_four_layers,V5 V2 with four encoder layers,local,1,0,model/configs/alternatives/v5_four_layers.yaml,patch25_v5_seed42
+v6_patch_fusion,V6 V1 second convolution kernel7,local,1,0,model/configs/alternatives/v6_patch_fusion.yaml,patch25_v6_seed42
+v7_cls_max,"V7 overlapped CNN, D128, global attention, CLS+max",local,1,0,model/configs/alternatives/v7_cls_max.yaml,patch25_v7_seed42
+v7_gaussian,V7 training-only IID Gaussian noise std0.05,local,1,0,model/configs/alternatives/v7_gaussian.yaml,patch25_v7_gaussian_seed42
+v8_p15,"V8 15-sample stride, D128, four encoder layers",local,1,0,model/configs/alternatives/v8_p15.yaml,patch15_v8_seed42
+v8_p20,"V8 20-sample stride, D128, four encoder layers",local,1,0,model/configs/alternatives/v8_p20.yaml,patch20_v8_seed42
+v9_p30,"V9 30-sample stride, D128, four encoder layers",local,1,0,model/configs/alternatives/v9_p30.yaml,patch30_v9_seed42
+v9_p40,"V9 40-sample stride, D128, four encoder layers",local,1,0,model/configs/alternatives/v9_p40.yaml,patch40_v9_seed42
+v9_p50,"V9 50-sample stride, D128, four encoder layers",local,1,0,model/configs/alternatives/v9_p50.yaml,patch50_v9_seed42
+d256_w1,"V10 D256 single-scale W1, unweighted CE",local,1,1,model/configs/alternatives/d256_w1.yaml,v10_unweighted_w1_seed42
+d256_w5,"V10 D256 single-scale W5, unweighted CE",local,1,1,model/configs/alternatives/d256_w5.yaml,v10_unweighted_w5_seed42
+d256_w10,"V10 D256 single-scale W10, unweighted CE",local,1,1,model/configs/alternatives/d256_w10.yaml,v10_unweighted_w10_seed42
+d256_global,"V10 D256 global patch attention, one-way CLS",local,1,1,model/configs/alternatives/d256_global.yaml,v10_unweighted_global_seed42
+d128_w2_cap5,"V11 D128/W2, class weights capped at5",local,1,1,model/configs/alternatives/d128_w2_cap5.yaml,v11_w2_cap5_seed42
+multiscale_d128_mean,500-token D128 parallel5/10/20 branches; mean readout,local,1,1,model/configs/alternatives/multiscale_d128_mean.yaml,token_scale_seed42
+multiscale_d128_cls,500-token D128 parallel5/10/20 branches; CLS attention readout,local,1,1,model/configs/alternatives/multiscale_d128_cls.yaml,token_scale_cls_seed42
+bilstm,Original BiLSTM architecture; new matched-main protocol,local,1,1,model/configs/baselines/bilstm.yaml,historical_bilstm_seed42
+resnet,Original ResNet1dWang architecture; new matched-main protocol,local,1,1,model/configs/baselines/resnet.yaml,historical_resnet_seed42

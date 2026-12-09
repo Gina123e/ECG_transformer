@@ -1,0 +1,19 @@
+test_data_manifest_is_original_frozen_input (test_repository.RepositoryContracts) ... ok
+test_matched_settings_are_original_main_settings (test_repository.RepositoryContracts) ... ok
+test_registry_factories_and_architecture_sources_exist (test_repository.RepositoryContracts) ... ok
+test_selected_history_and_checkpoint_selection (test_repository.RepositoryContracts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK
+
+UTC=2026-12-07T05:37:24.208739+00:00 COMMAND=bash -n model/train.slurm hypersearch_bench/benchmark.slurm baseline_bench/benchmark.slurm
+EXIT_STATUS=0
+GIT_METADATA_CHECK authoritative nested data manifest is no longer ignored after root-anchored ignore fix.
+SHA256=4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1 FILE=model/train.py
+SHA256=472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90 FILE=model/train.slurm
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae FILE=requirements.lock
+SHA256=2fa732282cbf28fb5988012d2003597e2f06e8df017cee2ddd1a6dc4e0ac05ae FILE=pyproject.toml
+SHA256=fd5a23452392033a11787a6e2065d9b15e8dab1064755ca7c7d22acba1689778 FILE=.github/workflows/validate.yml

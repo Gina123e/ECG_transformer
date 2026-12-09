@@ -1,0 +1,819 @@
+{"started_utc": "2026-12-07T06:34:07.352274+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport json,datetime,subprocess\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ns=json.loads((c/'state.json').read_text())\nrows=[json.loads(p.read_text()) for p in (c/'trial_results').glob('*.json')]\nrows.sort(key=lambda r:-r['validation_macro_f1'])\nd={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stage':s.get('stage'),'workers':s.get('workers'),'completed_results':len(rows),'top3':rows[:3],'failures':[json.loads(p.read_text()) for p in (c/'failures').glob('*.json')],'recovery_audit':json.loads((c/'failure_recovery_audit.json').read_text()) if (c/'failure_recovery_audit.json').exists() else None,'active_steps':subprocess.run(['squeue','--steps','-u','jiafeng24','-o','%.18i %.24j %.10M %.20N'],capture_output=True,text=True).stdout}\nfor key,path in [('original_v2','model/runs/main_v2/main_v2_user_v1_seed42/selection.json'),('old_main','model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json')]:\n d[key]=json.loads(Path(path).read_text())\noc=Path('hypersearch_bench/campaigns/main_v2_optimizer_search')\nd['r1_workers']={p.name:json.loads(p.read_text()) for p in oc.glob('worker_*.json')}\nprint(json.dumps(d,indent=2))\nPY"], "ended_utc": "2026-12-07T06:34:08.802962+00:00", "exit_status": 0, "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]"}
+{
+  "checked_utc": "2026-12-07T06:34:08.804180+00:00",
+  "stage": "r2_dropout",
+  "workers": {
+    "0": {
+      "attempt_id": "worker0_20261207T062724.224562Z_684224",
+      "child_pid": 684225,
+      "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0",
+      "current_action": "train",
+      "current_task": "trial_5786efe47081e2eedaae",
+      "ended_at_utc": "2026-12-07T06:27:30.567495+00:00",
+      "error": "ValueError('Campaign stopped by worker failure: {\"at_utc\":\"2026-12-07T06:27:25.516167+00:00\",\"attempt_id\":\"worker1_20261207T062725.255145Z_2603846\",\"error\":\"KeyError(\\'1\\')\",\"stage\":\"r2_dropout\",\"worker_index\":1}')",
+      "exit_code": 1,
+      "heartbeat_at_utc": "2026-12-07T06:27:25.491110+00:00",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_id": "3646472",
+      "pid": 684224,
+      "started_at_utc": "2026-12-07T06:27:24.224597+00:00",
+      "status": "failed",
+      "step_id": "15",
+      "worker_index": 0
+    }
+  },
+  "completed_results": 9,
+  "top3": [
+    {
+      "best_epoch": 5,
+      "checkpoint_path": "model/runs/main_v2/main_v2_optimizer_v1_cfg_223a4641f349_seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "4dbe71016f7d0c69f85cc221faefc3aa7950ca18cc6ac7dec71e7244fcacc6be",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_223a4641f349.yaml",
+      "config_sha256": "d9700ce97ca5bfbb4ba61b6c646fa10eda5a18fff741de1d94b2c7d6a6c4470b",
+      "epochs_completed": 17,
+      "external_candidate_id": "cfg_223a4641f349",
+      "history_sha256": "fdfd5f2f25d4ac8114cd7408e782b817c001f59e4be010bfe552c4327e223469",
+      "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "imported_R1_new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_223a4641f349_seed42",
+      "run_fingerprint": "d4acd534a6bdd015a54c74b3248bbde25b7124b667e51ea5e71791fffb4accd3",
+      "seed": 42,
+      "selection_sha256": "ae9c0823f6808f9191009485c19def15111a2e0986d1f1dfac71c61f23cbc4a9",
+      "task_key": "trial_e2f5b696244b2fbe5ba7",
+      "test_access_for_selection": false,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "validation_macro_f1": 0.4813847384305181,
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": null
+    },
+    {
+      "best_epoch": 7,
+      "checkpoint_path": "model/runs/main_v2/main_v2_optimizer_v1_cfg_1893e0d3d111_seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "8845cd18c733a9bec91baefe41a602cd5063ce3dc73c093e666a8b1558c2f5dc",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_1893e0d3d111.yaml",
+      "config_sha256": "a335fc63649b7bbf338dbfc5e1c3543c6d03c4b8997fd293921d82c3007c3911",
+      "epochs_completed": 19,
+      "external_candidate_id": "cfg_1893e0d3d111",
+      "history_sha256": "a87585b12f1642693f6897786aca447d7976777d55cd6f58784b3bac2d4b16f0",
+      "hp_sha256": "5d69aec3a5765897396393620b1978dc41be10db74163efe18b9f49b237a1213",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0001,
+        "weight_decay": 0.01
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "imported_R1_new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_1893e0d3d111_seed42",
+      "run_fingerprint": "891ddeb5977562b74468ff8e710d7b6ce5d6e950873174cbdbcc02469e4a0839",
+      "seed": 42,
+      "selection_sha256": "ceb2140bccdeb410661f1a7f2c899dc4e43743a69d34b40f23ba784daf9c7bfd",
+      "task_key": "trial_68966358ef5b6d087e49",
+      "test_access_for_selection": false,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "validation_macro_f1": 0.4796148121417213,
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": null
+    },
+    {
+      "best_epoch": 5,
+      "checkpoint_path": "model/runs/main_v2/main_v2_optimizer_v1_cfg_394d828eff58_seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "6bdf2b727dcf09f669b26c95ad6404788869772c3c9c1a9233bdeb17fa0eb593",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_394d828eff58.yaml",
+      "config_sha256": "c27479e0321548103d50bad31d2b93d65456a2375fa7af7ee9fdbe07d47e002f",
+      "epochs_completed": 17,
+      "external_candidate_id": "cfg_394d828eff58",
+      "history_sha256": "4880f41dfce7e8a6da0244c99251505dd41773547d445aefc63c887531a75d64",
+      "hp_sha256": "a5be217e74f4f28178120e524ea721969a80ca71bc9221cbcbe89c0c4b94582b",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0001,
+        "weight_decay": 0.05
+      },
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "origin": "imported_R1_new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_394d828eff58_seed42",
+      "run_fingerprint": "142dacbbc029a9fc17f0f666380e146b14f59c370a6fdd12958ea7b46391d9ae",
+      "seed": 42,
+      "selection_sha256": "df05277a2840feb64f166ca9edbf73a12246893a8a97e0a114f01811b28d699e",
+      "task_key": "trial_b92c3451d0b92883856b",
+      "test_access_for_selection": false,
+      "training_sources": {
+        "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+        "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+        "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+        "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+        "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+      },
+      "validation_macro_f1": 0.47863921285677175,
+      "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+      "worker_index": null
+    }
+  ],
+  "failures": [
+    {
+      "at_utc": "2026-12-07T06:27:25.516167+00:00",
+      "attempt_id": "worker1_20261207T062725.255145Z_2603846",
+      "error": "KeyError('1')",
+      "stage": "r2_dropout",
+      "worker_index": 1
+    },
+    {
+      "at_utc": "2026-12-07T06:27:30.547597+00:00",
+      "attempt_id": "worker0_20261207T062724.224562Z_684224",
+      "error": "ValueError('Campaign stopped by worker failure: {\"at_utc\":\"2026-12-07T06:27:25.516167+00:00\",\"attempt_id\":\"worker1_20261207T062725.255145Z_2603846\",\"error\":\"KeyError(\\'1\\')\",\"stage\":\"r2_dropout\",\"worker_index\":1}')",
+      "stage": "r2_dropout",
+      "worker_index": 0
+    }
+  ],
+  "recovery_audit": {
+    "checked_utc": "2026-12-07T06:29:16.856365+00:00",
+    "failure": "Lustre localflock: lost concurrent worker state",
+    "new_trial_artifacts": [
+      {
+        "task": "trial_4cdb34083a91f20c213e",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_4cdb34083a91f20c213e_seed42",
+        "directory_exists": false,
+        "files": []
+      },
+      {
+        "task": "trial_5786efe47081e2eedaae",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_5786efe47081e2eedaae_seed42",
+        "directory_exists": false,
+        "files": []
+      },
+      {
+        "task": "trial_7726ea1aa1602f6fe56f",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_7726ea1aa1602f6fe56f_seed42",
+        "directory_exists": false,
+        "files": []
+      },
+      {
+        "task": "trial_87fc5eaf831b7ef63303",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_87fc5eaf831b7ef63303_seed42",
+        "directory_exists": false,
+        "files": []
+      },
+      {
+        "task": "trial_a76521bf5bf824053804",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_a76521bf5bf824053804_seed42",
+        "directory_exists": false,
+        "files": []
+      },
+      {
+        "task": "trial_b991c31ed056dddcb4ff",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_b991c31ed056dddcb4ff_seed42",
+        "directory_exists": false,
+        "files": []
+      }
+    ],
+    "committed_epoch_count": 0
+  },
+  "active_steps": "            STEPID                     NAME       TIME             NODELIST\n     3646472.batch                    batch 1-06:12:27             v330-001\n     3648681.batch                    batch    5:02:30             v330-004\n",
+  "original_v2": {
+    "best_checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+    "best_epoch": 12,
+    "best_validation_macro_f1": 0.45997960653656467,
+    "completed_at_utc": "2026-12-07T06:05:58.230616+00:00",
+    "epochs_completed": 24,
+    "model_id": "main_v2",
+    "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405",
+    "seed": 42,
+    "selection_data": "PTB-XL fold 9 only",
+    "stopping_reason": "patience",
+    "test_access": false
+  },
+  "old_main": {
+    "best_checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+    "best_epoch": 19,
+    "best_validation_macro_f1": 0.5116218679645401,
+    "completed_at_utc": "2026-12-07T01:47:17.632633+00:00",
+    "epochs_completed": 31,
+    "loss_weights": [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    "run_fingerprint": "e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016",
+    "seed": 42,
+    "selection_data": "PTB-XL fold9 only",
+    "stopping_reason": "patience",
+    "test_access": false,
+    "trained_in_this_search": true,
+    "weight_id": "weights_5a508720514921fd"
+  },
+  "r1_workers": {
+    "worker_1.json": {
+      "completed": [
+        "cfg_1893e0d3d111",
+        "cfg_223a4641f349",
+        "cfg_5a08dfddabdf",
+        "cfg_114c26234080"
+      ],
+      "current_candidate": "cfg_114c26234080",
+      "ended_at_utc": "2026-12-07T06:26:27.111472+00:00",
+      "exit_code": 0,
+      "job_id": "3648681",
+      "last_command": "bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_114c26234080.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_optimizer_v1_cfg_114c26234080_seed42",
+      "plan_sha256": "67df6699ec17da6b22c07925ebe157cb56e109956735fd3719dca7e51b00a30c",
+      "started_at_utc": "2026-12-07T06:20:05.616101+00:00",
+      "status": "completed",
+      "step_id": "7",
+      "worker_index": 1
+    },
+    "worker_0.json": {
+      "completed": [
+        "cfg_dd8d9e56adcf",
+        "cfg_394d828eff58",
+        "cfg_de5257d22117",
+        "cfg_c68c85f4ad39"
+      ],
+      "current_candidate": "cfg_c68c85f4ad39",
+      "ended_at_utc": "2026-12-07T06:26:29.792467+00:00",
+      "exit_code": 0,
+      "job_id": "3646472",
+      "last_command": "bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_c68c85f4ad39.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_optimizer_v1_cfg_c68c85f4ad39_seed42",
+      "plan_sha256": "67df6699ec17da6b22c07925ebe157cb56e109956735fd3719dca7e51b00a30c",
+      "started_at_utc": "2026-12-07T06:20:04.334100+00:00",
+      "status": "completed",
+      "step_id": "14",
+      "worker_index": 0
+    }
+  }
+}
+
+
+LOCAL_DOCUMENTATION_UPDATED=hypersearch_bench/campaigns/main_v2_sequential_search/README.md; EXIT_STATUS=0
+{"task": "live ETA check", "started_utc": "2026-12-07T06:51:28.523641+00:00", "ended_utc": "2026-12-07T06:51:29.981146+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport json,csv,datetime,statistics\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ns=json.loads((c/'state.json').read_text())\nnow=datetime.datetime.now(datetime.timezone.utc)\nresults=[json.loads(p.read_text()) for p in (c/'trial_results').glob('*.json')]\nattempts=[]\nfor p in (c/'attempts').glob('*/*/attempt.json'):\n a=json.loads(p.read_text())\n if a.get('status')=='completed':\n  a['elapsed_seconds']=(datetime.datetime.fromisoformat(a['ended_at_utc'])-datetime.datetime.fromisoformat(a['started_at_utc'])).total_seconds()\n  attempts.append({k:a.get(k) for k in ['task_key','hostname','worker_index','elapsed_seconds','started_at_utc','ended_at_utc']})\nworkers={}\nfor k,w in s['workers'].items():\n info={x:w.get(x) for x in ['status','hostname','current_action','current_task','heartbeat_at_utc','job_id','step_id']}\n t=s['tasks'].get(w.get('current_task'),{})\n if t:\n  run=Path(t['run_dir'])\n  h=list(csv.DictReader((run/'history.csv').open())) if (run/'history.csv').exists() else []\n  ap=c/'attempts'/t['task_key']/w['attempt_id']/'attempt.json'\n  if ap.exists():\n   a=json.loads(ap.read_text());info['attempt_elapsed_seconds']=(now-datetime.datetime.fromisoformat(a['started_at_utc'])).total_seconds()\n  info.update(epochs_completed=len(h),hp=t['hyperparameters'],best_epoch=max(range(len(h)),key=lambda i:float(h[i]['validation_macro_f1']))+1 if h else None,epoch_seconds_median=statistics.median(float(r['train_seconds'])+float(r['validation_seconds']) for r in h) if h else None)\n workers[k]=info\nd={'checked_utc':now.isoformat(),'stage':s['stage'],'failure':s['failure'],'completed_results':len(results),'known_tasks':len(s['tasks']),'total_expected':42 if s.get('ratio_in_top_two') is True else 44 if s.get('ratio_in_top_two') is False else [42,44],'workers':workers,'completed_new_attempts':attempts,'result_epoch_counts':[r['epochs_completed'] for r in results],'state_updated_at':s.get('updated_at_utc'),'complete_at':s.get('completed_at_utc')}\nif (c/'selection.json').exists():d['selection']=json.loads((c/'selection.json').read_text())\nprint(json.dumps(d,indent=2))\nPY"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T06:51:29.947952+00:00",
+  "stage": "hp_confirmation",
+  "failure": null,
+  "completed_results": 22,
+  "known_tasks": 23,
+  "total_expected": [
+    42,
+    44
+  ],
+  "workers": {
+    "0": {
+      "status": "running",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "current_action": "train",
+      "current_task": "trial_f9363871d7b2df2b5761",
+      "heartbeat_at_utc": "2026-12-07T06:51:26.939473+00:00",
+      "job_id": "3646472",
+      "step_id": "17",
+      "attempt_elapsed_seconds": 73.99635,
+      "epochs_completed": 13,
+      "hp": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "best_epoch": 10,
+      "epoch_seconds_median": 3.2425059592351317
+    },
+    "1": {
+      "status": "running",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "current_action": "wait",
+      "current_task": null,
+      "heartbeat_at_utc": "2026-12-07T06:51:27.585962+00:00",
+      "job_id": "3648681",
+      "step_id": "10"
+    }
+  },
+  "completed_new_attempts": [
+    {
+      "task_key": "trial_b991c31ed056dddcb4ff",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 91.420808,
+      "started_at_utc": "2026-12-07T06:43:28.537420+00:00",
+      "ended_at_utc": "2026-12-07T06:44:59.958228+00:00"
+    },
+    {
+      "task_key": "trial_018a0a18e822b4ba78b7",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 121.545101,
+      "started_at_utc": "2026-12-07T06:48:14.262630+00:00",
+      "ended_at_utc": "2026-12-07T06:50:15.807731+00:00"
+    },
+    {
+      "task_key": "trial_11b049da7ccc35abfa90",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 81.018321,
+      "started_at_utc": "2026-12-07T06:50:06.447627+00:00",
+      "ended_at_utc": "2026-12-07T06:51:27.465948+00:00"
+    },
+    {
+      "task_key": "trial_87fc5eaf831b7ef63303",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 97.17189,
+      "started_at_utc": "2026-12-07T06:40:14.231298+00:00",
+      "ended_at_utc": "2026-12-07T06:41:51.403188+00:00"
+    },
+    {
+      "task_key": "trial_a76521bf5bf824053804",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 111.840154,
+      "started_at_utc": "2026-12-07T06:43:23.538778+00:00",
+      "ended_at_utc": "2026-12-07T06:45:15.378932+00:00"
+    },
+    {
+      "task_key": "trial_f49b03317404e30819b6",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 91.49651,
+      "started_at_utc": "2026-12-07T06:45:15.753098+00:00",
+      "ended_at_utc": "2026-12-07T06:46:47.249608+00:00"
+    },
+    {
+      "task_key": "trial_ae4d91322f2b12a81537",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 81.568483,
+      "started_at_utc": "2026-12-07T06:46:47.347712+00:00",
+      "ended_at_utc": "2026-12-07T06:48:08.916195+00:00"
+    },
+    {
+      "task_key": "trial_db95e1e4392fe9908e43",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 111.88975,
+      "started_at_utc": "2026-12-07T06:48:14.416800+00:00",
+      "ended_at_utc": "2026-12-07T06:50:06.306550+00:00"
+    },
+    {
+      "task_key": "trial_3f374e09afad9093d4ba",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 91.497318,
+      "started_at_utc": "2026-12-07T06:45:15.666540+00:00",
+      "ended_at_utc": "2026-12-07T06:46:47.163858+00:00"
+    },
+    {
+      "task_key": "trial_ef7899a0ae4c0ce1c96a",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 86.508798,
+      "started_at_utc": "2026-12-07T06:46:47.444417+00:00",
+      "ended_at_utc": "2026-12-07T06:48:13.953215+00:00"
+    },
+    {
+      "task_key": "trial_5786efe47081e2eedaae",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 96.912679,
+      "started_at_utc": "2026-12-07T06:40:14.558112+00:00",
+      "ended_at_utc": "2026-12-07T06:41:51.470791+00:00"
+    },
+    {
+      "task_key": "trial_7726ea1aa1602f6fe56f",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "worker_index": 0,
+      "elapsed_seconds": 96.719487,
+      "started_at_utc": "2026-12-07T06:41:51.697937+00:00",
+      "ended_at_utc": "2026-12-07T06:43:28.417424+00:00"
+    },
+    {
+      "task_key": "trial_4cdb34083a91f20c213e",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "worker_index": 1,
+      "elapsed_seconds": 91.817877,
+      "started_at_utc": "2026-12-07T06:41:51.595372+00:00",
+      "ended_at_utc": "2026-12-07T06:43:23.413249+00:00"
+    }
+  ],
+  "result_epoch_counts": [
+    17,
+    18,
+    19,
+    18,
+    17,
+    17,
+    23,
+    25,
+    24,
+    17,
+    18,
+    17,
+    17,
+    17,
+    23,
+    17,
+    15,
+    17,
+    19,
+    23,
+    17,
+    14
+  ],
+  "state_updated_at": "2026-12-07T06:51:27.449870+00:00",
+  "complete_at": null
+}
+
+ETA_ESTIMATE={"basis": "One running HP confirmation fit, then 17 new weight-grid fits across two workers, 2-4 confirmation fits, stage barriers and final artifact audit. Early stopping can change actual duration.", "checked_chicago": "2026-12-07 00:51 CST", "checked_utc": "2026-12-07T06:51:29.947952+00:00", "completed": 22, "completed_new_trial_seconds_mean": 96.26209046153846, "completed_new_trial_seconds_median": 91.817877, "estimated_remaining_minutes": [15, 25], "exit_status": 0, "expected_total": [42, 44], "failure": null, "remaining_including_running": [20, 22], "stage": "hp_confirmation"}
+
+{"started_utc": "2026-12-07T06:58:53.086967+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 hypersearch_bench/sequential_search.py status --campaign hypersearch_bench/campaigns/main_v2_sequential_search && squeue -s -j 3646472,3648681 -o '%i %T %N' && sacct -j 3646472.17,3648681.10 --format=JobID,State,ExitCode,Start,End -P"], "ended_utc": "2026-12-07T06:58:54.801399+00:00", "exit_status": 0}
+2026-12-07 06:58:54,746Z INFO [node_login1_worker_na_job_local_step_none] START mode=status command=/opt/apps/intel19/python3/3.9.7/bin/python3 /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py status --campaign hypersearch_bench/campaigns/main_v2_sequential_search python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] source_sha256=1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6 job=None step=None hostname=login1.ls6.tacc.utexas.edu log=hypersearch_bench/campaigns/main_v2_sequential_search/logs/login1/orchestrator_status_node_login1_worker_na_job_local_step_none_20261207T065854.745020Z_2427761.log
+{
+  "audited_results": 29,
+  "campaign": "hypersearch_bench/campaigns/main_v2_sequential_search",
+  "expected_distinct_results": [
+    42,
+    44
+  ],
+  "failure": null,
+  "known_tasks": 40,
+  "pending_by_worker": {
+    "0": 6,
+    "1": 5
+  },
+  "plan_sha256": "bcbe8af6bb25c0e1b011d48dad2ab4075c2687acaa52a0d76206989f9fba0a9f",
+  "remaining_external_R1": 0,
+  "stage": "weight_grid",
+  "test_evaluation_performed": false,
+  "worker_status": {
+    "0": {
+      "current_action": "train",
+      "current_task": "trial_af7bb7d8c3c7aad0a687",
+      "heartbeat_at_utc": "2026-12-07T06:58:54.213773+00:00",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_id": "3646472",
+      "status": "running",
+      "step_id": "17"
+    },
+    "1": {
+      "current_action": "train",
+      "current_task": "trial_a536530184e4b6f2e6b7",
+      "heartbeat_at_utc": "2026-12-07T06:58:49.858579+00:00",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "job_id": "3648681",
+      "status": "running",
+      "step_id": "10"
+    }
+  }
+}
+2026-12-07 06:58:54,753Z INFO [node_login1_worker_na_job_local_step_none] END mode=status exit_status=0
+STEPID %T NODELIST
+3646472.17 %T v330-001
+3646472.batch %T v330-001
+3648681.10 %T v330-004
+3648681.batch %T v330-004
+squeue: error: Invalid job step format specification: T
+JobID|State|ExitCode|Start|End
+3646472.17|RUNNING|0:0|2026-12-07T00:40:03|Unknown
+3648681.10|RUNNING|0:0|2026-12-07T00:40:03|Unknown
+
+
+{"checked_utc": "2026-12-07T06:59:15.064126+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c 'from pathlib import Path\np=Path(\"hypersearch_bench/campaigns/main_v2_sequential_search/README.md\")\nwith p.open(\"a\") as f:f.write('\"'\"'\\nStatus snapshot at 2026-12-07 00:58:54 America/Chicago: 29 of 42-44 distinct config-seed results audited; stage=weight_grid; failure=null. Both workers remain RUNNING on Slurm steps 3646472.17 and 3648681.10. The optimizer, dropout, feedforward and hyperparameter three-seed confirmation stages have finished; loss-weight screening, weight-finalist confirmation and final audit are not complete. This is a live progress snapshot, not final selection. Raw evidence is in hypersearch_bench/logs/main_v2_sequential_monitor_2026-12-07.log.\\n'\"'\"')\nprint(\"Progress snapshot documented\")'"], "exit_status": 0}
+Progress snapshot documented
+MONITOR_AUTOMATION={"automation_id": "v2", "behavior": "Notify completion/failure/action-required; pause after final delivery or reported terminal error; no new test evaluation or duplicate training.", "expected_total": [42, 44], "failure": null, "interval_minutes": 5, "last_audited_results": 35, "last_checked_utc": "2026-12-07T07:04:42Z", "last_stage": "weight_grid", "recorded_utc": "2026-12-07T07:05:57.640891+00:00", "scope": "main_v2_sequential_search monitoring in current chat", "status": "ACTIVE", "worker_steps": ["3646472.17", "3648681.10"]}
+{"automation_id": "v2", "started_utc": "2026-12-07T07:11:29.129178+00:00", "ended_utc": "2026-12-07T07:11:30.659821+00:00", "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport json,csv,datetime,subprocess,hashlib\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ns=json.loads((c/'state.json').read_text());now=datetime.datetime.now(datetime.timezone.utc)\nr={'checked_utc':now.isoformat(),'stage':s['stage'],'failure':s['failure'],'audited_results':len(list((c/'trial_results').glob('*.json'))),'known_tasks':len(s['tasks']),'ratio_in_top_two':s.get('ratio_in_top_two'),'completed_at_utc':s.get('completed_at_utc'),'workers':{}}\nsteps=[]\nfor k,w in s['workers'].items():\n a={f:w.get(f) for f in ['status','hostname','job_id','step_id','current_action','current_task','heartbeat_at_utc','exit_code']}\n a['heartbeat_age_seconds']=(now-datetime.datetime.fromisoformat(w['heartbeat_at_utc'])).total_seconds()\n steps.append(w['job_id']+'.'+w['step_id'])\n if w.get('current_task'):\n  t=s['tasks'][w['current_task']];run=Path(t['run_dir']);p=run/'history.csv'\n  h=list(csv.DictReader(p.open())) if p.exists() else []\n  a['last_epoch']=h[-1:] if h else []\n  log=c/'attempts'/t['task_key']/w['attempt_id']/'training.log'\n  if log.exists():a['training_log_tail']=log.read_text().splitlines()[-4:]\n r['workers'][k]=a\nfor name,args in [('squeue',['squeue','--steps','-u','jiafeng24','-o','%.18i %.24j %.10M %.20N']),('sacct',['sacct','-j',','.join(steps),'-o','JobID,State,ExitCode,Start,End','-P'])]:\n p=subprocess.run(args,capture_output=True,text=True,timeout=20);r[name]={'exit_code':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nif s['stage']=='complete':\n def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\n r['selection']=json.loads((c/'selection.json').read_text())\n r['integrity']={n:sha(c/n)==h for n,h in s['artifacts_sha256'].items()}\n r['selection_hash_matches']=sha(c/'selection.json')==s['selection_sha256']\n r['unique_configurations']=len({json.dumps([t['hyperparameters'],t['loss_weights']],sort_keys=True) for t in s['tasks'].values()})\nlock=c/'campaign.metadata.lock'\nif lock.exists():\n r['lock']={'age_seconds':now.timestamp()-lock.stat().st_mtime,'owner':json.loads((lock/'owner.json').read_text()) if (lock/'owner.json').exists() else None}\nprint(json.dumps(r,indent=2))\nPY"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T07:11:30.589829+00:00",
+  "stage": "weight_confirmation",
+  "failure": null,
+  "audited_results": 40,
+  "known_tasks": 44,
+  "ratio_in_top_two": false,
+  "completed_at_utc": null,
+  "workers": {
+    "0": {
+      "status": "running",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_id": "3646472",
+      "step_id": "17",
+      "current_action": "train",
+      "current_task": "trial_009d5f0b6468da4c5e40",
+      "heartbeat_at_utc": "2026-12-07T07:11:25.870931+00:00",
+      "exit_code": null,
+      "heartbeat_age_seconds": 4.718898,
+      "last_epoch": [
+        {
+          "epoch": "14",
+          "train_accuracy": "0.6306674176288369",
+          "train_macro_f1": "0.5675457453107062",
+          "train_balanced_accuracy": "0.664704003938338",
+          "train_loss": "0.8478760347912835",
+          "train_unweighted_loss": "0.8548396407836123",
+          "train_target_weight_sum": "33562.99892425537",
+          "train_seconds": "3.23235075827688",
+          "validation_accuracy": "0.5523223279238948",
+          "validation_macro_f1": "0.46336232081961637",
+          "validation_balanced_accuracy": "0.5119355652659786",
+          "validation_loss": "1.1082121211520506",
+          "validation_seconds": "0.1574680581688881",
+          "completed_at_utc": "2026-12-07T07:11:26.406956+00:00"
+        }
+      ],
+      "training_log_tail": [
+        "2026-12-07 07:11:26,664Z INFO EPOCH model=main_v2 seed=44 epoch=14 train_loss=0.847876 validation_loss=1.108212 validation_macro_f1=0.463362 seconds=3.4 best_epoch=2 patience=12/12",
+        "2026-12-07 07:11:26,699Z INFO TRAIN_COMPLETE {\"best_checkpoint_sha256\":\"427fed94d4fa346f54c6aec6e349c496b62d99582bb2517dc0a56f0bf3427525\",\"best_epoch\":2,\"best_validation_macro_f1\":0.4760307715790385,\"completed_at_utc\":\"2026-12-07T07:11:26.679056+00:00\",\"epochs_completed\":14,\"model_id\":\"main_v2\",\"run_fingerprint\":\"f00f1754728da4e03d42beb8776bacad7e084c51a90f403b5dcc034eaa97f328\",\"seed\":44,\"selection_data\":\"PTB-XL fold 9 only\",\"stopping_reason\":\"patience\",\"test_access\":false}",
+        "2026-12-07 07:11:26,714Z INFO ATTEMPT_END exit_status=0",
+        "END_UTC=2026-12-07T07:11:27Z EXIT_STATUS=0 JOB_ID=3646472 STEP_ID=17"
+      ]
+    },
+    "1": {
+      "status": "running",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "job_id": "3648681",
+      "step_id": "10",
+      "current_action": "train",
+      "current_task": "trial_464b4f716e74510c20f5",
+      "heartbeat_at_utc": "2026-12-07T07:11:29.066769+00:00",
+      "exit_code": null,
+      "heartbeat_age_seconds": 1.52306,
+      "last_epoch": [
+        {
+          "epoch": "14",
+          "train_accuracy": "0.6265840608279358",
+          "train_macro_f1": "0.5621542040836027",
+          "train_balanced_accuracy": "0.6563400234537523",
+          "train_loss": "0.8545016909481188",
+          "train_unweighted_loss": "0.856127930976612",
+          "train_target_weight_sum": "33562.99878692627",
+          "train_seconds": "3.1288487780839205",
+          "validation_accuracy": "0.5819809736989368",
+          "validation_macro_f1": "0.4650972280021775",
+          "validation_balanced_accuracy": "0.49028567058037875",
+          "validation_loss": "1.0565732697501287",
+          "validation_seconds": "0.15974237024784088",
+          "completed_at_utc": "2026-12-07T07:11:27.904312+00:00"
+        }
+      ],
+      "training_log_tail": [
+        "2026-12-07 07:11:17,568Z INFO EPOCH model=main_v2 seed=43 epoch=11 train_loss=0.934284 validation_loss=1.092829 validation_macro_f1=0.448987 seconds=3.3 best_epoch=8 patience=3/12",
+        "2026-12-07 07:11:21,078Z INFO EPOCH model=main_v2 seed=43 epoch=12 train_loss=0.903449 validation_loss=1.039677 validation_macro_f1=0.459629 seconds=3.3 best_epoch=8 patience=4/12",
+        "2026-12-07 07:11:24,614Z INFO EPOCH model=main_v2 seed=43 epoch=13 train_loss=0.885885 validation_loss=1.078913 validation_macro_f1=0.440564 seconds=3.3 best_epoch=8 patience=5/12",
+        "2026-12-07 07:11:28,251Z INFO EPOCH model=main_v2 seed=43 epoch=14 train_loss=0.854502 validation_loss=1.056573 validation_macro_f1=0.465097 seconds=3.3 best_epoch=8 patience=6/12"
+      ]
+    }
+  },
+  "squeue": {
+    "exit_code": 0,
+    "stdout": "            STEPID                     NAME       TIME             NODELIST\n        3646472.17       ecg_v2_full_search      31:27             v330-001\n     3646472.batch                    batch 1-06:49:49             v330-001\n        3648681.10       ecg_v2_full_search      31:27             v330-004\n     3648681.batch                    batch    5:39:52             v330-004\n",
+    "stderr": ""
+  },
+  "sacct": {
+    "exit_code": 0,
+    "stdout": "JobID|State|ExitCode|Start|End\n3646472.17|RUNNING|0:0|2026-12-07T00:40:03|Unknown\n3648681.10|RUNNING|0:0|2026-12-07T00:40:03|Unknown\n",
+    "stderr": ""
+  }
+}
+
+{"task": "final search verification/delivery", "started_utc": "2026-12-07T07:16:15.153818+00:00", "ended_utc": "2026-12-07T07:16:16.713548+00:00", "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime,subprocess,statistics\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ndef read(p):return json.loads(p.read_text())\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ns=read(c/'state.json');sel=read(c/'selection.json')\nassert s['stage']=='complete' and s['failure'] is None and s.get('completed_at_utc')\nassert sel['complete'] is True and sel['selected_seed_set']==[42,43,44]\nassert sel['test_access_for_selection'] is False and sel['test_evaluation_performed'] is False\nchecks={p:sha(c/p)==h for p,h in s['artifacts_sha256'].items()}\nassert all(checks.values()) and sha(c/'selection.json')==s['selection_sha256']\ncount=42 if s['ratio_in_top_two'] else 44\nassert len(list((c/'trial_results').glob('*.json')))==len(s['tasks'])==sel['distinct_configuration_seed_results']==count\nassert len({json.dumps([t['hyperparameters'],t['loss_weights']],sort_keys=True) for t in s['tasks'].values()})==sel['unique_configurations']==36\nassert all(w['status']=='completed' and w.get('exit_code')==0 for w in s['workers'].values())\nsteps=[w['job_id']+'.'+w['step_id'] for w in s['workers'].values()]\nresult=subprocess.run(['sacct','-j',','.join(steps),'-o','JobID,State,ExitCode,Start,End','-P'],capture_output=True,text=True,check=True,timeout=20)\nlines={line.split('|')[0]:line.split('|') for line in result.stdout.splitlines()[1:]}\nassert all(lines[k][1:3]==['COMPLETED','0:0'] for k in steps),result.stdout\nselected=[]\nfor row in sel['selected_checkpoints']:\n p=Path(row['path']);r=Path(row['run_dir']);v=read(r/'selection.json')\n assert p.is_file() and sha(r/'selection.json')==row['selection_sha256']\n assert v['best_checkpoint_sha256']==row['sha256']\n assert sha(Path(row['training_config']))==row['training_config_sha256']\n selected.append({'seed':row['seed'],'validation_macro_f1':v['best_validation_macro_f1'],'best_epoch':v['best_epoch'],'checkpoint':row['path'],'checkpoint_bytes':p.stat().st_size})\nscores=[r['validation_macro_f1'] for r in selected]\nassert abs(statistics.mean(scores)-sel['mean_validation_macro_f1'])<1e-14\nassert abs(statistics.stdev(scores)-sel['std_validation_macro_f1'])<1e-14\nout={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'completed_at_utc':s['completed_at_utc'],'stage':s['stage'],'artifact_checks':checks,'results':count,'unique_configurations':36,'slurm':result.stdout,'hyperparameters':sel['selected_hyperparameters'],'loss_weights':sel['selected_loss_weights'],'seed_results':selected,'mean_validation_macro_f1':sel['mean_validation_macro_f1'],'std_validation_macro_f1':sel['std_validation_macro_f1'],'selection':sel,'checkpoint_audit':'Scheduler final audit already SHA-checked all checkpoint bytes; this monitor verifies selection/config hashes and checkpoint existence/size without recomputing all checkpoint hashes.'}\nprint(json.dumps(out,indent=2))\nPY"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T07:16:16.735760+00:00",
+  "completed_at_utc": "2026-12-07T07:13:46.690661+00:00",
+  "stage": "complete",
+  "artifact_checks": {
+    "RESULTS.md": true,
+    "finalist_seed_summary.csv": true,
+    "leaderboard.csv": true,
+    "run_index.json": true,
+    "selection.json": true
+  },
+  "results": 44,
+  "unique_configurations": 36,
+  "slurm": "JobID|State|ExitCode|Start|End\n3646472.17|COMPLETED|0:0|2026-12-07T00:40:03|2026-12-07T01:13:48\n3648681.10|COMPLETED|0:0|2026-12-07T00:40:03|2026-12-07T01:13:46\n",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    2.0,
+    5.0,
+    2.0
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "validation_macro_f1": 0.48220326545000786,
+      "best_epoch": 4,
+      "checkpoint": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_1123a584144afa6064b8_seed42/checkpoints/best.pt",
+      "checkpoint_bytes": 13122137
+    },
+    {
+      "seed": 43,
+      "validation_macro_f1": 0.4833921602075242,
+      "best_epoch": 10,
+      "checkpoint": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_c50d74b9c88cb112de04_seed43/checkpoints/best.pt",
+      "checkpoint_bytes": 13122137
+    },
+    {
+      "seed": 44,
+      "validation_macro_f1": 0.4954673944381526,
+      "best_epoch": 11,
+      "checkpoint": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+      "checkpoint_bytes": 13122137
+    }
+  ],
+  "mean_validation_macro_f1": 0.48702094003189494,
+  "std_validation_macro_f1": 0.007338958489721488,
+  "selection": {
+    "additional_training_fits_after_R1": 35,
+    "complete": true,
+    "distinct_configuration_seed_results": 44,
+    "finalist_summary": [
+      {
+        "hyperparameters": {
+          "dropout": 0.3,
+          "feedforward": 2048,
+          "lr": 0.0003,
+          "weight_decay": 0.001
+        },
+        "loss_weights": [
+          1.0,
+          2.0,
+          5.0,
+          2.0
+        ],
+        "mean_validation_macro_f1": 0.48702094003189494,
+        "seed_scores": {
+          "42": 0.48220326545000786,
+          "43": 0.4833921602075242,
+          "44": 0.4954673944381526
+        },
+        "std_validation_macro_f1": 0.007338958489721488,
+        "task_keys": [
+          "trial_1123a584144afa6064b8",
+          "trial_c50d74b9c88cb112de04",
+          "trial_640073218b9217635774"
+        ]
+      },
+      {
+        "hyperparameters": {
+          "dropout": 0.3,
+          "feedforward": 2048,
+          "lr": 0.0003,
+          "weight_decay": 0.001
+        },
+        "loss_weights": [
+          1.0,
+          6.68763557483731,
+          5.674233128834356,
+          4.762615859938208
+        ],
+        "mean_validation_macro_f1": 0.48147693866809743,
+        "seed_scores": {
+          "42": 0.4813847384305181,
+          "43": 0.4816085441445599,
+          "44": 0.48143753342921436
+        },
+        "std_validation_macro_f1": 0.0001169907220595468,
+        "task_keys": [
+          "trial_e2f5b696244b2fbe5ba7",
+          "trial_f9363871d7b2df2b5761",
+          "trial_11b049da7ccc35abfa90"
+        ]
+      },
+      {
+        "hyperparameters": {
+          "dropout": 0.3,
+          "feedforward": 2048,
+          "lr": 0.0003,
+          "weight_decay": 0.001
+        },
+        "loss_weights": [
+          1.0,
+          5.0,
+          5.0,
+          4.762615859938208
+        ],
+        "mean_validation_macro_f1": 0.47813354757745596,
+        "seed_scores": {
+          "42": 0.4822326688740822,
+          "43": 0.47613720227924705,
+          "44": 0.4760307715790385
+        },
+        "std_validation_macro_f1": 0.003550342015472337,
+        "task_keys": [
+          "trial_aa7bf151d5820d23dc82",
+          "trial_464b4f716e74510c20f5",
+          "trial_009d5f0b6468da4c5e40"
+        ]
+      }
+    ],
+    "heldout_metadata_policy": "No test waveforms, labels, predictions, or metrics are read for training/selection. Unchanged common trainer inspects heldout identifiers/provenance for split-leakage checks.",
+    "imported_R1_results": 9,
+    "interpretation": "Freeze the winning HP/weight configuration and all three seed checkpoints; no best-seed selection, ensemble, or test evaluation.",
+    "mean_validation_macro_f1": 0.48702094003189494,
+    "new_search_fits_excluding_original_reference": 43,
+    "plan_sha256": "bcbe8af6bb25c0e1b011d48dad2ab4075c2687acaa52a0d76206989f9fba0a9f",
+    "ratio_baseline_always_in_mean_comparison": true,
+    "ratio_baseline_in_seed42_top_two": false,
+    "runtime_revision_sha256": "ef4395a429f516cb7ecd395014dc945de6c23d62304f6ebe81b004051e5a9d52",
+    "selected_checkpoints": [
+      {
+        "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_1123a584144afa6064b8_seed42/checkpoints/best.pt",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_1123a584144afa6064b8_seed42",
+        "run_fingerprint": "a696bee0c2259f4f75fc39640a4fe171a69424be24f2989d25d60a631824b38e",
+        "seed": 42,
+        "selection_sha256": "b5f7ed583cb4483aef5b7f63fab3aa3f3f53deeffa94fec310f09d86dca320b3",
+        "sha256": "23cd0d39943602070d3d6014be6b3ea83dc1d3f70552ff12b354c07b64d82823",
+        "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_1123a584144afa6064b8.yaml",
+        "training_config_sha256": "1c3b26f78bf7630da468906dedf541878f84a37939ba242329f6b840a6d24e3c"
+      },
+      {
+        "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_c50d74b9c88cb112de04_seed43/checkpoints/best.pt",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_c50d74b9c88cb112de04_seed43",
+        "run_fingerprint": "4a7d9fd9e68aa78e256d0c7b72d3762a497a14f28fb967e1caee0b99c36a062c",
+        "seed": 43,
+        "selection_sha256": "8581c7cf10036c33cb25dc2e488f8390334cec383c019179cef0e0482f9a3813",
+        "sha256": "4b315da12bb48abd9ebd7eb453e403b452d699932a6e1d68e5e24e10123d1227",
+        "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_c50d74b9c88cb112de04.yaml",
+        "training_config_sha256": "2fccdbf965d1d320e3fa54dc857e5406e33ef3a73948cc419c220f81449c599f"
+      },
+      {
+        "path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+        "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_640073218b9217635774_seed44",
+        "run_fingerprint": "3fdfb29dd12dc1ca1ee13028e4451bff3bbc46fc6f3042e5f1d9bb5cbb04107f",
+        "seed": 44,
+        "selection_sha256": "104c5a77b79088c1600060d287df5d5e425e308baecd5a6a84c402c27b3af0bf",
+        "sha256": "ccc44c8893d5e444eaf1c1f904c615dc566b4dbc8c9b7ec3144c9daf19e03437",
+        "training_config": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_640073218b9217635774.yaml",
+        "training_config_sha256": "7bee6935db2d20ad7e9fcfe60e9177d7df8df10b776f2f299bbf9c4a9bf14a00"
+      }
+    ],
+    "selected_hyperparameters": {
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "selected_loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "selected_seed": null,
+    "selected_seed_set": [
+      42,
+      43,
+      44
+    ],
+    "std_validation_macro_f1": 0.007338958489721488,
+    "test_access_for_selection": false,
+    "test_evaluation_performed": false,
+    "unique_configurations": 36
+  },
+  "checkpoint_audit": "Scheduler final audit already SHA-checked all checkpoint bytes; this monitor verifies selection/config hashes and checkpoint existence/size without recomputing all checkpoint hashes."
+}
+
+{"task": "final search verification/delivery", "started_utc": "2026-12-07T07:16:16.986324+00:00", "ended_utc": "2026-12-07T07:16:19.870470+00:00", "command": ["rsync", "-a", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "--exclude=README.md", "--exclude=campaign.metadata.lock/", "--exclude=*.partial", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/", "hypersearch_bench/campaigns/main_v2_sequential_search/"], "exit_status": 0}
+
+{"task": "final search verification/delivery", "started_utc": "2026-12-07T07:16:51.619034+00:00", "ended_utc": "2026-12-07T07:16:52.995451+00:00", "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\np=Path('hypersearch_bench/campaigns/main_v2_sequential_search/README.md')\nblock=\"\\n## Final completion and monitoring verification \u2014 2026-12-07 01:16 America/Chicago\\n\\nThe search completed at 2026-12-07T07:13:46.690661Z. Worker0 step3646472.17 exited COMPLETED0:0 at01:13:48 CST; worker1 step3648681.10 exited COMPLETED0:0 at01:13:46 CST. All44 config\u00d7seed results (36 distinct complete configurations) are present:9 imported R1 results and35 additional fits. Across both V2 search campaigns,43 fresh fits were performed beyond the original V2 reference. Both workers are completed, failure=null, and the original parent allocations were retained.\\n\\nFinal selected hyperparameters: lr0.0003, weight_decay0.001, dropout0.3, FFN2048; batch64 and the frozen AdamW/early-stopping protocol remain unchanged. Selected loss weights in Normal/CD/STTC/HYP order are **[1,2,5,2]**. Fold9 validation Macro-F1: seed42=0.48220326545000786 (best epoch4), seed43=0.4833921602075242 (best epoch10), seed44=0.4954673944381526 (best epoch11). Arithmetic mean=**0.48702094003189494**, sample SD(ddof1)=**0.007338958489721488**. All three checkpoints are retained; no best seed was selected. The ratio-weight candidate at the same hyperparameters has mean0.48147693866809743; this is a descriptive validation difference, not a claim of statistical significance.\\n\\nFinal artifacts: `RESULTS.md`, `selection.json`, `leaderboard.csv`, `finalist_seed_summary.csv`, `run_index.json`, `selected_config.yaml`, and `selected_configs/seed{42,43,44}.yaml`. Exact remote run/checkpoint paths are recorded in `selection.json`. These lightweight artifacts, configuration/stage/source snapshots and campaign logs were synchronized to the matching local campaign directory; full trial checkpoints remain on TACC.\\n\\nThe completion monitor verified all five final artifact hashes against state.json, selection identity, result/configuration counts, worker/Slurm exits, the three selected run-selection/config hashes, and recomputed the final mean/sample SD. The scheduler had already re-audited all trial histories, configuration/source identities and checkpoint bytes before committing completion. No new model computation or test-set evaluation was performed by this verification. Raw evidence is appended to `hypersearch_bench/logs/main_v2_sequential_monitor_2026-12-07.log`. Monitoring heartbeat `v2` is being paused after this final delivery to prevent repeated notifications.\\n\"\nassert '## Final completion and monitoring verification' not in p.read_text()\nwith p.open('a') as f:f.write(block)\nprint('Final completion and validation selection recorded in existing README.')\nPY"], "exit_status": 0}
+Final completion and validation selection recorded in existing README.
+
+{"checked_utc": "2026-12-07T07:17:15.822874+00:00", "independent_local_audit": "PASS; five artifact SHA256 values, 44 config-seed rows/36 configurations, selected config copies, all finalist means/sample SD recomputed from trial_results and matched leaderboard", "automation_id": "v2", "automation_status": "PAUSED", "exit_status": 0}
+{"task": "final search verification/delivery", "started_utc": "2026-12-07T07:17:30.276009+00:00", "ended_utc": "2026-12-07T07:17:31.572190+00:00", "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nwith Path('hypersearch_bench/campaigns/main_v2_sequential_search/README.md').open('a') as f:f.write(\"\\nIndependent local audit also passed: all five final hashes, 44 rows/36 configurations, selected config-copy hashes, and finalist mean/sample SD recomputed from trial_results and reconciled with leaderboard. Heartbeat v2 is now PAUSED after successful completion verification; no further monitor notifications or computations are scheduled by this heartbeat.\\n\")\nprint('Final independent audit and monitor shutdown documented.')\nPY"], "exit_status": 0}
+Final independent audit and monitor shutdown documented.
+

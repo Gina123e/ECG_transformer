@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --runs baseline_bench/protocols/main_interim_runs.json --output baseline_bench/comparisons/matched_main_v1_interim --allow-incomplete

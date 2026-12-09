@@ -1,0 +1,101 @@
+{
+  "canonical_leads": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "complete": true,
+  "configuration": {
+    "canonical_leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "epsilon": 1e-08,
+    "filtering": "none",
+    "format_version": 1,
+    "normalization": "per_lead_zscore",
+    "numpy_version": "1.21.2",
+    "padding": "none",
+    "resampling": "scipy.signal.resample_poly_default_zero_padding",
+    "sampling_rate": 500,
+    "scipy_version": "1.6.1",
+    "statistical_weighting": "all_valid_training_timepoints_equal",
+    "unit": "mV"
+  },
+  "dtype": "float32",
+  "format_version": 1,
+  "input_id": "4036f91e08b059c61a34e317ec0618a83bed1fba4374e1b51fe2fa5be9d2def3",
+  "layout": "time,lead",
+  "n_records": 45055,
+  "normalized_moments": {
+    "mean": [
+      0.01811622127162092,
+      0.03222345813411268,
+      0.010836823511531032,
+      -0.022483675147856305,
+      -0.0030073252122498795,
+      0.01631351149980562,
+      -0.0025617431078560618,
+      0.011402718139978568,
+      0.014743112522187865,
+      0.017823052912625207,
+      0.01507826783929982,
+      0.002566952634343632
+    ],
+    "std": [
+      0.7527900985836784,
+      1.0715253005236556,
+      0.9026690351291119,
+      0.993899670009344,
+      0.8140314222439984,
+      1.0257337722537088,
+      0.9581649995345196,
+      1.0652969314997955,
+      1.0980042780274633,
+      1.2579021518521263,
+      1.2089129576729212,
+      1.490445099867378
+    ],
+    "timepoints_per_lead": 225275000
+  },
+  "offsets_dtype": "int64",
+  "quarantine": {
+    "excluded_count": 97,
+    "original_count": 45152,
+    "plan_id": "40b02de7965699331f12e65b4cae51b8c69f2ca0768ff1d62d1b218707108236",
+    "usable_count": 45055
+  },
+  "role": "external_test_1",
+  "sampling_rate": 500,
+  "sha256": {
+    "offsets.npy": "6cd544cbe831fa07127e25c833bd4863f3f04e84d468bc498692773bd945798d",
+    "records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+    "signals.npy": "0523b8e9014c5f2978328bf65808ba846141382e3321e063f916336601347e99"
+  },
+  "shape": [
+    225275000,
+    12
+  ],
+  "split": "external1_ecg_arrhythmia",
+  "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+  "total_timepoints": 225275000
+}

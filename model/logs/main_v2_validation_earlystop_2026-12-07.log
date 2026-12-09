@@ -1,0 +1,914 @@
+
+START 2026-12-07T10:47:22.595839-06:00 USER UPDATE: V2 validation-loss earlystop initial100 strict decrease/reset else increment patience12; same seed44 and original patch25. Replaces unsubmitted V0 request.
+COMMAND ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"]
+REMOTE_STDIN_SHA bba827d08784a11e27f5a2078e01ec1c34c60bb5cb5bae60c3f5510fce90eb27
+import subprocess,json,hashlib
+from pathlib import Path
+root=Path("/work/11260/jiafeng24/ML.course/transformer.EEG")
+for cmd in (["squeue","-h","-j","3646472,3648681,3649318","-o","%i|%T|%N|%L"],["squeue","--steps","-h","-j","3646472,3648681,3649318","-o","%i|%j"],["tmux","list-sessions"]):
+ p=subprocess.run(cmd,capture_output=True,text=True,timeout=20); print(json.dumps({"command":cmd,"exit":p.returncode,"stdout":p.stdout,"stderr":p.stderr}))
+for name in ["model/train.py","model/train.slurm","model/common/protocol.py"]:
+ p=root/name;print(json.dumps({"path":name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))
+print(json.dumps({"candidate_runs":[str(p.relative_to(root)) for p in (root/"model/runs/main_v2").glob("*validation*")]}))
+
+STDOUT
+{"command": ["squeue", "-h", "-j", "3646472,3648681,3649318", "-o", "%i|%T|%N|%L"], "exit": 0, "stdout": "3646472|RUNNING|v330-001|7:34:16\n3648681|RUNNING|v330-004|1-08:44:13\n3649318|RUNNING|v330-008|1-15:26:34\n", "stderr": ""}
+{"command": ["squeue", "--steps", "-h", "-j", "3646472,3648681,3649318", "-o", "%i|%j"], "exit": 0, "stdout": "3646472.batch|batch\n3648681.batch|batch\n3649318.batch|batch\n", "stderr": ""}
+{"command": ["tmux", "list-sessions"], "exit": 0, "stdout": "CPG: 1 windows (created Thu Oct 29 11:15:43 2026) [211x60]\neeg_a100_48h_dec06: 1 windows (created Sun Dec  6 19:24:52 2026) [80x24]\neeg_a100_48h_dec07: 1 windows (created Mon Dec  7 02:06:49 2026) [80x24]\neeg_a100_extra_48h: 1 windows (created Sat Dec  5 18:08:34 2026) [80x24]\n", "stderr": ""}
+{"path": "model/train.py", "sha256": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c"}
+{"path": "model/train.slurm", "sha256": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}
+{"path": "model/common/protocol.py", "sha256": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e"}
+{"candidate_runs": []}
+STDERR
+
+EXIT 0
+2026-12-07T10:47:44.104159-06:00 CONFIG_CREATED model/configs/main_v2_validation_earlystop.yaml SHA256=2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b SOURCE=model/configs/main_v2_trainloss_best.yaml SOURCE_SHA256=5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0
+2026-12-07T10:48:38.523793-06:00 LOCAL_SYNTAX bash_exit=0 python_AST=passed scriptSHA=bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266
+2026-12-07T10:49:33.816486-06:00 INDEPENDENT_CONFIG_AUDIT passed architecture/data identical; changes=['early_stopping', 'initialization', 'patience_rule'] no test-driven parameter or seed selection
+2026-12-07T10:50:10.221558-06:00 DEPLOY_FILES_SHA256={"model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "tests/test_training.py": "b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea", "model/configs/main_v2_validation_earlystop.yaml": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b", "model/run_main_v2_validation_earlystop.sh": "bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266"}
+2026-12-07T10:50:10.221920-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=90
+2026-12-07T10:50:10.221994-06:00 STDIN_SHA=4d0e7298170997039c2b7ca2495bd84efb91ef8ffe65e70dd2c0679eecb7038a
+from pathlib import Path
+import hashlib
+r=Path("/work/11260/jiafeng24/ML.course/transformer.EEG")
+p=r/"model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/source_snapshot/model/train.py"
+assert hashlib.sha256(p.read_bytes()).hexdigest()=="4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c"
+print("Historical trainer snapshot preserved and verified")
+
+2026-12-07T10:50:11.967032-06:00 EXIT=0
+STDOUT
+Historical trainer snapshot preserved and verified
+
+STDERR
+
+2026-12-07T10:50:11.967417-06:00 COMMAND=["rsync", "-a", "--timeout=60", "--relative", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "model/train.py", "tests/test_training.py", "model/configs/main_v2_validation_earlystop.yaml", "model/run_main_v2_validation_earlystop.sh", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"] TIMEOUT=90
+2026-12-07T10:50:13.771162-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:50:13.771532-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=510
+2026-12-07T10:50:13.771726-06:00 STDIN_SHA=a06225acdcbe8f91a847dec73a7366e5c61f5506ebb71d49468086f40d6528c8
+import subprocess,os,json
+from pathlib import Path
+r=Path("/work/11260/jiafeng24/ML.course/transformer.EEG")
+e=dict(os.environ,ECG_PROJECT_ROOT=str(r),ECG_PYTHON="/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python")
+cmd=["srun","--jobid=3648681","--exact","--nodes=1","--ntasks=1","--cpus-per-task=1","--time=00:09:00","--partition=gpu-a100-small","--account=MCB25081","bash",str(r/"tests/validate.slurm"),"test_training.py"]
+print("COMMAND="+json.dumps(cmd),flush=True)
+p=subprocess.run(cmd,cwd=r,env=e,text=True,capture_output=True,timeout=480)
+print(p.stdout);print(p.stderr);print("VALIDATION_EXIT="+str(p.returncode))
+raise SystemExit(p.returncode)
+
+2026-12-07T10:51:00.235970-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=120
+2026-12-07T10:51:00.236325-06:00 STDIN_SHA=d7dd98b59ab52ae3da0f6b3821a38b5d00336485db991f26e254cf8f987278bf
+import subprocess,json
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=subprocess.run(['squeue','--steps','-h','-j','3648681','-o','%i|%j'],capture_output=True,text=True,timeout=20);print(p.stdout,p.stderr)
+logs=sorted((r/'model/reports/validation').glob('synthetic_20261207T16*.log'),key=lambda p:p.stat().st_mtime)
+if logs:
+ p=logs[-1];print(str(p),p.stat().st_mtime);print('\n'.join(p.read_text().splitlines()[-12:]))
+
+2026-12-07T10:51:01.993841-06:00 EXIT=0
+STDOUT
+3648681.23|bash
+3648681.batch|batch
+ 
+/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log 1796662216.0
+START_UTC=2026-12-07T16:50:16Z HOST=v330-004.ls6.tacc.utexas.edu JOB_ID=3648681 STEP_ID=23
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm test_training.py 
+
+STDERR
+
+2026-12-07T10:52:23.849095-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=120
+2026-12-07T10:52:23.849447-06:00 STDIN_SHA=79474b29ae192dc7da2d814cb8dfca283351cdca4800c968642be953b7b3e320
+import subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+for cmd in [['sstat','-j','3648681.23','--noheader','--parsable2','--format=JobID,AveCPU,MaxRSS'],['sacct','-j','3648681.23','--noheader','--parsable2','--format=JobID,State,ExitCode,Elapsed']]:
+ p=subprocess.run(cmd,text=True,capture_output=True,timeout=20);print(cmd,p.stdout,p.stderr)
+p=r/'model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log';print('LOG_AGE',time.time()-p.stat().st_mtime);print('\n'.join(p.read_text().splitlines()[-10:]))
+
+2026-12-07T10:52:25.777205-06:00 EXIT=0
+STDOUT
+['sstat', '-j', '3648681.23', '--noheader', '--parsable2', '--format=JobID,AveCPU,MaxRSS'] 3648681.23|00:00:13|585432K
+ 
+['sacct', '-j', '3648681.23', '--noheader', '--parsable2', '--format=JobID,State,ExitCode,Elapsed'] 3648681.23|RUNNING|0:0|00:02:10
+ 
+LOG_AGE 0.8507826328277588
+SHA256=c8930c88fbb855c2a5f485916c705f1766863ad08ed9aa8f5213d11ec7f22673 FILE=tests/test_sequential_search.py
+SHA256=b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea FILE=tests/test_training.py
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_training.py -v 
+test_all_implemented_config_factories_forward (test_training.SyntheticTrainingContracts.test_all_implemented_config_factories_forward) ... /work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[W1207 10:52:24.297771810 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:24.428276945 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.571775351 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.671842818 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.773212685 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+
+STDERR
+
+2026-12-07T10:53:05.914360-06:00 EXIT=0
+STDOUT
+COMMAND=["srun", "--jobid=3648681", "--exact", "--nodes=1", "--ntasks=1", "--cpus-per-task=1", "--time=00:09:00", "--partition=gpu-a100-small", "--account=MCB25081", "bash", "/work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm", "test_training.py"]
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.06% allocated...OK
+START_UTC=2026-12-07T16:50:16Z HOST=v330-004.ls6.tacc.utexas.edu JOB_ID=3648681 STEP_ID=23
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm test_training.py 
+ENVIRONMENT={"cpu_threads": 1, "cuda_available": false, "cuda_runtime": "12.6", "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "resources": {"CUDA_VISIBLE_DEVICES": "-1", "ECG_TEST_DEVICE": "cpu", "ECG_TEST_THREADS": "1", "OMP_NUM_THREADS": "1", "SLURM_CPUS_PER_TASK": "1", "SLURM_JOB_ID": "3648681", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_NODELIST": "v330-004", "SLURM_STEP_ID": "23"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126"}
+GIT_REVISION=unavailable; file SHA256 below is authoritative
+SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+SHA256=101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48 FILE=model/train.py
+SHA256=26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e FILE=model/common/protocol.py
+SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 FILE=hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/source_snapshot/search_patch25_v10_w2_weighted.py
+SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 FILE=model/architectures/__init__.py
+SHA256=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd FILE=model/architectures/baselines.py
+SHA256=7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29 FILE=model/architectures/cnn_transformer_nope.py
+SHA256=ed032b0ab7bb6a300d1fe89a82f6103eea75ad4da7861de0c882a5947f623c26 FILE=model/architectures/d256_configurable.py
+SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+SHA256=a7423d079c5bb4adf958fc4fcf288dce2855093aed7f8cf03b852aef5a89fa6d FILE=model/architectures/main_model_v2_patch_size.py
+SHA256=b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61 FILE=model/architectures/main_model_v2_search.py
+SHA256=f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540 FILE=model/architectures/patch25_transformer.py
+SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+SHA256=d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60 FILE=model/architectures/patch25_transformer_v11.py
+SHA256=1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d FILE=model/architectures/patch25_transformer_v2.py
+SHA256=cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5 FILE=model/architectures/patch25_transformer_v3.py
+SHA256=0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3 FILE=model/architectures/patch25_transformer_v4.py
+SHA256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9 FILE=model/architectures/patch25_transformer_v5.py
+SHA256=694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484 FILE=model/architectures/patch25_transformer_v6.py
+SHA256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a FILE=model/architectures/patch25_transformer_v7.py
+SHA256=78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518 FILE=model/architectures/patch_transformer_v8.py
+SHA256=3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8 FILE=model/architectures/patch_transformer_v9.py
+SHA256=50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382 FILE=model/architectures/ptbxl_official.py
+SHA256=c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9 FILE=model/architectures/reference_transformer.py
+SHA256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 FILE=model/architectures/token_scale_transformer.py
+SHA256=4bf30ffd0212b2fe25f3b0ba079c44bb7dc64c13ab4d4e4af4760f2f43b4f4c5 FILE=model/configs/alternatives/d128_w2_cap5.yaml
+SHA256=ca8e90e3c8bfee347351847c1e577a0bb790f5be03f68df3eea4437f718f6f42 FILE=model/configs/alternatives/d256_global.yaml
+SHA256=da9c8580f80c1b90a43fe8ebdc7565d3744f7c83a7adb12b5d0506c6698b29c8 FILE=model/configs/alternatives/d256_w1.yaml
+SHA256=d40bdc08e4f914655fa2971cbd57ba31cbada7203dc57518e0eceaf0d8c41fa8 FILE=model/configs/alternatives/d256_w10.yaml
+SHA256=f928aa126c663895a766d16c020d05cdb75334c8edb09bb22ff28cf409261672 FILE=model/configs/alternatives/d256_w5.yaml
+SHA256=9f66827184dfd90a800bcd4127547f5e5aa1dddaf153398899168b16b5faf3d3 FILE=model/configs/alternatives/multiscale_d128_cls.yaml
+SHA256=124724089b1513660baef503b5e9788d82cc44fec7889e73fe2f3d268474e6f1 FILE=model/configs/alternatives/multiscale_d128_mean.yaml
+SHA256=ded8ec53abaebb530e3b6056b9425e7dbb851833ab5b450ba4c7463a4bc0178f FILE=model/configs/alternatives/v0_nope.yaml
+SHA256=511fda5e774c923e73e0d0e427d334c841c4c2150f5739600e49192ec243712c FILE=model/configs/alternatives/v0_reference_pe.yaml
+SHA256=b648cf82c375c6fad126195a299be0b629450603b990e196b14ef2c598dc3fe1 FILE=model/configs/alternatives/v10_frequency_weighted_w2.yaml
+SHA256=54e5d63ba28d0ea166824ea7769297d379491b8f350cfeb1687454d4f1c51dfa FILE=model/configs/alternatives/v10_unweighted_w2.yaml
+SHA256=2d0033f36f0d289c33c035300619a189370ecb8bb89aae5421ebb4bc04fa6a82 FILE=model/configs/alternatives/v1_cls_mean.yaml
+SHA256=647ac4a946d4e9182ac822696f2ed1d1a07e9c7219532f5905620948171d36cc FILE=model/configs/alternatives/v2_cls_attention.yaml
+SHA256=b123688919c0c24d5ad66fff3e936e7fa55daf88ed3155c5448f696fd8ebf8aa FILE=model/configs/alternatives/v3_nope.yaml
+SHA256=c718228665bc82f5a8c71563bfb94dbb4ef3d3ffb06e0f7b22faef7e72deaa05 FILE=model/configs/alternatives/v4_d160.yaml
+SHA256=55ffa1707d74993688a116ad08ab55d0cc7b9fd223deade5200094aea5909bdc FILE=model/configs/alternatives/v5_four_layers.yaml
+SHA256=1e90283eb475d59be94d1a30bce921814ac56b2bc62ace589aa00e6b4a498d7f FILE=model/configs/alternatives/v6_patch_fusion.yaml
+SHA256=c5f775716009ffe192ee2ae65b688550a4858778bd7afe27ec19041d6636612c FILE=model/configs/alternatives/v7_cls_max.yaml
+SHA256=e30f54244dcc5e082b1d18f0f3ee0b026e5def2322dc46555ccf06a21ca1758d FILE=model/configs/alternatives/v7_gaussian.yaml
+SHA256=f568ced55edce5a5414c2d33ec133ddf92fb4819f02eb39edbd253297c3ff74f FILE=model/configs/alternatives/v8_p15.yaml
+SHA256=425979f4a691100844f938f6e1e6f29f35006fd19d0fe4fcf5f9a58947fd0516 FILE=model/configs/alternatives/v8_p20.yaml
+SHA256=9f8eac1f0f1d98194fc3425f355dfe67cd9826f67fbdbcad801f3231207ba98c FILE=model/configs/alternatives/v9_p30.yaml
+SHA256=21dff844daea688efde6eebf27dbd49dd40de9cab08df135de36a963f4e0483a FILE=model/configs/alternatives/v9_p40.yaml
+SHA256=6fd367298ac3e1b7b5da3ee433daf9feb0017dfb344de372cf42c5f1475a7735 FILE=model/configs/alternatives/v9_p50.yaml
+SHA256=3203d5e910dfface069f536b14d61b9f156a316be488aaeed4f6c1a599cb0e10 FILE=model/configs/baselines/bilstm.yaml
+SHA256=7e0ffa0d77ffe457468c8d514354c1c047845861915fd29bb29ebe7079211435 FILE=model/configs/baselines/bilstm_main_v2_best_seed44.yaml
+SHA256=11646f1464db7315a9879768a90a3d0e6776401dc98908530518c25d4848d3ce FILE=model/configs/baselines/bilstm_main_v2_trainloss_best.yaml
+SHA256=cc2ba9965a1c735938b0473fcbf41093c1908df3d5deb579931e27cf4b800b21 FILE=model/configs/baselines/resnet.yaml
+SHA256=5b9c1dd25cf4a779b330e7660d64f7a5e96cce42da49951438fe6accf0f71621 FILE=model/configs/baselines/resnet_main_v2_best_seed44.yaml
+SHA256=d714fd318af66e318ae072501580a4f7c410b83ddefce14e4f8adbd6260ac0fa FILE=model/configs/baselines/resnet_main_v2_trainloss_best.yaml
+SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+SHA256=02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721 FILE=model/configs/main_v2.yaml
+SHA256=7bee6935db2d20ad7e9fcfe60e9177d7df8df10b776f2f299bbf9c4a9bf14a00 FILE=model/configs/main_v2_best.yaml
+SHA256=7394ab8ec16ad0980a5630c075070400a9bcf556c4121d93dfa7a04875e9b755 FILE=model/configs/main_v2_loss_earlystop.yaml
+SHA256=ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366 FILE=model/configs/main_v2_patch5.yaml
+SHA256=5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0 FILE=model/configs/main_v2_trainloss_best.yaml
+SHA256=2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b FILE=model/configs/main_v2_validation_earlystop.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+SHA256=c7085c0ec0d8b18a903a41eede14eef6a2bd21c546eb2b4e7b03b4a2edfdf2aa FILE=tests/test_hypersearch.py
+SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+SHA256=640590723d359cb0e140839d17dd9bbc47617f228bd6ac8351381cef57aa2940 FILE=tests/test_main_v2_patch_size.py
+SHA256=e41d435ec8369fc8c3b89dd5b18f2569193fae71aecf1ba1dfc97d1250815c4b FILE=tests/test_main_v2_search.py
+SHA256=616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5 FILE=tests/test_ptbxl_official.py
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=c8930c88fbb855c2a5f485916c705f1766863ad08ed9aa8f5213d11ec7f22673 FILE=tests/test_sequential_search.py
+SHA256=b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea FILE=tests/test_training.py
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_training.py -v 
+test_all_implemented_config_factories_forward (test_training.SyntheticTrainingContracts.test_all_implemented_config_factories_forward) ... /work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[W1207 10:52:24.297771810 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:24.428276945 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.571775351 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.671842818 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+[W1207 10:52:25.773212685 NNPACK.cpp:56] Could not initialize NNPACK! Reason: Unsupported hardware.
+ok
+test_diagnostics_verify_test_bytes_only_when_explicitly_enabled (test_training.SyntheticTrainingContracts.test_diagnostics_verify_test_bytes_only_when_explicitly_enabled) ... ok
+test_fit_diagnostics_preserve_updates_and_monitors_and_record_truthful_metadata (test_training.SyntheticTrainingContracts.test_fit_diagnostics_preserve_updates_and_monitors_and_record_truthful_metadata) ... ok
+test_gaussian_noise_has_replayable_dedicated_rng (test_training.SyntheticTrainingContracts.test_gaussian_noise_has_replayable_dedicated_rng) ... ok
+test_interrupted_checkpoint_resume_matches_uninterrupted_training (test_training.SyntheticTrainingContracts.test_interrupted_checkpoint_resume_matches_uninterrupted_training)
+Exercise the real fit loop on five synthetic ECG-shaped records. ... ok
+test_loss_diagnostics_preserve_complete_rng_modes_bn_gradients_and_next_update (test_training.SyntheticTrainingContracts.test_loss_diagnostics_preserve_complete_rng_modes_bn_gradients_and_next_update) ... ok
+test_main_initial_tensors_equal_frozen_search_constructor (test_training.SyntheticTrainingContracts.test_main_initial_tensors_equal_frozen_search_constructor)
+Execute only the original factory AST, never its search/main script. ... ok
+test_weighted_epoch_preserves_frozen_native_precision_path (test_training.SyntheticTrainingContracts.test_weighted_epoch_preserves_frozen_native_precision_path)
+An added logits.float() would change historical BF16 CE semantics. ... ok
+test_weighted_objective_and_updates_against_logsumexp_oracle (test_training.SyntheticTrainingContracts.test_weighted_objective_and_updates_against_logsumexp_oracle)
+Check unequal class weights and an incomplete final batch independently. ... ok
+test_checkpoint_uses_validation_f1_and_keeps_earlier_tie (test_training.TrainingLossStoppingContracts.test_checkpoint_uses_validation_f1_and_keeps_earlier_tie) ... ok
+test_current_training_rejects_legacy_or_delta_based_configuration (test_training.TrainingLossStoppingContracts.test_current_training_rejects_legacy_or_delta_based_configuration) ... ok
+test_diagnostic_policy_is_explicit_and_default_data_metadata_unchanged (test_training.TrainingLossStoppingContracts.test_diagnostic_policy_is_explicit_and_default_data_metadata_unchanged) ... ok
+test_flat_training_loss_stops_after_twelve_epochs_despite_validation_improvement (test_training.TrainingLossStoppingContracts.test_flat_training_loss_stops_after_twelve_epochs_despite_validation_improvement) ... ok
+test_maximum_epoch_limit_stops_continuously_decreasing_training_loss (test_training.TrainingLossStoppingContracts.test_maximum_epoch_limit_stops_continuously_decreasing_training_loss) ... ok
+test_nonfinite_losses_or_f1_are_rejected_before_state_changes (test_training.TrainingLossStoppingContracts.test_nonfinite_losses_or_f1_are_rejected_before_state_changes) ... ok
+test_serialized_resume_preserves_training_minimum_and_checkpoint_decision (test_training.TrainingLossStoppingContracts.test_serialized_resume_preserves_training_minimum_and_checkpoint_decision) ... ok
+test_smallest_representable_strict_decrease_resets_patience (test_training.TrainingLossStoppingContracts.test_smallest_representable_strict_decrease_resets_patience) ... ok
+test_training_loss_decrease_continues_when_validation_worsens (test_training.TrainingLossStoppingContracts.test_training_loss_decrease_continues_when_validation_worsens) ... ok
+test_validation_loss_monitor_keeps_f1_checkpoint_and_distinct_losses_on_resume (test_training.TrainingLossStoppingContracts.test_validation_loss_monitor_keeps_f1_checkpoint_and_distinct_losses_on_resume) ... ok
+test_validation_monitor_initial_100_and_equality_stop_at_twelve (test_training.TrainingLossStoppingContracts.test_validation_monitor_initial_100_and_equality_stop_at_twelve) ... ok
+test_validation_monitor_uses_global_best_and_accepts_tiny_improvement (test_training.TrainingLossStoppingContracts.test_validation_monitor_uses_global_best_and_accepts_tiny_improvement) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 61.897s
+
+OK
+END_UTC=2026-12-07T16:53:05Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=23
+
+
+VALIDATION_EXIT=0
+
+STDERR
+
+2026-12-07T10:53:34.340353-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=90
+2026-12-07T10:53:34.340948-06:00 STDIN_SHA=064820db66909716c2ad767554a10c6164330223cabf97c6d3ca17539a7c6a3f
+import subprocess
+p=subprocess.run(['sacct','-j','3648681.23','--noheader','--parsable2','--format=JobID,State,ExitCode'],capture_output=True,text=True,timeout=20)
+print(p.stdout);assert p.returncode==0 and '3648681.23|COMPLETED|0:0' in p.stdout
+
+2026-12-07T10:53:36.310329-06:00 EXIT=0
+STDOUT
+3648681.23|COMPLETED|0:0
+
+
+STDERR
+
+2026-12-07T10:53:36.310970-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log", "model/reports/validation/"] TIMEOUT=90
+2026-12-07T10:53:38.216061-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:53:38.221602-06:00 REGISTERED_REQUEST model/configs/main_v2_validation_earlystop.request.json SHA256=ef3e251f4bf17f2188751effc5134f68c0c46b9a27364ddcfe6bcb6cd19d5c82 VALIDATION_21_PASS_0_SKIP
+2026-12-07T10:53:38.221746-06:00 COMMAND=["rsync", "-a", "--timeout=60", "--relative", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "model/reports/validation/main_v2_validation_earlystop_2026-12-07.json", "model/configs/main_v2_validation_earlystop.request.json", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"] TIMEOUT=90
+2026-12-07T10:53:39.998383-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:53:39.998773-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=100
+2026-12-07T10:53:39.999321-06:00 STDIN_SHA=800859557e36e0afdcd46dedcfae728a78d5e3c72dc7d12fe5a2b978768bdede
+import subprocess,os,json
+from pathlib import Path
+r=Path("/work/11260/jiafeng24/ML.course/transformer.EEG")
+e=dict(os.environ,ECG_PROJECT_ROOT=str(r),ECG_PYTHON="/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python",ECG_ACCOUNT="MCB25081",ECG_PARTITION="gpu-a100-small")
+p=subprocess.run(["bash","model/run_main_v2_validation_earlystop.sh","train","3648681"],cwd=r,env=e,text=True,capture_output=True,timeout=75)
+print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)
+
+2026-12-07T10:53:42.053780-06:00 EXIT=1
+STDOUT
+2026-12-07T10:53:42.100462-06:00 START bash model/run_main_v2_validation_earlystop.sh train 3648681 scriptSHA=bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266 python=3.9.7 (default, Sep 30 2021, 18:59:18) 
+[GCC Intel(R) C++ gcc 9.4 mode]
+2026-12-07T10:53:42.110033-06:00 END exit_code=1 error=FileNotFoundError(2, 'No such file or directory')
+
+Traceback (most recent call last):
+  File "<stdin>", line 34, in <module>
+  File "<stdin>", line 10, in sha
+  File "/opt/apps/intel19/python3/3.9.7/lib/python3.9/pathlib.py", line 1259, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/opt/apps/intel19/python3/3.9.7/lib/python3.9/pathlib.py", line 1252, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/opt/apps/intel19/python3/3.9.7/lib/python3.9/pathlib.py", line 1120, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/work/11260/jiafeng24/ML.course/transformer.EEG/model/plot_ptbxl_partitions.py'
+
+
+STDERR
+
+2026-12-07T10:53:57.559746-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=90
+2026-12-07T10:53:57.560116-06:00 STDIN_SHA=e678a7ef1ace89ae49ab788857cb49f9b123e0b18db3e3c862538a61c15df2ea
+from pathlib import Path
+import json
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+paths=['model/configs/main_v2_validation_earlystop.submission.json','model/configs/main_v2_validation_earlystop.submission.outcome.json','model/runs/main_v2/main_v2_validation_earlystop_seed44']
+for name in paths:print(json.dumps({'path':name,'exists':(r/name).exists()}));assert not (r/name).exists()
+
+2026-12-07T10:53:59.137963-06:00 EXIT=0
+STDOUT
+{"path": "model/configs/main_v2_validation_earlystop.submission.json", "exists": false}
+{"path": "model/configs/main_v2_validation_earlystop.submission.outcome.json", "exists": false}
+{"path": "model/runs/main_v2/main_v2_validation_earlystop_seed44", "exists": false}
+
+STDERR
+
+2026-12-07T10:53:59.138622-06:00 COMMAND=["rsync", "-a", "--timeout=60", "--relative", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "model/plot_ptbxl_partitions.py", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"] TIMEOUT=90
+2026-12-07T10:54:00.496142-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:54:00.496375-06:00 RETRY permitted: first attempt failed before submission receipt, actual run absent; copied missing registered plotting helper, no source/request mutation
+2026-12-07T10:54:00.496737-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=100
+2026-12-07T10:54:00.496873-06:00 STDIN_SHA=6528f603892a93faf1a38131b02981f7974715c2c817cf1b1a53ef8f15f63233
+import subprocess,os
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+e=dict(os.environ,ECG_PROJECT_ROOT=str(r),ECG_PYTHON='/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python',ECG_ACCOUNT='MCB25081',ECG_PARTITION='gpu-a100-small')
+p=subprocess.run(['bash','model/run_main_v2_validation_earlystop.sh','train','3648681'],cwd=r,env=e,text=True,capture_output=True,timeout=75)
+print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)
+
+2026-12-07T10:54:02.408869-06:00 EXIT=0
+STDOUT
+2026-12-07T10:54:02.197140-06:00 START bash model/run_main_v2_validation_earlystop.sh train 3648681 scriptSHA=bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266 python=3.9.7 (default, Sep 30 2021, 18:59:18) 
+[GCC Intel(R) C++ gcc 9.4 mode]
+2026-12-07T10:54:02.207694-06:00 COMMAND=squeue -h -j 3648681 -o %T
+2026-12-07T10:54:02.227944-06:00 EXIT=0 STDOUT='RUNNING\n' STDERR=''
+2026-12-07T10:54:02.229385-06:00 COMMAND=squeue --steps -h -j 3648681 -o '%i|%j'
+2026-12-07T10:54:02.262306-06:00 EXIT=0 STDOUT='3648681.batch|batch\n' STDERR=''
+2026-12-07T10:54:02.263508-06:00 COMMAND=tmux has-session -t ecg_matched_3648681
+2026-12-07T10:54:02.271473-06:00 EXIT=1 STDOUT='' STDERR="can't find session ecg_matched_3648681\n"
+2026-12-07T10:54:02.337810-06:00 COMMAND=bash model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after
+2026-12-07T10:54:02.439300-06:00 EXIT=0 STDOUT='START_UTC=2026-12-07T16:54:02Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after \nQUEUED_UTC=2026-12-07T16:54:02Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004\nEND_UTC=2026-12-07T16:54:02Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n' STDERR=''
+2026-12-07T10:54:02.451938-06:00 SUBMITTED; actual compute step and progress still require verification
+2026-12-07T10:54:02.452999-06:00 END exit_code=0
+
+
+
+STDERR
+
+2026-12-07T10:54:15.737855-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:54:15.738216-06:00 STDIN_SHA=e52dedc5a19756c4a41cd18d80ddb6bd6d87c5fd5a6b23ae1a0e1f8289f4d36c
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':json.loads(f.read_text())}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:54:17.195809-06:00 EXIT=0
+STDOUT
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=15.197440147399902
+START_UTC=2026-12-07T16:54:02Z HOST=v330-004.ls6.tacc.utexas.edu MODE=compute
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+SACCT 3648681.24|RUNNING|0:0|v330-004|00:00:15
+ 
+
+STDERR
+
+2026-12-07T10:54:41.956025-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=90
+2026-12-07T10:54:41.956379-06:00 STDIN_SHA=4dad64a90a9cbb76fb14b2dcd3485a7591c0b3e86977f479dfae44f2b20091d9
+from pathlib import Path
+import json
+p=Path("/work/11260/jiafeng24/ML.course/transformer.EEG/model/README.md")
+block=json.loads('"<!-- MAIN_V2_VALIDATION_EARLYSTOP_20261207 -->\\n### New V2 validation-loss stopping run \\u2014 registered 2026-12-07\\n\\nThe user\'s latest explicit request replaces the earlier, unsubmitted V0 retraining request. This is a fresh **original V2 patch25, seed44** fit. Its architecture, data and numeric training hyperparameters are copied from `model/configs/main_v2_trainloss_best.yaml`: AdamW lr0.0003/WD0.001, BF16/batch64/8threads, dropout0.3/FFN2048, weighted CE [1,2,5,2]. No HPO, warm start, architecture change or new seed search. Old completed experiments, selections, reports, checkpoints and source snapshots retain their identities.\\n\\n**User-defined stopping:** initialize best_validation_loss=100.0 and continuous non-improvement count=0. At each epoch end, compute ordinary unweighted CE on official PTB-XL fold9. If current loss is strictly below best_validation_loss, replace the best and reset the count to0; otherwise (including equality), increment the count. Stop when the count reaches12 or at100epochs. No min_delta/delta_loss. Checkpoint selection remains highest fold9 validation Macro-F1, earlier epoch on ties; minimum-loss epoch and selected-F1 epoch can differ. Train loss and test loss do not control stopping or checkpoint selection.\\n\\nPer epoch, history records the online weighted train_loss plus epoch-end **unweighted train_eval_loss, validation_loss and test_loss** using the same model in eval mode. Test here means PTB-XL fold10 (1798records), not a mixture of three cohorts. Extra diagnostic passes run without gradients, preserve RNG state and model modes, and do not update parameters/BN. Their losses are observational and never passed to the stop/selection function. Test access during training is explicitly disclosed; this run is not an untouched blind test. Final chosen-checkpoint evaluation still covers PTBfold10, Chapman and primary Georgia using the existing evaluation pipeline.\\n\\nThe optional trainer feature retains the prior train-loss policy for existing configurations, while adding the separately declared validation-loss policy. New code has new source hashes; use each historical run\'s immutable source_snapshot for exact old-source reproduction. The old V2 best pointer is not changed by this run. The previous combined completion email remains succeeded and will not be resent.\\n\\nConfig `model/configs/main_v2_validation_earlystop.yaml`; registered request/hashes `.request.json`; unique receipt `.submission.json` and outcome `.submission.outcome.json`; output `model/runs/main_v2/main_v2_validation_earlystop_seed44/`. One entry, with environment/resources and duplicate-submission checks:\\n\\n```bash\\nexport ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG\\nexport ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python\\nexport ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small\\nbash model/run_main_v2_validation_earlystop.sh train 3648681\\n```\\n\\nDo not rerun an existing receipt; reconcile actual run/Slurm/tmux first. All commands, source versions, deployment/test/attempt IDs, failures and exits are retained in `model/logs/main_v2_validation_earlystop_2026-12-07.log` and run/compute logs. Synthetic CPU checks and actual A100 preflight/completion will be recorded below; this registration is not a claim of completed training.\\n\\nAfter completion and local synchronization excluding last.pt, reproduce the loss plot and independent stop/checkpoint history replay without model inference:\\n\\n```bash\\nPYTHON_BIN=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 bash model/run_main_v2_validation_earlystop.sh plot\\n```\\n\\nFigure output: `model/reports/main_v2_validation_earlystop.{png,svg,json}`. Solid curves use identical unweighted epoch-end evaluation semantics; the separate dashed online weighted objective is labelled explicitly. No invented or smoothed losses.\\n<!-- END_MAIN_V2_VALIDATION_EARLYSTOP_20261207 -->\\n\\n\\n<!-- MAIN_V2_VALIDATION_EARLYSTOP_LAUNCH_20261207 -->\\nValidation: 21 actual synthetic CPU tests passed, 0 skipped; step3648681.23 COMPLETED0:0, log/review in model/reports/validation/main_v2_validation_earlystop_2026-12-07.json. This covers both stopping policies, exact equality/tiny-decrease counters, independent F1 checkpoint selection, loss diagnostics preserving RNG/BN/gradients/next updates, and source factories. Finite CPU tests do not assert bitwise A100 BF16 determinism.\\n\\nFormal submission at2026-12-07 10:54:02 America/Chicago: actual compute **3648681.24/v330-004**, A10040GB/8CPUs/BF16/BS64; model/logs/compute_3648681_24_20261207T165402Z_2612909.log. Launcher exited0 and compute step verified RUNNING; training/selected-checkpoint evaluation completion is still pending. New trainer SHA101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48, unchanged train.slurm SHA472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90. The original trainer SHA4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c remains verified in old run snapshots.\\n\\nA first launch attempt at10:53:42 failed its source-completeness gate because the local plotting helper had not yet been copied to TACC. Read-only checks proved no submission receipt/outcome/run existed. Copying that already-pinned file enabled the sole actual submission at10:54:02. No model training was duplicated; original failure and retry evidence remain in the task log. Do not submit again.\\n<!-- END_MAIN_V2_VALIDATION_EARLYSTOP_LAUNCH_20261207 -->\\n"')
+assert "<!-- MAIN_V2_VALIDATION_EARLYSTOP_20261207 -->" not in p.read_text()
+with p.open("a") as f:f.write("\n\n"+block)
+print("README new sections appended without overwriting existing content")
+
+2026-12-07T10:54:43.377904-06:00 EXIT=0
+STDOUT
+README new sections appended without overwriting existing content
+
+STDERR
+
+2026-12-07T10:54:43.378215-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/configs/main_v2_validation_earlystop.submission.json", "model/configs/"] TIMEOUT=90
+2026-12-07T10:54:44.816683-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:54:44.816966-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/configs/main_v2_validation_earlystop.submission.outcome.json", "model/configs/"] TIMEOUT=90
+2026-12-07T10:54:46.230603-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:54:46.230998-06:00 ACTUAL_COMPUTE_CONFIRMED 3648681.24/v330-004; receipts synchronized; README append synchronized; no repeated training
+2026-12-07T10:54:55.488516-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:54:55.488908-06:00 STDIN_SHA=e52dedc5a19756c4a41cd18d80ddb6bd6d87c5fd5a6b23ae1a0e1f8289f4d36c
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':json.loads(f.read_text())}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:54:57.007639-06:00 EXIT=0
+STDOUT
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=1.9317538738250732
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after 
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+SACCT 3648681.24|RUNNING|0:0|v330-004|00:00:54
+ 
+
+STDERR
+
+2026-12-07T10:55:47.780181-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:55:47.780679-06:00 STDIN_SHA=e52dedc5a19756c4a41cd18d80ddb6bd6d87c5fd5a6b23ae1a0e1f8289f4d36c
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':json.loads(f.read_text())}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:55:49.434858-06:00 EXIT=0
+STDOUT
+{"file": "manifest.json", "age_seconds": 31.4, "data": {"command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after", "config_sha256": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b", "data": {"counts": {"test": 1798, "train": 14204, "validation": 1787}, "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz", "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9", "patient_counts": {"test": 1604, "train": 12685, "validation": 1632}, "patient_splits_disjoint": true, "split_hashes": {"test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3", "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a", "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"}, "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5", "test_access_before_selection": "PTB-XL fold 10 waveforms and labels evaluated each epoch for observation only; no test-based stopping or checkpoint selection", "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"}, "epoch_loss_diagnostics": {"enabled": true, "loss_definitions": {"test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.", "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.", "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.", "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."}, "purpose": "observation_only", "test_cohort": "PTB-XL fold 10", "test_split": "test", "test_used_for_early_stopping": false, "test_used_for_selection": false, "train_eval": true}, "job_id": "3648681", "model_id": "main_v2", "protocol_id": "main_v2_validation_loss_earlystop_v1", "protocol_sha256": "0254fc28bbc1b4455d4e89645035cf92683108b7853c50d3600f4307261b115e", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "run_id": "main_v2_validation_earlystop_seed44", "schema_version": 1, "seed": 44, "source_sha256": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}, "started_at_utc": "2026-12-07T16:55:18.696329+00:00", "status": "training", "step_id": "24"}}
+{"file": "progress.json", "age_seconds": 5.4, "data": {"bad_epochs": 1, "best_epoch": 4, "best_train_loss": 0.9565680114051806, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.46245868106692856, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch": 5, "selected_validation_loss": 0.9099017262925766, "selected_validation_macro_f1": 0.46245868106692856, "selection_metric": "validation_macro_f1", "selection_mode": "max", "status": "training", "updated_at_utc": "2026-12-07T16:55:44.793550+00:00"}}
+HISTORY_TAIL
+epoch,train_accuracy,train_macro_f1,train_balanced_accuracy,train_loss,train_unweighted_loss,train_target_weight_sum,train_seconds,validation_accuracy,validation_macro_f1,validation_balanced_accuracy,validation_loss,validation_seconds,train_eval_loss,train_eval_seconds,test_loss,test_seconds,completed_at_utc
+4,0.603139960574486,0.45482307059862515,0.5095800966426606,0.9788835052095821,0.938809565912331,24049.0,3.1516237519681454,0.6205931729155009,0.46245868106692856,0.5020188404426409,0.9099017262925766,0.16655831970274448,0.8367569454788524,1.2487190458923578,0.8965849233283615,0.16715364530682564,2026-12-07T16:55:39.589394+00:00
+5,0.607716136299634,0.4660699196406804,0.5224185088818387,0.9565680114051806,0.9148811462797671,24049.0,3.146009910851717,0.5763850027979854,0.4567219360127006,0.5132529904075923,0.9956209733623597,0.16309698671102524,0.9113301582921898,1.234587362036109,0.9759952601654511,0.16540370509028435,2026-12-07T16:55:44.588852+00:00
+CURRENT_ATTEMPT model/runs/main_v2/main_v2_validation_earlystop_seed44/logs/attempt_20261207T165518Z_2612926/attempt.json {
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+  "job_id": "3648681",
+  "mode": "train",
+  "started_at_utc": "2026-12-07T16:55:18.596071+00:00",
+  "status": "running",
+  "step_id": "24"
+}
+
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=5.389608383178711
+2026-12-07 16:55:24,889Z INFO EPOCH model=main_v2 seed=44 epoch=1 train_loss=1.141088 validation_loss=1.142433 validation_macro_f1=0.358394 seconds=4.2 best_epoch=1 patience=0/12
+2026-12-07 16:55:24,889Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=1 observations={"test_loss":1.1339959981576753,"test_seconds":0.2163347564637661,"train_eval_loss":1.1125375181142796,"train_eval_seconds":1.229554319754243} purpose=observation_only
+2026-12-07 16:55:29,900Z INFO EPOCH model=main_v2 seed=44 epoch=2 train_loss=1.034332 validation_loss=1.042923 validation_macro_f1=0.450443 seconds=3.3 best_epoch=2 patience=0/12
+2026-12-07 16:55:29,900Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=2 observations={"test_loss":1.0563405411394604,"test_seconds":0.1580175682902336,"train_eval_loss":1.0036548218301435,"train_eval_seconds":1.2230582423508167} purpose=observation_only
+2026-12-07 16:55:34,852Z INFO EPOCH model=main_v2 seed=44 epoch=3 train_loss=1.002751 validation_loss=1.089280 validation_macro_f1=0.419194 seconds=3.3 best_epoch=2 patience=1/12
+2026-12-07 16:55:34,852Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=3 observations={"test_loss":1.0657737655554782,"test_seconds":0.16082938015460968,"train_eval_loss":1.0239909931962774,"train_eval_seconds":1.2225741036236286} purpose=observation_only
+2026-12-07 16:55:39,877Z INFO EPOCH model=main_v2 seed=44 epoch=4 train_loss=0.978884 validation_loss=0.909902 validation_macro_f1=0.462459 seconds=3.3 best_epoch=4 patience=0/12
+2026-12-07 16:55:39,877Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=4 observations={"test_loss":0.8965849233283615,"test_seconds":0.16715364530682564,"train_eval_loss":0.8367569454788524,"train_eval_seconds":1.2487190458923578} purpose=observation_only
+2026-12-07 16:55:44,812Z INFO EPOCH model=main_v2 seed=44 epoch=5 train_loss=0.956568 validation_loss=0.995621 validation_macro_f1=0.456722 seconds=3.3 best_epoch=4 patience=1/12
+2026-12-07 16:55:44,813Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=5 observations={"test_loss":0.9759952601654511,"test_seconds":0.16540370509028435,"train_eval_loss":0.9113301582921898,"train_eval_seconds":1.234587362036109} purpose=observation_only
+SACCT 3648681.24|RUNNING|0:0|v330-004|00:01:47
+ 
+
+STDERR
+
+2026-12-07T10:56:37.279748-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:56:37.280179-06:00 STDIN_SHA=e52dedc5a19756c4a41cd18d80ddb6bd6d87c5fd5a6b23ae1a0e1f8289f4d36c
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':json.loads(f.read_text())}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:56:38.788182-06:00 EXIT=0
+STDOUT
+{"file": "manifest.json", "age_seconds": 80.8, "data": {"command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after", "config_sha256": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b", "data": {"counts": {"test": 1798, "train": 14204, "validation": 1787}, "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz", "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9", "patient_counts": {"test": 1604, "train": 12685, "validation": 1632}, "patient_splits_disjoint": true, "split_hashes": {"test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3", "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a", "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"}, "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5", "test_access_before_selection": "PTB-XL fold 10 waveforms and labels evaluated each epoch for observation only; no test-based stopping or checkpoint selection", "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"}, "epoch_loss_diagnostics": {"enabled": true, "loss_definitions": {"test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.", "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.", "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.", "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."}, "purpose": "observation_only", "test_cohort": "PTB-XL fold 10", "test_split": "test", "test_used_for_early_stopping": false, "test_used_for_selection": false, "train_eval": true}, "job_id": "3648681", "model_id": "main_v2", "protocol_id": "main_v2_validation_loss_earlystop_v1", "protocol_sha256": "0254fc28bbc1b4455d4e89645035cf92683108b7853c50d3600f4307261b115e", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "run_id": "main_v2_validation_earlystop_seed44", "schema_version": 1, "seed": 44, "source_sha256": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}, "started_at_utc": "2026-12-07T16:55:18.696329+00:00", "status": "training", "step_id": "24"}}
+{"file": "progress.json", "age_seconds": 4.8, "data": {"bad_epochs": 11, "best_epoch": 11, "best_train_loss": 0.7663417273417565, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.4954673944381526, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch": 15, "selected_validation_loss": 0.9577554755192198, "selected_validation_macro_f1": 0.4954673944381526, "selection_metric": "validation_macro_f1", "selection_mode": "max", "status": "training", "updated_at_utc": "2026-12-07T16:56:34.657851+00:00"}}
+HISTORY_TAIL
+epoch,train_accuracy,train_macro_f1,train_balanced_accuracy,train_loss,train_unweighted_loss,train_target_weight_sum,train_seconds,validation_accuracy,validation_macro_f1,validation_balanced_accuracy,validation_loss,validation_seconds,train_eval_loss,train_eval_seconds,test_loss,test_seconds,completed_at_utc
+14,0.6600957476767108,0.5489914910659746,0.6137508801253418,0.791422265191312,0.7855599295149652,24049.0,3.159697124734521,0.5909345271404589,0.4658499838533246,0.5039727763540363,1.0437126829761596,0.16276370361447334,0.7420460230630742,1.2386219538748264,1.0355295897590968,0.16713297553360462,2026-12-07T16:56:29.511785+00:00
+15,0.6669248099127006,0.5583887325838264,0.6236024303212262,0.7663417273417565,0.7653144615128221,24049.0,3.155111625790596,0.6004476776720761,0.465528258996123,0.4970282137263984,1.0428863002657556,0.16253294795751572,0.7215645656186874,1.2272802870720625,1.03199698463563,0.16193734109401703,2026-12-07T16:56:34.436371+00:00
+CURRENT_ATTEMPT model/runs/main_v2/main_v2_validation_earlystop_seed44/logs/attempt_20261207T165518Z_2612926/attempt.json {
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+  "job_id": "3648681",
+  "mode": "train",
+  "started_at_utc": "2026-12-07T16:55:18.596071+00:00",
+  "status": "running",
+  "step_id": "24"
+}
+
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=4.799935579299927
+2026-12-07 16:56:14,856Z INFO EPOCH model=main_v2 seed=44 epoch=11 train_loss=0.845516 validation_loss=0.957755 validation_macro_f1=0.495467 seconds=3.3 best_epoch=11 patience=7/12
+2026-12-07 16:56:14,857Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=11 observations={"test_loss":0.9546170006604561,"test_seconds":0.160665949806571,"train_eval_loss":0.7673256609413664,"train_eval_seconds":1.239829646423459} purpose=observation_only
+2026-12-07 16:56:19,799Z INFO EPOCH model=main_v2 seed=44 epoch=12 train_loss=0.832872 validation_loss=0.921449 validation_macro_f1=0.475442 seconds=3.3 best_epoch=11 patience=8/12
+2026-12-07 16:56:19,799Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=12 observations={"test_loss":0.9158262396283091,"test_seconds":0.1607098113745451,"train_eval_loss":0.71082263149298,"train_eval_seconds":1.2465788293629885} purpose=observation_only
+2026-12-07 16:56:24,781Z INFO EPOCH model=main_v2 seed=44 epoch=13 train_loss=0.807139 validation_loss=0.965474 validation_macro_f1=0.476537 seconds=3.3 best_epoch=11 patience=9/12
+2026-12-07 16:56:24,781Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=13 observations={"test_loss":0.9709024565901454,"test_seconds":0.16308693028986454,"train_eval_loss":0.7172437929261137,"train_eval_seconds":1.2504466399550438} purpose=observation_only
+2026-12-07 16:56:29,727Z INFO EPOCH model=main_v2 seed=44 epoch=14 train_loss=0.791422 validation_loss=1.043713 validation_macro_f1=0.465850 seconds=3.3 best_epoch=11 patience=10/12
+2026-12-07 16:56:29,727Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=14 observations={"test_loss":1.0355295897590968,"test_seconds":0.16713297553360462,"train_eval_loss":0.7420460230630742,"train_eval_seconds":1.2386219538748264} purpose=observation_only
+2026-12-07 16:56:34,668Z INFO EPOCH model=main_v2 seed=44 epoch=15 train_loss=0.766342 validation_loss=1.042886 validation_macro_f1=0.465528 seconds=3.3 best_epoch=11 patience=11/12
+2026-12-07 16:56:34,668Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2 seed=44 epoch=15 observations={"test_loss":1.03199698463563,"test_seconds":0.16193734109401703,"train_eval_loss":0.7215645656186874,"train_eval_seconds":1.2272802870720625} purpose=observation_only
+SACCT 3648681.24|RUNNING|0:0|v330-004|00:02:36
+ 
+
+STDERR
+
+2026-12-07T10:57:19.027844-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:57:19.028228-06:00 STDIN_SHA=e52dedc5a19756c4a41cd18d80ddb6bd6d87c5fd5a6b23ae1a0e1f8289f4d36c
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':json.loads(f.read_text())}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:57:20.816254-06:00 EXIT=0
+STDOUT
+{"file": "manifest.json", "age_seconds": 41.8, "data": {"checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after", "config_sha256": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b", "data": {"counts": {"test": 1798, "train": 14204, "validation": 1787}, "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz", "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9", "patient_counts": {"test": 1604, "train": 12685, "validation": 1632}, "patient_splits_disjoint": true, "split_hashes": {"test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3", "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a", "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"}, "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5", "test_access_before_selection": "PTB-XL fold 10 waveforms and labels evaluated each epoch for observation only; no test-based stopping or checkpoint selection", "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"}, "epoch_loss_diagnostics": {"enabled": true, "loss_definitions": {"test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.", "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.", "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.", "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."}, "purpose": "observation_only", "test_cohort": "PTB-XL fold 10", "test_split": "test", "test_used_for_early_stopping": false, "test_used_for_selection": false, "train_eval": true}, "exit_code": 0, "job_id": "3648681", "model_id": "main_v2", "protocol_id": "main_v2_validation_loss_earlystop_v1", "protocol_sha256": "0254fc28bbc1b4455d4e89645035cf92683108b7853c50d3600f4307261b115e", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "run_id": "main_v2_validation_earlystop_seed44", "schema_version": 1, "seed": 44, "selection": "selection.json", "source_sha256": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}, "started_at_utc": "2026-12-07T16:55:18.696329+00:00", "status": "training_completed", "step_id": "24", "training_ended_at_utc": "2026-12-07T16:56:39.651879+00:00"}}
+{"file": "progress.json", "age_seconds": 41.8, "data": {"bad_epochs": 12, "best_epoch": 11, "best_train_loss": 0.7515330786585852, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.4954673944381526, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch": 16, "selected_validation_loss": 0.9577554755192198, "selected_validation_macro_f1": 0.4954673944381526, "selection_metric": "validation_macro_f1", "selection_mode": "max", "status": "training", "updated_at_utc": "2026-12-07T16:56:39.618179+00:00"}}
+{"file": "selection.json", "age_seconds": 41.8, "data": {"best_checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "best_epoch": 11, "best_train_loss": 0.7515330786585852, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.4954673944381526, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "completed_at_utc": "2026-12-07T16:56:39.642816+00:00", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch_loss_diagnostics": {"enabled": true, "loss_definitions": {"test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.", "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.", "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.", "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."}, "purpose": "observation_only", "test_cohort": "PTB-XL fold 10", "test_split": "test", "test_used_for_early_stopping": false, "test_used_for_selection": false, "train_eval": true}, "epochs_completed": 16, "model_id": "main_v2", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "seed": 44, "selected_validation_loss": 0.9577554755192198, "selected_validation_macro_f1": 0.4954673944381526, "selection_data": "PTB-XL fold 9 only", "selection_metric": "validation_macro_f1", "selection_mode": "max", "stopping_reason": "patience", "test_access": true, "test_used_for_early_stopping": false, "test_used_for_selection": false}}
+HISTORY_TAIL
+epoch,train_accuracy,train_macro_f1,train_balanced_accuracy,train_loss,train_unweighted_loss,train_target_weight_sum,train_seconds,validation_accuracy,validation_macro_f1,validation_balanced_accuracy,validation_loss,validation_seconds,train_eval_loss,train_eval_seconds,test_loss,test_seconds,completed_at_utc
+15,0.6669248099127006,0.5583887325838264,0.6236024303212262,0.7663417273417565,0.7653144615128221,24049.0,3.155111625790596,0.6004476776720761,0.465528258996123,0.4970282137263984,1.0428863002657556,0.16253294795751572,0.7215645656186874,1.2272802870720625,1.03199698463563,0.16193734109401703,2026-12-07T16:56:34.436371+00:00
+16,0.6700225288651084,0.559244615597776,0.6238184604774003,0.7515330786585852,0.7538530263253516,24049.0,3.1497997771948576,0.5898153329602686,0.4612718114504912,0.49776237465281664,1.072897870512601,0.1654319204390049,0.7184863358912283,1.2585236448794603,1.0475235070216908,0.16685947589576244,2026-12-07T16:56:39.411549+00:00
+CURRENT_ATTEMPT model/runs/main_v2/main_v2_validation_earlystop_seed44/logs/attempt_20261207T165518Z_2612926/attempt.json {
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+  "job_id": "3648681",
+  "mode": "train",
+  "started_at_utc": "2026-12-07T16:55:18.596071+00:00",
+  "status": "running",
+  "step_id": "24"
+}
+
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=5.821176052093506
+2026-12-07 16:56:42,188Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 16:56:42,190Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 16:56:42,319Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 16:56:42,983Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.7
+2026-12-07 16:56:47,812Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=5.5
+2026-12-07 16:56:53,281Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=11.0
+2026-12-07 16:56:59,083Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=16.8
+2026-12-07 16:57:04,253Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=21.9
+2026-12-07 16:57:09,803Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=27.5
+2026-12-07 16:57:15,626Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=33.3
+SACCT 3648681.24|RUNNING|0:0|v330-004|00:03:18
+ 
+
+STDERR
+
+2026-12-07T10:57:44.067012-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "--include=history.csv", "--include=selection.json", "--include=config.resolved.yaml", "--exclude=*", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_validation_earlystop_seed44/", "model/runs/main_v2/main_v2_validation_earlystop_seed44/"] TIMEOUT=90
+2026-12-07T10:57:45.498985-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:58:33.916638-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T10:58:33.917017-06:00 STDIN_SHA=07b0d597dec9343af15be86974a7df3f5c3cc39fdb6cb515caf0549975aa2c25
+import json,subprocess,time
+from pathlib import Path
+r=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+p=r/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+for filename in ['manifest.json','progress.json','selection.json','evaluations/frozen_test/metrics.json','evaluations/frozen_test/manifest.json']:
+ f=p/filename
+ if f.exists():
+  d=json.loads(f.read_text())
+  if filename=='manifest.json':d={k:d.get(k) for k in ['status','run_fingerprint','checkpoint_sha256','started_at_utc','training_ended_at_utc','ended_at_utc','exit_code']}
+  print(json.dumps({'file':filename,'age_seconds':round(time.time()-f.stat().st_mtime,1),'data':d}))
+if (p/'history.csv').exists():
+ h=(p/'history.csv').read_text().splitlines();print('HISTORY_TAIL\n'+'\n'.join(h[:1]+h[-2:]))
+a=sorted((p/'logs').glob('attempt_*'))
+if a:
+ for filename in ['attempt.json','failure.json']:
+  f=a[-1]/filename
+  if f.exists():print('CURRENT_ATTEMPT '+str(f.relative_to(r))+' '+f.read_text())
+logs=sorted((r/'model/logs').glob('compute_3648681_24_*.log'))
+if logs:
+ f=logs[-1];print('COMPUTE '+str(f.relative_to(r))+' age='+str(time.time()-f.stat().st_mtime)+'\n'+'\n'.join(f.read_text().splitlines()[-10:]))
+c=['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobID,State,ExitCode,NodeList,Elapsed']
+s=subprocess.run(c,capture_output=True,text=True,timeout=20);print('SACCT '+s.stdout+' '+s.stderr)
+
+2026-12-07T10:58:35.726920-06:00 EXIT=0
+STDOUT
+{"file": "manifest.json", "age_seconds": 13.4, "data": {"status": "completed", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "started_at_utc": "2026-12-07T16:55:18.696329+00:00", "training_ended_at_utc": "2026-12-07T16:56:39.651879+00:00", "ended_at_utc": "2026-12-07T16:58:22.355262+00:00", "exit_code": 0}}
+{"file": "progress.json", "age_seconds": 116.4, "data": {"bad_epochs": 12, "best_epoch": 11, "best_train_loss": 0.7515330786585852, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.4954673944381526, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch": 16, "selected_validation_loss": 0.9577554755192198, "selected_validation_macro_f1": 0.4954673944381526, "selection_metric": "validation_macro_f1", "selection_mode": "max", "status": "training", "updated_at_utc": "2026-12-07T16:56:39.618179+00:00"}}
+{"file": "selection.json", "age_seconds": 116.4, "data": {"best_checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "best_epoch": 11, "best_train_loss": 0.7515330786585852, "best_validation_loss": 0.9099017262925766, "best_validation_macro_f1": 0.4954673944381526, "checkpoint_monitor": {"mode": "max", "monitor": "validation_macro_f1"}, "checkpoint_tie_rule": "earlier epoch", "completed_at_utc": "2026-12-07T16:56:39.642816+00:00", "early_stopping": {"initial_best": 100.0, "mode": "min", "monitor": "validation_loss"}, "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold", "epoch_loss_diagnostics": {"enabled": true, "loss_definitions": {"test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.", "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.", "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.", "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."}, "purpose": "observation_only", "test_cohort": "PTB-XL fold 10", "test_split": "test", "test_used_for_early_stopping": false, "test_used_for_selection": false, "train_eval": true}, "epochs_completed": 16, "model_id": "main_v2", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "seed": 44, "selected_validation_loss": 0.9577554755192198, "selected_validation_macro_f1": 0.4954673944381526, "selection_data": "PTB-XL fold 9 only", "selection_metric": "validation_macro_f1", "selection_mode": "max", "stopping_reason": "patience", "test_access": true, "test_used_for_early_stopping": false, "test_used_for_selection": false}}
+{"file": "evaluations/frozen_test/metrics.json", "age_seconds": 13.4, "data": {"cohorts": {"chapman_shaoxing": {"accuracy": 0.5821489482660602, "balanced_accuracy": 0.4430571825372428, "macro_f1": 0.41220697976027865, "n_records": 8795, "prediction_sha256": "aeef2e84387173bce2b739074f6470caa29e4e36fa4dacd9444bdad11de9b74a"}, "georgia": {"accuracy": 0.5086024039594627, "balanced_accuracy": 0.4855205170187413, "macro_f1": 0.462912241350902, "n_records": 8486, "prediction_sha256": "1c5e4ccf54b610e5b2fe010a4d84e01c0390a3d9f956a431afc9f73f895741aa"}, "test": {"accuracy": 0.5878754171301446, "balanced_accuracy": 0.4906122260303618, "macro_f1": 0.4532037303552705, "n_records": 1798, "prediction_sha256": "5a9b5e708ddacd3170e30f4e6e4b311af833bb0e10d02d1e4599ddb86140ed8e"}}, "complete": true, "seed": 44}}
+{"file": "evaluations/frozen_test/manifest.json", "age_seconds": 13.4, "data": {"checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "cohorts": {"chapman_shaoxing": {"accuracy": 0.5821489482660602, "balanced_accuracy": 0.4430571825372428, "macro_f1": 0.41220697976027865, "n_records": 8795, "prediction_sha256": "aeef2e84387173bce2b739074f6470caa29e4e36fa4dacd9444bdad11de9b74a"}, "georgia": {"accuracy": 0.5086024039594627, "balanced_accuracy": 0.4855205170187413, "macro_f1": 0.462912241350902, "n_records": 8486, "prediction_sha256": "1c5e4ccf54b610e5b2fe010a4d84e01c0390a3d9f956a431afc9f73f895741aa"}, "test": {"accuracy": 0.5878754171301446, "balanced_accuracy": 0.4906122260303618, "macro_f1": 0.4532037303552705, "n_records": 1798, "prediction_sha256": "5a9b5e708ddacd3170e30f4e6e4b311af833bb0e10d02d1e4599ddb86140ed8e"}}, "completed_at_utc": "2026-12-07T16:58:22.330146+00:00", "evaluation_fingerprint": "e9550f7b7087cb9751fa70f196e9d18576841076939e0d5469d0621099a8a637", "evaluation_id": "frozen_test", "full_metrics_ci": "baseline_bench/benchmark.py", "model_id": "main_v2", "run_id": "main_v2_validation_earlystop_seed44", "seed": 44, "status": "completed"}}
+HISTORY_TAIL
+epoch,train_accuracy,train_macro_f1,train_balanced_accuracy,train_loss,train_unweighted_loss,train_target_weight_sum,train_seconds,validation_accuracy,validation_macro_f1,validation_balanced_accuracy,validation_loss,validation_seconds,train_eval_loss,train_eval_seconds,test_loss,test_seconds,completed_at_utc
+15,0.6669248099127006,0.5583887325838264,0.6236024303212262,0.7663417273417565,0.7653144615128221,24049.0,3.155111625790596,0.6004476776720761,0.465528258996123,0.4970282137263984,1.0428863002657556,0.16253294795751572,0.7215645656186874,1.2272802870720625,1.03199698463563,0.16193734109401703,2026-12-07T16:56:34.436371+00:00
+16,0.6700225288651084,0.559244615597776,0.6238184604774003,0.7515330786585852,0.7538530263253516,24049.0,3.1497997771948576,0.5898153329602686,0.4612718114504912,0.49776237465281664,1.072897870512601,0.1654319204390049,0.7184863358912283,1.2585236448794603,1.0475235070216908,0.16685947589576244,2026-12-07T16:56:39.411549+00:00
+CURRENT_ATTEMPT model/runs/main_v2/main_v2_validation_earlystop_seed44/logs/attempt_20261207T165518Z_2612926/attempt.json {
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/main_v2_validation_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_validation_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+  "ended_at_utc": "2026-12-07T16:58:22.379745+00:00",
+  "exit_code": 0,
+  "job_id": "3648681",
+  "mode": "train",
+  "started_at_utc": "2026-12-07T16:55:18.596071+00:00",
+  "status": "completed",
+  "step_id": "24"
+}
+
+COMPUTE model/logs/compute_3648681_24_20261207T165402Z_2612909.log age=10.376198291778564
+2026-12-07 16:58:10,289Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=21.2
+2026-12-07 16:58:12,420Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=23.3
+2026-12-07 16:58:14,731Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=25.7
+2026-12-07 16:58:17,041Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=28.0
+2026-12-07 16:58:19,281Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=30.2
+2026-12-07 16:58:21,639Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=32.6
+2026-12-07 16:58:22,212Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=33.1
+2026-12-07 16:58:22,319Z INFO EVALUATION_RESULT model=main_v2 seed=44 cohort=georgia metrics={"accuracy":0.5086024039594627,"balanced_accuracy":0.4855205170187413,"macro_f1":0.462912241350902,"n_records":8486,"prediction_sha256":"1c5e4ccf54b610e5b2fe010a4d84e01c0390a3d9f956a431afc9f73f895741aa"}
+2026-12-07 16:58:22,391Z INFO ATTEMPT_END exit_status=0
+END_UTC=2026-12-07T16:58:25Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=24
+SACCT 3648681.24|COMPLETED|0:0|v330-004|00:04:23
+ 
+
+STDERR
+
+2026-12-07T10:58:52.598717-06:00 COMMAND=["rsync", "-a", "--timeout=60", "--exclude=last.pt", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_validation_earlystop_seed44/", "model/runs/main_v2/main_v2_validation_earlystop_seed44/"] TIMEOUT=180
+2026-12-07T10:59:01.217814-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:59:01.218699-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3648681_24_20261207T165402Z_2612909.log", "model/logs/"] TIMEOUT=90
+2026-12-07T10:59:02.713993-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:59:02.714358-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/main_v2_validation_earlystop_2026-12-07.log", "model/logs/main_v2_validation_earlystop_remote_launch_2026-12-07.log"] TIMEOUT=90
+2026-12-07T10:59:04.138559-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T10:59:04.138988-06:00 Training and three evaluations completed at10:58:22CST; step3648681.24 COMPLETED0:0 and attempt exit0 verified. New run synchronized; last.pt excluded; previous runs untouched.
+2026-12-07T10:59:04.246409-06:00 START bash model/run_main_v2_validation_earlystop.sh plot scriptSHA=bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266 python=3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+2026-12-07T10:59:04.371399-06:00 ENV reportlab=4.4.9 CPU_THREADS=1 MODEL_INFERENCE=none
+2026-12-07T10:59:04.391095-06:00 COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm -png -singlefile -scale-to 2200 /var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/tmp_8ulgl0f/loss.pdf /Users/s441944/Documents/ChatGPT/ML_code/model/reports/main_v2_validation_earlystop
+2026-12-07T10:59:04.584425-06:00 EXIT=0 STDOUT='' STDERR=''
+2026-12-07T10:59:04.586473-06:00 PLOT_COMPLETE {"epochs": 16, "selected_epoch": 11, "stopping_reason": "patience", "output_sha256": {"model/reports/main_v2_validation_earlystop.png": "a41faded8bd272ac2e2281b80ab44afb6e1598e0507a433a82d90d19f598e9ec", "model/reports/main_v2_validation_earlystop.svg": "534f68025d04fe23a1ed9f231fca4f57e1a5fcebf1d0ab253e2df9d32931fb44"}}
+2026-12-07T10:59:04.586560-06:00 END exit_code=0
+2026-12-07T11:01:06.954363-06:00 COMMAND=["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-"] TIMEOUT=90
+2026-12-07T11:01:06.954662-06:00 STDIN_SHA=23ca2d7b6ac9ec6403012bca252b6d75b69e294f1af299809b025e7cc2a9b97c
+
+import csv,json,hashlib,sys
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import numpy as np
+root=Path.cwd(); r=root/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def digest(o): return hashlib.sha256(json.dumps(o,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+m=read(r/'manifest.json'); s=read(r/'selection.json'); c=read(r/'config.resolved.yaml')
+e=r/'evaluations/frozen_test'; em=read(e/'manifest.json'); metrics=read(e/'metrics.json'); plan=read(e/'evaluation_plan.json')
+req=read(root/'model/configs/main_v2_validation_earlystop.request.json')
+assert m['status']=='completed' and m['exit_code']==0 and em['status']=='completed' and metrics['complete']
+att=read(r/'logs/attempt_20261207T165518Z_2612926/attempt.json')
+assert att['status']=='completed' and att['exit_code']==0 and att['step_id']=='24'
+assert not (r/'failure.json').exists()
+checked={}
+for p,h in req['files_sha256'].items():
+ assert sha(root/p)==h,p
+ checked[p]=h
+for p,h in m['source_sha256'].items(): assert sha(r/'source_snapshot'/p)==h,p
+assert sha(r/'config.resolved.yaml')==m['config_sha256']
+assert sha(r/'checkpoints/best.pt')==s['best_checkpoint_sha256']==m['checkpoint_sha256']==em['checkpoint_sha256']
+assert digest({'config':c,'sources':m['source_sha256'],'data':{k:v for k,v in m['data'].items() if k!='directory'}})==m['run_fingerprint']==s['run_fingerprint']
+assert digest(plan)==em['evaluation_fingerprint'] and plan['selection_sha256']==sha(r/'selection.json')
+assert plan['config']==c and plan['sources']==m['source_sha256']
+rows=list(csv.DictReader((r/'history.csv').open())); best=100.; bad=0; counters=[]
+for i,row in enumerate(rows,1):
+ assert int(row['epoch'])==i
+ v=float(row['validation_loss'])
+ if v<best: best=v;bad=0
+ else:bad+=1
+ counters.append(bad)
+ assert int(row['bad_epochs'])==bad
+ assert bad<12 or i==len(rows)
+ for k in ('train_loss','train_eval_loss','validation_loss','test_loss'): assert np.isfinite(float(row[k])) and float(row[k])>=0
+assert len(rows)==16 and bad==12 and s['stopping_reason']=='patience' and s['best_validation_loss']==best
+bestrow=max(rows,key=lambda x:float(x['validation_macro_f1']))
+assert int(bestrow['epoch'])==s['best_epoch']==11 and float(bestrow['validation_macro_f1'])==s['selected_validation_macro_f1']
+old=root/'model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions'
+cohorts={}
+for name,n in [('test',1798),('chapman_shaoxing',8795),('georgia',8486)]:
+ p=e/'predictions'/(name+'_predictions.npz'); ref=metrics['cohorts'][name]
+ assert sha(p)==ref['prediction_sha256']==em['cohorts'][name]['prediction_sha256']
+ with np.load(p,allow_pickle=False) as z, np.load(old/p.name,allow_pickle=False) as a:
+  assert z['run_fingerprint'].item()==m['run_fingerprint'] and z['checkpoint_sha256'].item()==s['best_checkpoint_sha256']
+  for k in ['record_id','y','groups','primary']: assert np.array_equal(z[k],a[k]),(name,k)
+  mask=z['primary']; y=z['y'][mask]; prob=z['probabilities'][mask]; pred=prob.argmax(1)
+  assert len(y)==n==ref['n_records'] and len(np.unique(z['record_id']))==len(z['record_id'])
+  assert np.isfinite(prob).all() and (prob>=0).all() and np.allclose(prob.sum(1),1,atol=1e-6)
+  if name=='georgia':assert len(mask)==8544 and (~mask).sum()==58
+  cm=np.bincount(y*4+pred,minlength=16).reshape(4,4); tp=np.diag(cm)
+  f1=float(np.mean(2*tp/(cm.sum(0)+cm.sum(1)))); acc=float(tp.sum()/cm.sum()); rec=float(np.mean(tp/cm.sum(1)))
+  for k,v in [('macro_f1',f1),('accuracy',acc),('balanced_accuracy',rec)]:assert abs(v-ref[k])<1e-12,(name,k)
+  loss=float(z['loss']);
+  if name=='test':assert abs(loss-float(bestrow['test_loss']))<1e-12
+  cohorts[name]={'records':n,'full_records':len(mask),'macro_f1':f1,'accuracy':acc,'balanced_accuracy':rec,'full_cohort_logit_loss':loss,'prediction_sha256':sha(p),'record_label_group_primary_alignment_passed':True}
+fig=read(root/'model/reports/main_v2_validation_earlystop.json')
+for p,h in {**fig['input_sha256'],**fig['output_sha256']}.items():assert sha(root/p)==h,p
+report={'status':'passed','completed_at_chicago':datetime.now(ZoneInfo('America/Chicago')).isoformat(),'run_fingerprint':m['run_fingerprint'],'checkpoint_sha256':s['best_checkpoint_sha256'],'evaluation_fingerprint':em['evaluation_fingerprint'],'history_sha256':sha(r/'history.csv'),'epochs':len(rows),'initial_best_validation_loss':100.0,'minimum_validation_loss_epoch':min(rows,key=lambda x:float(x['validation_loss']))['epoch'],'minimum_validation_loss':best,'bad_epoch_sequence':counters,'selected_checkpoint_epoch':11,'selected_validation_macro_f1':s['selected_validation_macro_f1'],'attempt_status':'completed','attempt_exit_code':0,'step':'3648681.24','cohorts':cohorts,'registered_sources_checked':checked,'snapshot_hashes_checked':m['source_sha256'],'figure_input_output_hashes_passed':True,'visual_review':'PASS: no clipping, correct legend, epoch11 selection distinct from epoch16 stopping','scope':'Metadata, byte hashes, stopping replay, independent confusion-matrix metrics and cohort alignment; no model inference or parameter reselection.'}
+out=root/'model/reports/main_v2_validation_earlystop.audit.json'
+if out.exists():raise RuntimeError('Audit output already exists; inspect before replacing')
+out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+print(json.dumps(report,ensure_ascii=False))
+print('AUDIT_SHA256='+sha(out))
+
+2026-12-07T11:01:07.021470-06:00 EXIT=1
+STDOUT
+
+STDERR
+Traceback (most recent call last):
+  File "<stdin>", line 35, in <module>
+KeyError: 'bad_epochs'
+
+2026-12-07T11:01:18.306191-06:00 Audit-only correction: history CSV does not contain bad_epochs. Independently replay losses and compare to final progress counter and figure replay; preserve original KeyError. Training artifacts unchanged.
+2026-12-07T11:01:18.306540-06:00 COMMAND=["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-"] TIMEOUT=90
+2026-12-07T11:01:18.306617-06:00 STDIN_SHA=037fad0f4d0f677ab49d717ba06f5e295e9cc534c650e749cffa439dad3bb755
+import csv,json,hashlib,sys
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import numpy as np
+root=Path.cwd(); r=root/'model/runs/main_v2/main_v2_validation_earlystop_seed44'
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def digest(o): return hashlib.sha256(json.dumps(o,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+m=read(r/'manifest.json'); s=read(r/'selection.json'); c=read(r/'config.resolved.yaml')
+e=r/'evaluations/frozen_test'; em=read(e/'manifest.json'); metrics=read(e/'metrics.json'); plan=read(e/'evaluation_plan.json')
+req=read(root/'model/configs/main_v2_validation_earlystop.request.json')
+assert m['status']=='completed' and m['exit_code']==0 and em['status']=='completed' and metrics['complete']
+att=read(r/'logs/attempt_20261207T165518Z_2612926/attempt.json')
+assert att['status']=='completed' and att['exit_code']==0 and att['step_id']=='24'
+assert not (r/'failure.json').exists()
+checked={}
+for p,h in req['files_sha256'].items():
+ assert sha(root/p)==h,p
+ checked[p]=h
+for p,h in m['source_sha256'].items(): assert sha(r/'source_snapshot'/p)==h,p
+assert sha(r/'config.resolved.yaml')==m['config_sha256']
+assert sha(r/'checkpoints/best.pt')==s['best_checkpoint_sha256']==m['checkpoint_sha256']==em['checkpoint_sha256']
+assert digest({'config':c,'sources':m['source_sha256'],'data':{k:v for k,v in m['data'].items() if k!='directory'}})==m['run_fingerprint']==s['run_fingerprint']
+assert digest(plan)==em['evaluation_fingerprint'] and plan['selection_sha256']==sha(r/'selection.json')
+assert plan['config']==c and plan['sources']==m['source_sha256']
+rows=list(csv.DictReader((r/'history.csv').open())); best=100.; bad=0; counters=[]
+for i,row in enumerate(rows,1):
+ assert int(row['epoch'])==i
+ v=float(row['validation_loss'])
+ if v<best: best=v;bad=0
+ else:bad+=1
+ counters.append(bad)
+ assert bad<12 or i==len(rows)
+ for k in ('train_loss','train_eval_loss','validation_loss','test_loss'): assert np.isfinite(float(row[k])) and float(row[k])>=0
+assert read(r/'progress.json')['bad_epochs']==bad
+assert len(rows)==16 and bad==12 and s['stopping_reason']=='patience' and s['best_validation_loss']==best
+bestrow=max(rows,key=lambda x:float(x['validation_macro_f1']))
+assert int(bestrow['epoch'])==s['best_epoch']==11 and float(bestrow['validation_macro_f1'])==s['selected_validation_macro_f1']
+old=root/'model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions'
+cohorts={}
+for name,n in [('test',1798),('chapman_shaoxing',8795),('georgia',8486)]:
+ p=e/'predictions'/(name+'_predictions.npz'); ref=metrics['cohorts'][name]
+ assert sha(p)==ref['prediction_sha256']==em['cohorts'][name]['prediction_sha256']
+ with np.load(p,allow_pickle=False) as z, np.load(old/p.name,allow_pickle=False) as a:
+  assert z['run_fingerprint'].item()==m['run_fingerprint'] and z['checkpoint_sha256'].item()==s['best_checkpoint_sha256']
+  for k in ['record_id','y','groups','primary']: assert np.array_equal(z[k],a[k]),(name,k)
+  mask=z['primary']; y=z['y'][mask]; prob=z['probabilities'][mask]; pred=prob.argmax(1)
+  assert len(y)==n==ref['n_records'] and len(np.unique(z['record_id']))==len(z['record_id'])
+  assert np.isfinite(prob).all() and (prob>=0).all() and np.allclose(prob.sum(1),1,atol=1e-6)
+  if name=='georgia':assert len(mask)==8544 and (~mask).sum()==58
+  cm=np.bincount(y*4+pred,minlength=16).reshape(4,4); tp=np.diag(cm)
+  f1=float(np.mean(2*tp/(cm.sum(0)+cm.sum(1)))); acc=float(tp.sum()/cm.sum()); rec=float(np.mean(tp/cm.sum(1)))
+  for k,v in [('macro_f1',f1),('accuracy',acc),('balanced_accuracy',rec)]:assert abs(v-ref[k])<1e-12,(name,k)
+  loss=float(z['loss']);
+  if name=='test':assert abs(loss-float(bestrow['test_loss']))<1e-12
+  cohorts[name]={'records':n,'full_records':len(mask),'macro_f1':f1,'accuracy':acc,'balanced_accuracy':rec,'full_cohort_logit_loss':loss,'prediction_sha256':sha(p),'record_label_group_primary_alignment_passed':True}
+fig=read(root/'model/reports/main_v2_validation_earlystop.json')
+assert [x['bad_epochs'] for x in fig['replay']]==counters
+for p,h in {**fig['input_sha256'],**fig['output_sha256']}.items():assert sha(root/p)==h,p
+report={'status':'passed','completed_at_chicago':datetime.now(ZoneInfo('America/Chicago')).isoformat(),'run_fingerprint':m['run_fingerprint'],'checkpoint_sha256':s['best_checkpoint_sha256'],'evaluation_fingerprint':em['evaluation_fingerprint'],'history_sha256':sha(r/'history.csv'),'epochs':len(rows),'initial_best_validation_loss':100.0,'minimum_validation_loss_epoch':min(rows,key=lambda x:float(x['validation_loss']))['epoch'],'minimum_validation_loss':best,'bad_epoch_sequence':counters,'selected_checkpoint_epoch':11,'selected_validation_macro_f1':s['selected_validation_macro_f1'],'attempt_status':'completed','attempt_exit_code':0,'step':'3648681.24','cohorts':cohorts,'registered_sources_checked':checked,'snapshot_hashes_checked':m['source_sha256'],'figure_input_output_hashes_passed':True,'visual_review':'PASS: no clipping, correct legend, epoch11 selection distinct from epoch16 stopping','scope':'Metadata, byte hashes, stopping replay, independent confusion-matrix metrics and cohort alignment; no model inference or parameter reselection.'}
+out=root/'model/reports/main_v2_validation_earlystop.audit.json'
+if out.exists():raise RuntimeError('Audit output already exists; inspect before replacing')
+out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+print(json.dumps(report,ensure_ascii=False))
+print('AUDIT_SHA256='+sha(out))
+
+2026-12-07T11:01:18.392851-06:00 EXIT=0
+STDOUT
+{"status": "passed", "completed_at_chicago": "2026-12-07T11:01:18.385750-06:00", "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8", "checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17", "evaluation_fingerprint": "e9550f7b7087cb9751fa70f196e9d18576841076939e0d5469d0621099a8a637", "history_sha256": "c34572691212b93ceb46d655a7f29881a1ebcefe54b9c02d5fa5def4933d2619", "epochs": 16, "initial_best_validation_loss": 100.0, "minimum_validation_loss_epoch": "4", "minimum_validation_loss": 0.9099017262925766, "bad_epoch_sequence": [0, 0, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "selected_checkpoint_epoch": 11, "selected_validation_macro_f1": 0.4954673944381526, "attempt_status": "completed", "attempt_exit_code": 0, "step": "3648681.24", "cohorts": {"test": {"records": 1798, "full_records": 1798, "macro_f1": 0.4532037303552705, "accuracy": 0.5878754171301446, "balanced_accuracy": 0.4906122260303618, "full_cohort_logit_loss": 0.9546170006604561, "prediction_sha256": "5a9b5e708ddacd3170e30f4e6e4b311af833bb0e10d02d1e4599ddb86140ed8e", "record_label_group_primary_alignment_passed": true}, "chapman_shaoxing": {"records": 8795, "full_records": 8795, "macro_f1": 0.41220697976027865, "accuracy": 0.5821489482660602, "balanced_accuracy": 0.4430571825372428, "full_cohort_logit_loss": 1.1123572075414414, "prediction_sha256": "aeef2e84387173bce2b739074f6470caa29e4e36fa4dacd9444bdad11de9b74a", "record_label_group_primary_alignment_passed": true}, "georgia": {"records": 8486, "full_records": 8544, "macro_f1": 0.462912241350902, "accuracy": 0.5086024039594627, "balanced_accuracy": 0.4855205170187413, "full_cohort_logit_loss": 1.2954760347859244, "prediction_sha256": "1c5e4ccf54b610e5b2fe010a4d84e01c0390a3d9f956a431afc9f73f895741aa", "record_label_group_primary_alignment_passed": true}}, "registered_sources_checked": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/configs/main_v2_trainloss_best.selection.json": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef", "model/configs/main_v2_trainloss_best.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0", "model/configs/main_v2_validation_earlystop.yaml": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b", "model/plot_ptbxl_partitions.py": "bc63514fd5aab09d4cc80a1f85ecd88ea1d8d94686abe22d8f72dd823657e6e2", "model/reports/validation/main_v2_validation_earlystop_2026-12-07.json": "40bb96700ed436ff13e1a683903c75a171a0a855115276f9fc3a212086848e71", "model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log": "601913f52365f1a2e5d1dd04e1acd1288739fab047bf400df61fdf5698a64648", "model/run_main_v2_validation_earlystop.sh": "bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266", "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90", "tests/test_training.py": "b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea", "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"}, "snapshot_hashes_checked": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"}, "figure_input_output_hashes_passed": true, "visual_review": "PASS: no clipping, correct legend, epoch11 selection distinct from epoch16 stopping", "scope": "Metadata, byte hashes, stopping replay, independent confusion-matrix metrics and cohort alignment; no model inference or parameter reselection."}
+AUDIT_SHA256=b9026c481c14404c305aec0eb98e00f6f9914ff677ed402e45d971a5dcd52278
+
+STDERR
+
+2026-12-07T11:01:41.024881-06:00 APPEND README completion {"path": "model/README.md", "block_sha256": "00799a86e97a39ec29a51741eae2045114d09ad33c6b5bc38740c99c88634e5e", "completion_time": "2026-12-07T11:01:41.024810-06:00"}
+2026-12-07T11:02:00.299012-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "model/reports/main_v2_validation_earlystop.png", "model/reports/main_v2_validation_earlystop.svg", "model/reports/main_v2_validation_earlystop.json", "model/reports/main_v2_validation_earlystop.audit.json", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/"] TIMEOUT=120
+2026-12-07T11:02:01.747233-06:00 EXIT=0
+STDOUT
+
+STDERR
+
+2026-12-07T11:02:01.748500-06:00 COMMAND=["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=2", "TACC", "python3 -"] TIMEOUT=75
+2026-12-07T11:02:01.748640-06:00 STDIN_SHA=6c9b009f42d05899b99bae00cb2d2791572f85b6ade42c66b09e0d8d120a183b
+import json,hashlib,subprocess
+from pathlib import Path
+root=Path('/work/11260/jiafeng24/ML.course/transformer.EEG')
+expected=json.loads('{"model/reports/main_v2_validation_earlystop.png": "a41faded8bd272ac2e2281b80ab44afb6e1598e0507a433a82d90d19f598e9ec", "model/reports/main_v2_validation_earlystop.svg": "534f68025d04fe23a1ed9f231fca4f57e1a5fcebf1d0ab253e2df9d32931fb44", "model/reports/main_v2_validation_earlystop.json": "03108a01c8ff38eb16e45dc5b1bb9d9e5f9b69fc074cc6edbf8347fbca2765da", "model/reports/main_v2_validation_earlystop.audit.json": "b9026c481c14404c305aec0eb98e00f6f9914ff677ed402e45d971a5dcd52278"}')
+block=json.loads('"\\n\\n<!-- MAIN_V2_VALIDATION_EARLYSTOP_COMPLETE_20261207 -->\\n### Validation-loss stopping retrain completed \\u2014 2026-12-07T11:01:41.023761-06:00\\n\\nFresh V2 patch25/seed44 training and all three selected-checkpoint evaluations completed successfully. Actual Slurm step **3648681.24/v330-004 COMPLETED 0:0**, attempt `attempt_20261207T165518Z_2612926` completed/exit0. Training ran 10:55:18\\u201310:56:39 America/Chicago; final evaluation ended 10:58:22. The run manifest and evaluation manifest are completed. The last progress.json retains the trainer\'s historical status string `training`; its epoch16/bad_epochs12 is final, and completion is established by the manifest, attempt and Slurm exit.\\n\\nIndependent replay starts best_validation_loss=100/count0 and yields counts `[0,0,1,0,1,2,3,4,5,6,7,8,9,10,11,12]`. Lowest fold9 validation loss is **0.9099017262925766 at epoch4**. Epochs5\\u201316 all fail to beat this global minimum, so epoch16 is the first patience12 stopping point. No delta threshold, train-loss reset, test-driven stopping, or extra epoch occurred. Highest validation Macro-F1 remains **0.4954673944381526 at epoch11**, selected independently using the unchanged F1 criterion. Its validation loss is0.9577554755192198; minimum-loss epoch4 and F1-selected epoch11 are distinct.\\n\\nEvery epoch contains real online weighted training loss and real epoch-end unweighted train_eval, validation and PTBfold10 test losses. The latter three use eval mode with the same end-of-epoch weights. At epoch11: train_eval=0.7673256609413664, validation=0.9577554755192198, test=0.9546170006604561. At stopping epoch16: train_eval=0.7184863358912283, validation=1.072897870512601, test=1.0475235070216908. Test observation never selects a checkpoint or resets patience. This stopping change reduces training duration; it does not by itself establish improved held-out performance. Test access during training is explicitly recorded, so this is not a new blinded evaluation.\\n\\n[Loss figure PNG](reports/main_v2_validation_earlystop.png), [vector SVG](reports/main_v2_validation_earlystop.svg), [figure provenance](reports/main_v2_validation_earlystop.json), [independent audit](reports/main_v2_validation_earlystop.audit.json), and [actual per-epoch CSV](runs/main_v2/main_v2_validation_earlystop_seed44/history.csv). Figure visually reviewed: axes/legend/epoch markers complete, no clipping, unsmoothed values. Solid lines are unweighted eval-mode losses; dashed line is the online weighted training objective. Reproduction uses the single existing entry\'s `plot` command documented above; no additional model inference.\\n\\nFinal metrics from the new run\'s own caches (not historical caches): PTBfold10 n1798 Macro-F1=0.4532037303552705 / Accuracy=0.5878754171301446; Chapman n8795 Macro-F1=0.41220697976027865 / Accuracy=0.5821489482660602; Georgia primary n8486 Macro-F1=0.462912241350902 / Accuracy=0.5086024039594627 (full8544, exclude58). Independent confusion-matrix F1/Accuracy/BalancedAccuracy, exact record/y/group/primary alignment, all cache identities and byte hashes passed. PTB cache logit loss equals the recorded epoch11 test loss exactly. Full-cohort Georgia cache loss is not labelled as the primary8486 loss. No new bootstrap or comparison report was requested for this retrain.\\n\\nSource/config/selection/request/snapshot/checkpoint hashes and run/evaluation fingerprints passed. Run fingerprint62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8; checkpointSHA3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17; historySHAc34572691212b93ceb46d655a7f29881a1ebcefe54b9c02d5fa5def4933d2619; auditSHAb9026c481c14404c305aec0eb98e00f6f9914ff677ed402e45d971a5dcd52278. Selected best.pt, source/config/history/logs and all cached predictions are synchronized locally, excluding last.pt. Original best pointers, previous reports and succeeded email receipt remain unchanged; no new email or automation restart.\\n\\nThe first standalone audit assumed a bad_epochs CSV column, which this trainer does not store; the resulting KeyError and correction are retained. The corrected audit independently reconstructs all counters from validation losses and checks the final progress and figure replay. No training, prediction, or history was changed. Task command/error/retry/progress log: `model/logs/main_v2_validation_earlystop_2026-12-07.log`; original remote launch log is additionally preserved as `main_v2_validation_earlystop_remote_launch_2026-12-07.log`.\\n<!-- END_MAIN_V2_VALIDATION_EARLYSTOP_COMPLETE_20261207 -->\\n"')
+
+for f,h in expected.items():
+ assert hashlib.sha256((root/f).read_bytes()).hexdigest()==h,f
+p=root/'model/README.md'; text=p.read_text(); marker='<!-- MAIN_V2_VALIDATION_EARLYSTOP_COMPLETE_20261207 -->'
+if marker in text:
+ assert block.strip() in text,'Different completion block exists'
+else:
+ with p.open('a') as out:out.write(block)
+q=subprocess.run(['sacct','-j','3648681.24','--noheader','--parsable2','--format=JobIDRaw,State,ExitCode,NodeList'],capture_output=True,text=True,timeout=30)
+assert q.returncode==0,q.stderr
+assert '3648681.24|COMPLETED|0:0|v330-004' in q.stdout,q.stdout
+print(json.dumps({'artifact_hashes_verified':expected,'README_append_verified':True,'Slurm':q.stdout}))
+
+2026-12-07T11:02:03.251286-06:00 EXIT=0
+STDOUT
+{"artifact_hashes_verified": {"model/reports/main_v2_validation_earlystop.png": "a41faded8bd272ac2e2281b80ab44afb6e1598e0507a433a82d90d19f598e9ec", "model/reports/main_v2_validation_earlystop.svg": "534f68025d04fe23a1ed9f231fca4f57e1a5fcebf1d0ab253e2df9d32931fb44", "model/reports/main_v2_validation_earlystop.json": "03108a01c8ff38eb16e45dc5b1bb9d9e5f9b69fc074cc6edbf8347fbca2765da", "model/reports/main_v2_validation_earlystop.audit.json": "b9026c481c14404c305aec0eb98e00f6f9914ff677ed402e45d971a5dcd52278"}, "README_append_verified": true, "Slurm": "3648681.24|COMPLETED|0:0|v330-004\n"}
+
+STDERR
+
+2026-12-07T11:02:03.251874-06:00 FINAL_DELIVERY verified artifacts and README on TACC; actual step3648681.24 COMPLETED0:0; no mail/automation change. 2026-12-07T11:02:03.251644-06:00
+2026-12-07T11:02:03.252321-06:00 COMMAND=["rsync", "-a", "--timeout=60", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2", "model/logs/main_v2_validation_earlystop_2026-12-07.log", "model/logs/main_v2_validation_earlystop_remote_launch_2026-12-07.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/"] TIMEOUT=120

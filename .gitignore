@@ -1,0 +1,66 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Large private/retrievable payloads; manifests, reports and logs remain tracked.
+*.pt
+*.pth
+*.npz
+*.npy
+*.zip
+*.tar.gz
+/data_normalized_500hz/
+tmp/
+model/runs/**/.run.lock
+model/logs/*.lock
+*.partial
+
+# Original waveform stores (owner-controlled; see data/README.md).
+/data/1.data/
+/data/2.data/
+/data/3.data/
+/1_data_check/ptbxl_splits_500hz/
+*.mat
+*.dat
+*.hea
+*.edf
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.tar
+*.tgz
+*.gz
+*.7z
+*.rar
+*.lock
+!requirements.lock
+
+# Local credentials, caches, and unfinished writes are never source artifacts.
+.env
+.env.*
+!.env.example
+.ssh/
+.aws/
+.cache/
+pip_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Coursework present only in the Mac workspace, outside transformer.EEG.
+/assign3.p1/
+/assign3.p1 2/
+/breast_cancer_logistic.py
+/output/
+/res/
+
+# Generated audit inventory/logs have a separate retained copy on disk.
+# Summary and hand-written reproduction documentation remain versioned.
+/provenance/reproducibility_audit/
+/provenance/logs/github_remote_inventory_*.json

@@ -1,0 +1,97 @@
+START_UTC=2026-12-07T23:36:23Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261207T233623Z_13399.log
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py reports --output reproduced/packaging_replay_final 
+ATTEMPT={"arguments": {"command": "reports", "output": "reproduced/packaging_replay_final"}, "bash_log": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261207T233623Z_13399.log", "command": ["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3", "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py", "reports", "--output", "reproduced/packaging_replay_final"], "packages": {"PyYAML": "not installed", "matplotlib": "not installed", "numpy": "2.3.5", "scikit-learn": "not installed", "scipy": "not installed", "torch": "not installed"}, "platform": "macOS-26.7.3-arm64-arm-64bit", "project_root": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "slurm_job_id": null, "slurm_step_id": null, "source_sha256": {"reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37", "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"}, "started_at_utc": "2026-12-07T23:36:23.686952+00:00"}
+BUNDLE_VERIFY={"bytes_checked": 258121718, "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a", "files_checked": 267, "manifest_sha256": "8e916f2131889432113f2d443420e9aec37ea039a0d262672ac3c1f4fd1b1bf9", "original_request_hash_checks": 55}
+SUBPROCESS_START=2026-12-07T23:36:23.852444+00:00
+COMMAND=bash /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/benchmark.slurm --runs /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1_runs.json --protocol /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1.yaml --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduced/packaging_replay_final --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia
+START_UTC=2026-12-07T23:36:23Z JOB_ID=local CPU_THREADS=1 GPU=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation INPUT=frozen_prediction_caches OUTPUT=explicit_output_argument
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation --runs /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1_runs.json --protocol /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1.yaml --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduced/packaging_replay_final --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia 
+Python 3.12.14
+numpy=2.3.5
+SOURCE_SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/benchmark.py
+SOURCE_SHA256 e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/benchmark.slurm
+2026-12-07 23:36:24,041Z INFO START command=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation --runs /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1_runs.json --protocol /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/baseline_bench/protocols/main_v2_ablation_v1.yaml --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduced/packaging_replay_final --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia job_id=local threads=1 python=3.12.14 numpy=2.3.5 platform=macOS-26.7.3-arm64-arm-64bit
+2026-12-07 23:36:24,142Z INFO INPUT_SHA256 da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e baseline_bench/protocols/main_v2_ablation_v1.yaml
+2026-12-07 23:36:24,143Z INFO INPUT_SHA256 b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7 baseline_bench/protocols/main_v2_ablation_v1_runs.json
+2026-12-07 23:36:24,145Z INFO INPUT_SHA256 6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7 model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt
+2026-12-07 23:36:24,146Z INFO INPUT_SHA256 4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml
+2026-12-07 23:36:24,147Z INFO INPUT_SHA256 f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json
+2026-12-07 23:36:24,148Z INFO INPUT_SHA256 14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json
+2026-12-07 23:36:24,150Z INFO INPUT_SHA256 f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json
+2026-12-07 23:36:24,151Z INFO INPUT_SHA256 9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-07 23:36:24,152Z INFO INPUT_SHA256 d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json
+2026-12-07 23:36:24,153Z INFO INPUT_SHA256 6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-07 23:36:24,154Z INFO INPUT_SHA256 82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-07 23:36:24,155Z INFO INPUT_SHA256 70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0 model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json
+2026-12-07 23:36:24,156Z INFO INPUT_SHA256 70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt
+2026-12-07 23:36:24,157Z INFO INPUT_SHA256 9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml
+2026-12-07 23:36:24,158Z INFO INPUT_SHA256 35356e0070d3d6cbffe1c742073952ad7e424ed61577134fae343cf960b1a013 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json
+2026-12-07 23:36:24,159Z INFO INPUT_SHA256 63681be207a9fdb6eeb6c6f9e2c0abbf06cabd8d2d87406e575916d42ecd5d14 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json
+2026-12-07 23:36:24,160Z INFO INPUT_SHA256 d18c094a1b3d55a81c57ceb2d8d20a0c33f2cb6c1473a9576dd96bdf5b04b05d model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json
+2026-12-07 23:36:24,161Z INFO INPUT_SHA256 6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-07 23:36:24,162Z INFO INPUT_SHA256 8bc1357f4863b7f3d17a82348160413b7d300455c5a87a5f6c71f9bf8ca58abc model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json
+2026-12-07 23:36:24,162Z INFO INPUT_SHA256 56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-07 23:36:24,163Z INFO INPUT_SHA256 6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-07 23:36:24,164Z INFO INPUT_SHA256 0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json
+2026-12-07 23:36:24,164Z INFO INPUT_SHA256 2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt
+2026-12-07 23:36:24,165Z INFO INPUT_SHA256 c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml
+2026-12-07 23:36:24,165Z INFO INPUT_SHA256 7a47e9197af978c56c8ec6897e84c3797126f9b4ac1902610b785433f7ad2711 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json
+2026-12-07 23:36:24,166Z INFO INPUT_SHA256 030214934998e64a6e8b91a999fca9996fc9628db1df58c93bc42aa83adf4e53 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json
+2026-12-07 23:36:24,166Z INFO INPUT_SHA256 d6b9ec66e5e2abcdddf54375760360682a3a30d05c2db274ab1a1ed50b55057a model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json
+2026-12-07 23:36:24,167Z INFO INPUT_SHA256 6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-07 23:36:24,168Z INFO INPUT_SHA256 c538b14da623422fe6c970ceb4bb6e22cb30f0e7168cc9ef01c42eadebb337b5 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json
+2026-12-07 23:36:24,168Z INFO INPUT_SHA256 ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-07 23:36:24,169Z INFO INPUT_SHA256 b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-07 23:36:24,169Z INFO INPUT_SHA256 152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json
+2026-12-07 23:36:24,170Z INFO INPUT_SHA256 13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt
+2026-12-07 23:36:24,170Z INFO INPUT_SHA256 afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml
+2026-12-07 23:36:24,171Z INFO INPUT_SHA256 c0445178ee33fb9431589e7d31dd095d46acc64a3b12d3dbb0db929eada20f0b model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json
+2026-12-07 23:36:24,171Z INFO INPUT_SHA256 0f0ba58d11de22a0cb3360fdb8d4daa7f0fb3fbc378e6982b883345084198c8e model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json
+2026-12-07 23:36:24,172Z INFO INPUT_SHA256 de6f83d06deaac4329f043f893685df393e2a65c88ab11e1ce092149f2d4e4e0 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json
+2026-12-07 23:36:24,173Z INFO INPUT_SHA256 1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-07 23:36:24,173Z INFO INPUT_SHA256 d00a7a4b618f34458b395eaedc65fdd5e9eebe85615303a537ba7ffddff79080 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json
+2026-12-07 23:36:24,174Z INFO INPUT_SHA256 310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-07 23:36:24,174Z INFO INPUT_SHA256 8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-07 23:36:24,175Z INFO INPUT_SHA256 467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json
+2026-12-07 23:36:24,183Z INFO BOOTSTRAP_START cohort=test analysis=primary records=1798 groups=1604 runs=4 repetitions=1000 seed=10042
+2026-12-07 23:36:24,235Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=100/1000 seconds=0.1
+2026-12-07 23:36:24,288Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=200/1000 seconds=0.1
+2026-12-07 23:36:24,340Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=300/1000 seconds=0.2
+2026-12-07 23:36:24,393Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=400/1000 seconds=0.2
+2026-12-07 23:36:24,445Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=500/1000 seconds=0.3
+2026-12-07 23:36:24,497Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=600/1000 seconds=0.3
+2026-12-07 23:36:24,550Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=700/1000 seconds=0.4
+2026-12-07 23:36:24,602Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=800/1000 seconds=0.4
+2026-12-07 23:36:24,655Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=900/1000 seconds=0.5
+2026-12-07 23:36:24,712Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=1000/1000 seconds=0.5
+2026-12-07 23:36:24,730Z INFO BOOTSTRAP_START cohort=chapman_shaoxing analysis=primary records=8795 groups=8795 runs=4 repetitions=1000 seed=10043
+2026-12-07 23:36:24,891Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=100/1000 seconds=0.2
+2026-12-07 23:36:25,049Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=200/1000 seconds=0.3
+2026-12-07 23:36:25,208Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=300/1000 seconds=0.5
+2026-12-07 23:36:25,365Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=400/1000 seconds=0.6
+2026-12-07 23:36:25,526Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=500/1000 seconds=0.8
+2026-12-07 23:36:25,686Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=600/1000 seconds=1.0
+2026-12-07 23:36:25,844Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=700/1000 seconds=1.1
+2026-12-07 23:36:26,002Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=800/1000 seconds=1.3
+2026-12-07 23:36:26,160Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=900/1000 seconds=1.4
+2026-12-07 23:36:26,319Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=1000/1000 seconds=1.6
+2026-12-07 23:36:26,337Z INFO BOOTSTRAP_START cohort=georgia analysis=primary records=8486 groups=8486 runs=4 repetitions=1000 seed=10044
+2026-12-07 23:36:26,487Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=100/1000 seconds=0.1
+2026-12-07 23:36:26,641Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=200/1000 seconds=0.3
+2026-12-07 23:36:26,792Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=300/1000 seconds=0.5
+2026-12-07 23:36:26,943Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=400/1000 seconds=0.6
+2026-12-07 23:36:27,098Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=500/1000 seconds=0.8
+2026-12-07 23:36:27,252Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=600/1000 seconds=0.9
+2026-12-07 23:36:27,402Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=700/1000 seconds=1.1
+2026-12-07 23:36:27,554Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=800/1000 seconds=1.2
+2026-12-07 23:36:27,708Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=900/1000 seconds=1.4
+2026-12-07 23:36:27,860Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=1000/1000 seconds=1.5
+2026-12-07 23:36:27,876Z INFO END exit_status=0 comparison_status=complete rows=918 fingerprint=db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a
+END_UTC=2026-12-07T23:36:27Z EXIT_STATUS=0
+SUBPROCESS_END=2026-12-07T23:36:27.895453+00:00 EXIT_STATUS=0
+REPORT_REPRODUCTION={"absolute_tolerance": 1e-12, "comparison_scope": "All CSV scientific values/metadata and all confusion counts; report fingerprint checked separately for exact equality.", "confusion_matrices_exact_match": true, "csv_rows": {"metrics.csv": 396, "paired_differences.csv": 522, "primary_metrics.csv": 60}, "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a", "ignored_columns": ["report_fingerprint"], "maximum_absolute_difference": 4.440892098500626e-16, "numeric_cells_compared": 9636, "report_fingerprint_exact_match": true, "status": "passed"}
+ATTEMPT_RECORD=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/attempt_20261207T233623.684002Z_13408.json
+END_UTC=2026-12-07T23:36:27.924405+00:00 EXIT_STATUS=0
+END_UTC=2026-12-07T23:36:27Z EXIT_STATUS=0

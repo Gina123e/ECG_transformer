@@ -1,0 +1,238 @@
+{
+  "architecture": {
+    "factory": "build_model",
+    "kwargs": {
+      "window_patches": 2
+    },
+    "module": "model.architectures.main_model_v2"
+  },
+  "campaign": "hypersearch_bench/campaigns/main_v2_optimizer_search",
+  "candidates": [
+    {
+      "candidate_id": "cfg_dd8d9e56adcf",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_dd8d9e56adcf.yaml",
+      "config_sha256": "45cd7085f93291fd287075594fa1820307c2c4b4f77de0c1b3a1593dbc25e845",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_dd8d9e56adcf_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_1893e0d3d111",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_1893e0d3d111.yaml",
+      "config_sha256": "a335fc63649b7bbf338dbfc5e1c3543c6d03c4b8997fd293921d82c3007c3911",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_1893e0d3d111_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_394d828eff58",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_394d828eff58.yaml",
+      "config_sha256": "c27479e0321548103d50bad31d2b93d65456a2375fa7af7ee9fdbe07d47e002f",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_394d828eff58_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_223a4641f349",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_223a4641f349.yaml",
+      "config_sha256": "d9700ce97ca5bfbb4ba61b6c646fa10eda5a18fff741de1d94b2c7d6a6c4470b",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_223a4641f349_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_de5257d22117",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_de5257d22117.yaml",
+      "config_sha256": "45b6e707fff5b0d727514e3e96f8e8f13f18e9723501a5b41087d9fbf7d142eb",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_de5257d22117_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_5a08dfddabdf",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_5a08dfddabdf.yaml",
+      "config_sha256": "5eeff1b8fc37072363cbbaeab393ec12c6e67c18c2e27f0425624d88c71e1201",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_5a08dfddabdf_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_c68c85f4ad39",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_c68c85f4ad39.yaml",
+      "config_sha256": "a2a2f683e7ab629ce6dd5d2c925455ebe520775115992c558d41840eee2f2716",
+      "lr": 0.001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_c68c85f4ad39_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_cd321e0714a7",
+      "config_path": "model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml",
+      "config_sha256": "fa087d9d3e1fe1cc83feb9dc3117c71815e28b6e14aa88bad80bfccbd150b42f",
+      "lr": 0.001,
+      "origin": "reused_reference",
+      "reference_evidence": {
+        "best_epoch": 12,
+        "candidate_id": "cfg_cd321e0714a7",
+        "checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+        "config_path": "model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml",
+        "config_sha256": "fa087d9d3e1fe1cc83feb9dc3117c71815e28b6e14aa88bad80bfccbd150b42f",
+        "epochs_completed": 24,
+        "lr": 0.001,
+        "origin": "reused_reference",
+        "run_dir": "model/runs/main_v2/main_v2_user_v1_seed42",
+        "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405",
+        "seed": 42,
+        "selection_sha256": "e53abab7ef01f11187b117a9fe5e948b1958d1e11e543f6d1ef604a3742f9caa",
+        "validation_macro_f1": 0.45997960653656467,
+        "weight_decay": 0.01,
+        "worker_index": null
+      },
+      "run_dir": "model/runs/main_v2/main_v2_user_v1_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": null
+    },
+    {
+      "candidate_id": "cfg_114c26234080",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_114c26234080.yaml",
+      "config_sha256": "0453d401864ebb9ba0277198b347fc181e78c7ce33830543e025a25fe6e7e907",
+      "lr": 0.001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_114c26234080_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 1
+    }
+  ],
+  "created_at_utc": "2026-12-07T06:19:36.979773+00:00",
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+  "fixed_training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+    "device": "cuda",
+    "drop_last": false,
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+    "loss_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); w[c]=training_Normal_count/training_class_count[c], no cap",
+    "validation_loss": "ordinary unweighted CE",
+    "workers": 0
+  },
+  "grid": {
+    "lr": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "weight_decay": [
+      0.001,
+      0.01,
+      0.05
+    ]
+  },
+  "notes": [
+    "Eight fresh fits plus one verified completed reference; no baseline retraining.",
+    "Existing reference and baseline test results were previously viewed; this is not a new blind holdout.",
+    "Only validation enters ranking. Fixed winner is evaluated on three test sets afterwards.",
+    "One seed; finite optimizer grid, not global optimization or equal search budgets across architectures."
+  ],
+  "schema_version": 1,
+  "seed": 42,
+  "selection_rule": "descending full-precision fold9 validation Macro-F1; ties lower lr then lower weight_decay",
+  "selection_test_access": false,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "worker_sources": {
+    "hypersearch_bench/search.py": "a33038b826f58211e4a91260e97806957d1f4cefb22109609c123478874392d4",
+    "hypersearch_bench/search.slurm": "bd6930a6b871584ddc9b65eb7c46639125b76c89208d45273723a57ce0a08beb"
+  },
+  "workers": 2
+}

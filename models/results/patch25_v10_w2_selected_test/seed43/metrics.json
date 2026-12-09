@@ -1,0 +1,170 @@
+{
+  "cohorts": {
+    "chapman_shaoxing": {
+      "accuracy": 0.5630471859010802,
+      "balanced_accuracy": 0.4737467762231346,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "class_counts": [
+        5616,
+        1145,
+        1239,
+        795
+      ],
+      "confusion_matrix": [
+        [
+          3607,
+          846,
+          562,
+          601
+        ],
+        [
+          111,
+          584,
+          269,
+          181
+        ],
+        [
+          156,
+          298,
+          476,
+          309
+        ],
+        [
+          180,
+          231,
+          99,
+          285
+        ]
+      ],
+      "excluded_nonprimary": 0,
+      "macro_f1": 0.4361958697840182,
+      "n_cached": 8795,
+      "n_records": 8795,
+      "per_class_f1": {
+        "CD": 0.37628865979381443,
+        "HYP": 0.262551819438047,
+        "Normal": 0.7460186142709411,
+        "STTC": 0.35992438563327034
+      },
+      "prediction_sha256": "24293976ca9e2c12e5f87714226ce889cb7f994c5c599ffa6aca9cc60de9d272"
+    },
+    "georgia": {
+      "accuracy": 0.4799670044779637,
+      "balanced_accuracy": 0.49958927751956334,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "class_counts": [
+        3641,
+        1137,
+        2225,
+        1483
+      ],
+      "confusion_matrix": [
+        [
+          1852,
+          814,
+          476,
+          499
+        ],
+        [
+          58,
+          872,
+          71,
+          136
+        ],
+        [
+          330,
+          607,
+          831,
+          457
+        ],
+        [
+          234,
+          571,
+          160,
+          518
+        ]
+      ],
+      "excluded_nonprimary": 58,
+      "macro_f1": 0.4545583564283125,
+      "n_cached": 8544,
+      "n_records": 8486,
+      "per_class_f1": {
+        "CD": 0.4358910272431892,
+        "HYP": 0.33494988684125443,
+        "Normal": 0.6057236304170074,
+        "STTC": 0.4416688812117991
+      },
+      "prediction_sha256": "4ea03c3737eece9e2be786840d5d3357bd9127e4feba8842d658ac2020a09e4f"
+    },
+    "test": {
+      "accuracy": 0.5450500556173526,
+      "balanced_accuracy": 0.5029661131339027,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "class_counts": [
+        1139,
+        176,
+        226,
+        257
+      ],
+      "confusion_matrix": [
+        [
+          679,
+          210,
+          84,
+          166
+        ],
+        [
+          15,
+          113,
+          6,
+          42
+        ],
+        [
+          39,
+          45,
+          79,
+          63
+        ],
+        [
+          42,
+          86,
+          20,
+          109
+        ]
+      ],
+      "excluded_nonprimary": 0,
+      "macro_f1": 0.4477977828977888,
+      "n_cached": 1798,
+      "n_records": 1798,
+      "per_class_f1": {
+        "CD": 0.35873015873015873,
+        "HYP": 0.34222919937205654,
+        "Normal": 0.709508881922675,
+        "STTC": 0.38072289156626504
+      },
+      "prediction_sha256": "cd2fa9fd8e8f7696de4bfaf76772c68b756113a3f5783650ff9693405a4d2c1a"
+    }
+  },
+  "complete": true,
+  "seed": 43,
+  "selection": {
+    "best_checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+    "best_epoch": 9,
+    "best_validation_macro_f1": 0.46940549267511544,
+    "completed_at_utc": "2026-12-07T02:06:18.205554+00:00",
+    "epochs_completed": 21,
+    "loss_weights": [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    "run_fingerprint": "ffef505bfdf5889e56cd855ec73097766c244c82298e3ab0a5d64de5df37fe8f",
+    "seed": 43,
+    "selection_data": "PTB-XL fold9 only",
+    "stopping_reason": "patience",
+    "test_access": false,
+    "trained_in_this_search": true,
+    "weight_id": "weights_5a508720514921fd"
+  }
+}

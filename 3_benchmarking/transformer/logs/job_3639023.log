@@ -1,0 +1,112 @@
+START_UTC=2026-12-03T19:48:52Z JOB_ID=3639023 NODE=c304-005.ls6.tacc.utexas.edu
+RESOURCES=1_node_1_task_8_CPUs; PARTITION=development; REQUESTED_TIME=02:00:00_default; GPU=one_A100_on_small_partition
+INPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/transformer/results/seed42 ENVIRONMENT=/scratch/11260/jiafeng24/python-envs/ecg-transformer-torch271-cu118
+ARGUMENTS: --setup-only
+Linux c304-005.ls6.tacc.utexas.edu 4.18.0-553.150.1.el8_10.x86_64 #1 SMP Fri Jul 31 22:32:27 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Currently Loaded Modules:
+  1) intel/19.1.1   3) autotools/1.4   5) cmake/4.1.1   7) xalt/3.1
+  2) impi/19.0.9    4) python3/3.9.7   6) pmix/3.2.3    8) TACC
+
+ 
+
+JobId=3639023 JobName=ecg_torch_setup
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3449 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:02 TimeLimit=00:30:00 TimeMin=N/A
+   SubmitTime=2026-12-03T13:48:48 EligibleTime=2026-12-03T13:48:48
+   AccrueTime=2026-12-03T13:48:48
+   StartTime=2026-12-03T13:48:51 EndTime=2026-12-03T14:18:51 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T13:48:51 Scheduler=Main
+   Partition=development AllocNode:Sid=login1:3145862
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=c304-005
+   BatchHost=c304-005
+   NumNodes=1 NumCPUs=128 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=128,node=1,billing=128
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/transformer/run_transformer_benchmark.slurm
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/transformer
+   StdErr=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/transformer/logs/job_3639023.err
+   StdIn=/dev/null
+   StdOut=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/transformer/logs/job_3639023.log
+   Power=
+   TresPerTask=cpu:8
+   
+
+6e35f712b17e68370d483ea9e06389cf970ac2cbe08fc17001f781bd1361abda  logs/code_3639023.tar.gz
+c6319e7549b4ae2b67e36b5ffa62c7540bdf23af498b634c7fda88f9988d95b7  run_transformer_benchmark.slurm
+c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9  reference/transformer.py
+03ddbef7fe4ea2120c3dd4683d7907e9fa13b729249c9f92606cfe484432eeef  reference/PROVENANCE.md
+ENV_SETUP_START_UTC=2026-12-03T19:48:53Z
+Collecting pip==25.1.1
+  Downloading pip-25.1.1-py3-none-any.whl.metadata (3.6 kB)
+Downloading pip-25.1.1-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-25.1.1
+Looking in indexes: https://download.pytorch.org/whl/cu118
+Collecting torch==2.7.1
+  Downloading https://download-r2.pytorch.org/whl/cu118/torch-2.7.1%2Bcu118-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (28 kB)
+Collecting filelock (from torch==2.7.1)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.7.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch==2.7.1)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.7.1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.7.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu11==11.8.89 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cuda_nvrtc_cu11-11.8.89-py3-none-manylinux1_x86_64.whl (23.2 MB)
+Collecting nvidia-cuda-runtime-cu11==11.8.89 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cuda_runtime_cu11-11.8.89-py3-none-manylinux1_x86_64.whl (875 kB)
+Collecting nvidia-cuda-cupti-cu11==11.8.87 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cuda_cupti_cu11-11.8.87-py3-none-manylinux1_x86_64.whl (13.1 MB)
+Collecting nvidia-cudnn-cu11==9.1.0.70 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cudnn_cu11-9.1.0.70-py3-none-manylinux2014_x86_64.whl (663.9 MB)
+Collecting nvidia-cublas-cu11==11.11.3.6 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cublas_cu11-11.11.3.6-py3-none-manylinux1_x86_64.whl (417.9 MB)
+Collecting nvidia-cufft-cu11==10.9.0.58 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cufft_cu11-10.9.0.58-py3-none-manylinux1_x86_64.whl (168.4 MB)
+Collecting nvidia-curand-cu11==10.3.0.86 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_curand_cu11-10.3.0.86-py3-none-manylinux1_x86_64.whl (58.1 MB)
+Collecting nvidia-cusolver-cu11==11.4.1.48 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cusolver_cu11-11.4.1.48-py3-none-manylinux1_x86_64.whl (128.2 MB)
+Collecting nvidia-cusparse-cu11==11.7.5.86 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_cusparse_cu11-11.7.5.86-py3-none-manylinux1_x86_64.whl (204.1 MB)
+Collecting nvidia-nccl-cu11==2.21.5 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_nccl_cu11-2.21.5-py3-none-manylinux2014_x86_64.whl (147.8 MB)
+Collecting nvidia-nvtx-cu11==11.8.86 (from torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/cu118/nvidia_nvtx_cu11-11.8.86-py3-none-manylinux1_x86_64.whl (99 kB)
+Collecting triton==3.3.1 (from torch==2.7.1)
+  Downloading https://download-r2.pytorch.org/whl/triton-3.3.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+Requirement already satisfied: setuptools>=40.8.0 in /scratch/11260/jiafeng24/python-envs/ecg-transformer-torch271-cu118/lib/python3.11/site-packages (from triton==3.3.1->torch==2.7.1) (79.0.1)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1)
+  Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading https://download-r2.pytorch.org/whl/cu118/torch-2.7.1%2Bcu118-cp311-cp311-manylinux_2_28_x86_64.whl (905.3 MB)
+Downloading https://download-r2.pytorch.org/whl/triton-3.3.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.7 MB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+Installing collected packages: mpmath, typing-extensions, triton, sympy, nvidia-nvtx-cu11, nvidia-nccl-cu11, nvidia-cusparse-cu11, nvidia-curand-cu11, nvidia-cufft-cu11, nvidia-cuda-runtime-cu11, nvidia-cuda-nvrtc-cu11, nvidia-cuda-cupti-cu11, nvidia-cublas-cu11, networkx, MarkupSafe, fsspec, filelock, nvidia-cusolver-cu11, nvidia-cudnn-cu11, jinja2, torch
+END_UTC=2026-12-03T19:57:44Z EXIT_CODE=0 JOB_ID=3639023

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --protocol /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/protocols/matched_best_hyperpara_valf1.yaml --runs /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/protocols/matched_best_hyperpara_valf1_runs.json --output /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_861f94d43c5d1efb7a35.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_seq_v1_fb744004_trial_861f94d43c5d1efb7a35_seed42

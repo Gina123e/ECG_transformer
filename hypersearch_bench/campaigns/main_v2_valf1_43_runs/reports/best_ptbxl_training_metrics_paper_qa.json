@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "audited_at_utc": "2026-12-09T00:31:26.572590+00:00",
+  "auditor": "independent audit_main_loss subagent",
+  "audit_scope": "Read-only verification of all92CSV values, SVGpoint coordinates and epoch markers, source-defined metric semantics, PDF vector/text properties and PNGvisual quality. Only this QA JSON is written.",
+  "checks": {
+    "consecutive_23_epochs": true,
+    "metadata_epochs_match": true,
+    "exactly_four_requested_series_no_test": true,
+    "all_92_values_exactly_match_csv": true,
+    "all_92_values_finite_nonnegative": true,
+    "f1_values_within_0_1": true,
+    "observation_count92": true,
+    "strict_validation_f1_replay_all_saved_counters": true,
+    "best11_stop23_patience12": true,
+    "selected_f1_matches": true,
+    "all_input_hashes_match": true,
+    "all_output_hashes_match": true,
+    "svg_all92_polyline_points_match_data": true,
+    "both_panels_best11_and_stop23_lines_correct": true,
+    "train_eval_loss_and_online_f1_explicit_labels": true,
+    "caption_correctly_distinguishes_eval_loss_online_train_f1": true,
+    "metadata_no_train_eval_f1_claim": true,
+    "caption_correct_selection_and_patience": true,
+    "pdf_single_page_7p2x3p4_inches": true,
+    "all_drawn_pdf_text_embedded_ttf": true,
+    "pdf_vector_no_images": true,
+    "pdf_labels_correct": true,
+    "png4320x2040_600dpi": true,
+    "visual_no_collisions_clipping_or_missing_labels": true,
+    "caption_revision_current_hashes_png_svg_unchanged_pdf_rechecked": true
+  },
+  "failures": [],
+  "observations_verified": 92,
+  "epochs_verified": 23,
+  "best_epoch": 11,
+  "early_stop_epoch": 23,
+  "patience": 12,
+  "best_validation_macro_f1": 0.4954673944381526,
+  "max_svg_coordinate_rounding_error_pt": 4.977716957910161e-05,
+  "pdf": {
+    "pages": 1,
+    "size_pt": [
+      518.4,
+      244.8
+    ],
+    "size_inches": [
+      7.199999999999999,
+      3.4000000000000004
+    ],
+    "fonts": {
+      "/F1": {
+        "base_font": "/Times-Roman",
+        "subtype": "/Type1",
+        "embedded_ttf": false
+      },
+      "/F2+0": {
+        "base_font": "/AAAAAA+TimesNewRomanPSMT",
+        "subtype": "/TrueType",
+        "embedded_ttf": true
+      }
+    },
+    "drawn_font_ids": [
+      "/F2+0"
+    ],
+    "raster_image_count": 0
+  },
+  "png": {
+    "dimensions": [
+      4320,
+      2040
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ]
+  },
+  "visual_review": "Viewed full two-panel PNG. Clear panel titles, Train(eval) versus Train(online) legends, validation labels, axes, checkpoint11 and stop23 annotations; no collisions or clipping. Validation distinguished by dashes and hollow markers.",
+  "semantic_notes": [
+    "Loss panel uses unweighted epoch-end evaluation-mode loss for both training and validation.",
+    "Training macro-F1 is pooled online training-mode predictions across changing batch weights; validation macro-F1 uses epoch-end evaluation mode.",
+    "train_eval_macro_f1 was not saved; no reconstruction or inference was performed.",
+    "Best checkpoint and early stopping depend on validation macro-F1, not minimum loss. Test is not plotted."
+  ],
+  "source_sha256": {
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/source_snapshot/model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "8db7a6d6dc37d93512beea055a15b4bf22f458a1d8680b1b7b941a6dc62e14e5"
+  },
+  "output_sha256": {
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper.png": "123d0010eddef2ff85ac11ec515b19de88f7f32160318e906d55cde8a7604f9e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper.pdf": "ffe07bf11867f83d05e8502b4358421bd6569c4174b823f076eac7e9e2075012",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper.svg": "ad7a39f362032b9660eec8f1631d978ccab429d319c31d8ab4d287042630b43f",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper.json": "24ed0cabbf68ca31beababc5ffef64d70af9eb8df9ead4945f073bef0c1438b5",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper_caption.md": "a4fb50c422486f74e77b6d8413cfacadb490d5b596a8247b0e65f8f6260daf6c"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python_executable": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  }
+}

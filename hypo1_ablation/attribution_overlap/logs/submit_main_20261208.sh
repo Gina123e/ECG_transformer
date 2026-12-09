@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+cd /Users/s441944/Documents/ChatGPT/ML_code
+/bin/bash -o pipefail -c 'ssh -o BatchMode=yes TACC '\''export HYPO1_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation; export HYPO1_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python; exec srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --exclusive --time=04:00:00 --job-name=ig_overlap_main --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation bash attribution_overlap/run.slurm run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/runs/ig_overlap_v1 --max-steps 1024'\'' 2>&1 | tee -a hypo1_ablation/attribution_overlap/logs/main_submission_20261208.log'

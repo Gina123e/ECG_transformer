@@ -1,0 +1,169 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_config_projection",
+  "model_id": "resnet",
+  "run_id": "historical_resnet_seed42",
+  "seed": 42,
+  "original_config": "legacy/config.json",
+  "original_config_sha256": "874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18",
+  "training": {
+    "batch_size": 128,
+    "crop": "first 2500 samples; no random crop or normalization",
+    "drop_last": true,
+    "early_stopping": false,
+    "epochs": 50,
+    "grad_clip": null,
+    "loss": "unweighted cross entropy",
+    "max_lr": 0.01,
+    "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+    "precision": "fp32",
+    "scheduler": "fastai1 cosine OneCycle phase indexing",
+    "seed": 42,
+    "selection": "highest validation Macro-F1, earlier on ties",
+    "threads": 8,
+    "weight_decay": 0.01,
+    "workers": 0
+  },
+  "architecture": {
+    "adaptations": [
+      "Native PyTorch operators replace fastai helpers; no fastai dependency.",
+      "Use the existing normalized 5 s/500 Hz four-class NPZ unchanged.",
+      "Use the full 2500-point input, without the reference random 2.5 s crops.",
+      "Use four-class CE/softmax instead of multilabel BCE/sigmoid.",
+      "Validation Macro-F1 selects the checkpoint; no external-data tuning."
+    ],
+    "batchnorm": {
+      "affine": true,
+      "eps": 1e-05,
+      "momentum": 0.1
+    },
+    "block_kernels": [
+      5,
+      3
+    ],
+    "block_padding": [
+      2,
+      1
+    ],
+    "blocks_per_stage": [
+      1,
+      1,
+      1
+    ],
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "classifier": {
+      "dimensions": [
+        256,
+        128,
+        4
+      ],
+      "dropout": [
+        0.25,
+        0.5
+      ],
+      "linear_bias": true,
+      "order": [
+        "BatchNorm",
+        "Dropout",
+        "Linear",
+        "ReLU",
+        "BatchNorm",
+        "Dropout",
+        "Linear"
+      ]
+    },
+    "conv_bias": false,
+    "downsample_shortcuts": "1x1 Conv1d with stride2 then BatchNorm in stages2/3",
+    "duration_seconds": 5,
+    "feature_length_for_input2500": 625,
+    "initialization": {
+      "batchnorm_bias": 0,
+      "batchnorm_weight": 1,
+      "conv_and_linear": "kaiming_normal_(a=0, mode=fan_in, nonlinearity=leaky_relu)",
+      "conv_and_linear_bias": 0,
+      "lstm": "PyTorch nn.LSTM defaults, untouched by reference weight_init"
+    },
+    "input_shape": [
+      null,
+      12,
+      2500
+    ],
+    "name": "resnet1d_wang",
+    "output": "four unnormalized logits; CE loss; evaluation softmax/argmax",
+    "pooling": "concatenate adaptive temporal max then average",
+    "reference_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa",
+    "reference_license": "GPL-3.0",
+    "reference_repository": "https://github.com/helme/ecg_ptbxl_benchmarking",
+    "reference_sources": [
+      "code/models/resnet1d.py",
+      "code/models/basic_conv1d.py",
+      "code/models/fastai_model.py",
+      "code/configs/fastai_configs.py"
+    ],
+    "reference_training": {
+      "batch_size": 128,
+      "configuration": "fastai_resnet1d_wang",
+      "crop_seconds": 2.5,
+      "default_sampling_hz": 100,
+      "epochs": 50,
+      "loss": "binary_cross_entropy_with_logits",
+      "maximum_learning_rate": 0.01,
+      "note": "Reference defaults only; see training config for this experiment.",
+      "record_prediction_aggregation": "maximum over crops",
+      "rnn_gradient_clip_norm": null,
+      "schedule": "fastai v1 fit_one_cycle",
+      "validation_crop_stride_fraction": 0.5,
+      "weight_decay": 0.01
+    },
+    "sampling_hz": 500,
+    "stage_channels": [
+      128,
+      128,
+      128
+    ],
+    "stage_strides": [
+      1,
+      2,
+      2
+    ],
+    "stem": {
+      "activation": "ReLU",
+      "batchnorm": true,
+      "bias": false,
+      "in_channels": 12,
+      "kernel": 7,
+      "out_channels": 128,
+      "padding": 3,
+      "pool": null,
+      "stride": 1
+    }
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only"
+  },
+  "note": "Projected for inspection; unchanged original config remains authoritative. Not a new train.py input."
+}

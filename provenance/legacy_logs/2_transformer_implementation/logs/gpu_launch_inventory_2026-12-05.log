@@ -1,0 +1,61 @@
+2026-12-06T00:05:53Z
+             JOBID                     NAME          PARTITION        STATE         TIME   TIME_LIMIT                 NODELIST
+           3642365             ecg_idev_48h     gpu-a100-small      RUNNING   1-17:26:17   2-00:00:00                 v330-007
+squeue: error: Invalid job step format specification: T
+              STEPID                           NAME %.10T         TIME                 NODELIST
+       3642365.batch                          batch %.10T   1-17:26:17                 v330-007
+JobId=3642365 JobName=ecg_idev_48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3524 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=1-17:26:17 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-03T23:38:27 EligibleTime=2026-12-03T23:38:27
+   AccrueTime=2026-12-03T23:38:27
+   StartTime=2026-12-04T00:39:36 EndTime=2026-12-06T00:39:36 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T00:39:36 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login2:370853
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-007
+   BatchHost=v330-007
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.371071
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
+CPG: 1 windows (created Thu Oct 29 11:15:43 2026) [211x60]
+can't find session eeg_a100_48h
+Current queue/partition limits on TACC's ls6 system:
+
+Name             MinNode  MaxNode     MaxWall  MaxNodePU  MaxJobsPU   MaxSubmit
+development            1        8    02:00:00          8          1           3
+gpu-a100               1        8  2-00:00:00         12          8          32
+gpu-a100-dev           1        2    02:00:00          2          1           3
+gpu-a100-small         1        1  2-00:00:00          3          3          12
+gpu-h100               1        1  2-00:00:00          1          1           4
+large                 65      256  2-00:00:00        256          1           4
+normal                 1       64  2-00:00:00         64         20         100
+vm-small               1        1  2-00:00:00          4          4          16
+/usr/bin/idev
+total 12
+drwx------ 3 jiafeng24 G-828562 4096 Dec  5 17:51 .
+drwx------ 4 jiafeng24 G-828562 4096 Dec  5 17:51 ..
+drwx------ 2 jiafeng24 G-828562 4096 Dec  5 17:51 check_3646440
+6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3  token_scale_transformer.py
+b807dc88cd0e2f4546a76327803cbe9d372f0203f1766b5582f7bd15f4f9e321  run_token_scale_transformer.slurm
+2026-12-05 17:51:57,769 INFO Loaded split=train records=14204 class_counts=[9249, 1383, 1630, 1942]
+2026-12-05 17:51:57,804 INFO CHECK PASSED parameters=418951 gate_shape=(4, 3, 500)
+2026-12-05 17:51:57,808 INFO END utc=2026-12-05T23:51:57.808542+00:00 exit_status=0 elapsed_seconds=40.78
+END_UTC=2026-12-05T23:52:07Z EXIT_CODE=0 JOB_ID=3646440

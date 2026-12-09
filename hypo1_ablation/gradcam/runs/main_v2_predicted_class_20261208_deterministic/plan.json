@@ -1,0 +1,60 @@
+{
+  "args": {
+    "batch_size": 64,
+    "bootstrap": 1000,
+    "command": "run",
+    "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "device": "cuda",
+    "label_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels",
+    "limit": 0,
+    "output": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic",
+    "seed": 44,
+    "threads": 8
+  },
+  "attribution_kernels": "deterministic algorithms; CUBLAS_WORKSPACE_CONFIG=:4096:8; MHA fastpath disabled; SDPA math backend only",
+  "best_epoch": 11,
+  "bootstrap": "1000 percentile cluster draws by PTB patient, Chapman subject, Georgia record; one fitted seed only",
+  "checkpoint": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+  "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+  "cls": "CLS activations/gradients and signed dot product saved separately; dot is activation-times-gradient, not a 100-position Grad-CAM",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic",
+  "created_at_utc": "2026-12-08T05:24:23.890533+00:00",
+  "environment": {
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "job_id": "3649318",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.2.5",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.15.3",
+      "torch": "2.8.0+cu126"
+    },
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "step_id": "14"
+  },
+  "examples": "lowest SHA256(seed:record_id) per true class and correct/incorrect stratum; no CAM-based selection",
+  "layers": {
+    "cnn": "cnn_fusion output, after Conv/BN/GELU/SE",
+    "transformer": "transformer_encoder final output, patch tokens only; CLS saved separately",
+    "transformer_input": "last TransformerEncoderLayer input; supplemental, not final output"
+  },
+  "precision": "FP32 activation and gradients; BF16 no-grad cache replay separately",
+  "replay_kernels": "BF16 autocast with original default SDPA backend flags and MHA fastpath restored temporarily; Georgia batches contain only primary records, unlike the historical cache",
+  "similarity": "descriptive spatial comparison only; final Transformer patch CAM has max branch, CNN includes CLS+max; normalized CAM not absolute importance",
+  "source_sha256": {
+    "gradcam/README.md": "373ec6e48bb3e16d7951fa055eb85d8cee3193782078725e79691f283e643e2a",
+    "gradcam/gradcam.py": "ce3c5c327546781c9f232ac5cedc1f4674e65c8af27b36e4c67d86653515dc56",
+    "gradcam/plotting.py": "722b2541522815d937f5d66ee9c24608325bbb136af399e1dbb14836659a90c8",
+    "gradcam/run.slurm": "b9a9d242739e1dd6f9596c6f29737dcbf64f8dd971faeaad40f589986afc81e2",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/best_hyperpara.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "spatial_axis": "100 output positions, not exact raw-patch causal attributions",
+  "target": "frozen BF16 cache argmax, first-index ties; same class at every layer"
+}

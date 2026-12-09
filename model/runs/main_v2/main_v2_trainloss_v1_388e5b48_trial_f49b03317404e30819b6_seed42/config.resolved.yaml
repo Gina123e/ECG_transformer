@@ -1,0 +1,142 @@
+{
+  "architecture": {
+    "factory": "build_model",
+    "kwargs": {
+      "dropout": 0.2,
+      "feedforward": 512,
+      "window_patches": 2
+    },
+    "module": "model.architectures.main_model_v2_search"
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "loss_weighting": {
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "ratio_baseline": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ]
+  },
+  "model_id": "main_v2",
+  "protocol_id": "main_v2_train_loss_earlystop_search_v1",
+  "schema_version": 1,
+  "search": {
+    "campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+    "class_weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+    "hyperparameters": {
+      "dropout": 0.2,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "task_key": "trial_f49b03317404e30819b6",
+    "validation_only": true
+  },
+  "seed": 42,
+  "seeds": [
+    42
+  ],
+  "source_note": "Adaptive V2 validation-only HPO; fixed candidate semantics; initialize from scratch. No test labels/waveforms/metrics or evaluation.",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": {
+      "mode": "min",
+      "monitor": "train_loss"
+    },
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+    "loss_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  },
+  "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+}

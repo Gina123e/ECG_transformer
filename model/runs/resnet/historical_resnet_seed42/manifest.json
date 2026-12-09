@@ -1,0 +1,46 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "resnet",
+  "run_id": "historical_resnet_seed42",
+  "seed": 42,
+  "original_directory": "3_benchmarking/resnet/results/seed42",
+  "legacy_directory": "model/runs/resnet/historical_resnet_seed42/legacy",
+  "run_fingerprint": "9014778956590c90840d073bf02936fe29bfc7faf69285a11fda5a29ceed62b5",
+  "config_sha256": "874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18",
+  "selection_sha256": "210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": null,
+  "step_id": null,
+  "started_at": "2026-12-04T06:59:01.119871+00:00",
+  "ended_at": null,
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+  "checkpoint_local": true,
+  "checkpoint": "model/runs/resnet/historical_resnet_seed42/checkpoints/best.pt",
+  "best_epoch": 32,
+  "best_validation_macro_f1": 0.4436788699889871,
+  "epochs_completed": null,
+  "evaluation_predictions": [
+    "model/runs/resnet/historical_resnet_seed42/legacy/test_predictions.npz",
+    "model/runs/resnet/historical_resnet_seed42/legacy/chapman_shaoxing_predictions.npz",
+    "model/runs/resnet/historical_resnet_seed42/legacy/georgia_predictions.npz"
+  ],
+  "missing_local": [
+    "execution_log_not_local",
+    "per_run_source_snapshot_not_local_see_legacy_sources_and_recorded_hashes"
+  ],
+  "log_refs": "model/runs/resnet/historical_resnet_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "model_sha256",
+      "sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/3_benchmarking/baseline_models.py"
+      ]
+    }
+  ]
+}

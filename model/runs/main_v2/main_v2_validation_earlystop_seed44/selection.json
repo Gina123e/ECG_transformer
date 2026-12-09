@@ -1,0 +1,47 @@
+{
+  "best_checkpoint_sha256": "3b00c2b97f37ae93d887dfa373e4ee3c5165a4a619aea6591ab4a0d3efb7ff17",
+  "best_epoch": 11,
+  "best_train_loss": 0.7515330786585852,
+  "best_validation_loss": 0.9099017262925766,
+  "best_validation_macro_f1": 0.4954673944381526,
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "checkpoint_tie_rule": "earlier epoch",
+  "completed_at_utc": "2026-12-07T16:56:39.642816+00:00",
+  "early_stopping": {
+    "initial_best": 100.0,
+    "mode": "min",
+    "monitor": "validation_loss"
+  },
+  "early_stopping_rule": "strict new minimum epoch validation loss; initial best=100.0; no delta threshold",
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "loss_definitions": {
+      "test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.",
+      "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.",
+      "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.",
+      "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."
+    },
+    "purpose": "observation_only",
+    "test_cohort": "PTB-XL fold 10",
+    "test_split": "test",
+    "test_used_for_early_stopping": false,
+    "test_used_for_selection": false,
+    "train_eval": true
+  },
+  "epochs_completed": 16,
+  "model_id": "main_v2",
+  "run_fingerprint": "62686e829e643ae6446afe2497f153e019316020860491611fd4ece800fa0fa8",
+  "seed": 44,
+  "selected_validation_loss": 0.9577554755192198,
+  "selected_validation_macro_f1": 0.4954673944381526,
+  "selection_data": "PTB-XL fold 9 only",
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "stopping_reason": "patience",
+  "test_access": true,
+  "test_used_for_early_stopping": false,
+  "test_used_for_selection": false
+}

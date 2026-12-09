@@ -1,0 +1,40 @@
+3646472.4|ecg_v10_w2_search|FAILED|1:0|2026-12-06T01:54:44|2026-12-06T01:55:05|00:00:21
+START_UTC=2026-12-06T07:54:44Z HOST=v330-001.ls6.tacc.utexas.edu MODE=compute ALLOCATION=unset
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.slurm 
+RESOURCES=1_A100_GPU_8_CPUs_4hours ENVIRONMENT=/work/11260/jiafeng24/miniconda3/envs/mosaic JOB_ID=3646472 STEP_ID=4
+Python 3.11.18
+4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6  patch25_transformer_v10.py
+0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a  train_patch25_transformer_v10_w2_weighted.py
+f00ed3c627282880dff8a7e024ab5e388d9f8c27b6920f9ce4f3796ee57ee613  search_patch25_v10_w2_weighted.py
+a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef  search_patch25_v10_w2_weighted.slurm
+782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441  train_cnn_transformer_nope.py
+7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29  cnn_transformer_nope.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search --device cuda --precision bf16 --epochs 100 --batch-size 64 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 
+2026-12-06 07:54:57,033Z INFO START command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search --device cuda --precision bf16 --epochs 100 --batch-size 64 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 job=3646472 step=4 source_sha256=f00ed3c627282880dff8a7e024ab5e388d9f8c27b6920f9ce4f3796ee57ee613 test_access=disabled
+2026-12-06 07:55:01,733Z INFO ENVIRONMENT {"cpu_count":32,"cuda_runtime":"12.6","cudnn":91002,"device":"cuda","gpu":"NVIDIA A100-PCIE-40GB","gpu_bytes":42406903808,"numpy":"2.2.5","platform":"Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28","python":"3.11.18","resources":{"OMP_NUM_THREADS":"8","SLURM_COMMAND":"srun","SLURM_CONF":"/etc/slurm/slurm.conf","SLURM_CPUS_ON_NODE":"8","SLURM_CPUS_PER_TASK":"8","SLURM_DISTRIBUTION":"cyclic","SLURM_GTIDS":"0","SLURM_JOBID":"3646472","SLURM_JOB_CPUS_PER_NODE":"32","SLURM_JOB_END_TIME":"1796689301","SLURM_JOB_GID":"828562","SLURM_JOB_ID":"3646472","SLURM_JOB_NAME":"ecg_v10_w2_search","SLURM_JOB_NODELIST":"v330-001","SLURM_JOB_PARTITION":"gpu-a100-small","SLURM_JOB_START_TIME":"1796516501","SLURM_JOB_UID":"906882","SLURM_JOB_USER":"jiafeng24","SLURM_LAUNCH_NODE_IPADDR":"129.114.40.81","SLURM_LOCALID":"0","SLURM_NNODES":"1","SLURM_NODEID":"0","SLURM_NODELIST":"v330-001","SLURM_NPROCS":"1","SLURM_NTASKS":"1","SLURM_PRIO_PROCESS":"19","SLURM_PROCID":"0","SLURM_QUEUE":"gpu-a100-small","SLURM_SRUN_COMM_HOST":"129.114.40.81","SLURM_SRUN_COMM_PORT":"45657","SLURM_STEPID":"4","SLURM_STEP_ID":"4","SLURM_STEP_LAUNCHER_PORT":"45657","SLURM_STEP_NODELIST":"v330-001","SLURM_STEP_NUM_NODES":"1","SLURM_STEP_NUM_TASKS":"1","SLURM_STEP_TASKS_PER_NODE":"1","SLURM_TACC_ACCOUNT":"MCB25081","SLURM_TACC_CORES":"1","SLURM_TACC_JOBNAME":"ecg_v10_w2_search","SLURM_TACC_NCORES_SET":"1","SLURM_TACC_NNODES_SET":"1","SLURM_TACC_NODES":"1","SLURM_TACC_RUNLIMIT_MINS":"240","SLURM_TASKS_PER_NODE":"1","SLURM_TASK_PID":"668198","SLURM_TOPOLOGY_ADDR":"v330-001","SLURM_TOPOLOGY_ADDR_PATTERN":"node","SLURM_TRES_PER_TASK":"cpu:8","SLURM_UMASK":"0077"},"sklearn":"1.9.1","torch":"2.8.0+cu126","torch_threads":8}
+2026-12-06 07:55:01,740Z INFO DATA_OPEN split=train waveform_access=True path=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz recorded_manifest_sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a no_full_archive_hash
+2026-12-06 07:55:03,435Z INFO DATA_OPEN split=validation waveform_access=True path=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz recorded_manifest_sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a no_full_archive_hash
+2026-12-06 07:55:03,708Z INFO DATA_READY counts=[9249, 1383, 1630, 1942] weights=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208] cached_waveforms=True
+2026-12-06 07:55:05,015Z ERROR FAILED time=2026-12-06T07:55:05Z exit_status=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 677, in main
+    check = synthetic_check(args, context, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 278, in synthetic_check
+    require(torch.allclose(loss, expected_loss, atol=1e-5, rtol=1e-5), "Weighted CE differs from manual formula")
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 54, in require
+    raise ValueError(message)
+ValueError: Weighted CE differs from manual formula
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 692, in <module>
+    main()
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 677, in main
+    check = synthetic_check(args, context, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 278, in synthetic_check
+    require(torch.allclose(loss, expected_loss, atol=1e-5, rtol=1e-5), "Weighted CE differs from manual formula")
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py", line 54, in require
+    raise ValueError(message)
+ValueError: Weighted CE differs from manual formula
+ERROR_UTC=2026-12-06T07:55:05Z LINE=106 COMMAND="${ECG_COMMAND[@]}" "${ECG_ARGUMENTS[@]}"
+END_UTC=2026-12-06T07:55:05Z EXIT_STATUS=1 JOB_ID=3646472 STEP_ID=4

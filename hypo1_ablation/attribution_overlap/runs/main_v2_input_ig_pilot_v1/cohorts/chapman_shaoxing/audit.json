@@ -1,0 +1,999 @@
+{
+  "gradient_checks": [
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.00015732645988464355,
+          "epsilon": 0.01,
+          "expected": 0.32165583968162537,
+          "observed": 0.3214985132217407
+        },
+        {
+          "absolute_error": 0.00014841556549072266,
+          "epsilon": 0.001,
+          "expected": 0.32165583968162537,
+          "observed": 0.32150742411613464
+        },
+        {
+          "absolute_error": 0.00318947434425354,
+          "epsilon": 0.0001,
+          "expected": 0.32165583968162537,
+          "observed": 0.3248453140258789
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ecg-arrhythmia/02/025/JS01651",
+        "ecg-arrhythmia/03/033/JS02444"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        3,
+        2
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 9.506940841674805e-06,
+          "epsilon": 0.01,
+          "expected": 0.37111398577690125,
+          "observed": 0.37110447883605957
+        },
+        {
+          "absolute_error": 0.0001633167266845703,
+          "epsilon": 0.001,
+          "expected": 0.37111398577690125,
+          "observed": 0.3712773025035858
+        },
+        {
+          "absolute_error": 0.0009691417217254639,
+          "epsilon": 0.0001,
+          "expected": 0.37111398577690125,
+          "observed": 0.3701448440551758
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ecg-arrhythmia/04/049/JS04122",
+        "ecg-arrhythmia/05/059/JS05146"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        1,
+        0
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.0002097785472869873,
+          "epsilon": 0.01,
+          "expected": 0.4825901687145233,
+          "observed": 0.48238039016723633
+        },
+        {
+          "absolute_error": 8.821487426757812e-05,
+          "epsilon": 0.001,
+          "expected": 0.4825901687145233,
+          "observed": 0.4826783835887909
+        },
+        {
+          "absolute_error": 0.00020745396614074707,
+          "epsilon": 0.0001,
+          "expected": 0.4825901687145233,
+          "observed": 0.48279762268066406
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ecg-arrhythmia/06/061/JS05392",
+        "ecg-arrhythmia/06/061/JS05409"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        3,
+        0
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 0.0006554126739501953,
+          "epsilon": 0.01,
+          "expected": 3.606450319290161,
+          "observed": 3.605794906616211
+        },
+        {
+          "absolute_error": 0.0004887580871582031,
+          "epsilon": 0.001,
+          "expected": 3.606450319290161,
+          "observed": 3.605961561203003
+        },
+        {
+          "absolute_error": 0.0020148754119873047,
+          "epsilon": 0.0001,
+          "expected": 3.606450319290161,
+          "observed": 3.6084651947021484
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ecg-arrhythmia/08/080/JS07359",
+        "ecg-arrhythmia/11/110/JS10478"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        2,
+        1
+      ]
+    }
+  ],
+  "map_convergence": [
+    {
+      "absolute_patch_spearman": 0.9999652708092158,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0038281679153442383,
+      "fine_completeness_tolerance": 0.014999608509242535,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.99998939037323,
+      "signed_raw_relative_l1": 0.005755288060754538,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999942361071084,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004193902015686035,
+      "fine_completeness_tolerance": 0.028817687183618546,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999992251396179,
+      "signed_raw_relative_l1": 0.0017997970571741462,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999666388657215,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0004608631134033203,
+      "fine_completeness_tolerance": 0.04032471776008606,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999679923057556,
+      "signed_raw_relative_l1": 0.008531874045729637,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999936388844715,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.010794281959533691,
+      "fine_completeness_tolerance": 0.026270795613527298,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999919533729553,
+      "signed_raw_relative_l1": 0.003741985186934471,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999937291623119,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0010260939598083496,
+      "fine_completeness_tolerance": 0.01758788526058197,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999970197677612,
+      "signed_raw_relative_l1": 0.0027625132352113724,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999819583208044,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00244140625,
+      "fine_completeness_tolerance": 0.024390723556280136,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.999967634677887,
+      "signed_raw_relative_l1": 0.007009932771325111,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999514027440297,
+      "absolute_patch_top10_overlap": 0.9833333333333333,
+      "baseline": "mean",
+      "fine_completeness_error": 0.007842421531677246,
+      "fine_completeness_tolerance": 0.021683432161808014,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9998793601989746,
+      "signed_raw_relative_l1": 0.013341756537556648,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999904374933594,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0006341934204101562,
+      "fine_completeness_tolerance": 0.034024760127067566,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999967217445374,
+      "signed_raw_relative_l1": 0.0028653107583522797,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999938055512538,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004452109336853027,
+      "fine_completeness_tolerance": 0.016856370493769646,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999990463256836,
+      "signed_raw_relative_l1": 0.001859349780716002,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999971180535542,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0032858848571777344,
+      "fine_completeness_tolerance": 0.038932181894779205,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999994039535522,
+      "signed_raw_relative_l1": 0.0012001515133306384,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999857152678578,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.000133514404296875,
+      "fine_completeness_tolerance": 0.03351946547627449,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999857544898987,
+      "signed_raw_relative_l1": 0.006404087878763676,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999885972143037,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.009217023849487305,
+      "fine_completeness_tolerance": 0.04070015624165535,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999882578849792,
+      "signed_raw_relative_l1": 0.004760263953357935,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999965277753665,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0016846656799316406,
+      "fine_completeness_tolerance": 0.012440716847777367,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.999997615814209,
+      "signed_raw_relative_l1": 0.002223287709057331,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999807152643856,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.001806020736694336,
+      "fine_completeness_tolerance": 0.04421465843915939,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.999990701675415,
+      "signed_raw_relative_l1": 0.004919951315969229,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999896249927951,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.003569960594177246,
+      "fine_completeness_tolerance": 0.013459954410791397,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999953508377075,
+      "signed_raw_relative_l1": 0.003427739255130291,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999939027735436,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0019755959510803223,
+      "fine_completeness_tolerance": 0.013137436471879482,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999973773956299,
+      "signed_raw_relative_l1": 0.002600655425339937,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999750972049286,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0023975372314453125,
+      "fine_completeness_tolerance": 0.02879120223224163,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.999996542930603,
+      "signed_raw_relative_l1": 0.003380750073119998,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999996645831004,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005643367767333984,
+      "fine_completeness_tolerance": 0.07272820174694061,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999995231628418,
+      "signed_raw_relative_l1": 0.0013250290649011731,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999504027433352,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.014936447143554688,
+      "fine_completeness_tolerance": 0.03587591275572777,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999555349349976,
+      "signed_raw_relative_l1": 0.009503579698503017,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999989791659577,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0019578933715820312,
+      "fine_completeness_tolerance": 0.010296754539012909,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999997019767761,
+      "signed_raw_relative_l1": 0.0006741355755366385,
+      "steps_fine": 1024,
+      "steps_original": 512,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999844791558883,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.013769149780273438,
+      "fine_completeness_tolerance": 0.05071980506181717,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.999983549118042,
+      "signed_raw_relative_l1": 0.005106533877551556,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999809583201099,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.011765003204345703,
+      "fine_completeness_tolerance": 0.0749761238694191,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999770522117615,
+      "signed_raw_relative_l1": 0.006535319145768881,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999935555510803,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.021265506744384766,
+      "fine_completeness_tolerance": 0.016691017895936966,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.999997079372406,
+      "signed_raw_relative_l1": 0.002608681097626686,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999939305513407,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00010347366333007812,
+      "fine_completeness_tolerance": 0.031195644289255142,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999969601631165,
+      "signed_raw_relative_l1": 0.002600073115900159,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999757499831597,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00413203239440918,
+      "fine_completeness_tolerance": 0.012601935304701328,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999951124191284,
+      "signed_raw_relative_l1": 0.004804347641766071,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999958263859905,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0013997554779052734,
+      "fine_completeness_tolerance": 0.016920797526836395,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999995827674866,
+      "signed_raw_relative_l1": 0.0012881845468655229,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999745833156829,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004167079925537109,
+      "fine_completeness_tolerance": 0.03388257324695587,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.999967098236084,
+      "signed_raw_relative_l1": 0.008726797066628933,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999824583211516,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0014630556106567383,
+      "fine_completeness_tolerance": 0.025319211184978485,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999722838401794,
+      "signed_raw_relative_l1": 0.006870647892355919,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999661874765191,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00035834312438964844,
+      "fine_completeness_tolerance": 0.030016141012310982,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999828338623047,
+      "signed_raw_relative_l1": 0.007171747274696827,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999925902726321,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002696990966796875,
+      "fine_completeness_tolerance": 0.026251375675201416,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999969005584717,
+      "signed_raw_relative_l1": 0.002980602905154228,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999078818804735,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00016951560974121094,
+      "fine_completeness_tolerance": 0.022752054035663605,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999401569366455,
+      "signed_raw_relative_l1": 0.011040447279810905,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999862152682051,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0001760721206665039,
+      "fine_completeness_tolerance": 0.01721426099538803,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999902844429016,
+      "signed_raw_relative_l1": 0.005174193996936083,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999975069427132,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0042972564697265625,
+      "fine_completeness_tolerance": 0.012046873569488525,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999990463256836,
+      "signed_raw_relative_l1": 0.0014187972992658615,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999988527769811,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0050754547119140625,
+      "fine_completeness_tolerance": 0.03524623066186905,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999955892562866,
+      "signed_raw_relative_l1": 0.0029104272834956646,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999409582923321,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0059920549392700195,
+      "fine_completeness_tolerance": 0.020696530118584633,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999544620513916,
+      "signed_raw_relative_l1": 0.009033861570060253,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999841458223235,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.009249687194824219,
+      "fine_completeness_tolerance": 0.031386442482471466,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999931454658508,
+      "signed_raw_relative_l1": 0.0037234716583043337,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999888888811729,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.005705773830413818,
+      "fine_completeness_tolerance": 0.01657814532518387,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999924898147583,
+      "signed_raw_relative_l1": 0.003631258150562644,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999962430529465,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.01516711711883545,
+      "fine_completeness_tolerance": 0.02566266432404518,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999986290931702,
+      "signed_raw_relative_l1": 0.0015884556341916323,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999948055519483,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.004207968711853027,
+      "fine_completeness_tolerance": 0.017510106787085533,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999984502792358,
+      "signed_raw_relative_l1": 0.0017145610181614757,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999913680495611,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0025173425674438477,
+      "fine_completeness_tolerance": 0.02852390892803669,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999951720237732,
+      "signed_raw_relative_l1": 0.0031912652775645256,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999996958331221,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.004592537879943848,
+      "fine_completeness_tolerance": 0.02833903394639492,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999990463256836,
+      "signed_raw_relative_l1": 0.0013334390241652727,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999974930538146,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0017702579498291016,
+      "fine_completeness_tolerance": 0.018039586022496223,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999997615814209,
+      "signed_raw_relative_l1": 0.0009170243865810335,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999624513628135,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0029578208923339844,
+      "fine_completeness_tolerance": 0.043258510529994965,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999859929084778,
+      "signed_raw_relative_l1": 0.006019550375640392,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999932569397617,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.00195467472076416,
+      "fine_completeness_tolerance": 0.019752664491534233,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999985098838806,
+      "signed_raw_relative_l1": 0.001972284633666277,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999891458257957,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0048601627349853516,
+      "fine_completeness_tolerance": 0.031121620908379555,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999938011169434,
+      "signed_raw_relative_l1": 0.0036363175604492426,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999888958256221,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.02108168601989746,
+      "fine_completeness_tolerance": 0.014897053129971027,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999918341636658,
+      "signed_raw_relative_l1": 0.0036520352587103844,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.999994590274021,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.00949549674987793,
+      "fine_completeness_tolerance": 0.026767374947667122,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999994039535522,
+      "signed_raw_relative_l1": 0.0012867917539551854,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999956805525559,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0003380775451660156,
+      "fine_completeness_tolerance": 0.03152068331837654,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999966621398926,
+      "signed_raw_relative_l1": 0.0021600453183054924,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999959999972222,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0023164749145507812,
+      "fine_completeness_tolerance": 0.03632057085633278,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999995231628418,
+      "signed_raw_relative_l1": 0.0012386853341013193,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999922430501688,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0046977996826171875,
+      "fine_completeness_tolerance": 0.02255101129412651,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999987483024597,
+      "signed_raw_relative_l1": 0.0017894870834425092,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999665971990258,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0010752677917480469,
+      "fine_completeness_tolerance": 0.06805792450904846,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999809265136719,
+      "signed_raw_relative_l1": 0.006624656729400158,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999985173600815,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.010279655456542969,
+      "fine_completeness_tolerance": 0.03333158418536186,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999951720237732,
+      "signed_raw_relative_l1": 0.0033427728340029716,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999872083244502,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.017769336700439453,
+      "fine_completeness_tolerance": 0.06810252368450165,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999905824661255,
+      "signed_raw_relative_l1": 0.004448563326150179,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999965347198158,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0149918794631958,
+      "fine_completeness_tolerance": 0.02268386073410511,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999991059303284,
+      "signed_raw_relative_l1": 0.0013896177988499403,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999953333300926,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0009069442749023438,
+      "fine_completeness_tolerance": 0.039711423218250275,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999990463256836,
+      "signed_raw_relative_l1": 0.0012472793459892273,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999995187496658,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.001172780990600586,
+      "fine_completeness_tolerance": 0.012535089626908302,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999985694885254,
+      "signed_raw_relative_l1": 0.0015261200023815036,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999872222133488,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0031960010528564453,
+      "fine_completeness_tolerance": 0.037710025906562805,
+      "record_id": "ecg-arrhythmia/02/025/JS01651",
+      "signed_raw_cosine": 0.9999979734420776,
+      "signed_raw_relative_l1": 0.0023081516847014427,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999985833323496,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0037446022033691406,
+      "fine_completeness_tolerance": 0.02107497863471508,
+      "record_id": "ecg-arrhythmia/03/033/JS02444",
+      "signed_raw_cosine": 0.9999997019767761,
+      "signed_raw_relative_l1": 0.0007737732958048582,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999540537874576,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.004108905792236328,
+      "fine_completeness_tolerance": 0.03858095407485962,
+      "record_id": "ecg-arrhythmia/04/049/JS04122",
+      "signed_raw_cosine": 0.9999858736991882,
+      "signed_raw_relative_l1": 0.005779985338449478,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.999992819439458,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.00845193862915039,
+      "fine_completeness_tolerance": 0.013548490591347218,
+      "record_id": "ecg-arrhythmia/05/059/JS05146",
+      "signed_raw_cosine": 0.9999919533729553,
+      "signed_raw_relative_l1": 0.0031318003311753273,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999860763792197,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.00532078742980957,
+      "fine_completeness_tolerance": 0.04719676077365875,
+      "record_id": "ecg-arrhythmia/06/061/JS05392",
+      "signed_raw_cosine": 0.9999870657920837,
+      "signed_raw_relative_l1": 0.004561890847980976,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999920347166907,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.012650251388549805,
+      "fine_completeness_tolerance": 0.01753382198512554,
+      "record_id": "ecg-arrhythmia/06/061/JS05409",
+      "signed_raw_cosine": 0.9999930262565613,
+      "signed_raw_relative_l1": 0.0031912371050566435,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999862569349006,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.005036354064941406,
+      "fine_completeness_tolerance": 0.04857746511697769,
+      "record_id": "ecg-arrhythmia/08/080/JS07359",
+      "signed_raw_cosine": 0.9999956488609314,
+      "signed_raw_relative_l1": 0.0030331979505717754,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.999993027772936,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.004140973091125488,
+      "fine_completeness_tolerance": 0.019809095188975334,
+      "record_id": "ecg-arrhythmia/11/110/JS10478",
+      "signed_raw_cosine": 0.9999955892562866,
+      "signed_raw_relative_l1": 0.0023680408485233784,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    }
+  ],
+  "prediction_precision": {
+    "argmax_changes": 0,
+    "cached_logits_available": false,
+    "changed_record_ids": [],
+    "max_abs_probability_difference": 0.0029631853103637695,
+    "mean_abs_probability_difference": 0.0005546268075704575
+  },
+  "showcase_verification": {
+    "files_verified": {
+      "examples/chapman_shaoxing.npz": {
+        "bytes": 4122686,
+        "sha256": "f0b20047d9fec8342db4b89d8eaa10f7a97f03c90efca08c2855588c5e338dba"
+      },
+      "manifest.json": {
+        "bytes": 5666,
+        "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+      },
+      "plan.json": {
+        "bytes": 4057,
+        "sha256": "360ae3a5cd539c1a350b76a265245ceeb5c7645f23894ef66ae2dbad71d46da3"
+      },
+      "results/chapman_shaoxing.npz": {
+        "bytes": 79490384,
+        "sha256": "e173d69eec512abb9f3ddbea788c58ce9e989e02fa364c6bd483e94700484ebd"
+      }
+    },
+    "original_selection_seed": 44,
+    "run": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic"
+  }
+}

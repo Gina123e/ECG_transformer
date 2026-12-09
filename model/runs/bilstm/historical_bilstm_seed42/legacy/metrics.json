@@ -1,0 +1,935 @@
+{
+  "best_checkpoint_sha256": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+  "best_epoch": 28,
+  "best_validation_macro_f1": 0.4415834089599827,
+  "chapman_shaoxing": {
+    "accuracy": 0.6433200682205799,
+    "auprc_definition": "one-vs-rest non-interpolated average precision (AP); macro arithmetic mean",
+    "balanced_accuracy": 0.41972308708984574,
+    "bootstrap_95ci": {
+      "all_records_of_sampled_group_retained": true,
+      "confidence": 0.95,
+      "groups": 8795,
+      "intervals": {
+        "accuracy": [
+          0.6337691870380898,
+          0.6530983513359864
+        ],
+        "balanced_accuracy": [
+          0.4086160907697156,
+          0.4316922417274749
+        ],
+        "macro_f1": [
+          0.40749686289450676,
+          0.43146582363233366
+        ],
+        "macro_precision": [
+          0.41628150368796,
+          0.4426899270010925
+        ],
+        "macro_recall": [
+          0.4086160907697156,
+          0.4316922417274749
+        ]
+      },
+      "method": "cluster percentile bootstrap",
+      "repetitions": 1000,
+      "seed": 10043,
+      "unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)"
+    },
+    "calibration_bins": [
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.0,
+        "n": 0,
+        "upper": 0.06666666666666667
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.06666666666666667,
+        "n": 0,
+        "upper": 0.13333333333333333
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.13333333333333333,
+        "n": 0,
+        "upper": 0.2
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.2,
+        "n": 0,
+        "upper": 0.26666666666666666
+      },
+      {
+        "accuracy": 0.45161290322580644,
+        "confidence": 0.315019428730011,
+        "lower": 0.26666666666666666,
+        "n": 31,
+        "upper": 0.3333333333333333
+      },
+      {
+        "accuracy": 0.28440366972477066,
+        "confidence": 0.3737344741821289,
+        "lower": 0.3333333333333333,
+        "n": 327,
+        "upper": 0.4
+      },
+      {
+        "accuracy": 0.3384615384615385,
+        "confidence": 0.4345736503601074,
+        "lower": 0.4,
+        "n": 585,
+        "upper": 0.4666666666666667
+      },
+      {
+        "accuracy": 0.4027603513174404,
+        "confidence": 0.5005874037742615,
+        "lower": 0.4666666666666667,
+        "n": 797,
+        "upper": 0.5333333333333333
+      },
+      {
+        "accuracy": 0.47089262613195343,
+        "confidence": 0.5647441744804382,
+        "lower": 0.5333333333333333,
+        "n": 773,
+        "upper": 0.6
+      },
+      {
+        "accuracy": 0.48813056379821956,
+        "confidence": 0.6329355835914612,
+        "lower": 0.6,
+        "n": 674,
+        "upper": 0.6666666666666666
+      },
+      {
+        "accuracy": 0.5672333848531684,
+        "confidence": 0.6990949511528015,
+        "lower": 0.6666666666666666,
+        "n": 647,
+        "upper": 0.7333333333333333
+      },
+      {
+        "accuracy": 0.5777777777777777,
+        "confidence": 0.7671846747398376,
+        "lower": 0.7333333333333333,
+        "n": 585,
+        "upper": 0.8
+      },
+      {
+        "accuracy": 0.6455284552845528,
+        "confidence": 0.8344672918319702,
+        "lower": 0.8,
+        "n": 615,
+        "upper": 0.8666666666666667
+      },
+      {
+        "accuracy": 0.7261904761904762,
+        "confidence": 0.9019649028778076,
+        "lower": 0.8666666666666667,
+        "n": 840,
+        "upper": 0.9333333333333333
+      },
+      {
+        "accuracy": 0.8993495378295104,
+        "confidence": 0.9817608594894409,
+        "lower": 0.9333333333333333,
+        "n": 2921,
+        "upper": 1.0
+      }
+    ],
+    "cohort": {
+      "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "class_counts": {
+        "0": 5616,
+        "1": 1145,
+        "2": 1239,
+        "3": 795
+      },
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "crop": "first_2500_samples",
+      "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+      "excluded_records": 36260,
+      "exclusion_counts": {
+        "no_frozen_benchmd_reference": 34808,
+        "source_label_outside_0_1_3_6": 1452
+      },
+      "frozen_label_sensitivity_records": 8795,
+      "matched_reference_records": 10247,
+      "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+      "primary_class_counts": {
+        "CD": 1145,
+        "HYP": 795,
+        "Normal": 5616,
+        "STTC": 1239
+      },
+      "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+      "primary_records": 8795,
+      "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+      "reference_partition": "all",
+      "reference_without_usable_record": 0,
+      "selected_all_indicators_zero": 0,
+      "selected_length_counts": {
+        "5000": 8795
+      },
+      "selected_multilabel": 3917,
+      "selected_multiple_target_indicators": 3341,
+      "selected_records": 8795,
+      "selected_target_and_outside_indicators": 1247,
+      "split": "external1_ecg_arrhythmia",
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "usable_records": 45055
+    },
+    "confusion_matrix": [
+      [
+        4755,
+        231,
+        306,
+        324
+      ],
+      [
+        411,
+        193,
+        365,
+        176
+      ],
+      [
+        453,
+        118,
+        509,
+        159
+      ],
+      [
+        332,
+        92,
+        170,
+        201
+      ]
+    ],
+    "ece": 0.11807549617180708,
+    "ece_bins": 15,
+    "ece_definition": "top-label ECE, 15 equal-width bins; uncalibrated softmax",
+    "macro_auprc_ap": 0.4223803442928011,
+    "macro_auroc": 0.7744344692739472,
+    "macro_f1": 0.4188111619748921,
+    "macro_precision": 0.42854993623545645,
+    "macro_recall": 0.41972308708984574,
+    "micro_f1": 0.6433200682205799,
+    "n_records": 8795,
+    "per_class": {
+      "CD": {
+        "auprc_ap": 0.24966514465561448,
+        "auroc": 0.6983140109027599,
+        "f1": 0.21697582911748173,
+        "precision": 0.30441640378548895,
+        "recall": 0.1685589519650655,
+        "support": 1145
+      },
+      "HYP": {
+        "auprc_ap": 0.21354759995388722,
+        "auroc": 0.7782475628930817,
+        "f1": 0.24290030211480362,
+        "precision": 0.23372093023255813,
+        "recall": 0.2528301886792453,
+        "support": 795
+      },
+      "Normal": {
+        "auprc_ap": 0.8850277539479644,
+        "auroc": 0.8315309178198451,
+        "f1": 0.8221665081697934,
+        "precision": 0.7990253738867418,
+        "recall": 0.8466880341880342,
+        "support": 5616
+      },
+      "STTC": {
+        "auprc_ap": 0.3412808786137383,
+        "auroc": 0.7896453854801021,
+        "f1": 0.3932020084974894,
+        "precision": 0.37703703703703706,
+        "recall": 0.41081517352703795,
+        "support": 1239
+      }
+    }
+  },
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "complete": true,
+  "completed_at_utc": "2026-12-04T09:03:28.905071+00:00",
+  "epochs_completed": 50,
+  "georgia": {
+    "accuracy": 0.49575771859533346,
+    "auprc_definition": "one-vs-rest non-interpolated average precision (AP); macro arithmetic mean",
+    "balanced_accuracy": 0.4111520138479929,
+    "bootstrap_95ci": {
+      "all_records_of_sampled_group_retained": true,
+      "confidence": 0.95,
+      "groups": 8486,
+      "intervals": {
+        "accuracy": [
+          0.48468065048314873,
+          0.5062514730143766
+        ],
+        "balanced_accuracy": [
+          0.40054960614685087,
+          0.42184408080974717
+        ],
+        "macro_f1": [
+          0.39534001589327894,
+          0.41879177347374974
+        ],
+        "macro_precision": [
+          0.43164781682210485,
+          0.4578093635974558
+        ],
+        "macro_recall": [
+          0.40054960614685087,
+          0.42184408080974717
+        ]
+      },
+      "method": "cluster percentile bootstrap",
+      "repetitions": 1000,
+      "seed": 10044,
+      "unit": "record; patient identity unavailable, NOT patient-level CI"
+    },
+    "calibration_bins": [
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.0,
+        "n": 0,
+        "upper": 0.06666666666666667
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.06666666666666667,
+        "n": 0,
+        "upper": 0.13333333333333333
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.13333333333333333,
+        "n": 0,
+        "upper": 0.2
+      },
+      {
+        "accuracy": 1.0,
+        "confidence": 0.2605310082435608,
+        "lower": 0.2,
+        "n": 1,
+        "upper": 0.26666666666666666
+      },
+      {
+        "accuracy": 0.20967741935483872,
+        "confidence": 0.31831759214401245,
+        "lower": 0.26666666666666666,
+        "n": 62,
+        "upper": 0.3333333333333333
+      },
+      {
+        "accuracy": 0.27111111111111114,
+        "confidence": 0.37330642342567444,
+        "lower": 0.3333333333333333,
+        "n": 450,
+        "upper": 0.4
+      },
+      {
+        "accuracy": 0.3133097762073027,
+        "confidence": 0.4345156252384186,
+        "lower": 0.4,
+        "n": 849,
+        "upper": 0.4666666666666667
+      },
+      {
+        "accuracy": 0.3712055507372073,
+        "confidence": 0.5009248852729797,
+        "lower": 0.4666666666666667,
+        "n": 1153,
+        "upper": 0.5333333333333333
+      },
+      {
+        "accuracy": 0.4268292682926829,
+        "confidence": 0.565578818321228,
+        "lower": 0.5333333333333333,
+        "n": 984,
+        "upper": 0.6
+      },
+      {
+        "accuracy": 0.4276885043263288,
+        "confidence": 0.6330429315567017,
+        "lower": 0.6,
+        "n": 809,
+        "upper": 0.6666666666666666
+      },
+      {
+        "accuracy": 0.4501347708894879,
+        "confidence": 0.6999112963676453,
+        "lower": 0.6666666666666666,
+        "n": 742,
+        "upper": 0.7333333333333333
+      },
+      {
+        "accuracy": 0.5336463223787168,
+        "confidence": 0.7663987874984741,
+        "lower": 0.7333333333333333,
+        "n": 639,
+        "upper": 0.8
+      },
+      {
+        "accuracy": 0.5043936731107206,
+        "confidence": 0.834264874458313,
+        "lower": 0.8,
+        "n": 569,
+        "upper": 0.8666666666666667
+      },
+      {
+        "accuracy": 0.6238805970149254,
+        "confidence": 0.9018499255180359,
+        "lower": 0.8666666666666667,
+        "n": 670,
+        "upper": 0.9333333333333333
+      },
+      {
+        "accuracy": 0.7901155327342747,
+        "confidence": 0.9784003496170044,
+        "lower": 0.9333333333333333,
+        "n": 1558,
+        "upper": 1.0
+      }
+    ],
+    "cohort": {
+      "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "class_counts": {
+        "0": 3657,
+        "1": 1154,
+        "2": 2235,
+        "3": 1498
+      },
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "crop": "first_2500_samples",
+      "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+      "excluded_records": 1794,
+      "exclusion_counts": {
+        "source_label_outside_0_1_3_6": 1794
+      },
+      "frozen_label_sensitivity_records": 8544,
+      "matched_reference_records": 10338,
+      "patient_basis_url": null,
+      "primary_class_counts": {
+        "CD": 1137,
+        "HYP": 1483,
+        "Normal": 3641,
+        "STTC": 2225
+      },
+      "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+      "primary_records": 8486,
+      "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+      "reference_partition": "all",
+      "reference_without_usable_record": 6,
+      "selected_all_indicators_zero": 58,
+      "selected_length_counts": {
+        "2500": 49,
+        "5000": 8495
+      },
+      "selected_multilabel": 4249,
+      "selected_multiple_target_indicators": 3501,
+      "selected_records": 8544,
+      "selected_target_and_outside_indicators": 1885,
+      "split": "external2_georgia",
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "usable_records": 10338
+    },
+    "confusion_matrix": [
+      [
+        2879,
+        280,
+        236,
+        246
+      ],
+      [
+        436,
+        411,
+        87,
+        203
+      ],
+      [
+        1178,
+        252,
+        560,
+        235
+      ],
+      [
+        711,
+        267,
+        148,
+        357
+      ]
+    ],
+    "ece": 0.18971734776506438,
+    "ece_bins": 15,
+    "ece_definition": "top-label ECE, 15 equal-width bins; uncalibrated softmax",
+    "frozen_csv_labels_sensitivity_including_zero_indicators": {
+      "accuracy": 0.4936797752808989,
+      "auprc_definition": "one-vs-rest non-interpolated average precision (AP); macro arithmetic mean",
+      "balanced_accuracy": 0.40925073552111146,
+      "calibration_bins": [
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.0,
+          "n": 0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.06666666666666667,
+          "n": 0,
+          "upper": 0.13333333333333333
+        },
+        {
+          "accuracy": null,
+          "confidence": null,
+          "lower": 0.13333333333333333,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 1.0,
+          "confidence": 0.2605310082435608,
+          "lower": 0.2,
+          "n": 1,
+          "upper": 0.26666666666666666
+        },
+        {
+          "accuracy": 0.20967741935483872,
+          "confidence": 0.31831759214401245,
+          "lower": 0.26666666666666666,
+          "n": 62,
+          "upper": 0.3333333333333333
+        },
+        {
+          "accuracy": 0.27111111111111114,
+          "confidence": 0.37330642342567444,
+          "lower": 0.3333333333333333,
+          "n": 450,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.3114754098360656,
+          "confidence": 0.4345792829990387,
+          "lower": 0.4,
+          "n": 854,
+          "upper": 0.4666666666666667
+        },
+        {
+          "accuracy": 0.36982758620689654,
+          "confidence": 0.5009775757789612,
+          "lower": 0.4666666666666667,
+          "n": 1160,
+          "upper": 0.5333333333333333
+        },
+        {
+          "accuracy": 0.42396777442094663,
+          "confidence": 0.5655524730682373,
+          "lower": 0.5333333333333333,
+          "n": 993,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.4249084249084249,
+          "confidence": 0.6330357789993286,
+          "lower": 0.6,
+          "n": 819,
+          "upper": 0.6666666666666666
+        },
+        {
+          "accuracy": 0.44786096256684493,
+          "confidence": 0.6998746991157532,
+          "lower": 0.6666666666666666,
+          "n": 748,
+          "upper": 0.7333333333333333
+        },
+        {
+          "accuracy": 0.5317829457364341,
+          "confidence": 0.7664952278137207,
+          "lower": 0.7333333333333333,
+          "n": 645,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.5026086956521739,
+          "confidence": 0.8342483639717102,
+          "lower": 0.8,
+          "n": 575,
+          "upper": 0.8666666666666667
+        },
+        {
+          "accuracy": 0.6210995542347697,
+          "confidence": 0.9018809795379639,
+          "lower": 0.8666666666666667,
+          "n": 673,
+          "upper": 0.9333333333333333
+        },
+        {
+          "accuracy": 0.7883631713554987,
+          "confidence": 0.9784030914306641,
+          "lower": 0.9333333333333333,
+          "n": 1564,
+          "upper": 1.0
+        }
+      ],
+      "confusion_matrix": [
+        [
+          2885,
+          286,
+          237,
+          249
+        ],
+        [
+          448,
+          413,
+          89,
+          204
+        ],
+        [
+          1183,
+          254,
+          563,
+          235
+        ],
+        [
+          724,
+          269,
+          148,
+          357
+        ]
+      ],
+      "ece": 0.19177838190273844,
+      "ece_bins": 15,
+      "ece_definition": "top-label ECE, 15 equal-width bins; uncalibrated softmax",
+      "macro_auprc_ap": 0.4495726922853324,
+      "macro_auroc": 0.7381239285785695,
+      "macro_f1": 0.4052697709105894,
+      "macro_precision": 0.44327052507662545,
+      "macro_recall": 0.40925073552111146,
+      "micro_f1": 0.4936797752808989,
+      "n_records": 8544,
+      "per_class": {
+        "CD": {
+          "auprc_ap": 0.3067751288873498,
+          "auroc": 0.7579810062311945,
+          "f1": 0.34764309764309764,
+          "precision": 0.33797054009819966,
+          "recall": 0.3578856152512998,
+          "support": 1154
+        },
+        "HYP": {
+          "auprc_ap": 0.3058447763644531,
+          "auroc": 0.7057614334487805,
+          "f1": 0.2807707432166732,
+          "precision": 0.3416267942583732,
+          "recall": 0.2383177570093458,
+          "support": 1498
+        },
+        "Normal": {
+          "auprc_ap": 0.7019730670776623,
+          "auroc": 0.7476147143658327,
+          "f1": 0.6485332134427335,
+          "precision": 0.5505725190839694,
+          "recall": 0.7888980038282746,
+          "support": 3657
+        },
+        "STTC": {
+          "auprc_ap": 0.48369779681186453,
+          "auroc": 0.7411385602684705,
+          "f1": 0.3441320293398533,
+          "precision": 0.5429122468659595,
+          "recall": 0.2519015659955257,
+          "support": 2235
+        }
+      }
+    },
+    "macro_auprc_ap": 0.4509279648723261,
+    "macro_auroc": 0.739563797565524,
+    "macro_f1": 0.40702206394496543,
+    "macro_precision": 0.44474979183775143,
+    "macro_recall": 0.4111520138479929,
+    "micro_f1": 0.49575771859533346,
+    "n_records": 8486,
+    "per_class": {
+      "CD": {
+        "auprc_ap": 0.3086827940249593,
+        "auroc": 0.7606648808440305,
+        "f1": 0.35023434171282486,
+        "precision": 0.3396694214876033,
+        "recall": 0.36147757255936674,
+        "support": 1137
+      },
+      "HYP": {
+        "auprc_ap": 0.306440193468497,
+        "auroc": 0.7072316276359356,
+        "f1": 0.28288431061806657,
+        "precision": 0.34293948126801155,
+        "recall": 0.24072825354012137,
+        "support": 1483
+      },
+      "Normal": {
+        "auprc_ap": 0.7042333859959116,
+        "auroc": 0.7493184631287575,
+        "f1": 0.6509892594686263,
+        "precision": 0.5532282859338971,
+        "recall": 0.7907168360340566,
+        "support": 3641
+      },
+      "STTC": {
+        "auprc_ap": 0.48435548599993666,
+        "auroc": 0.7410402186533723,
+        "f1": 0.343980343980344,
+        "precision": 0.5431619786614937,
+        "recall": 0.251685393258427,
+        "support": 2225
+      }
+    }
+  },
+  "model": "bilstm",
+  "parameter_count": 2330500,
+  "patient_level_ci_requirement_complete": false,
+  "run_fingerprint": "53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02",
+  "test": {
+    "accuracy": 0.6290322580645161,
+    "auprc_definition": "one-vs-rest non-interpolated average precision (AP); macro arithmetic mean",
+    "balanced_accuracy": 0.4064838655102504,
+    "bootstrap_95ci": {
+      "all_records_of_sampled_group_retained": true,
+      "confidence": 0.95,
+      "groups": 1604,
+      "intervals": {
+        "accuracy": [
+          0.6055392767287606,
+          0.652075635278562
+        ],
+        "balanced_accuracy": [
+          0.3819379864221704,
+          0.4329849496553047
+        ],
+        "macro_f1": [
+          0.3903107784096748,
+          0.44464017434802755
+        ],
+        "macro_precision": [
+          0.4075658737463179,
+          0.4677816919722614
+        ],
+        "macro_recall": [
+          0.3819379864221704,
+          0.4329849496553047
+        ]
+      },
+      "method": "cluster percentile bootstrap",
+      "repetitions": 1000,
+      "seed": 10042,
+      "unit": "patient (official PTB-XL patient_id)"
+    },
+    "calibration_bins": [
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.0,
+        "n": 0,
+        "upper": 0.06666666666666667
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.06666666666666667,
+        "n": 0,
+        "upper": 0.13333333333333333
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.13333333333333333,
+        "n": 0,
+        "upper": 0.2
+      },
+      {
+        "accuracy": null,
+        "confidence": null,
+        "lower": 0.2,
+        "n": 0,
+        "upper": 0.26666666666666666
+      },
+      {
+        "accuracy": 0.0,
+        "confidence": 0.3134285807609558,
+        "lower": 0.26666666666666666,
+        "n": 8,
+        "upper": 0.3333333333333333
+      },
+      {
+        "accuracy": 0.42028985507246375,
+        "confidence": 0.3702309727668762,
+        "lower": 0.3333333333333333,
+        "n": 69,
+        "upper": 0.4
+      },
+      {
+        "accuracy": 0.39285714285714285,
+        "confidence": 0.43556609749794006,
+        "lower": 0.4,
+        "n": 140,
+        "upper": 0.4666666666666667
+      },
+      {
+        "accuracy": 0.3665158371040724,
+        "confidence": 0.502173125743866,
+        "lower": 0.4666666666666667,
+        "n": 221,
+        "upper": 0.5333333333333333
+      },
+      {
+        "accuracy": 0.4304635761589404,
+        "confidence": 0.5654100775718689,
+        "lower": 0.5333333333333333,
+        "n": 151,
+        "upper": 0.6
+      },
+      {
+        "accuracy": 0.4935897435897436,
+        "confidence": 0.634503960609436,
+        "lower": 0.6,
+        "n": 156,
+        "upper": 0.6666666666666666
+      },
+      {
+        "accuracy": 0.4881889763779528,
+        "confidence": 0.6977942585945129,
+        "lower": 0.6666666666666666,
+        "n": 127,
+        "upper": 0.7333333333333333
+      },
+      {
+        "accuracy": 0.6228070175438597,
+        "confidence": 0.7676986455917358,
+        "lower": 0.7333333333333333,
+        "n": 114,
+        "upper": 0.8
+      },
+      {
+        "accuracy": 0.6336633663366337,
+        "confidence": 0.8312793374061584,
+        "lower": 0.8,
+        "n": 101,
+        "upper": 0.8666666666666667
+      },
+      {
+        "accuracy": 0.7532467532467533,
+        "confidence": 0.9015205502510071,
+        "lower": 0.8666666666666667,
+        "n": 154,
+        "upper": 0.9333333333333333
+      },
+      {
+        "accuracy": 0.9174147217235189,
+        "confidence": 0.9800407290458679,
+        "lower": 0.9333333333333333,
+        "n": 557,
+        "upper": 1.0
+      }
+    ],
+    "confusion_matrix": [
+      [
+        959,
+        51,
+        59,
+        70
+      ],
+      [
+        81,
+        42,
+        13,
+        40
+      ],
+      [
+        120,
+        11,
+        74,
+        21
+      ],
+      [
+        131,
+        29,
+        41,
+        56
+      ]
+    ],
+    "ece": 0.11406792317402109,
+    "ece_bins": 15,
+    "ece_definition": "top-label ECE, 15 equal-width bins; uncalibrated softmax",
+    "macro_auprc_ap": 0.4450664737034264,
+    "macro_auroc": 0.789999056011496,
+    "macro_f1": 0.41793770871623614,
+    "macro_precision": 0.43845291276962794,
+    "macro_recall": 0.4064838655102504,
+    "micro_f1": 0.6290322580645161,
+    "n_records": 1798,
+    "per_class": {
+      "CD": {
+        "auprc_ap": 0.27935566059726386,
+        "auroc": 0.7777470294809999,
+        "f1": 0.27184466019417475,
+        "precision": 0.3157894736842105,
+        "recall": 0.23863636363636365,
+        "support": 176
+      },
+      "HYP": {
+        "auprc_ap": 0.26557777581996467,
+        "auroc": 0.7512656645717446,
+        "f1": 0.25225225225225223,
+        "precision": 0.2994652406417112,
+        "recall": 0.2178988326848249,
+        "support": 257
+      },
+      "Normal": {
+        "auprc_ap": 0.8718996223308493,
+        "auroc": 0.7944413876347087,
+        "f1": 0.7893004115226337,
+        "precision": 0.7428350116189001,
+        "recall": 0.8419666374012291,
+        "support": 1139
+      },
+      "STTC": {
+        "auprc_ap": 0.36343283606562776,
+        "auroc": 0.8365421423585309,
+        "f1": 0.3583535108958838,
+        "precision": 0.39572192513368987,
+        "recall": 0.3274336283185841,
+        "support": 226
+      }
+    }
+  }
+}

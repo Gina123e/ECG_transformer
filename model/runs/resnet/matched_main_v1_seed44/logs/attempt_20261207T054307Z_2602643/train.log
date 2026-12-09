@@ -1,0 +1,75 @@
+2026-12-07 05:43:07,302Z INFO ATTEMPT_START command=/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/resnet.yaml --seeds 42 43 44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --run-prefix matched_main_v1 --evaluate-after environment={"cpu_count":32,"cuda_runtime":"12.6","cudnn":91002,"device":"cuda","gpu":"NVIDIA A100-PCIE-40GB","gpu_bytes":42406903808,"numpy":"2.2.5","platform":"Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28","python":"3.11.18","resources":{"OMP_NUM_THREADS":"8","SLURM_COMMAND":"srun","SLURM_CONF":"/etc/slurm/slurm.conf","SLURM_CPUS_ON_NODE":"8","SLURM_CPUS_PER_TASK":"8","SLURM_DISTRIBUTION":"cyclic","SLURM_GTIDS":"0","SLURM_JOBID":"3648681","SLURM_JOB_CPUS_PER_NODE":"32","SLURM_JOB_END_TIME":"1796779898","SLURM_JOB_GID":"828562","SLURM_JOB_ID":"3648681","SLURM_JOB_NAME":"ecg_matched","SLURM_JOB_NODELIST":"v330-004","SLURM_JOB_PARTITION":"gpu-a100-small","SLURM_JOB_START_TIME":"1796607098","SLURM_JOB_UID":"906882","SLURM_JOB_USER":"jiafeng24","SLURM_LAUNCH_NODE_IPADDR":"129.114.40.81","SLURM_LOCALID":"0","SLURM_NNODES":"1","SLURM_NODEID":"0","SLURM_NODELIST":"v330-004","SLURM_NPROCS":"1","SLURM_NTASKS":"1","SLURM_PRIO_PROCESS":"19","SLURM_PROCID":"0","SLURM_QUEUE":"gpu-a100-small","SLURM_SRUN_COMM_HOST":"129.114.40.81","SLURM_SRUN_COMM_PORT":"40607","SLURM_STEPID":"0","SLURM_STEP_ID":"0","SLURM_STEP_LAUNCHER_PORT":"40607","SLURM_STEP_NODELIST":"v330-004","SLURM_STEP_NUM_NODES":"1","SLURM_STEP_NUM_TASKS":"1","SLURM_STEP_TASKS_PER_NODE":"1","SLURM_TACC_ACCOUNT":"MCB25081","SLURM_TACC_CORES":"1","SLURM_TACC_JOBNAME":"ecg_matched","SLURM_TACC_NCORES_SET":"1","SLURM_TACC_NNODES_SET":"1","SLURM_TACC_NODES":"1","SLURM_TACC_RUNLIMIT_MINS":"720","SLURM_TASKS_PER_NODE":"1","SLURM_TASK_PID":"2602626","SLURM_TOPOLOGY_ADDR":"v330-004","SLURM_TOPOLOGY_ADDR_PATTERN":"node","SLURM_TRES_PER_TASK":"cpu:8","SLURM_UMASK":"0077"},"sklearn":"1.9.1","torch":"2.8.0+cu126","torch_threads":8}
+2026-12-07 05:43:07,443Z INFO TRAIN_START model=resnet seed=44 config={"augmentation":null,"batch_size":64,"betas":[0.9,0.999],"checkpoint_selection":"strictly highest fold-9 Macro-F1; keep earlier epoch on ties","device":"cuda","drop_last":false,"epochs":100,"eps":1e-08,"grad_clip":null,"initialization":"from scratch for every configuration/seed; reset all RNGs; no warm start between trials","loss_weights":[1.0,5.0,2.0,4.762615859938208],"lr":0.0003,"metric":"Macro-F1 over four fixed classes; argmax; zero division=0","min_delta":0.0001,"optimizer":"AdamW","patience":12,"patience_rule":"reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment","precision":"bf16","sampling":"ordinary shuffle","scheduler":null,"seed":44,"shuffle":true,"threads":8,"training_loss":"per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector","validation_loss":"ordinary unweighted CE","weight_decay":0.01,"workers":0}
+2026-12-07 05:43:11,018Z INFO EPOCH model=resnet seed=44 epoch=1 train_loss=1.792214 validation_loss=1.184423 validation_macro_f1=0.378058 seconds=3.5 best_epoch=1 patience=0/12
+2026-12-07 05:43:14,576Z INFO EPOCH model=resnet seed=44 epoch=2 train_loss=1.547959 validation_loss=1.118690 validation_macro_f1=0.413264 seconds=3.4 best_epoch=2 patience=0/12
+2026-12-07 05:43:18,253Z INFO EPOCH model=resnet seed=44 epoch=3 train_loss=1.396389 validation_loss=1.058642 validation_macro_f1=0.418174 seconds=3.4 best_epoch=3 patience=0/12
+2026-12-07 05:43:21,783Z INFO EPOCH model=resnet seed=44 epoch=4 train_loss=1.314014 validation_loss=1.058844 validation_macro_f1=0.415195 seconds=3.4 best_epoch=3 patience=1/12
+2026-12-07 05:43:25,309Z INFO EPOCH model=resnet seed=44 epoch=5 train_loss=1.252520 validation_loss=1.090802 validation_macro_f1=0.414394 seconds=3.4 best_epoch=3 patience=2/12
+2026-12-07 05:43:28,957Z INFO EPOCH model=resnet seed=44 epoch=6 train_loss=1.184004 validation_loss=1.032974 validation_macro_f1=0.434866 seconds=3.5 best_epoch=6 patience=0/12
+2026-12-07 05:43:32,607Z INFO EPOCH model=resnet seed=44 epoch=7 train_loss=1.146696 validation_loss=1.045157 validation_macro_f1=0.459190 seconds=3.4 best_epoch=7 patience=0/12
+2026-12-07 05:43:36,183Z INFO EPOCH model=resnet seed=44 epoch=8 train_loss=1.118838 validation_loss=1.001808 validation_macro_f1=0.443931 seconds=3.5 best_epoch=7 patience=1/12
+2026-12-07 05:43:39,742Z INFO EPOCH model=resnet seed=44 epoch=9 train_loss=1.090628 validation_loss=1.008211 validation_macro_f1=0.454944 seconds=3.5 best_epoch=7 patience=2/12
+2026-12-07 05:43:43,305Z INFO EPOCH model=resnet seed=44 epoch=10 train_loss=1.071887 validation_loss=0.982811 validation_macro_f1=0.474091 seconds=3.4 best_epoch=10 patience=0/12
+2026-12-07 05:43:46,858Z INFO EPOCH model=resnet seed=44 epoch=11 train_loss=1.059102 validation_loss=0.981486 validation_macro_f1=0.446700 seconds=3.5 best_epoch=10 patience=1/12
+2026-12-07 05:43:50,482Z INFO EPOCH model=resnet seed=44 epoch=12 train_loss=1.047888 validation_loss=0.983002 validation_macro_f1=0.453419 seconds=3.4 best_epoch=10 patience=2/12
+2026-12-07 05:43:54,113Z INFO EPOCH model=resnet seed=44 epoch=13 train_loss=1.035223 validation_loss=0.954590 validation_macro_f1=0.481300 seconds=3.5 best_epoch=13 patience=0/12
+2026-12-07 05:43:57,643Z INFO EPOCH model=resnet seed=44 epoch=14 train_loss=1.023830 validation_loss=0.941231 validation_macro_f1=0.472028 seconds=3.4 best_epoch=13 patience=1/12
+2026-12-07 05:44:01,205Z INFO EPOCH model=resnet seed=44 epoch=15 train_loss=1.005267 validation_loss=0.948175 validation_macro_f1=0.464687 seconds=3.5 best_epoch=13 patience=2/12
+2026-12-07 05:44:04,740Z INFO EPOCH model=resnet seed=44 epoch=16 train_loss=1.003480 validation_loss=0.968101 validation_macro_f1=0.449701 seconds=3.4 best_epoch=13 patience=3/12
+2026-12-07 05:44:08,261Z INFO EPOCH model=resnet seed=44 epoch=17 train_loss=0.994385 validation_loss=0.974075 validation_macro_f1=0.472328 seconds=3.4 best_epoch=13 patience=4/12
+2026-12-07 05:44:11,799Z INFO EPOCH model=resnet seed=44 epoch=18 train_loss=0.990489 validation_loss=0.962001 validation_macro_f1=0.478277 seconds=3.4 best_epoch=13 patience=5/12
+2026-12-07 05:44:15,410Z INFO EPOCH model=resnet seed=44 epoch=19 train_loss=0.975637 validation_loss=1.012088 validation_macro_f1=0.444455 seconds=3.4 best_epoch=13 patience=6/12
+2026-12-07 05:44:18,985Z INFO EPOCH model=resnet seed=44 epoch=20 train_loss=0.982044 validation_loss=0.974648 validation_macro_f1=0.449242 seconds=3.4 best_epoch=13 patience=7/12
+2026-12-07 05:44:22,571Z INFO EPOCH model=resnet seed=44 epoch=21 train_loss=0.979665 validation_loss=0.980411 validation_macro_f1=0.465929 seconds=3.4 best_epoch=13 patience=8/12
+2026-12-07 05:44:26,094Z INFO EPOCH model=resnet seed=44 epoch=22 train_loss=0.962216 validation_loss=0.980168 validation_macro_f1=0.465055 seconds=3.4 best_epoch=13 patience=9/12
+2026-12-07 05:44:29,688Z INFO EPOCH model=resnet seed=44 epoch=23 train_loss=0.951647 validation_loss=0.936890 validation_macro_f1=0.460883 seconds=3.4 best_epoch=13 patience=10/12
+2026-12-07 05:44:33,276Z INFO EPOCH model=resnet seed=44 epoch=24 train_loss=0.937393 validation_loss=0.960584 validation_macro_f1=0.449866 seconds=3.4 best_epoch=13 patience=11/12
+2026-12-07 05:44:36,881Z INFO EPOCH model=resnet seed=44 epoch=25 train_loss=0.939853 validation_loss=0.979693 validation_macro_f1=0.441978 seconds=3.4 best_epoch=13 patience=12/12
+2026-12-07 05:44:36,909Z INFO TRAIN_COMPLETE {"best_checkpoint_sha256":"a0cc35c0f1d1e3f96489988834eef9318d78a1e20d394a8c83b69c7f7be05c0b","best_epoch":13,"best_validation_macro_f1":0.48129976154982823,"completed_at_utc":"2026-12-07T05:44:36.884646+00:00","epochs_completed":25,"model_id":"resnet","run_fingerprint":"49ba94741baa2118dc0efdf2c1218682fd32ff70434d4af21458bfd9a1b2abbf","seed":44,"selection_data":"PTB-XL fold 9 only","stopping_reason":"patience","test_access":false}
+2026-12-07 05:44:38,535Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-07 05:44:38,535Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 05:44:38,734Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 05:44:38,743Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=0.0
+2026-12-07 05:44:38,804Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=0.1
+2026-12-07 05:44:38,873Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=0.1
+2026-12-07 05:44:38,924Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=0.2
+2026-12-07 05:44:38,959Z INFO EVALUATION_RESULT model=resnet seed=44 cohort=test metrics={"accuracy":0.5962180200222469,"balanced_accuracy":0.505441172105865,"macro_f1":0.475448991935751,"n_records":1798,"prediction_sha256":"e46fd7da5e5dcc51bf5cce21bd89a1c796c5bd7607f92fe8c8d9b6f9bacc6bd1"}
+2026-12-07 05:44:39,350Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 05:44:39,352Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 05:44:39,363Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 05:44:39,417Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.1
+2026-12-07 05:44:39,903Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=0.5
+2026-12-07 05:44:40,438Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=1.1
+2026-12-07 05:44:40,986Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=1.6
+2026-12-07 05:44:41,542Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=2.2
+2026-12-07 05:44:42,093Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=2.7
+2026-12-07 05:44:42,642Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=3.3
+2026-12-07 05:44:43,196Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=3.8
+2026-12-07 05:44:43,757Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=4.4
+2026-12-07 05:44:44,302Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=4.9
+2026-12-07 05:44:44,847Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=5.5
+2026-12-07 05:44:45,401Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=6.0
+2026-12-07 05:44:45,976Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=6.6
+2026-12-07 05:44:46,557Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=7.2
+2026-12-07 05:44:46,985Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=7.6
+2026-12-07 05:44:47,114Z INFO EVALUATION_RESULT model=resnet seed=44 cohort=chapman_shaoxing metrics={"accuracy":0.5898806139852188,"balanced_accuracy":0.4578013173178861,"macro_f1":0.43454293973682356,"n_records":8795,"prediction_sha256":"191faa6b31f71e82dc8d026bdab6219bf2d827b89095d3934ab28ade46e8c2e5"}
+2026-12-07 05:44:47,312Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-07 05:44:47,314Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-07 05:44:47,323Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-07 05:44:47,379Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.1
+2026-12-07 05:44:47,875Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=0.6
+2026-12-07 05:44:48,447Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=1.1
+2026-12-07 05:44:49,027Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=1.7
+2026-12-07 05:44:49,610Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=2.3
+2026-12-07 05:44:50,194Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=2.9
+2026-12-07 05:44:50,776Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=3.5
+2026-12-07 05:44:51,344Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=4.0
+2026-12-07 05:44:51,907Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=4.6
+2026-12-07 05:44:52,469Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=5.1
+2026-12-07 05:44:53,029Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=5.7
+2026-12-07 05:44:53,593Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=6.3
+2026-12-07 05:44:54,150Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=6.8
+2026-12-07 05:44:54,730Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=7.4
+2026-12-07 05:44:54,933Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=7.6
+2026-12-07 05:44:55,046Z INFO EVALUATION_RESULT model=resnet seed=44 cohort=georgia metrics={"accuracy":0.4852698562337968,"balanced_accuracy":0.4777503220032947,"macro_f1":0.44937768100912434,"n_records":8486,"prediction_sha256":"59979d9ff33a137998c35d598bd7547d75163d0c5da8be74f6f5e294485c48f5"}
+2026-12-07 05:44:55,177Z INFO ATTEMPT_END exit_status=0

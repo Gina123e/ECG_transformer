@@ -1,0 +1,178 @@
+{
+  "apply_normalization_again": false,
+  "canonical_source_manifests_used": true,
+  "complete": true,
+  "complete_scope": "all_original_records_accounted_for; usable_records_normalized; explicitly_quarantined_records_preserved_in_source",
+  "configuration": {
+    "canonical_leads": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "epsilon": 1e-08,
+    "filtering": "none",
+    "format_version": 1,
+    "normalization": "per_lead_zscore",
+    "numpy_version": "1.21.2",
+    "padding": "none",
+    "resampling": "scipy.signal.resample_poly_default_zero_padding",
+    "sampling_rate": 500,
+    "scipy_version": "1.6.1",
+    "statistical_weighting": "all_valid_training_timepoints_equal",
+    "unit": "mV"
+  },
+  "excluded_challenge_sources": [
+    "chapman-shaoxing",
+    "chapman_shaoxing",
+    "ningbo",
+    "ptb-xl",
+    "ptb_xl",
+    "ptbxl"
+  ],
+  "format_version": 1,
+  "header_repairs_applied": [
+    {
+      "effective_header_sha256": "1fff498f2125b819e30b9c7d2f96603d9843a4d7bb05f356485951e1a6cfaff6",
+      "provenance": {
+        "donor_header_path": "1_data_check/normalization_input_audit/header_repairs/JS01052.challenge2021.hea",
+        "donor_header_sha256": "cc0aa97e79d9a343f2f2e8620235eb64a1b75065ae69d22789e0816dfc4d5be5",
+        "donor_url": "https://physionet.org/files/challenge-2021/1.0.3/training/chapman_shaoxing/g2/JS01052.hea",
+        "original_header_sha256": "64103cf4725ce4acbc8377cd5fa2173f16f81417ae7067326652185ce4c04f6b",
+        "original_signal_sha256": "32e2439df07f87e439f0ae97897e687825b2ab4a5c08f586782bd8a02b316b97"
+      },
+      "repair_id": "572775322a507a0303d26ebdb3fa920955a18c7b85354e53b809639d02a4ffac",
+      "source_header": "data/2.data/physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/01/019/JS01052.hea"
+    },
+    {
+      "effective_header_sha256": "f9c4d4e146fdb4640d5fa1b0d413b8cc83023a1ded4e7c1600bd801ba5a4c569",
+      "provenance": {
+        "evidence_path": "1_data_check/normalization_input_audit/header_repairs/JS23074.evidence.json",
+        "original_header_sha256": "4871cf624b433f42d5cab90c6b0a0a05aa4d451094bec67654b93c005ab03afd",
+        "original_signal_sha256": "1d3c4032a80c48b2fcb982c6bb8ca6b67039c2f4b395cc23261e65ee4fc100d3",
+        "repair_kind": "split_joined_record_signal_line",
+        "source_url": "https://physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/23/236/JS23074.hea"
+      },
+      "repair_id": "f78065fa081f2ccf1c9c807222fba7895f0e8fa49288b63b7395d0923a0a931a",
+      "source_header": "data/2.data/physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/23/236/JS23074.hea"
+    }
+  ],
+  "label_harmonization_applied": false,
+  "normalization_applied": true,
+  "ptbxl_folds": {
+    "test": [
+      10
+    ],
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation": [
+      9
+    ]
+  },
+  "quality_report": "quality_report.json",
+  "quarantine": {
+    "counts": [
+      {
+        "excluded_count": 0,
+        "name": "ptbxl_train",
+        "original_count": 17418,
+        "role": "train",
+        "usable_count": 17418
+      },
+      {
+        "excluded_count": 0,
+        "name": "ptbxl_validation",
+        "original_count": 2183,
+        "role": "validation",
+        "usable_count": 2183
+      },
+      {
+        "excluded_count": 0,
+        "name": "ptbxl_test",
+        "original_count": 2198,
+        "role": "test",
+        "usable_count": 2198
+      },
+      {
+        "excluded_count": 97,
+        "name": "external1_ecg_arrhythmia",
+        "original_count": 45152,
+        "role": "external_test_1",
+        "usable_count": 45055
+      },
+      {
+        "excluded_count": 6,
+        "name": "external2_georgia",
+        "original_count": 10344,
+        "role": "external_test_2",
+        "usable_count": 10338
+      }
+    ],
+    "excluded_count": 103,
+    "metadata_directory": "quarantine",
+    "plan_id": "40b02de7965699331f12e65b4cae51b8c69f2ca0768ff1d62d1b218707108236",
+    "policy": "explicit_hash_verified_external_quarantine"
+  },
+  "raw_labels_preserved": true,
+  "requested_challenge_sources": [
+    "georgia"
+  ],
+  "run_id": "e3b677c5ee0ceb756504645e198ae2e102b21fa112ffa5f432f5296cf2130605",
+  "source_fingerprint_method": "SHA256 of metadata, header contents, signal path/size/mtime_ns, and canonical signal SHA256 when supplied",
+  "source_root": "/work/11260/jiafeng24/ML.course/transformer.EEG",
+  "splits": [
+    {
+      "input_id": "7c5dbc9f2f2b559ec67e1de570c8513803a04a0f345ce78ecd2baadbee00bdd6",
+      "n_records": 17418,
+      "name": "ptbxl_train",
+      "role": "train",
+      "total_timepoints": 87090000
+    },
+    {
+      "input_id": "a1fbe42cd69180804257a692a91b20792eac4916053d8c96cd22cbb1e12e5012",
+      "n_records": 2183,
+      "name": "ptbxl_validation",
+      "role": "validation",
+      "total_timepoints": 10915000
+    },
+    {
+      "input_id": "f9cff244bf7906658c0c013cd5b0a78901844df019a54ef2bf78ec6ae1c6695b",
+      "n_records": 2198,
+      "name": "ptbxl_test",
+      "role": "test",
+      "total_timepoints": 10990000
+    },
+    {
+      "input_id": "4036f91e08b059c61a34e317ec0618a83bed1fba4374e1b51fe2fa5be9d2def3",
+      "n_records": 45055,
+      "name": "external1_ecg_arrhythmia",
+      "role": "external_test_1",
+      "total_timepoints": 225275000
+    },
+    {
+      "input_id": "99eacf2ce07f938e88fe7ab9b2f3f5b400b05a244a74e0901e036e213b54d5e5",
+      "n_records": 10338,
+      "name": "external2_georgia",
+      "role": "external_test_2",
+      "total_timepoints": 51560000
+    }
+  ],
+  "statistics": "normalization_stats.json",
+  "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5"
+}

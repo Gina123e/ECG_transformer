@@ -1,0 +1,168 @@
+{
+  "ablation_boundaries": {
+    "no_cnn_fusion": "Bypass the complete cnn_fusion block (Conv1d k7, BatchNorm1d, GELU and SE1D); retain initial independent patch encoding, positional addition and Transformer fusion.",
+    "no_positional": "Remove the complete explicit sinusoidal positional-encoding module, including its learned scale; retain independent patch encoding, CNN/SE fusion and Transformer fusion. CNN padding and fixed W2 groups still provide positional structure.",
+    "no_transformer_fusion": "Bypass both Transformer encoder layers including attention and FFN; retain patch encoding, positional addition, CNN/SE fusion and the existing CLS+Max readout/head. The retained CLS token has no sample-dependent context in this variant."
+  },
+  "bootstrap": {
+    "aggregation": "One fixed seed44 checkpoint per model. Test-sampling confidence intervals conditional on fitted checkpoints; no training-seed inference.",
+    "ci_level": 0.95,
+    "method": "paired cluster percentile",
+    "repetitions": 1000,
+    "seed": 42,
+    "shared_draws_across_models_and_seeds": true,
+    "unit": {
+      "chapman_shaoxing": "patient",
+      "georgia": "record",
+      "test": "patient"
+    }
+  },
+  "comparison_type": "matched_training_conditions",
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "purpose": "observation_only",
+    "test_split": "test",
+    "train_eval": true
+  },
+  "expected_seeds": [
+    44
+  ],
+  "limits": [
+    "No hyperparameter retuning for individual ablations.",
+    "Previously inspected test cohorts are not fresh blind holdouts.",
+    "Per-epoch PTB test loss is observation only; strict global fold9 macro-F1 governs stopping and checkpoint selection.",
+    "Georgia patient IDs unavailable; use record bootstrap.",
+    "Full-minus-ablation confidence intervals are exploratory and not adjusted for multiple comparisons.",
+    "Removing Transformer fusion preserves the original CLS+Max head; the CLS portion becomes input-independent, so this tests the complete Transformer fusion module including its contextual CLS effect."
+  ],
+  "loss_weighting": {
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "ratio_baseline": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    },
+    "weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ]
+  },
+  "models": [
+    "main_v2",
+    "main_v2_no_positional",
+    "main_v2_no_cnn_fusion",
+    "main_v2_no_transformer_fusion"
+  ],
+  "primary_metrics": [
+    "macro_f1",
+    "CD_recall",
+    "STTC_recall",
+    "HYP_recall"
+  ],
+  "protocol_id": "main_v2_ablation_v1",
+  "schema_version": 1,
+  "seeds": [
+    44
+  ],
+  "source_selected_config": "model/configs/best_hyperpara.yaml",
+  "source_selection": "model/configs/best_hyperpara.selection.json",
+  "supplemental_metrics": "All existing 29 benchmark metrics, descriptive supports/confusion counts, and paired differences are retained. Main ablation report shows full V2 minus each ablation.",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 44,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  }
+}

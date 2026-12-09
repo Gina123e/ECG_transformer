@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-12-07T07:49:40.872247+00:00",
+  "reason": "Final explicit user instruction: every model stops after 12 consecutive epochs without a strict training-loss decrease, or 100 epochs. No delta.",
+  "policy": {
+    "early_stopping_monitor": "epoch train_loss (class-weighted cross entropy)",
+    "mode": "min",
+    "patience": 12,
+    "max_epochs": 100,
+    "improvement": "strictly lower than the best prior epoch training loss; no delta threshold",
+    "checkpoint": "highest fold9 validation Macro-F1; earlier epoch on ties",
+    "hyperparameter_ranking": "fold9 validation Macro-F1 of selected checkpoint; finalists three-seed mean"
+  },
+  "fresh_campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+  "new_base_config": "model/configs/main_v2_loss_earlystop.yaml",
+  "new_base_config_sha256": "7394ab8ec16ad0980a5630c075070400a9bcf556c4121d93dfa7a04875e9b755",
+  "excluded_old_campaigns": [
+    "hypersearch_bench/campaigns/main_v2_optimizer_search",
+    "hypersearch_bench/campaigns/main_v2_sequential_search"
+  ],
+  "excluded_baseline_runs": [
+    "model/runs/bilstm/matched_main_v2_best_seed44",
+    "model/runs/resnet/matched_main_v2_best_seed44"
+  ],
+  "old_lstm_step_cancel_requested": "3646472.18",
+  "old_best_pointer_preserved": "model/configs/main_v2_best.selection.json",
+  "reuse_old_training_results": false,
+  "new_test_evaluation_authorized_by_this_restart": false,
+  "superseded_unlaunched_policy": {
+    "policy": {
+      "early_stopping_monitor": "fold9 validation loss (ordinary unweighted CE)",
+      "mode": "min",
+      "patience": 12,
+      "min_delta": 0.0001,
+      "max_epochs": 100,
+      "checkpoint": "minimum validation loss, earlier epoch on ties",
+      "hyperparameter_ranking": "validation Macro-F1 at min-loss-selected checkpoint; finalists three-seed mean"
+    },
+    "reason": "Assistant incorrectly interpreted loss as validation loss and retained a delta; user explicitly corrected to train loss without delta before any corrected-search submission."
+  },
+  "final_user_correction_recorded_at_utc": "2026-12-07T07:54:12.833081+00:00"
+}

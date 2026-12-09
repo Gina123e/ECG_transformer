@@ -1,0 +1,21 @@
+START_UTC=2026-12-08T09:48:41Z JOB_ID=none_local HOST=hgd-587610 PID=60703 CPU_PROCESSES=1 GPU=none
+INPUT=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results
+NODE=v24.22.3
+PYTHON=Python 3.12.14
+ARTIFACT_MODULE_PATH=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs
+74892b63a233945e624f39a97e4313170e5e8daff7edde917a37274da87d0d15  /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_hyperparameter_tables.mjs
+bbaac9edffdfcf486973f93e3c1b1a54f44fb9eb2ff74c1cef9e7dc6e98497bb  /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_hyperparameter_tables.sh
+515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612  /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py --archive /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs verify --checkpoints none 
+ARCHIVE_OPERATION {"mode": "verify", "started_at_chicago": "2026-12-08T03:48:41.140407-06:00", "argv": ["/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", "--archive", "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "verify", "--checkpoints", "none"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "archive": "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+{"artifact_manifest_sha256": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b", "checkpoint_payloads_verified": 0, "checkpoint_policy": "none", "counts": {"origins": {"fresh_hpo": 42, "prior_compatible_retraining": 1}, "parameter_weight_configurations": 37, "recorded_epochs": 890, "runs": 43, "seed_counts": {"42": 36, "43": 3, "44": 4}}, "history_audits_passed": 43, "metadata_artifacts_verified": 1153, "missing_checkpoint_payloads": [], "status": "passed", "unique_training_checkpoints_verified": 0}
+END_CHICAGO=2026-12-08T03:48:41.488455-06:00 EXIT_STATUS=0
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_hyperparameter_tables.mjs 
+START command=["/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node","/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_hyperparameter_tables.mjs"] archive=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs job_id=none (local) host=hgd-587610 pid=60723
+ENV node=v24.22.3 artifact_tool=2.8.194 platform=darwin arch=arm64
+AUDIT passed runs=43 epochs=890 sources_hashed=225 stages={"r1_fresh":9,"r2_dropout":6,"r3_feedforward":4,"hp_confirmation":4,"weight_grid":17,"weight_confirmation":2}
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/hyperparameter_tables.xlsx.inspect.ndjson
+XLSX_REREAD matched_cells=817 numeric_cells=559
+COMPLETE runs=43 best=run_043:0.4954673944381526 fresh_best=run_033:0.4876561625628975 exit=0
+END_UTC=2026-12-08T09:48:42Z EXIT_STATUS=0

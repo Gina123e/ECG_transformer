@@ -1,0 +1,216 @@
+{
+  "started_at_utc": "2026-12-08T05:40:03.024411+00:00",
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_channel_result_audit.py",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "channel_output": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/gradcam/channel_features",
+  "scope": "Read-only stored256x100channel-contribution validation against frozen example activations and saved alpha.",
+  "tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-06
+  },
+  "cohorts": {
+    "test": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.7939677238464355e-09,
+            "alpha_vs_saved_alpha": 1.862645149230957e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 1.6763806343078613e-08,
+            "relu_vs_saved_1d": 1.3969838619232178e-08
+          },
+          "negative_cells": 102239,
+          "positive_cells": 102561,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.005191604141145945,
+            0.011001813225448132,
+            0.0031240805983543396,
+            0.010171892121434212,
+            0.0026060189120471478,
+            0.0013879600446671247,
+            0.0029625571332871914,
+            0.004610046744346619
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 1.1641532182693481e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 6.51925802230835e-09,
+            "relu_vs_saved_1d": 6.51925802230835e-09
+          },
+          "negative_cells": 104096,
+          "positive_cells": 100704,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.000731609296053648,
+            0.001640758360736072,
+            0.0007746533374302089,
+            0.0013700885465368629,
+            0.001056114910170436,
+            0.000803019676823169,
+            0.0007388159865513444,
+            0.0014151957584545016
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    },
+    "chapman_shaoxing": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 4.190951585769653e-09,
+            "alpha_vs_saved_alpha": 2.3283064365386963e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 2.421438694000244e-08,
+            "relu_vs_saved_1d": 1.4901161193847656e-08
+          },
+          "negative_cells": 101831,
+          "positive_cells": 102969,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.009586961008608341,
+            0.010241076350212097,
+            0.003781630890443921,
+            0.006373834330588579,
+            0.006650097202509642,
+            0.003039725823327899,
+            0.005740880500525236,
+            0.010223697870969772
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 9.313225746154785e-09,
+            "relu_vs_saved_1d": 3.259629011154175e-09
+          },
+          "negative_cells": 105657,
+          "positive_cells": 99143,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.0017741264309734106,
+            0.0015012078220024705,
+            0.0007315230905078351,
+            0.001991866622120142,
+            0.0011701880721375346,
+            0.001046470133587718,
+            0.0012381634442135692,
+            0.0012393970973789692
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    },
+    "georgia": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-09,
+            "alpha_vs_saved_alpha": 1.862645149230957e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 1.862645149230957e-08,
+            "relu_vs_saved_1d": 1.862645149230957e-08
+          },
+          "negative_cells": 101151,
+          "positive_cells": 103649,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.005401116795837879,
+            0.006353973876684904,
+            0.0023859122302383184,
+            0.008810377679765224,
+            0.016412297263741493,
+            0.004083795007318258,
+            0.00385571108199656,
+            0.004211582243442535
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 8.381903171539307e-09,
+            "relu_vs_saved_1d": 8.381903171539307e-09
+          },
+          "negative_cells": 102773,
+          "positive_cells": 102027,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.001878167618997395,
+            0.0010018851608037949,
+            0.001623389427550137,
+            0.0011436992790549994,
+            0.0014549108454957604,
+            0.0012121406616643071,
+            0.001411135890521109,
+            0.0008185473852790892
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    }
+  },
+  "channel_manifest": {
+    "files_checked": 38,
+    "status": "passed",
+    "sha256": "930f279f50d5866fd25b19a1e3d281f706583b5eba5fbe504a8e8946a21b810e"
+  },
+  "frozen_run_manifest": {
+    "files_checked": 33,
+    "status": "passed",
+    "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+  },
+  "status": "passed",
+  "n_examples": 24,
+  "n_channel_matrices": 48,
+  "n_pdf_pages": 24,
+  "n_contribution_values": 1228800,
+  "max_absolute_errors": {
+    "contribution_vs_saved_alpha": 4.190951585769653e-09,
+    "alpha_vs_saved_alpha": 2.3283064365386963e-09,
+    "alpha_vs_mean_gradient": 0,
+    "summed_signed_vs_saved_1d": 2.421438694000244e-08,
+    "relu_vs_saved_1d": 1.862645149230957e-08
+  },
+  "caveat": "Normalization is stored as scalar factors and applied by plotting; normalized matrices are not separate NPZ arrays. PDF page order checked by embedded record-ID text; pixel-level visual QA remains separate.",
+  "ended_at_utc": "2026-12-08T05:40:03.763266+00:00",
+  "audit_source_sha256": "55adbbf4dae55f4c204db31ed6fcba1029ff3ebbad68880f893d85f963bbe521"
+}

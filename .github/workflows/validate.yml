@@ -1,0 +1,28 @@
+name: Repository protocol validation
+on:
+  push:
+  pull_request:
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    env:
+      # Synthetic Torch checks are opt-in through tests/validate.slurm.
+      # This job needs only Python's standard library and tracked metadata.
+      ECG_TORCH_TESTS: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate metadata contracts (payload checks skip without checkpoints)
+        run: python -m unittest discover -s tests -v
+      - name: Validate Bash entry points
+        run: |
+          for script in model/train.slurm hypersearch_bench/benchmark.slurm hypersearch_bench/search.slurm hypersearch_bench/sequential_search.slurm baseline_bench/benchmark.slurm provenance/import_history.sh tests/validate.slurm; do
+            bash -n "$script"
+          done
+      - name: Rebuild hypersearch metadata report without weights or datasets
+        run: bash hypersearch_bench/benchmark.slurm --output-dir /tmp/hypersearch-report
+      - name: Verify V2 archive metadata without checkpoint payloads
+        run: bash hypersearch_bench/reproduce_v2_43.slurm verify --checkpoints none

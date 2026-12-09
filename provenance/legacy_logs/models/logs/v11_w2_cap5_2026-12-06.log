@@ -1,0 +1,38 @@
+TASK_START_AMERICA_CHICAGO=2026-12-06T01:23:52.506470-06:00
+USER_REQUEST=Set maximum class loss weight5 and embedding width128 on current W2 model.
+INSPECTION=ReadAGENTS,existingmodel/V7/V10/weightedtrainer/launchers,README/results/logs. No pre-existingV11/cap5foundlocallyorremote.
+RESOURCE_CHECK_COMMAND=ssh TACC date;squeue user;squeue --steps;find v11/cap5. Exit0.
+RESOURCE=3646472,v330-001,gpu-a100-small,RUNNINGonly.batchat2026-12-06T07:23:15Z;remaining1d16h58m;reuseallocation,nonewallocation/cancel.
+DESIGN=D128,100patch,twoencoders,4heads,FFN2048,CNN12-64(k51s25p25)-128(k7s1p3),SE,PE+onewayCLS,CLS+max,window2fixed; CE min(Nnormal/Nc,5)fromtrainfolds1-8;expected[1,5,5,4.762615859938208];rawratiosrecordedseparately.
+PROTOCOL=seed42fromscratch,batch64,AdamWlr3e-4wd.01,BF16,patience12,max100epochs;fold9selectbestthenfold10/Chapman/Georgiatest;samplercurrentordinary,noaugmentation,otherhyperparamsunchanged.
+SCOPE=Newtrainer+launcherinexistingmodelsdir;reusefrozenV7D128layersandV10mask;oldfilesreadonly. ComparecachedD256weightedprimary,D256unweightedW2,V7,V0,BiLSTM,ResNet;nooldinference;shared1000bootstrap. Widthandcapchangejointly,notone-factorablation.
+PLANNED_COMMAND=bash train_patch25_transformer_v11_w2_cap5.slurm --on-allocation 3646472 --stage all
+SOURCE_INSPECTION_EXIT=0; details v11_w2_cap5_source_inspection_2026-12-06.log; V7/V10/V10weighted SHA match remote; V0 source best exists at3_benchmarking/transformer/results/seed42/best.pt, no best in pe_control.
+LAUNCHER_REVIEW=Independent read-only review PASS; isolatedV11paths/locks/tmux,8CPU4hA100,Mosaic,node guard; bash-n PASS. Wait until newmain frozen+reviewed before deploy/launch.
+LAUNCHER_SHA256=eeb02d31f0908b43e6f9f21d130b780300ff5b6d0005a5cbe6202688cb059043
+PREIMPLEMENTATION_REVIEW=D128expectedparams1321237,4heads32each,FFN2048,headinput256;maskmustbeusedinforward;rawratiosandcappedweightseparate;V0source-checkpointpathspecial.
+PRELAUNCH_REVIEW_UTC=2026-12-06T07:26:07.611725+00:00
+FROZEN_SOURCE_SHA256 31ad3a5f855c861e1448fabf9cf16ab29132f5e6b8049c0ebfd42e4930348202 train_patch25_transformer_v11_w2_cap5.py
+FROZEN_SOURCE_SHA256 eeb02d31f0908b43e6f9f21d130b780300ff5b6d0005a5cbe6202688cb059043 train_patch25_transformer_v11_w2_cap5.slurm
+FINAL_STATIC_REVIEW=PASS independent817lineaudit;D128train/evalfactorycorrect,newcaploss/modelcheck,39/84report,V0sourceprovenance;ASTPASS,bash-nPASS. Newtrain/resumeASTsameasoldweighted;evalsameasfrozenV10withlocalfactory.
+DEPLOY_COMMAND=scp newV11trainer,newV11launcher,updatedREADME to TACC remote models directory;verifySHAandfreeallocationbeforeauthorizedlaunch.
+DEPLOY_EXIT=0;remoteSHAcheckPASSfornewtrainerandlauncher.
+FORMAL_SUBMISSION_COMMAND=bash train_patch25_transformer_v11_w2_cap5.slurm --on-allocation 3646472 --stage all
+FORMAL_SUBMISSION=2026-12-06T07:26:26Z (01:26:26 America/Chicago),tmuxeeg_v11_w2_cap5_3646472,step3646472.3,jobnameecg_v11_w2_cap5,nodev330-001;launcherexit0;actualstepseenRUNNING.
+SUBMISSION_LOG=v11_w2_cap5_submission_2026-12-06.log;compute/launchlogsretainallcommands,sources,environment,andprogress.
+ACTUAL_CLASS_AUDIT={"counts": [9249, 1383, 1630, 1942], "raw_ratios": [1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208], "weights": [1.0, 5.0, 5.0, 4.762615859938208], "weight_cap": 5.0, "source_folds": [1, 2, 3, 4, 5, 6, 7, 8], "training_labels_sha256": "e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f"}
+ACTUAL_A100_CHECK={"architecture_check": {"backward_mode": "train_bfloat16_autocast", "cls_max_abs_change": 0.01977592706680298, "cross_window_max_abs_error": 0.0, "encoder_shape": [2, 101, 128], "finite_backward_passed": true, "gradient_norms": {"attention": 0.8912928104400635, "cls": 0.08422806859016418, "conv1": 2.1925957202911377}, "locality_mode": "eval_float32, encoder input only; excludes CNN/SE/BatchNorm global dependencies", "logit_shape": [2, 4], "mask_contract_passed": true, "parameter_count": 1321237, "passed": true, "patch_shape": [2, 100, 128], "pooling_contract_passed": true, "reads_ecg_data": false, "rng_restored": true, "within_window_max_abs_change": 0.9268128871917725}, "autocast": "bf16", "complete": true, "completed_at_utc": "2026-12-06T07:28:27.391090+00:00", "gradient_max_abs_error": 1.4901161193847656e-08, "identity": {"class_weight_fingerprint": "da683088fa0a2b32db70e4fcf3a491b08882725c1ed133f20871c29ea3178106", "environment": {"cuda_runtime": "12.6", "cudnn": 91002, "gpu": "NVIDIA A100-PCIE-40GB", "torch": "2.8.0+cu126"}, "model_adapter_sha256": "31ad3a5f855c861e1448fabf9cf16ab29132f5e6b8049c0ebfd42e4930348202", "v7_backbone_sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a", "w2_mask_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6"}, "manual_loss": 1.9497203826904297, "passed": true, "precision_of_ce": "torch.float32", "rng_consumed_outside_fork": false, "test_labels_or_waveforms_read": false, "weighted_loss": 1.9497203826904297}
+
+FINAL_AUDIT_UTC=2026-12-06T07:35:37.187706+00:00
+FORMAL_COMPLETION=step3646472.3;ecg_v11_w2_cap5;COMPLETED;exit0:0;start2026-12-06T01:26:26-06:00;end2026-12-06T01:32:09-06:00;elapsed00:05:43;no failure/retry;parent3646472 retained.
+ACTUAL_SELECTION={"best_checkpoint_sha256": "cd6eaddcfc1871c7ce4ae9b76fef213eed0a6df112d8eb904c4eff0174ba0d87", "best_epoch": 11, "best_validation_macro_f1": 0.4758260712333593, "epochs_completed": 23, "run_fingerprint": "c1a4c8d0bdb30d76ca50bc05915a849314f93dccddd7488d44c6cbf1e8c1ec78", "stopping_reason": "patience"}
+REPORT_COMPLETE=True;completed_at_utc=2026-12-06T07:31:58.373217+00:00;summary_rows=39;classwise_rows=84
+TEST_MACRO_F1=PTBfold10:0.46483305;Chapman:0.41858250;Georgia:0.47746264. New versus previous D256 weighted: -0.01429069/-0.01089418/+0.02471972.
+PAIRED_CI_VS_D256=PTB[-0.04003543,0.01005444];Chapman[-0.02159142,0.00084100];Georgia[0.01281751,0.03489803]. Single seed exploratory, shared1000draws, no multiple-comparison adjustment.
+FINAL_REVIEW=Independent read-only review PASS: train-only counts/cap, D128 architecture, 23epochs/best11, source/artifact hashes, 39summary/84classwise rows, all21confusion matrices reproduce F1;18delta directions/points match; cohort identity/labels/groups/primary align. No extra inference/training/bootstrap performed in review.
+VISUAL_QA=summary.png inspected; seven model labels, three cohorts, intervals and annotation readable, no clipping.
+RESULT_SYNC=All final outputs including best.pt, three prediction caches and reports copied remote-to-local with exit0; last.pt intentionally retained remotely only. Local best.pt and summary.json SHA256 equal remote.
+FINAL_ARTIFACT_SHA256 cd6eaddcfc1871c7ce4ae9b76fef213eed0a6df112d8eb904c4eff0174ba0d87 w2_seed42/best.pt
+FINAL_ARTIFACT_SHA256 fcccb34130c4ed5c7ea7f21309007deaf51b2bd4e7e13798a4e670a39b5c27e4 summary.json
+README_UPDATED=Completed V11 section documents user-requested current revision, method, split, resources/command/environment/source hashes, actual checks/selection, seven-model results/class tradeoffs, reproducibility and limitations; historical D256 preserved.
+FINAL_DOC_SYNC_COMMAND=scp models/README.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/; scp four V11 audit/submission/completion/source_inspection logs to remote models/logs/; verify remote SHA256 against local.

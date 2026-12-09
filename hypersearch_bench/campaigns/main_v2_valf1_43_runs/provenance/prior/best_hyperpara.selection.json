@@ -1,0 +1,72 @@
+{
+  "best_epoch": 11,
+  "checkpoint_path": "model/hyper_best_checkpoint.pt",
+  "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+  "checkpoint_use": "Use this config and checkpoint with training_selection_path above. The separate promotion record does not replace the original training selection or run fingerprint.",
+  "class_order": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "config_path": "model/configs/best_hyperpara.yaml",
+  "config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+  "created_at_chicago": "2026-12-07T12:48:21.077361-06:00",
+  "data_split_sha256": {
+    "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+    "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+    "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+  },
+  "early_stopping": {
+    "delta_threshold": null,
+    "initial_best": -1.0,
+    "max_epochs": 100,
+    "mode": "max",
+    "monitor": "validation_macro_f1",
+    "patience": 12,
+    "restore_best": true,
+    "strict_improvement": true
+  },
+  "export_kind": "byte-identical copies of executable config and complete best checkpoint; original run identity is retained",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    2.0,
+    5.0,
+    2.0
+  ],
+  "model_id": "main_v2",
+  "role": "user_designated_current_v2_best",
+  "schema_version": 1,
+  "selected_seed": 44,
+  "selection_basis": "User explicitly designated the verified historical 0.4954673944381526 configuration and its checkpoint as best_hyperpara and hyper_best_checkpoint after reviewing all42fresh search results. This is a separate current-best registration, not a rewrite of either campaign.",
+  "source_artifacts_sha256": {
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0"
+  },
+  "source_checkpoint_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+  "source_config_path": "model/configs/main_v2_valf1_earlystop.yaml",
+  "source_run_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+  "source_run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+  "stop_epoch": 23,
+  "test_used_for_selection": false,
+  "training_selection_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+  "training_selection_sha256": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+  "training_sources_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.4954673944381526
+}

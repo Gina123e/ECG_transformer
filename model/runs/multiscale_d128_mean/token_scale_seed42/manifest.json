@@ -1,0 +1,57 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "multiscale_d128_mean",
+  "run_id": "token_scale_seed42",
+  "seed": 42,
+  "original_directory": "2_transformer_implementation/results/token_scale_seed42",
+  "legacy_directory": "model/runs/multiscale_d128_mean/token_scale_seed42/legacy",
+  "run_fingerprint": null,
+  "config_sha256": "c86e285f0ea4b4f6f9a7fef9d0adae5d0e5dc06cf071c15f72f380f59506ec0c",
+  "selection_sha256": "5b0fab9d7a92ae3a4a6b895b6c1a19df2ac715a920493daf0874fb665a15847f",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": null,
+  "step_id": null,
+  "started_at": null,
+  "ended_at": "2026-12-06T00:16:26.296652+00:00",
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "46739a875a1f2279044c44c5690c256e40b2121e47c937ce9f64079fe23a6c89",
+  "checkpoint_local": true,
+  "checkpoint": "model/runs/multiscale_d128_mean/token_scale_seed42/checkpoints/best.pt",
+  "best_epoch": 35,
+  "best_validation_macro_f1": 0.42999804407476794,
+  "epochs_completed": 47,
+  "evaluation_predictions": [
+    "model/runs/multiscale_d128_mean/token_scale_seed42/legacy/evaluations/20261206T002057483868Z_649570/chapman_shaoxing_predictions.npz",
+    "model/runs/multiscale_d128_mean/token_scale_seed42/legacy/evaluations/20261206T002057483868Z_649570/georgia_predictions.npz",
+    "model/runs/multiscale_d128_mean/token_scale_seed42/legacy/evaluations/20261206T002057483868Z_649570/test_predictions.npz"
+  ],
+  "missing_local": [],
+  "log_refs": "model/runs/multiscale_d128_mean/token_scale_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "data.external.chapman_shaoxing.normalization_reader_sha256",
+      "sha256": "b67d9f3d73393ec92ac77f6d40f1d3aaec7d5e76ee84ee2fdc412cf3792d81a6",
+      "preserved_sources": [
+        "provenance/legacy_sources/transformer_eeg_normalization/load_normalized.py"
+      ]
+    },
+    {
+      "original_config_field": "data.external.georgia.normalization_reader_sha256",
+      "sha256": "b67d9f3d73393ec92ac77f6d40f1d3aaec7d5e76ee84ee2fdc412cf3792d81a6",
+      "preserved_sources": [
+        "provenance/legacy_sources/transformer_eeg_normalization/load_normalized.py"
+      ]
+    },
+    {
+      "original_config_field": "source_sha256",
+      "sha256": "6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3",
+      "preserved_sources": [
+        "model/runs/multiscale_d128_mean/token_scale_seed42/legacy/source_snapshot.py"
+      ]
+    }
+  ]
+}

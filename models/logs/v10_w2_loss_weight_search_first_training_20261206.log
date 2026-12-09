@@ -1,0 +1,32 @@
+2026-12-07 01:30:08,550Z INFO DATA_READY counts=[9249, 1383, 1630, 1942] weights=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208] cached_waveforms=True
+2026-12-07 01:30:08,720Z INFO REFERENCE_REUSED seeds=(42, 43, 44) weights=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208] validation_only=True no_training=True
+2026-12-07 01:30:16,866Z INFO LOSS_GRID_CHECK_PASSED vectors=18 max_native_manual_error=2.38419e-07 model_check_reused=True
+2026-12-07 01:30:16,977Z INFO SEARCH_PLAN fingerprint=8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571 vectors=18 fresh_seed42=17 reused_baseline_seeds=3 new_runs=19_or_21
+2026-12-07 01:30:45,129Z INFO TRIAL_START stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 seed=42 loss_weights=[1.0, 2.0, 2.0, 2.0] initial_state_sha256=8ccef08c1c50e67d7ab210df314b4edf1e0e5891fc37cab05b7ca471e2de799c
+2026-12-07 01:31:14,413Z INFO EPOCH stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 epoch=1 train_weighted_loss=1.129382 validation_loss=0.931036 validation_macro_f1=0.400536 seconds=28.8 best_epoch=1 patience=0/12
+2026-12-07 01:31:18,070Z INFO EPOCH stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 epoch=2 train_weighted_loss=1.007906 validation_loss=0.891042 validation_macro_f1=0.474219 seconds=3.4 best_epoch=2 patience=0/12
+2026-12-07 01:31:21,739Z INFO EPOCH stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 epoch=3 train_weighted_loss=0.980710 validation_loss=0.878096 validation_macro_f1=0.460492 seconds=3.3 best_epoch=2 patience=1/12
+2026-12-07 01:31:25,364Z INFO EPOCH stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 epoch=4 train_weighted_loss=0.961358 validation_loss=0.879800 validation_macro_f1=0.460645 seconds=3.4 best_epoch=2 patience=2/12
+2026-12-07 01:31:28,955Z INFO EPOCH stage=weight_grid_seed42 trial=weights_c688691138e03db3_seed42 epoch=5 train_weighted_loss=0.944263 validation_loss=0.868558 validation_macro_f1=0.467417 seconds=3.3 best_epoch=2 patience=3/12
+{
+  "available_result_records": 3,
+  "completed_new_training_runs": 0,
+  "completed_seed42_records": 1,
+  "current_bad_epochs": 3,
+  "current_best_epoch": 2,
+  "current_best_validation_macro_f1": 0.47421880179332915,
+  "current_epoch": 5,
+  "current_stage": "weight_grid_seed42",
+  "current_trial": "weights_c688691138e03db3_seed42",
+  "current_validation_macro_f1": 0.4674165265864505,
+  "job_id": "3646472",
+  "maximum_new_training_runs": 21,
+  "minimum_new_training_runs": 19,
+  "planned_new_training_runs": null,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "status": "running",
+  "step_id": "7",
+  "updated_at_utc": "2026-12-07T01:31:28.945710+00:00"
+}
+3646472.7|RUNNING|0:0|2026-12-06T19:28:00|Unknown|00:03:30

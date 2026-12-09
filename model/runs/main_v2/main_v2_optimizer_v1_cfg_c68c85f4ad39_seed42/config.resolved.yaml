@@ -1,0 +1,116 @@
+{
+  "architecture": {
+    "factory": "build_model",
+    "kwargs": {
+      "window_patches": 2
+    },
+    "module": "model.architectures.main_model_v2"
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "loss_weighting": {
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "formula": "N_train_Normal / N_train_class; Normal=1; no clipping, no fold-count multiplier",
+    "scope": "PTB-XL training folds1-8 only; no validation/test counts",
+    "source_manifest": "data/manifests/original/data_normalized_500hz/training_npz_manifest.json",
+    "source_manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "training_counts": {
+      "CD": 1383,
+      "HYP": 1942,
+      "Normal": 9249,
+      "STTC": 1630
+    }
+  },
+  "model_id": "main_v2",
+  "protocol_id": "main_v2_optimizer_search_v1",
+  "schema_version": 1,
+  "search": {
+    "campaign": "hypersearch_bench/campaigns/main_v2_optimizer_search",
+    "candidate_id": "cfg_c68c85f4ad39"
+  },
+  "seed": 42,
+  "seeds": [
+    42
+  ],
+  "source_note": "Frozen V2 optimizer-grid candidate; only lr/weight_decay differ. Seed42, batch64, ratio class weights and architecture fixed. Selection uses fold9 validation only.",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+    "device": "cuda",
+    "drop_last": false,
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+    "loss_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "lr": 0.001,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); w[c]=training_Normal_count/training_class_count[c], no cap",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  },
+  "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+}

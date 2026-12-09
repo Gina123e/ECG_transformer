@@ -1,0 +1,37 @@
+START_UTC=2026-12-07T05:33:05Z JOB_ID=local CPU_THREADS=1 GPU=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code INPUT=frozen_prediction_caches OUTPUT=explicit_output_argument
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --help 
+Python 3.12.14
+numpy=2.3.5
+SOURCE_SHA256 69ff13cd4f22d2db7e958e2f8d5430045e0a2886075a0cde54026a001ecb72ae /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py
+SOURCE_SHA256 e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.slurm
+usage: benchmark.py [-h] [--project-dir PROJECT_DIR] [--runs RUNS]
+                    [--run-ref MODEL:SEED:EVALUATION_DIR]
+                    [--protocol PROTOCOL] --output OUTPUT
+                    [--bootstrap-repetitions BOOTSTRAP_REPETITIONS]
+                    [--bootstrap-seed BOOTSTRAP_SEED] [--allow-incomplete]
+                    [--skip-secondary-georgia]
+
+Rebuild matched ECG statistics from frozen prediction caches only. The
+MetricEngine below is preserved from 3_benchmarking/finalize_benchmark.py
+(original source SHA256:
+ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690). It computes
+exact weighted score-tie AUROC/AP, not histogram approximations. No model
+imports, waveform access, training or inference occur in this program.
+
+options:
+  -h, --help            show this help message and exit
+  --project-dir PROJECT_DIR
+  --runs RUNS           JSON object with runs:[{model,seed,evaluation_dir,trai
+                        ning_config,selection,checkpoint?}]; paths relative to
+                        project root
+  --run-ref MODEL:SEED:EVALUATION_DIR
+  --protocol PROTOCOL
+  --output OUTPUT       Unique comparison output directory; completed outputs
+                        never overwritten
+  --bootstrap-repetitions BOOTSTRAP_REPETITIONS
+  --bootstrap-seed BOOTSTRAP_SEED
+  --allow-incomplete    Explicitly produce INTERIM report while awaited
+                        baselines are missing
+  --skip-secondary-georgia
+END_UTC=2026-12-07T05:33:05Z EXIT_STATUS=0

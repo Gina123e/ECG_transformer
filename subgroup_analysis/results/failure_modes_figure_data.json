@@ -1,0 +1,196 @@
+{
+  "model": "V2, seed 44, epoch 11",
+  "primary_only": true,
+  "panel_1_denominator": "records of the corresponding frozen true class",
+  "panel_2_denominator": "errors in the corresponding directed error group",
+  "panel_3_denominator": "all eligible records in the split or cohort",
+  "panel_2_uncertainty": "descriptive counts; no interval calculated",
+  "directed_errors": [
+    {
+      "dataset": "test",
+      "true_class": "Normal",
+      "predicted_class": "STTC",
+      "error_count": 158,
+      "true_class_support": 1139,
+      "error_rate": 0.13871817383669885,
+      "ci_low": 0.11804221525892314,
+      "ci_high": 0.15918201140918128,
+      "original_STTC_positive_count": 90,
+      "original_STTC_positive_fraction": 0.569620253164557
+    },
+    {
+      "dataset": "test",
+      "true_class": "HYP",
+      "predicted_class": "STTC",
+      "error_count": 69,
+      "true_class_support": 257,
+      "error_rate": 0.26848249027237353,
+      "ci_low": 0.2136991033160388,
+      "ci_high": 0.3228407026044821,
+      "original_STTC_positive_count": 50,
+      "original_STTC_positive_fraction": 0.7246376811594203
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "true_class": "Normal",
+      "predicted_class": "STTC",
+      "error_count": 885,
+      "true_class_support": 5616,
+      "error_rate": 0.15758547008547008,
+      "ci_low": 0.14803000096430924,
+      "ci_high": 0.16696496094950625,
+      "original_STTC_positive_count": 404,
+      "original_STTC_positive_fraction": 0.45649717514124294
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "true_class": "HYP",
+      "predicted_class": "STTC",
+      "error_count": 288,
+      "true_class_support": 795,
+      "error_rate": 0.3622641509433962,
+      "ci_low": 0.3304537497798133,
+      "ci_high": 0.39676919391369997,
+      "original_STTC_positive_count": 175,
+      "original_STTC_positive_fraction": 0.6076388888888888
+    },
+    {
+      "dataset": "georgia",
+      "true_class": "Normal",
+      "predicted_class": "STTC",
+      "error_count": 823,
+      "true_class_support": 3641,
+      "error_rate": 0.226036803076078,
+      "ci_low": 0.21326944216114477,
+      "ci_high": 0.23955203496312483,
+      "original_STTC_positive_count": 314,
+      "original_STTC_positive_fraction": 0.38153098420413123
+    },
+    {
+      "dataset": "georgia",
+      "true_class": "HYP",
+      "predicted_class": "STTC",
+      "error_count": 451,
+      "true_class_support": 1483,
+      "error_rate": 0.30411328388401887,
+      "ci_low": 0.2809907809091408,
+      "ci_high": 0.3276735472486245,
+      "original_STTC_positive_count": 250,
+      "original_STTC_positive_fraction": 0.5543237250554324
+    }
+  ],
+  "class_distribution": [
+    {
+      "dataset": "ptbxl_train",
+      "class": "Normal",
+      "n": 9249,
+      "fraction": 0.6511546043368065,
+      "cohort_n": 14204
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "CD",
+      "n": 1383,
+      "fraction": 0.09736693889045339,
+      "cohort_n": 14204
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "STTC",
+      "n": 1630,
+      "fraction": 0.1147564066460152,
+      "cohort_n": 14204
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "HYP",
+      "n": 1942,
+      "fraction": 0.13672205012672486,
+      "cohort_n": 14204
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "Normal",
+      "n": 1139,
+      "fraction": 0.6334816462736373,
+      "cohort_n": 1798
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "CD",
+      "n": 176,
+      "fraction": 0.09788654060066741,
+      "cohort_n": 1798
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "STTC",
+      "n": 226,
+      "fraction": 0.12569521690767518,
+      "cohort_n": 1798
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "HYP",
+      "n": 257,
+      "fraction": 0.14293659621802002,
+      "cohort_n": 1798
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "Normal",
+      "n": 5616,
+      "fraction": 0.6385446276293348,
+      "cohort_n": 8795
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "CD",
+      "n": 1145,
+      "fraction": 0.13018760659465606,
+      "cohort_n": 8795
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "STTC",
+      "n": 1239,
+      "fraction": 0.14087549744172825,
+      "cohort_n": 8795
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "HYP",
+      "n": 795,
+      "fraction": 0.09039226833428084,
+      "cohort_n": 8795
+    },
+    {
+      "dataset": "georgia",
+      "class": "Normal",
+      "n": 3641,
+      "fraction": 0.4290596276219656,
+      "cohort_n": 8486
+    },
+    {
+      "dataset": "georgia",
+      "class": "CD",
+      "n": 1137,
+      "fraction": 0.13398538769738394,
+      "cohort_n": 8486
+    },
+    {
+      "dataset": "georgia",
+      "class": "STTC",
+      "n": 2225,
+      "fraction": 0.2621965590384162,
+      "cohort_n": 8486
+    },
+    {
+      "dataset": "georgia",
+      "class": "HYP",
+      "n": 1483,
+      "fraction": 0.17475842564223426,
+      "cohort_n": 8486
+    }
+  ]
+}

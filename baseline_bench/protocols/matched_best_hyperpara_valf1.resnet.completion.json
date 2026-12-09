@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "model": "resnet",
+  "run": "model/runs/resnet/matched_best_hyperpara_valf1_seed44",
+  "verified_at_chicago": "2026-12-07T13:20:30.055806-06:00",
+  "step": "3649318.7",
+  "run_fingerprint": "a54746657a95e144321c07919983f6715c0c8355bd8100a0a5ea02d050d330f4",
+  "evaluation_fingerprint": "b16ad0b20fa817463205f223b54dc42705f36a561bb53e2a6e47f1db62871962",
+  "training_evaluation_completion_verified": true,
+  "independent_cache_metric_audit": "pending_separate_review",
+  "history_audit": {
+    "passed": true,
+    "epochs": 40,
+    "best_epoch": 28,
+    "stop_epoch": 40,
+    "best_validation_macro_f1": 0.4870267794731745,
+    "bad_epochs": 12,
+    "loss_fields": [
+      "train_loss",
+      "train_eval_loss",
+      "validation_loss",
+      "test_loss"
+    ],
+    "history_sha256": "5dd637ee449ad96942cf9779059c90bfc694b5600f9f494fbd5ad8544e365262"
+  },
+  "sacct": {
+    "exit": 0,
+    "stdout": "3649318.7|COMPLETED|0:0|v330-008\n",
+    "stderr": ""
+  },
+  "current_attempts": [
+    {
+      "path": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/logs/attempt_20261207T191415Z_2654866/attempt.json",
+      "data": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/resnet_best_hyperpara_valf1.yaml --seed 44 --device cuda --run-dir model/runs/resnet/matched_best_hyperpara_valf1_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+        "ended_at_utc": "2026-12-07T19:19:30.428748+00:00",
+        "exit_code": 0,
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T19:14:15.147921+00:00",
+        "status": "completed",
+        "step_id": "7"
+      }
+    }
+  ],
+  "files_sha256": {
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/manifest.json": "ab80415cc2a9b9e6d46c6b8c9a016143bd9ad138819d2a73ab9cb04bea01abf4",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "56f74fa1359acd14f2c03231c3176861e4edfa0a442a53652a4a78ca24901d0d",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/history.csv": "5dd637ee449ad96942cf9779059c90bfc694b5600f9f494fbd5ad8544e365262",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/selection.json": "82dea1dc983811f8469355371a10ad95d441ca7458eaf42d6072c6bef0915857",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt": "1f2677017929f90e1674236f8e098ad75adbaff796cc4e45d3af812f3f529107",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/manifest.json": "77d7a6ae05ee67c084468e732832766012c3ef764a40feec4a1e29960f9ac141",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/metrics.json": "45807d8b756f4df73030dc397b71da7d1689bbe5f437088a8ec88269f98a92f4",
+    "model/logs/compute_3649318_7_20261207T191209Z_2654849.log": "2ec105e93031c2128267137187e758d8fbc2e467145d1428d3f2916eeae059f9"
+  }
+}

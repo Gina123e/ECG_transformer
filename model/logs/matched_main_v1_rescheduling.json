@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-12-07T06:00:21.142065+00:00",
+  "reason": "Intentional scheduling change after seed42 fully completed and seed43 committed checkpoint; resume seed43 alone while seed44 trains on already allocated second A100. No hyperparameter changes.",
+  "interrupted_step": "3646472.11",
+  "seed42_status": "completed",
+  "seed43_committed_progress": {
+    "bad_epochs": 0,
+    "best_epoch": 1,
+    "best_validation_macro_f1": 0.3886648465693073,
+    "epoch": 1,
+    "status": "training",
+    "updated_at_utc": "2026-12-07T05:59:51.910617+00:00"
+  },
+  "seed43_last_sha256_before_signal": "4e8d8ef79426484609c1949fa35ee43503098db16903c198eb9f5fdd3c288a3a",
+  "source_sha256": {
+    "model/architectures/baselines.py": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "command": [
+    "scancel",
+    "--signal=INT",
+    "3646472.11"
+  ],
+  "parent_allocations_cancelled": false,
+  "seed44_step": "3648681.4",
+  "status": "parallel_running",
+  "signal_command_exit_code": 0,
+  "signal_stdout": "",
+  "signal_stderr": "",
+  "old_step_absent_and_locks_released_at_utc": "2026-12-07T06:00:49.674298+00:00",
+  "resume_step": "3646472.12",
+  "resume_first_epoch_verified": 2,
+  "history_prefix_preserved": true,
+  "run_orchestration_audit": "model/runs/bilstm/matched_main_v1_seed43/logs/orchestration_audit.json"
+}

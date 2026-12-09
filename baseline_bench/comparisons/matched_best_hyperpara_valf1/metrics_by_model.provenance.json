@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "created_at_chicago": "2026-12-07T15:41:12.795468-06:00",
+  "source": "baseline_bench/comparisons/matched_best_hyperpara_valf1/all_41_metrics.csv",
+  "source_sha256": "bc640beec07b4827857daad3eed2969f216d02d94f7b760f5b5b710ae49640fa",
+  "source_delivery_manifest_sha256": "538d39ea9ed79935047b48ffe723fb56d297ba28c989574fcc11f1fe2b69ec1a",
+  "formatter_sha256": "a0a177e0874c0a17ccd2540f23ce8637c7c14375a8be9305986db759bb184e10",
+  "python_version": "3.9.6",
+  "command": "bash baseline_bench/comparisons/matched_best_hyperpara_valf1/format_metrics_by_model.sh",
+  "no_metric_recomputation": true,
+  "model_order": [
+    "main_v2",
+    "bilstm",
+    "resnet"
+  ],
+  "dataset_order": [
+    "test",
+    "chapman_shaoxing",
+    "georgia"
+  ],
+  "digits": 4,
+  "metric_columns": 41,
+  "unique_triplets": 369,
+  "output_sha256": {
+    "METRICS_BY_MODEL.md": "2bf723fa26b142a7fdff25e14cd7b0786029e374d54a68ee25a135f85c420afc",
+    "metrics_by_model.html": "54ce000930b4d3d68c37b1b50a19a7388f5a81343895a46eba43dd74e7fe13d9"
+  }
+}

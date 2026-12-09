@@ -1,0 +1,41 @@
+{
+  "best_epoch": 5,
+  "checkpoint_path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_e10e8bdd59494d5148e4_seed42/checkpoints/best.pt",
+  "checkpoint_sha256": "8842f589ec1a5526ab97a3dcb477586dd0ff752d3504d8711ab48f2d96351c38",
+  "config_path": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_e10e8bdd59494d5148e4.yaml",
+  "config_sha256": "17a839d1f99ca76a42ed7c0cd2f60093fca4419af9508cd42d405c01edab9aa1",
+  "epochs_completed": 17,
+  "history_sha256": "8fa1302b7a2a9c8c6818c86ee50e88d817462745d84ce087f6a81a85cdd480e1",
+  "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    2.0,
+    2.0,
+    4.762615859938208
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_e10e8bdd59494d5148e4_seed42",
+  "run_fingerprint": "0a13ef7ea311ee8f153fb3aeb2aaa088c0f1e0c101f40ce7fd36039dc49d5674",
+  "seed": 42,
+  "selection_sha256": "0a3697d25d3ee88aa9c449ee0e745da28b4edc3fbc6dee4ef806b2e6a7b416a8",
+  "task_key": "trial_e10e8bdd59494d5148e4",
+  "test_access_for_selection": false,
+  "training_index": 15,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.44984912064783367,
+  "weight_list_sha256": "13923fef56d9bbabced99b9e9d0e67c43a535066734248892e6868999fbe011e",
+  "worker_index": 1
+}

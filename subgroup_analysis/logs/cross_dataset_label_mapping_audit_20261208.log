@@ -1,0 +1,99 @@
+Read-only metadata audit; 1 CPU, no GPU, no Slurm job.
+Started UTC: 2026-12-09T02:02:25.725011+00:00
+Command: python3 /private/tmp/label_mapping_audit_20261208.py
+Python: 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)]
+Audit command SHA256: 92d699315c0f11fff64c0dccdd6724b4d235770b79599fa1551a483dfc2ecf4e
+BEGIN REPRODUCTION PYTHON (run from project root)
+import ast,collections,csv,datetime,hashlib,json,pathlib,platform,sys
+ROOT=pathlib.Path.cwd(); out=ROOT/'subgroup_analysis/results/failure_label_mapping_audit.json'; source=ROOT/'subgroup_analysis/logs/benchmd_generate_labels_2d1fe922.py'
+start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+classes=['normal','cd','mi','sttc','other','afib','hyp']; env={}; maps={}; maplines={}; current=None
+for node in ast.parse(source.read_text()).body:
+    if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
+        name=node.targets[0].id
+        if name in ['ptbxl','ga','cpsc','cs']+classes:
+            try:env[name]=ast.literal_eval(node.value)
+            except (ValueError,TypeError):continue
+            if name in ['ptbxl','ga','cpsc','cs']:current=name;maplines[current]={'start_line':node.lineno}
+        if name=='map1':
+            maps[current]={str(k):{'source_name':v,'classes':[c for c in classes if v in env[c]]} for k,v in env[current].items()}
+            maplines[current]['end_line']=node.end_lineno
+inputs=[source,ROOT/'subgroup_analysis/results/joined_records.csv',ROOT/'data/manifests/ptbxl_database.csv']
+join=list(csv.DictReader(inputs[1].open())); labeldir=ROOT/'data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels'; provpath=labeldir/'provenance_manifest.json';inputs.append(provpath);prov=json.loads(provpath.read_text())
+for f in prov['files']:
+    p=labeldir/f['file'];assert hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256'];inputs.append(p)
+res={'purpose':'Audit cross-dataset diagnosis-to-class mappings, not within-record label overlap; do not alter frozen evaluation labels.', 'source':{'url':'https://github.com/rajpurkarlab/BenchMD/blob/2d1fe92290c65b685ad524b2f3c42306c704e212/src/datasets/ecg/generate_labels.py','sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'extraction':'ast.parse; ast.literal_eval literal assignments only; no execution of upstream code','line_ranges':maplines},'mappings':maps,'cohorts':{},'limitations':['Mappings are from the frozen benchmark implementation, not proof of clinical annotation error.','PTB rules are applied only to diagnoses with an explicit matching SNOMED code; absent mappings are unknown, not negative clinical diagnoses.','Associations with error do not prove which waveform feature caused a prediction.','Comparator is exploratory and not adjusted for co-diagnoses, age, sex, or signal morphology.','Other/MI/AFIB are outside the final four-class prediction space; mapping differences may affect cohort selection and frozen targets.']}
+def stat(rows,target):
+    n=len(rows);d=sum(r['predicted_class']==target for r in rows);e=sum(r['error']=='1' for r in rows)
+    return {'n':n,'directed_errors':d,'directed_error_rate':d/n if n else None,'all_errors':e,'all_error_rate':e/n if n else None}
+for ds,dirname,m,csvname in [('chapman_shaoxing','external1_ecg_arrhythmia','cs','ChapmanShaoxing_splits.csv'),('georgia','external2_georgia','ga','Ga_splits.csv')]:
+    rows={r['record_id']:r for r in join if r['dataset']==ds and r['primary']=='True'}; frozen={r['patient']:r for r in csv.DictReader((labeldir/csvname).open())}; header=ROOT/'data/manifests/original/data_normalized_500hz'/dirname/'records.jsonl';inputs.append(header)
+    cases=[];mismatch=[];missing=[];unknown=collections.Counter();codecounts=collections.Counter();codeerrors=collections.Counter();all_diff=[]
+    for ln in header.open():
+        z=json.loads(ln);r=rows.get(z['record_id'])
+        if r is None:continue
+        dx=[s.strip() for h in z['header_comments'] if h.startswith('Dx:') for s in h.split(':',1)[1].split(',')]; original=frozen[z['record_id'].split('/')[-1]]
+        ext={c for d in dx for c in maps[m].get(d,{}).get('classes',[])};ptb={c for d in dx for c in maps['ptbxl'].get(d,{}).get('classes',[])}
+        bad=[c for c in classes if int(c in ext)!=int(original[c])]
+        if bad:mismatch.append({'record_id':z['record_id'],'classes':bad})
+        for d in dx:
+            if d not in maps[m]:unknown[d]+=1
+            if d in maps[m] and d in maps['ptbxl'] and maps[m][d]['classes']!=maps['ptbxl'][d]['classes']:codecounts[d]+=1;codeerrors[d]+=int(r['error'])
+        cases.append(dict(r,dx=dx,ext=ext,ptb=ptb))
+    assert len(cases)==len(rows)
+    assert not mismatch
+    for r in cases:
+        for target in ['Normal','CD','STTC','HYP']:
+            if target.lower() in r['ptb'] and target.lower() not in r['ext']:
+                codes=[d for d in r['dx'] if target.lower() in maps['ptbxl'].get(d,{}).get('classes',[]) and target.lower() not in maps[m].get(d,{}).get('classes',[])]
+                all_diff.append({'record_id':r['record_id'],'true_class':r['true_class'],'predicted_class':r['predicted_class'],'target_class':target,'directed_error':r['predicted_class']==target,'diagnosis_codes':r['dx'],'conflicting_codes':codes,'ptb_original_classes':sorted(r['ptb']),'external_original_classes':sorted(r['ext'])})
+    comparisons=[]
+    for target in ['Normal','CD','STTC','HYP']:
+        for true in ['Normal','CD','STTC','HYP','ALL_NON_TARGET']:
+            if true==target:continue
+            group=[r for r in cases if (r['true_class']!=target if true=='ALL_NON_TARGET' else r['true_class']==true)]
+            affected=[r for r in group if target.lower() in r['ptb'] and target.lower() not in r['ext']]; unaffected=[r for r in group if not(target.lower() in r['ptb'] and target.lower() not in r['ext'])];control=[r for r in unaffected if target.lower() not in r['ext']]
+            if affected:comparisons.append({'true_class':true,'predicted_class':target,'mapping_disagreement':stat(affected,target),'all_remaining_same_true_class':stat(unaffected,target),'remaining_with_external_target_indicator_negative':stat(control,target)})
+    res['cohorts'][ds]={'primary_n':len(cases),'header_to_frozen_all7_indicator_mismatches':mismatch,'unknown_external_codes':dict(unknown),'mapping_difference_code_counts':[{'snomed_code':d,'ptb':maps['ptbxl'][d],'external':maps[m][d],'n_primary_records':n,'all_errors':codeerrors[d]} for d,n in codecounts.most_common()],'comparison_definition':{'affected':'Original Dx includes a known PTB mapping to target class but no external mapping to that class.','all_remaining_same_true_class':'All records in the same frozen true class not in affected group.','remaining_with_external_target_indicator_negative':'Same frozen true class, external original target indicator=0, no known conflicting PTB-positive mapping.'},'comparisons':comparisons,'mapping_disagreement_records':all_diff,'mapping_supported_error_n':sum(x['directed_error'] for x in all_diff)}
+ptblabel={r['patient']:r for r in csv.DictReader((labeldir/'ptbxl_splits.csv').open())}; training=[]
+for r in csv.DictReader((ROOT/'data/manifests/ptbxl_database.csv').open()):
+    b=ptblabel.get('HR%05d'%int(r['ecg_id']))
+    if int(r['strat_fold'])<=8 and b and b['label'] in ['0','1','3','6']:training.append((r,b))
+assert len(training)==14204
+res['training_mapping_checks']={}
+for name,target in [('LNGQT','sttc'),('IVCD','cd')]:
+    records=[b for r,b in training if name in ast.literal_eval(r['scp_codes'])];cnt=collections.Counter(b['label'] for b in records)
+    assert all(int(b[target])==1 for b in records)
+    res['training_mapping_checks'][name]={'n':len(records),'source_target_indicator':target,'source_indicator_positive':sum(int(b[target]) for b in records),'frozen_label_counts':{classes[int(k)]:v for k,v in cnt.items()},'note':'PTB native SCP metadata corroborates target indicator among retained fold1-8 training records; confidence value is not used to reassign labels.'}
+res['input_sha256']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs};res['execution']={'start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'python':sys.version,'platform':platform.platform(),'cpu':1,'gpu':0,'job_id':None,'exit_status':0}
+out.write_text(json.dumps(res,indent=2)+'\n')
+print('OUTPUT',out,'SHA256',hashlib.sha256(out.read_bytes()).hexdigest())
+for ds,c in res['cohorts'].items():
+    print(ds,'primary_n',c['primary_n'],'all7 mismatches',len(c['header_to_frozen_all7_indicator_mismatches']),'mapping_supported_errors',c['mapping_supported_error_n'])
+    for a in c['comparisons']:print(json.dumps(a))
+print('TRAINING',json.dumps(res['training_mapping_checks']))
+
+END REPRODUCTION PYTHON
+STDOUT
+OUTPUT /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/failure_label_mapping_audit.json SHA256 6d7f37d241a2afd090f14351253308b233aa7f19adf46bae464c73295ff008b8
+chapman_shaoxing primary_n 8795 all7 mismatches 0 mapping_supported_errors 5
+{"true_class": "Normal", "predicted_class": "STTC", "mapping_disagreement": {"n": 6, "directed_errors": 3, "directed_error_rate": 0.5, "all_errors": 5, "all_error_rate": 0.8333333333333334}, "all_remaining_same_true_class": {"n": 5610, "directed_errors": 882, "directed_error_rate": 0.1572192513368984, "all_errors": 1739, "all_error_rate": 0.30998217468805705}, "remaining_with_external_target_indicator_negative": {"n": 4942, "directed_errors": 478, "directed_error_rate": 0.09672197490894374, "all_errors": 1210, "all_error_rate": 0.24484014569000404}}
+{"true_class": "CD", "predicted_class": "STTC", "mapping_disagreement": {"n": 2, "directed_errors": 1, "directed_error_rate": 0.5, "all_errors": 2, "all_error_rate": 1.0}, "all_remaining_same_true_class": {"n": 1143, "directed_errors": 499, "directed_error_rate": 0.43657042869641294, "all_errors": 813, "all_error_rate": 0.7112860892388452}, "remaining_with_external_target_indicator_negative": {"n": 895, "directed_errors": 340, "directed_error_rate": 0.37988826815642457, "all_errors": 621, "all_error_rate": 0.693854748603352}}
+{"true_class": "HYP", "predicted_class": "STTC", "mapping_disagreement": {"n": 3, "directed_errors": 1, "directed_error_rate": 0.3333333333333333, "all_errors": 3, "all_error_rate": 1.0}, "all_remaining_same_true_class": {"n": 792, "directed_errors": 287, "directed_error_rate": 0.36237373737373735, "all_errors": 673, "all_error_rate": 0.8497474747474747}, "remaining_with_external_target_indicator_negative": {"n": 547, "directed_errors": 112, "directed_error_rate": 0.20475319926873858, "all_errors": 445, "all_error_rate": 0.8135283363802559}}
+{"true_class": "ALL_NON_TARGET", "predicted_class": "STTC", "mapping_disagreement": {"n": 11, "directed_errors": 5, "directed_error_rate": 0.45454545454545453, "all_errors": 10, "all_error_rate": 0.9090909090909091}, "all_remaining_same_true_class": {"n": 7545, "directed_errors": 1668, "directed_error_rate": 0.22107355864811135, "all_errors": 3225, "all_error_rate": 0.4274353876739563}, "remaining_with_external_target_indicator_negative": {"n": 6384, "directed_errors": 930, "directed_error_rate": 0.14567669172932332, "all_errors": 2276, "all_error_rate": 0.35651629072681706}}
+georgia primary_n 8486 all7 mismatches 0 mapping_supported_errors 68
+{"true_class": "Normal", "predicted_class": "CD", "mapping_disagreement": {"n": 19, "directed_errors": 8, "directed_error_rate": 0.42105263157894735, "all_errors": 13, "all_error_rate": 0.6842105263157895}, "all_remaining_same_true_class": {"n": 3622, "directed_errors": 404, "directed_error_rate": 0.11154058531198233, "all_errors": 1596, "all_error_rate": 0.4406405300938708}, "remaining_with_external_target_indicator_negative": {"n": 3339, "directed_errors": 238, "directed_error_rate": 0.07127882599580712, "all_errors": 1354, "all_error_rate": 0.4055106319257263}}
+{"true_class": "STTC", "predicted_class": "CD", "mapping_disagreement": {"n": 41, "directed_errors": 13, "directed_error_rate": 0.3170731707317073, "all_errors": 18, "all_error_rate": 0.43902439024390244}, "all_remaining_same_true_class": {"n": 2184, "directed_errors": 371, "directed_error_rate": 0.16987179487179488, "all_errors": 915, "all_error_rate": 0.41895604395604397}, "remaining_with_external_target_indicator_negative": {"n": 1875, "directed_errors": 222, "directed_error_rate": 0.1184, "all_errors": 721, "all_error_rate": 0.38453333333333334}}
+{"true_class": "HYP", "predicted_class": "CD", "mapping_disagreement": {"n": 8, "directed_errors": 3, "directed_error_rate": 0.375, "all_errors": 7, "all_error_rate": 0.875}, "all_remaining_same_true_class": {"n": 1475, "directed_errors": 393, "directed_error_rate": 0.2664406779661017, "all_errors": 1139, "all_error_rate": 0.7722033898305085}, "remaining_with_external_target_indicator_negative": {"n": 1137, "directed_errors": 167, "directed_error_rate": 0.1468777484608619, "all_errors": 847, "all_error_rate": 0.7449428320140721}}
+{"true_class": "ALL_NON_TARGET", "predicted_class": "CD", "mapping_disagreement": {"n": 68, "directed_errors": 24, "directed_error_rate": 0.35294117647058826, "all_errors": 38, "all_error_rate": 0.5588235294117647}, "all_remaining_same_true_class": {"n": 7281, "directed_errors": 1168, "directed_error_rate": 0.1604175250652383, "all_errors": 3650, "all_error_rate": 0.5013047658288696}, "remaining_with_external_target_indicator_negative": {"n": 6351, "directed_errors": 627, "directed_error_rate": 0.09872461029759093, "all_errors": 2922, "all_error_rate": 0.4600850259801606}}
+{"true_class": "Normal", "predicted_class": "STTC", "mapping_disagreement": {"n": 39, "directed_errors": 14, "directed_error_rate": 0.358974358974359, "all_errors": 30, "all_error_rate": 0.7692307692307693}, "all_remaining_same_true_class": {"n": 3602, "directed_errors": 809, "directed_error_rate": 0.2245974458634092, "all_errors": 1579, "all_error_rate": 0.43836757357023876}, "remaining_with_external_target_indicator_negative": {"n": 3079, "directed_errors": 495, "directed_error_rate": 0.16076648262422866, "all_errors": 1133, "all_error_rate": 0.36797661578434554}}
+{"true_class": "CD", "predicted_class": "STTC", "mapping_disagreement": {"n": 64, "directed_errors": 13, "directed_error_rate": 0.203125, "all_errors": 27, "all_error_rate": 0.421875}, "all_remaining_same_true_class": {"n": 1073, "directed_errors": 199, "directed_error_rate": 0.18546132339235788, "all_errors": 455, "all_error_rate": 0.424044734389562}, "remaining_with_external_target_indicator_negative": {"n": 754, "directed_errors": 74, "directed_error_rate": 0.09814323607427056, "all_errors": 275, "all_error_rate": 0.3647214854111406}}
+{"true_class": "HYP", "predicted_class": "STTC", "mapping_disagreement": {"n": 53, "directed_errors": 17, "directed_error_rate": 0.32075471698113206, "all_errors": 43, "all_error_rate": 0.8113207547169812}, "all_remaining_same_true_class": {"n": 1430, "directed_errors": 434, "directed_error_rate": 0.3034965034965035, "all_errors": 1103, "all_error_rate": 0.7713286713286713}, "remaining_with_external_target_indicator_negative": {"n": 942, "directed_errors": 184, "directed_error_rate": 0.19532908704883228, "all_errors": 699, "all_error_rate": 0.7420382165605095}}
+{"true_class": "ALL_NON_TARGET", "predicted_class": "STTC", "mapping_disagreement": {"n": 156, "directed_errors": 44, "directed_error_rate": 0.28205128205128205, "all_errors": 100, "all_error_rate": 0.6410256410256411}, "all_remaining_same_true_class": {"n": 6105, "directed_errors": 1442, "directed_error_rate": 0.2361998361998362, "all_errors": 3137, "all_error_rate": 0.5138411138411139}, "remaining_with_external_target_indicator_negative": {"n": 4775, "directed_errors": 753, "directed_error_rate": 0.15769633507853403, "all_errors": 2107, "all_error_rate": 0.4412565445026178}}
+TRAINING {"LNGQT": {"n": 82, "source_target_indicator": "sttc", "source_indicator_positive": 82, "frozen_label_counts": {"normal": 28, "sttc": 40, "hyp": 10, "cd": 4}, "note": "PTB native SCP metadata corroborates target indicator among retained fold1-8 training records; confidence value is not used to reassign labels."}, "IVCD": {"n": 470, "source_target_indicator": "cd", "source_indicator_positive": 470, "frozen_label_counts": {"sttc": 65, "cd": 196, "normal": 146, "hyp": 63}, "note": "PTB native SCP metadata corroborates target indicator among retained fold1-8 training records; confidence value is not used to reassign labels."}}
+
+STDERR
+
+Exit status: 0
+Ended UTC: 2026-12-09T02:02:25.725722+00:00

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "start_utc": "2026-12-08T09:50:11.950385+00:00",
+  "end_utc": "2026-12-08T09:50:11.963762+00:00",
+  "command": "python3 inline stdlib csv/json/zipfile/ElementTree audit: inspect actual XLSX XML and compare all817data cells to CSV, all559numeric types; direct43-row comparison against upstream run_index for scores and numeric hyperparameters; verify output/code hashes and all frozen subgroup output hashes",
+  "environment": "3.9.6",
+  "job_id": null,
+  "exit_status": 0,
+  "xlsx_sha256": "bb1f894817952b46e38b291f299e4a3193438e410f6d7b2d430020cde9fb6aac",
+  "checked_data_cells": 817,
+  "numeric_cells": 559,
+  "sheets": [
+    "Table 1 Macro-F1",
+    "Table 2 Hyperparameters"
+  ],
+  "rows_each": 43,
+  "formulas_found": 0,
+  "frozen_subgroup_outputs_unchanged": 30,
+  "output_hashes": {
+    "results/table1_model_macro_f1.csv": "1a1c435829f8af8897bdcc6f33332453d31d94f6cd1dfd461a72f97c777dae00",
+    "results/table2_model_hyperparameters.csv": "ff8ee70a9ac413ef1891175fa3ec0ce88181d8633bfb335b701446f0d6d53615",
+    "HYPERPARAMETER_TABLES.md": "c5724b41dea097d4ca284cb2f4849d12a393164a1ad93fbb9eaae2b9ff1587c3",
+    "results/hyperparameter_tables.xlsx": "bb1f894817952b46e38b291f299e4a3193438e410f6d7b2d430020cde9fb6aac"
+  }
+}

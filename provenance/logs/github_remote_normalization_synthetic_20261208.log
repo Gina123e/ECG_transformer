@@ -1,0 +1,188 @@
+START_UTC=2026-12-09T02:23:59.773838+00:00
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization -p 'test_*.py' -v
+CHECK_ENVIRONMENT={"CUDA_VISIBLE_DEVICES": "-1", "ECG_PROJECT_ROOT": "/work/11260/jiafeng24/ML.course/transformer.EEG", "ECG_PYTHON": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python", "ECG_TORCH_TESTS": "0", "MKL_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONPATH": "/work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization"}
+test_five_splits_use_only_train_statistics_and_stale_cache_is_rejected (test_normalize_ecg.EndToEndNormalizationTests.test_five_splits_use_only_train_statistics_and_stale_cache_is_rejected) ... 2026-12-08T20:24:05 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:05 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:05 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:05 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-08T20:24:05 Fit train: 2/2 recordings
+2026-12-08T20:24:05 Write ptbxl_train: 2/2 recordings
+2026-12-08T20:24:05 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:05 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:05 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:05 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:05 Complete: normalized datasets and aggregate validation saved in /tmp/tmpjnio5l2x/normalized_a
+2026-12-08T20:24:05 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:05 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:05 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:05 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-08T20:24:05 Fit train: 2/2 recordings
+2026-12-08T20:24:05 Write ptbxl_train: 2/2 recordings
+2026-12-08T20:24:05 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:05 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:05 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:05 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:05 Complete: normalized datasets and aggregate validation saved in /tmp/tmpjnio5l2x/normalized_b
+2026-12-08T20:24:05 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:05 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:05 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:05 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-08T20:24:05 Reusing frozen PTB-XL train statistics: e3623b7d12df2069
+2026-12-08T20:24:05 Validating existing split: ptbxl_train
+2026-12-08T20:24:05 Validating existing split: ptbxl_validation
+2026-12-08T20:24:05 Validating existing split: ptbxl_test
+2026-12-08T20:24:05 Validating existing split: external1_ecg_arrhythmia
+2026-12-08T20:24:05 Validating existing split: external2_artificial_source
+2026-12-08T20:24:05 Complete: normalized datasets and aggregate validation saved in /tmp/tmpjnio5l2x/normalized_b
+2026-12-08T20:24:05 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:05 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:05 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:05 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-08T20:24:05 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:05 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:05 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:05 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:05 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+ok
+test_disagreement_with_an_intact_original_lead_is_rejected (test_normalize_ecg.HeaderRepairTests.test_disagreement_with_an_intact_original_lead_is_rejected) ... ok
+test_donor_repairs_technical_fields_and_preserves_original_labels (test_normalize_ecg.HeaderRepairTests.test_donor_repairs_technical_fields_and_preserves_original_labels) ... ok
+test_effective_header_digest_invalidates_input_identity (test_normalize_ecg.HeaderRepairTests.test_effective_header_digest_invalidates_input_identity) ... ok
+test_joined_record_and_signal_line_is_split_losslessly (test_normalize_ecg.HeaderRepairTests.test_joined_record_and_signal_line_is_split_losslessly) ... ok
+test_original_header_donor_header_and_signal_hashes_are_enforced (test_normalize_ecg.HeaderRepairTests.test_original_header_donor_header_and_signal_hashes_are_enforced) ... ok
+test_dat_and_mat_calibration_units_reorder_and_baseline (test_normalize_ecg.NormalizationNumericsTests.test_dat_and_mat_calibration_units_reorder_and_baseline) ... ok
+test_distinct_lead_statistics_match_all_valid_training_timepoints (test_normalize_ecg.NormalizationNumericsTests.test_distinct_lead_statistics_match_all_valid_training_timepoints) ... ok
+test_missing_lead_missing_file_and_nonfinite_input_are_rejected (test_normalize_ecg.NormalizationNumericsTests.test_missing_lead_missing_file_and_nonfinite_input_are_rejected) ... ok
+test_incomplete_output_stats_mismatch_and_corrupt_offsets_are_rejected (test_normalize_ecg.NormalizedLoaderTests.test_incomplete_output_stats_mismatch_and_corrupt_offsets_are_rejected) ... ok
+test_lengths_offsets_original_metadata_and_no_second_normalization (test_normalize_ecg.NormalizedLoaderTests.test_lengths_offsets_original_metadata_and_no_second_normalization) ... ok
+test_pickle_reopens_memmaps_and_metadata_can_cross_worker_boundary (test_normalize_ecg.NormalizedLoaderTests.test_pickle_reopens_memmaps_and_metadata_can_cross_worker_boundary) ... ok
+test_cross_partition_patient_is_rejected (test_normalize_ecg.PTBXLExtractionTests.test_cross_partition_patient_is_rejected) ... ok
+test_fold_archives_preserve_values_metadata_and_reuse (test_normalize_ecg.PTBXLExtractionTests.test_fold_archives_preserve_values_metadata_and_reuse) ... ok
+test_modified_archive_is_rejected (test_normalize_ecg.PTBXLExtractionTests.test_modified_archive_is_rejected) ... ok
+test_waveform_change_cannot_reuse_cache (test_normalize_ecg.PTBXLExtractionTests.test_waveform_change_cannot_reuse_cache) ... ok
+test_explicit_external_quarantine_preserves_audit_counts_and_ptb_cache (test_normalize_ecg.QuarantinePlanTests.test_explicit_external_quarantine_preserves_audit_counts_and_ptb_cache) ... 2026-12-08T20:24:28 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:28 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:28 Inventory external1_ecg_arrhythmia: 2 recordings, 13 timepoints
+2026-12-08T20:24:28 Inventory external2_artificial_source: 2 recordings, 17 timepoints
+2026-12-08T20:24:28 Fit train: 2/2 recordings
+2026-12-08T20:24:28 Write ptbxl_train: 2/2 recordings
+2026-12-08T20:24:28 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:28 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:28 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:28 Explicit external quarantine: 2 recordings; original source files retained
+2026-12-08T20:24:28 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-08T20:24:28 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-08T20:24:28 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-08T20:24:28 Reusing frozen PTB-XL train statistics: 4eb4af5c3eb553be
+2026-12-08T20:24:28 Validating existing split: ptbxl_train
+2026-12-08T20:24:28 Validating existing split: ptbxl_validation
+2026-12-08T20:24:28 Validating existing split: ptbxl_test
+2026-12-08T20:24:28 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:28 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:28 Complete: normalized datasets and aggregate validation saved in /tmp/tmpj16utzzc/normalized
+ok
+test_stale_source_hashes_and_incorrect_invalid_counts_are_rejected (test_normalize_ecg.QuarantinePlanTests.test_stale_source_hashes_and_incorrect_invalid_counts_are_rejected) ... ok
+test_training_records_and_valid_external_records_cannot_be_quarantined (test_normalize_ecg.QuarantinePlanTests.test_training_records_and_valid_external_records_cannot_be_quarantined) ... ok
+test_archives_are_exact_crops_with_training_dtypes_and_reusable (test_normalize_ecg.TrainingNPZTests.test_archives_are_exact_crops_with_training_dtypes_and_reusable) ... 2026-12-08T20:24:28 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:28 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:28 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:28 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:28 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:28 Fit train: 7/7 recordings
+2026-12-08T20:24:28 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:28 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:28 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:28 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:28 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:28 Complete: normalized datasets and aggregate validation saved in /tmp/tmpfi_drak4/project/data_normalized_500hz
+ok
+test_changed_normalized_source_cannot_reuse_or_overwrite_cache (test_normalize_ecg.TrainingNPZTests.test_changed_normalized_source_cannot_reuse_or_overwrite_cache) ... 2026-12-08T20:24:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:29 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Fit train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:29 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:29 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:29 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:29 Complete: normalized datasets and aggregate validation saved in /tmp/tmp2_0ujs65/project/data_normalized_500hz
+ok
+test_saved_single_label_controls_mapping_and_exclusions (test_normalize_ecg.TrainingNPZTests.test_saved_single_label_controls_mapping_and_exclusions) ... 2026-12-08T20:24:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:29 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Fit train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:29 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:29 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:29 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:29 Complete: normalized datasets and aggregate validation saved in /tmp/tmpj05prlc_/project/data_normalized_500hz
+ok
+test_tampered_archive_is_rejected_without_overwrite (test_normalize_ecg.TrainingNPZTests.test_tampered_archive_is_rejected_without_overwrite) ... 2026-12-08T20:24:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:29 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Fit train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:29 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:29 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:29 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:29 Complete: normalized datasets and aggregate validation saved in /tmp/tmp6iypxop4/project/data_normalized_500hz
+ok
+test_wrong_fold_and_real_patient_leakage_are_rejected (test_normalize_ecg.TrainingNPZTests.test_wrong_fold_and_real_patient_leakage_are_rejected) ... 2026-12-08T20:24:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:29 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Fit train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:29 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:29 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:29 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:29 Complete: normalized datasets and aggregate validation saved in /tmp/tmp3vjjlwaq/project/data_normalized_500hz
+ok
+test_wrong_label_checksum_is_rejected_before_publication (test_normalize_ecg.TrainingNPZTests.test_wrong_label_checksum_is_rejected_before_publication) ... 2026-12-08T20:24:29 Inventorying required sources and checking PTB-XL patient separation
+2026-12-08T20:24:29 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-08T20:24:29 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-08T20:24:29 Fit train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_train: 7/7 recordings
+2026-12-08T20:24:29 Write ptbxl_validation: 1/1 recordings
+2026-12-08T20:24:29 Write ptbxl_test: 1/1 recordings
+2026-12-08T20:24:29 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-08T20:24:29 Write external2_artificial_source: 1/1 recordings
+2026-12-08T20:24:29 Complete: normalized datasets and aggregate validation saved in /tmp/tmpx9swfbjb/project/data_normalized_500hz
+ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 24.366s
+
+OK
+
+END_UTC=2026-12-09T02:24:29.741785+00:00 EXIT_STATUS=0

@@ -1,0 +1,289 @@
+LOGGER_FAILURE_UTC=2026-12-09T02:07:43Z
+LOGGER_ERROR=bash: line 6: /dev/fd/62: Operation not permitted
+FAILED_LOGGING_COMMAND=exec > >(tee -a "$TASK_LOG") 2>&1
+RECOVERY=Original aggregate tee process substitution was blocked by the sandbox. All checks continued and each existing wrapper saved its native log. This aggregate reproduces those unmodified logs, with recorded commands and exit codes; no verification command was rerun for logger recovery.
+RECOVERY_UTC=2026-12-09T02:08:53.270172+00:00
+START_UTC=2026-12-09T02:07:43Z LOCAL_DATE=2026-12-08 TIMEZONE=America/Chicago HOST=hgd-587610 PID=43757 JOB_ID=local GPU=none
+SCOPE=bounded local checks; no training, inference, bootstrap, or production-result regeneration; CPU limits controlled by each existing wrapper
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code
+GIT_REVISION=unavailable; git rev-parse HEAD returned ambiguous HEAD because this repository has no commit. Exact source SHA256 values are recorded below.
+ENVIRONMENT={"packages": {"PyYAML": "6.0.4", "matplotlib": "3.10.7", "numpy": "2.3.5", "pandas": "2.2.3", "reportlab": "4.4.9", "scikit-learn": "1.9.1", "scipy": "1.18.1", "torch": "2.8.0"}, "platform": "macOS-26.7.3-arm64-arm-64bit", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]"}
+SOURCE_SHA256=908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560 hypo1_ablation/reproduce.sh
+SOURCE_SHA256=039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37 hypo1_ablation/reproduce.py
+SOURCE_SHA256=a510f0c986b6a080593086d2977fc41fd37f1da382d543695902e3996890d826 hypo1_ablation/attribution_overlap/run.slurm
+SOURCE_SHA256=8feb232a56e40193b1861f93c3f2151d2796441e88512114ae2dddaf60830049 hypo1_ablation/attribution_overlap/analyze.py
+SOURCE_SHA256=b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c subgroup_analysis/run_analysis.slurm
+SOURCE_SHA256=d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545 subgroup_analysis/analyze.py
+SOURCE_SHA256=b79f659ee18014485407e6f5fad2c7658838336610c1ab4e4a12a9421573a73a hypo1_ablation/attention/run.sh
+SOURCE_SHA256=8c0ce747ae8d2420561cb0884f759b36ec0233b3bd07a66c33b64a0a66f3553c hypo1_ablation/attention/analyze.py
+SOURCE_CHANGE=subgroup_analysis/run_analysis.slurm resolves explicit ECG_PROJECT_ROOT, then valid SLURM_SUBMIT_DIR, then script directory. Existing production manifest is preserved as historical evidence; its original launcher source hash is intentionally not rewritten.
+HISTORICAL_SUBGROUP_LAUNCHER_SHA256=72dd2601197b147a17867f3df97a456738306ef259bb5e27249c784d3a591926
+CURRENT_SUBGROUP_LAUNCHER_SHA256=b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c
+CHECK_START=subgroup_wrapper_syntax START_UTC=2026-12-09T02:07:44Z
+COMMAND=bash -n subgroup_analysis/run_analysis.slurm
+CHECK_END=subgroup_wrapper_syntax END_UTC=2026-12-09T02:07:44Z EXIT_STATUS=0
+CHECK_START=hypo1_verify
+COMMAND=env HYPO1_PYTHON=/private/tmp/ecg-attention-venv/bin/python bash hypo1_ablation/reproduce.sh verify
+NATIVE_LOG=hypo1_ablation/logs/reproduce_20261209T020744Z_43776.log SHA256=1a3a523decf42f5df28c80effedc32fb46b21f3a367ca70bcab4ecab107e0436
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:44Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261209T020744Z_43776.log
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py verify 
+ATTEMPT={"arguments": {"command": "verify"}, "bash_log": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261209T020744Z_43776.log", "command": ["/private/tmp/ecg-attention-venv/bin/python", "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py", "verify"], "packages": {"PyYAML": "6.0.4", "matplotlib": "3.10.7", "numpy": "2.3.5", "scikit-learn": "1.9.1", "scipy": "1.18.1", "torch": "2.8.0"}, "platform": "macOS-26.7.3-arm64-arm-64bit", "project_root": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "slurm_job_id": null, "slurm_step_id": null, "source_sha256": {"reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37", "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"}, "started_at_utc": "2026-12-09T02:07:44.203921+00:00"}
+BUNDLE_VERIFY={"bytes_checked": 258150345, "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a", "files_checked": 270, "manifest_sha256": "7c5d9277cc57e2727cc68d16d5376ab670af85b86ac430c8c3b72e6ed875c5a8", "original_request_hash_checks": 55}
+ATTEMPT_RECORD=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/attempt_20261209T020744.198407Z_43785.json
+END_UTC=2026-12-09T02:07:44.437040+00:00 EXIT_STATUS=0
+END_UTC=2026-12-09T02:07:44Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=hypo1_verify EXIT_STATUS=0
+CHECK_START=hypo1_synthetic_architecture_tests
+COMMAND=env HYPO1_PYTHON=/private/tmp/ecg-attention-venv/bin/python bash hypo1_ablation/reproduce.sh test
+NATIVE_LOG=hypo1_ablation/logs/reproduce_20261209T020744Z_43791.log SHA256=e26d2aa21370f28a42abc196fb0fedbc0134a9a7813462f019ad534480136e6e
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:44Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261209T020744Z_43791.log
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py test 
+ATTEMPT={"arguments": {"command": "test"}, "bash_log": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261209T020744Z_43791.log", "command": ["/private/tmp/ecg-attention-venv/bin/python", "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py", "test"], "packages": {"PyYAML": "6.0.4", "matplotlib": "3.10.7", "numpy": "2.3.5", "scikit-learn": "1.9.1", "scipy": "1.18.1", "torch": "2.8.0"}, "platform": "macOS-26.7.3-arm64-arm-64bit", "project_root": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "slurm_job_id": null, "slurm_step_id": null, "source_sha256": {"reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37", "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"}, "started_at_utc": "2026-12-09T02:07:44.556219+00:00"}
+BUNDLE_VERIFY={"bytes_checked": 258150345, "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a", "files_checked": 270, "manifest_sha256": "7c5d9277cc57e2727cc68d16d5376ab670af85b86ac430c8c3b72e6ed875c5a8", "original_request_hash_checks": 55}
+SUBPROCESS_START=2026-12-09T02:07:44.730786+00:00
+COMMAND=/private/tmp/ecg-attention-venv/bin/python -c 'import pathlib,sys,unittest; root=pathlib.Path(sys.argv[1]); sys.path.insert(0,str(root)); suite=unittest.defaultTestLoader.discover(str(root/'"'"'tests'"'"'),pattern='"'"'test_main_v2_ablation.py'"'"'); result=unittest.TextTestRunner(verbosity=2).run(suite); print('"'"'ACTUAL_TESTS_RUN='"'"',result.testsRun,'"'"'SKIPPED='"'"',len(result.skipped)); sys.exit(0 if result.wasSuccessful() and result.testsRun==7 and not result.skipped else 1)' /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation
+test_adapter_inherits_frozen_model_and_only_overrides_required_methods (test_main_v2_ablation.AblationStructure.test_adapter_inherits_frozen_model_and_only_overrides_required_methods) ... ok
+test_all_retained_parameters_have_finite_gradients (test_main_v2_ablation.MainModelV2AblationContracts.test_all_retained_parameters_have_finite_gradients) ... ok
+test_each_ablation_preserves_retained_initialization_and_rng (test_main_v2_ablation.MainModelV2AblationContracts.test_each_ablation_preserves_retained_initialization_and_rng) ... ok
+test_factory_passes_search_settings_and_rejects_invalid_ablation_without_rng (test_main_v2_ablation.MainModelV2AblationContracts.test_factory_passes_search_settings_and_rejects_invalid_ablation_without_rng) ... ok
+test_module_bypass_matches_manual_reference_and_preserves_shapes (test_main_v2_ablation.MainModelV2AblationContracts.test_module_bypass_matches_manual_reference_and_preserves_shapes) ... ok
+test_no_transformer_cls_is_trainable_but_sample_independent (test_main_v2_ablation.MainModelV2AblationContracts.test_no_transformer_cls_is_trainable_but_sample_independent) ... ok
+test_none_is_exact_complete_model_in_train_and_eval (test_main_v2_ablation.MainModelV2AblationContracts.test_none_is_exact_complete_model_in_train_and_eval) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.011s
+
+OK
+ACTUAL_TESTS_RUN= 7 SKIPPED= 0
+SUBPROCESS_END=2026-12-09T02:07:45.936030+00:00 EXIT_STATUS=0
+ATTEMPT_RECORD=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/attempt_20261209T020744.550931Z_43800.json
+END_UTC=2026-12-09T02:07:45.936095+00:00 EXIT_STATUS=0
+END_UTC=2026-12-09T02:07:45Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=hypo1_synthetic_architecture_tests EXIT_STATUS=0
+CHECK_START=attribution_synthetic_numerical_tests
+COMMAND=env HYPO1_PYTHON=/private/tmp/ecg-attention-venv/bin/python bash hypo1_ablation/attribution_overlap/run.slurm test --device cpu --threads 1
+NATIVE_LOG=hypo1_ablation/attribution_overlap/logs/command_20261209T020745Z_43812.log SHA256=d441b7317c67d1afe06c915a5cdb38ab3a03257e5ea74d56efd9204bf7aff4bf
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:46Z HOST=hgd-587610 JOB_ID=local STEP_ID=none
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/analyze.py test --device cpu --threads 1 
+test_constants_are_undefined_and_rows_remain_independent (test_attribution_overlap.AttributionSimilarityNumerics.test_constants_are_undefined_and_rows_remain_independent) ... ok
+test_signed_antialignment_differs_from_absolute_location_agreement (test_attribution_overlap.AttributionSimilarityNumerics.test_signed_antialignment_differs_from_absolute_location_agreement) ... ok
+test_topk_overlap_has_known_partial_intersection (test_attribution_overlap.AttributionSimilarityNumerics.test_topk_overlap_has_known_partial_intersection) ... ok
+test_invalid_showcase_cannot_bypass_primary_or_index_bounds (test_attribution_overlap.FullModelIGSelection.test_invalid_showcase_cannot_bypass_primary_or_index_bounds) ... ok
+test_pilot_only_is_showcase_only_and_requests_every_class (test_attribution_overlap.FullModelIGSelection.test_pilot_only_is_showcase_only_and_requests_every_class) ... ok
+test_quantitative_caps_empty_strata_and_cache_order_independence (test_attribution_overlap.FullModelIGSelection.test_quantitative_caps_empty_strata_and_cache_order_independence) ... ok
+test_showcase_union_preserves_quantitative_membership_and_target_axes (test_attribution_overlap.FullModelIGSelection.test_showcase_union_preserves_quantitative_membership_and_target_axes) ... ok
+test_adaptive_steps_and_residuals_keep_original_record_mapping (test_attribution_overlap.IntegratedGradientsNumerics.test_adaptive_steps_and_residuals_keep_original_record_mapping) ... ok
+test_affine_margin_exact_attribution_signed_and_complete (test_attribution_overlap.IntegratedGradientsNumerics.test_affine_margin_exact_attribution_signed_and_complete) ... ok
+test_attribution_invariant_to_input_dependent_common_logit_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_attribution_invariant_to_input_dependent_common_logit_shift) ... ok
+test_internal_batch_partition_and_single_record_agree (test_attribution_overlap.IntegratedGradientsNumerics.test_internal_batch_partition_and_single_record_agree) ... ok
+test_mixed_class_targets_stay_aligned_with_each_record_and_path (test_attribution_overlap.IntegratedGradientsNumerics.test_mixed_class_targets_stay_aligned_with_each_record_and_path) ... ok
+test_nonlinear_quadrature_converges_to_componentwise_analytic_integral (test_attribution_overlap.IntegratedGradientsNumerics.test_nonlinear_quadrature_converges_to_componentwise_analytic_integral) ... ok
+test_score_is_log_odds_and_invariant_to_large_common_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_score_is_log_odds_and_invariant_to_large_common_shift) ... ok
+test_downstream_gradients_are_independent_of_other_batch_records (test_attribution_overlap.InternalRepresentationIGNumerics.test_downstream_gradients_are_independent_of_other_batch_records) ... ok
+test_each_internal_endpoint_reproduces_full_model_for_ecg_and_baselines (test_attribution_overlap.InternalRepresentationIGNumerics.test_each_internal_endpoint_reproduces_full_model_for_ecg_and_baselines) ... ok
+test_hidden_straight_path_has_analytic_completeness_and_target_signs (test_attribution_overlap.InternalRepresentationIGNumerics.test_hidden_straight_path_has_analytic_completeness_and_target_signs) ... ok
+test_patch_focus_preserves_opposing_features_and_signed_completeness (test_attribution_overlap.InternalRepresentationIGNumerics.test_patch_focus_preserves_opposing_features_and_signed_completeness) ... ok
+test_transformer_receives_one_position_encoding_and_unchanged_cls (test_attribution_overlap.InternalRepresentationIGNumerics.test_transformer_receives_one_position_encoding_and_unchanged_cls) ... ok
+test_all_correct_selection_has_no_fifty_record_cap (test_attribution_overlap.InternalRepresentationIGSelection.test_all_correct_selection_has_no_fifty_record_cap) ... ok
+test_frozen_quantitative_membership_and_pilot_coverage_survive_reordering (test_attribution_overlap.InternalRepresentationIGSelection.test_frozen_quantitative_membership_and_pilot_coverage_survive_reordering) ... ok
+test_missing_quantitative_record_cannot_be_replaced_by_showcase (test_attribution_overlap.InternalRepresentationIGSelection.test_missing_quantitative_record_cannot_be_replaced_by_showcase) ... ok
+test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints (test_attribution_overlap.RegionReplacementNumerics.test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints) ... ok
+test_baseline_replaces_exact_selected_raw_patches_on_all_leads (test_attribution_overlap.RegionReplacementNumerics.test_baseline_replaces_exact_selected_raw_patches_on_all_leads) ... ok
+test_boundary_runs_use_nearest_retained_endpoint_without_wraparound (test_attribution_overlap.RegionReplacementNumerics.test_boundary_runs_use_nearest_retained_endpoint_without_wraparound) ... ok
+test_no_mask_is_identity_and_does_not_mutate_inputs (test_attribution_overlap.RegionReplacementNumerics.test_no_mask_is_identity_and_does_not_mutate_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.185s
+
+OK
+END_UTC=2026-12-09T02:07:48Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=attribution_synthetic_numerical_tests EXIT_STATUS=0
+CHECK_START=subgroup_validate_only
+COMMAND=env PYTHON_BIN=/private/tmp/ecg-attention-venv/bin/python bash subgroup_analysis/run_analysis.slurm --validate-only
+NATIVE_LOG=subgroup_analysis/logs/analysis_20261209T020748Z_43867.log SHA256=f94a866c4b7af333bd30d82036b7ded0ef69626971e2e2d7447b22a30d4389dc
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:48Z JOB_ID=local HOST=hgd-587610 PID=43867 CPU_THREADS=1 GPU=none
+INPUT=frozen_V2_prediction_caches_and_metadata OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py --validate-only 
+3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+SOURCE_SHA256 d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py
+SOURCE_SHA256 b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_analysis.slurm
+SOURCE_SHA256 f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/PLAN.md
+2026-12-08 20:07:48,284 INFO START 2026-12-09T02:07:48.266714+00:00 Python=3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] NumPy=2.3.5 platform=macOS-26.7.3-arm64-arm-64bit
+2026-12-08 20:07:48,286 INFO VALIDATION weighted metrics, absent classes, empty groups, duplicate weights, CI and age coding passed
+2026-12-08 20:07:48,287 INFO INPUT_SHA256 2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_metadata_audit_20261208.json
+2026-12-08 20:07:48,289 INFO INPUT_SHA256 11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653 /Users/s441944/Documents/ChatGPT/ML_code/model/configs/best_hyperpara.selection.json
+2026-12-08 20:07:48,290 INFO INPUT_SHA256 f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json
+2026-12-08 20:07:48,292 INFO INPUT_SHA256 f9b1a79866f3d8a0c0303d121fad2364d5d083bc1706186f5a228b42c232ba33 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json
+2026-12-08 20:07:48,294 INFO INPUT_SHA256 e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv
+2026-12-08 20:07:48,314 INFO INPUT_SHA256 b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv
+2026-12-08 20:07:48,325 INFO INPUT_SHA256 6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
+2026-12-08 20:07:48,338 INFO INPUT_SHA256 7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/ptbxl_database.csv
+2026-12-08 20:07:48,387 INFO INPUT_SHA256 286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json
+2026-12-08 20:07:48,400 INFO INPUT_SHA256 cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl
+2026-12-08 20:07:48,507 INFO INPUT_SHA256 0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/manifest.json
+2026-12-08 20:07:48,511 INFO INPUT_SHA256 6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl
+2026-12-08 20:07:48,548 INFO INPUT_SHA256 63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9 /Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/training_npz_manifest.json
+2026-12-08 20:07:48,556 INFO INPUT_SHA256 82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz
+2026-12-08 20:07:48,569 INFO JOIN test full=1798 primary=1798 matched=1798 zero_unmatched
+2026-12-08 20:07:48,570 INFO INPUT_SHA256 9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz
+2026-12-08 20:07:48,602 INFO JOIN chapman_shaoxing full=8795 primary=8795 matched=8795 zero_unmatched
+2026-12-08 20:07:48,604 INFO INPUT_SHA256 6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40 /Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz
+2026-12-08 20:07:48,636 INFO JOIN georgia full=8544 primary=8486 matched=8544 zero_unmatched
+2026-12-08 20:07:48,646 INFO PREFLIGHT passed; production statistics not executed
+END_UTC=2026-12-09T02:07:48Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=subgroup_validate_only EXIT_STATUS=0
+CHECK_START=attention_saved_output_verify
+COMMAND=env ATTENTION_PYTHON=/private/tmp/ecg-attention-venv/bin/python bash hypo1_ablation/attention/run.sh verify --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/runs/main_v2_examples_v1
+NATIVE_LOG=hypo1_ablation/attention/logs/command_20261209T020748Z_43887.log SHA256=d18b81fc82e5b4571b3ef2a57478a5591f249a68ac27d2b2d58e041c68f7d4d6
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:48Z HOST=hgd-587610 PID=43887 JOB_ID=local STEP_ID=none CPU_THREADS=2 GPU=0
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/analyze.py verify --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/runs/main_v2_examples_v1 
++ shasum -a 256 /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/analyze.py /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/run.sh /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/README.md
+8c0ce747ae8d2420561cb0884f759b36ec0233b3bd07a66c33b64a0a66f3553c  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/analyze.py
+b79f659ee18014485407e6f5fad2c7658838336610c1ab4e4a12a9421573a73a  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/run.sh
+84046bea6f3d00bf94b9791439ea177392cbe231934c67921738de3af92edb46  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/README.md
++ /private/tmp/ecg-attention-venv/bin/python --version
+Python 3.12.14
++ /private/tmp/ecg-attention-venv/bin/python -m pip freeze
+WARNING: The directory '/Users/s441944/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+annotated-types==0.8.0
+certifi==2026.10.19
+cffi==2.1.1
+charset-normalizer==3.5.2
+cloudpickle==3.1.3
+contourpy==1.4.0
+cryptography==50.0.2
+cycler==0.12.1
+et_xmlfile==2.0.0
+filelock==4.3.3
+fonttools==4.69.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+lxml==6.1.1
+MarkupSafe==3.0.4
+matplotlib==3.10.7
+mpmath==1.3.0
+narwhals==2.31.0
+networkx==3.7
+numpy==2.3.5
+openpyxl==3.1.5
+packaging==26.4
+pandas==2.2.3
+pdf2image==1.17.0
+pdfminer.six==20251230
+pdfplumber==0.11.9
+pillow==13.0.0
+pycparser==3.12
+pydantic==2.14.3
+pydantic_core==2.50.4
+pyhumps==3.8.0
+pyparsing==3.3.3
+pypdf==6.21.4
+pypdfium2==5.13.0
+python-dateutil==4.0.0
+python-docx==1.2.0
+python-pptx==1.0.2
+pytz==2026.6
+PyYAML==6.0.4
+reportlab==4.4.9
+scikit-learn==1.9.1
+scipy==1.18.1
+setuptools==84.2.1
+sympy==1.14.0
+threadpoolctl==3.8.0
+torch==2.8.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+wheel==0.48.0
+xlsxwriter==3.2.9
++ /private/tmp/ecg-attention-venv/bin/python -u /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/analyze.py verify --output /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attention/runs/main_v2_examples_v1
+VERIFY_PASSED files=110 manifest_sha256=f18c5604f86f02afaa08bf273546631a3d12357ae0283b997e6e26b36a5218a9
++ status=0
+++ date -u +%FT%TZ
++ printf 'END_UTC=%s EXIT_STATUS=%s\n' 2026-12-09T02:07:49Z 0
+END_UTC=2026-12-09T02:07:49Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=attention_saved_output_verify EXIT_STATUS=0
+CHECK_START=subgroup_spool_submit_directory
+COMMAND=env -u ECG_PROJECT_ROOT SLURM_SUBMIT_DIR=/Users/s441944/Documents/ChatGPT/ML_code PYTHON_BIN=/private/tmp/ecg-attention-venv/bin/python bash /private/tmp/ecg-subgroup-spool.XmPP5w/slurm_script --help
+NATIVE_LOG=subgroup_analysis/logs/analysis_20261209T020749Z_43937.log SHA256=06adec7209b14253e90dc1db5c7bdf3f9ead47cfa897478c096a827ac5b58cfb
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:49Z JOB_ID=local HOST=hgd-587610 PID=43937 CPU_THREADS=1 GPU=none
+INPUT=frozen_V2_prediction_caches_and_metadata OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py --help 
+3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+SOURCE_SHA256 d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py
+SOURCE_SHA256 b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_analysis.slurm
+SOURCE_SHA256 f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/PLAN.md
+usage: analyze.py [-h] [--bootstrap-repetitions BOOTSTRAP_REPETITIONS]
+                  [--bootstrap-seed BOOTSTRAP_SEED] [--ptbxl-csv PTBXL_CSV]
+                  [--metadata-root METADATA_ROOT] [--label-root LABEL_ROOT]
+                  [--output-root OUTPUT_ROOT] [--validate-only]
+
+Frozen-cache subgroup analysis; one CPU, no waveforms, training or inference.
+
+options:
+  -h, --help            show this help message and exit
+  --bootstrap-repetitions BOOTSTRAP_REPETITIONS
+  --bootstrap-seed BOOTSTRAP_SEED
+  --ptbxl-csv PTBXL_CSV
+  --metadata-root METADATA_ROOT
+  --label-root LABEL_ROOT
+  --output-root OUTPUT_ROOT
+                        Fresh reproduction directory within subgroup_analysis;
+                        completed outputs are never overwritten
+  --validate-only
+END_UTC=2026-12-09T02:07:49Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=subgroup_spool_submit_directory EXIT_STATUS=0
+CHECK_START=subgroup_explicit_root_priority
+COMMAND=env ECG_PROJECT_ROOT=/Users/s441944/Documents/ChatGPT/ML_code SLURM_SUBMIT_DIR=/nonexistent/subgroup-audit PYTHON_BIN=/private/tmp/ecg-attention-venv/bin/python bash /private/tmp/ecg-subgroup-spool.XmPP5w/slurm_script --help
+NATIVE_LOG=subgroup_analysis/logs/analysis_20261209T020749Z_43953.log SHA256=4dcc7d32b9e3597f9da72294ad250f9c5c4658d0f6d9569eb6a218e52c9f337f
+BEGIN_NATIVE_TRANSCRIPT
+START_UTC=2026-12-09T02:07:49Z JOB_ID=local HOST=hgd-587610 PID=43953 CPU_THREADS=1 GPU=none
+INPUT=frozen_V2_prediction_caches_and_metadata OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis
+COMMAND=/private/tmp/ecg-attention-venv/bin/python /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py --help 
+3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+SOURCE_SHA256 d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py
+SOURCE_SHA256 b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_analysis.slurm
+SOURCE_SHA256 f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2 /Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/PLAN.md
+usage: analyze.py [-h] [--bootstrap-repetitions BOOTSTRAP_REPETITIONS]
+                  [--bootstrap-seed BOOTSTRAP_SEED] [--ptbxl-csv PTBXL_CSV]
+                  [--metadata-root METADATA_ROOT] [--label-root LABEL_ROOT]
+                  [--output-root OUTPUT_ROOT] [--validate-only]
+
+Frozen-cache subgroup analysis; one CPU, no waveforms, training or inference.
+
+options:
+  -h, --help            show this help message and exit
+  --bootstrap-repetitions BOOTSTRAP_REPETITIONS
+  --bootstrap-seed BOOTSTRAP_SEED
+  --ptbxl-csv PTBXL_CSV
+  --metadata-root METADATA_ROOT
+  --label-root LABEL_ROOT
+  --output-root OUTPUT_ROOT
+                        Fresh reproduction directory within subgroup_analysis;
+                        completed outputs are never overwritten
+  --validate-only
+END_UTC=2026-12-09T02:07:49Z EXIT_STATUS=0
+END_NATIVE_TRANSCRIPT
+CHECK_END=subgroup_explicit_root_priority EXIT_STATUS=0
+SPOOL_CHECK_SETUP=mktemp -d /private/tmp/ecg-subgroup-spool.XXXXXX; copy current run_analysis.slurm to slurm_script; execute --help with supplied root variables; remove only temporary script and empty directory after both checks.
+PRODUCTION_MANIFEST_BEFORE=0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804
+PRODUCTION_MANIFEST_AFTER=0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804
+PRODUCTION_OUTPUT_SHA256_VALIDATION={"all_match": true, "files_checked": 30}
+SUMMARY={"architecture_tests_passed": 7, "architecture_tests_skipped": 0, "attention_files_verified": 110, "attribution_numerical_tests_passed": 26, "bundle_files_verified": 270, "bundle_original_request_hash_checks": 55, "checks_failed": 0, "checks_passed": 8, "subgroup_exact_joins": {"chapman_shaoxing": 8795, "georgia_full": 8544, "georgia_primary": 8486, "test": 1798}}
+END_UTC=2026-12-09T02:07:49Z FAILED_CHECKS=0 EXIT_STATUS=0

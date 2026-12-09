@@ -1,0 +1,52 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "v4_d160",
+  "run_id": "patch25_v4_seed42",
+  "seed": 42,
+  "original_directory": "models/results/patch25_v4_seed42",
+  "legacy_directory": "model/runs/v4_d160/patch25_v4_seed42/legacy",
+  "run_fingerprint": "b666d9900b03dbb1d885df3c96458c51c732f9ddf6e17b5399c9423b2dd648f1",
+  "config_sha256": "15119229835c1b1bcd56b4120f1208197a69cd7c047c9e12dc649994479b317d",
+  "selection_sha256": "8e95d8ca349540fcaa8dacffa5992221789e0ba0ab17e2896317478d81623572",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": "3642425",
+  "step_id": null,
+  "started_at": "2026-12-04T07:02:53.623128+00:00",
+  "ended_at": null,
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "17f91ff8879b37182b55db49075c811f4625c490573d8f06a0a5d677af300239",
+  "checkpoint_local": false,
+  "checkpoint": null,
+  "best_epoch": 14,
+  "best_validation_macro_f1": 0.4537872265945431,
+  "epochs_completed": null,
+  "evaluation_predictions": [
+    "model/runs/v4_d160/patch25_v4_seed42/legacy/heldout_evaluation.npz"
+  ],
+  "missing_local": [
+    "best_checkpoint_not_local",
+    "execution_log_not_local",
+    "per_run_source_snapshot_not_local_see_legacy_sources_and_recorded_hashes"
+  ],
+  "log_refs": "model/runs/v4_d160/patch25_v4_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "code_sha256",
+      "sha256": "c3ffa297860d97244b5c8d9e679eea6d76e487ac04d23a286a582e4d0bb031b1",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/train_patch25_transformer_v4.py"
+      ]
+    },
+    {
+      "original_config_field": "model_code_sha256",
+      "sha256": "0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/patch25_transformer_v4.py"
+      ]
+    }
+  ]
+}

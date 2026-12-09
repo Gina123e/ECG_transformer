@@ -1,0 +1,10 @@
+{
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208",
+  "ended_at_utc": "2026-12-08T05:22:43.274860+00:00",
+  "error": "Traceback (most recent call last):\n  File \"/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py\", line 478, in main\n    summary = run(args, output)\n              ^^^^^^^^^^^^^^^^^\n  File \"/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py\", line 350, in run\n    write_json(output / \"gradient_validation.json\", validate_gradients(model, x, targets))\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py\", line 177, in validate_gradients\n    np.testing.assert_allclose(ordinary, batch[\"logits\"], atol=3e-5, rtol=3e-4)\n  File \"/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/numpy/testing/_private/utils.py\", line 1715, in assert_allclose\n    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),\n  File \"/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/numpy/testing/_private/utils.py\", line 921, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nNot equal to tolerance rtol=0.0003, atol=3e-05\n\nMismatched elements: 1 / 8 (12.5%)\nMax absolute difference among violations: 0.00023371\nMax relative difference among violations: 0.00042889\n ACTUAL: array([[ 4.538486, -0.625576, -1.898361,  0.257137],\n       [ 2.013359, -1.190296, -0.54469 ,  1.07095 ]], dtype=float32)\n DESIRED: array([[ 4.53833 , -0.625403, -1.898401,  0.257068],\n       [ 2.013186, -1.189993, -0.544923,  1.070851]], dtype=float32)\n",
+  "exit_code": 1,
+  "job_id": "3649318",
+  "started_at_utc": "2026-12-08T05:19:54.303353+00:00",
+  "status": "failed",
+  "step_id": "13"
+}

@@ -1,0 +1,87 @@
+{
+  "checked_at_chicago": "2026-12-07T02:48:11.594722-06:00",
+  "stage": "r3_feedforward",
+  "failure": null,
+  "audited_results": 15,
+  "original_workers_unchanged": true,
+  "two_workers_per_node": true,
+  "workers": [
+    {
+      "worker": 0,
+      "attempt_id": "node_v330-001_worker_0_job_3646472_step_19_20261207T075800.361177Z_686172",
+      "pid": 686172,
+      "job_id": "3646472",
+      "step_id": "19",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:10.584861+00:00",
+      "action": "train",
+      "task": "trial_3f374e09afad9093d4ba"
+    },
+    {
+      "worker": 1,
+      "attempt_id": "node_v330-004_worker_1_job_3648681_step_14_20261207T075745.976549Z_2605893",
+      "pid": 2605893,
+      "job_id": "3648681",
+      "step_id": "14",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:10.713320+00:00",
+      "action": "train",
+      "task": "trial_f49b03317404e30819b6"
+    },
+    {
+      "worker": 2,
+      "attempt_id": "node_v330-008_worker_2_job_3649318_step_0_20261207T082315.841479Z_2646212",
+      "pid": 2646212,
+      "job_id": "3649318",
+      "step_id": "0",
+      "hostname": "v330-008.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:10.626360+00:00",
+      "action": "train",
+      "task": "trial_ef7899a0ae4c0ce1c96a"
+    },
+    {
+      "worker": 3,
+      "attempt_id": "node_v330-001_worker_3_job_3646472_step_22_20261207T084611.939373Z_687222",
+      "pid": 687222,
+      "job_id": "3646472",
+      "step_id": "22",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:08.293773+00:00",
+      "action": "wait",
+      "task": null
+    },
+    {
+      "worker": 4,
+      "attempt_id": "node_v330-004_worker_4_job_3648681_step_17_20261207T084612.007619Z_2606855",
+      "pid": 2606855,
+      "job_id": "3648681",
+      "step_id": "17",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:10.748827+00:00",
+      "action": "train",
+      "task": "trial_ae4d91322f2b12a81537"
+    },
+    {
+      "worker": 5,
+      "attempt_id": "node_v330-008_worker_5_job_3649318_step_3_20261207T084612.332105Z_2646773",
+      "pid": 2646773,
+      "job_id": "3649318",
+      "step_id": "3",
+      "hostname": "v330-008.ls6.tacc.utexas.edu",
+      "heartbeat_at_utc": "2026-12-07T08:48:08.420548+00:00",
+      "action": "wait",
+      "task": null
+    }
+  ],
+  "slurm_command": [
+    "sacct",
+    "-j",
+    "3646472.19,3648681.14,3649318.0,3646472.22,3648681.17,3649318.3",
+    "--format=JobID,State,ExitCode,Elapsed,NodeList",
+    "-P"
+  ],
+  "slurm_stdout": "JobID|State|ExitCode|Elapsed|NodeList\n3646472.19|RUNNING|0:0|00:50:35|v330-001\n3646472.22|RUNNING|0:0|00:02:10|v330-001\n3648681.14|RUNNING|0:0|00:50:35|v330-004\n3648681.17|RUNNING|0:0|00:02:10|v330-004\n3649318.0|RUNNING|0:0|00:26:24|v330-008\n3649318.3|RUNNING|0:0|00:02:10|v330-008\n",
+  "slurm_stderr": "",
+  "slurm_exit_code": 0,
+  "deployment_sha256": "2ea2e70a06889a2776a8db66c30819166dd4a919c6e4dec08d15f3f98ce65b93"
+}

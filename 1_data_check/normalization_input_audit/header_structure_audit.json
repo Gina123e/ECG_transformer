@@ -1,0 +1,34 @@
+{
+  "sampling_rate": 500,
+  "challenge_sources": [
+    "georgia"
+  ],
+  "datasets": {
+    "ptbxl": {
+      "headers": 21799,
+      "failures": 0
+    },
+    "ecg_arrhythmia": {
+      "headers": 45152,
+      "failures": 2
+    },
+    "challenge2021": {
+      "headers": 10344,
+      "failures": 0
+    }
+  },
+  "failures": [
+    {
+      "dataset": "ecg_arrhythmia",
+      "path": "data/2.data/physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/01/019/JS01052.hea",
+      "exception": "ValueError",
+      "reason": "Invalid WFDB record sample-count field"
+    },
+    {
+      "dataset": "ecg_arrhythmia",
+      "path": "data/2.data/physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/23/236/JS23074.hea",
+      "exception": "ValueError",
+      "reason": "Exactly 12 signal lines required"
+    }
+  ]
+}

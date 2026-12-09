@@ -1,0 +1,65 @@
+{
+  "checkpoint_sha256": "bd689eca1e36fac3c619a8a844d540c4617dd31c581de52a4fbbebb25593392c",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_d465ebdb7478e23c4d20.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_d465ebdb7478e23c4d20_seed42",
+  "config_sha256": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d",
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "PTB-XL fold 10 waveforms and labels evaluated each epoch for observation only; no test-based stopping or checkpoint selection",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "epoch_loss_diagnostics": {
+    "enabled": true,
+    "loss_definitions": {
+      "test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.",
+      "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.",
+      "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.",
+      "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."
+    },
+    "purpose": "observation_only",
+    "test_cohort": "PTB-XL fold 10",
+    "test_split": "test",
+    "test_used_for_early_stopping": false,
+    "test_used_for_selection": false,
+    "train_eval": true
+  },
+  "exit_code": 0,
+  "job_id": "3646472",
+  "model_id": "main_v2",
+  "protocol_id": "main_v2_strict_valf1_search_v1",
+  "protocol_sha256": "346e7c97edfb20fd78657c09d346597b18aae5888dd422a6d33638b5c1827ace",
+  "run_fingerprint": "ef9063627fc44596f9b70656693e6cafe5bcdb02bff1580b79a21e9d743ba8a9",
+  "run_id": "main_v2_valf1_v1_db7e2d24_trial_d465ebdb7478e23c4d20_seed42",
+  "schema_version": 1,
+  "seed": 42,
+  "selection": "selection.json",
+  "source_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "started_at_utc": "2026-12-07T18:18:51.801957+00:00",
+  "status": "training_completed",
+  "step_id": "24",
+  "training_ended_at_utc": "2026-12-07T18:21:00.553993+00:00"
+}

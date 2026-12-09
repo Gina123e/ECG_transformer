@@ -1,0 +1,58 @@
+{
+  "best_config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/best_config.yaml",
+  "best_config_sha256": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df",
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "complete": true,
+  "distinct_configuration_seed_results": 42,
+  "early_stopping": {
+    "epochs": 100,
+    "initial_best": -1.0,
+    "mode": "max",
+    "monitor": "validation_macro_f1",
+    "patience": 12,
+    "patience_reset": "validation_macro_f1 > global best; ties are non-improvements; restore best"
+  },
+  "external_test_evaluation_performed": false,
+  "fresh_R1_fits": 9,
+  "imported_R1_results": 0,
+  "interpretation": "Sequential adaptive search, not full factorial. Seed is a candidate parameter; select one run. Test losses are observations only.",
+  "new_training_fits": 42,
+  "plan_sha256": "dab0d617af4c85e3679ca24e1034d77d7a681c02196100f1209773fac691df3b",
+  "ranking_rule": "descending single-run validation Macro-F1, then ascending task_key",
+  "ranking_scope": "all fresh audited configuration/weight/seed runs",
+  "ratio_baseline_in_seed42_top_two": true,
+  "selected_best_epoch": 3,
+  "selected_checkpoint_path": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_a484a8772fa72e26deb7_seed42/checkpoints/best.pt",
+  "selected_checkpoint_sha256": "e8f558389da915314afb791595e990dc2e29f71cfa3e4a95bd34e0c60bbfacc0",
+  "selected_config_path": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_a484a8772fa72e26deb7.yaml",
+  "selected_config_sha256": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df",
+  "selected_hyperparameters": {
+    "dropout": 0.2,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "selected_loss_weights": [
+    1.0,
+    5.0,
+    5.0,
+    4.762615859938208
+  ],
+  "selected_run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_a484a8772fa72e26deb7_seed42",
+  "selected_run_fingerprint": "b116061e58eec043cd15f279a4992f240e5ec3626171c2762a7e87b3dfe96b15",
+  "selected_seed": 42,
+  "selected_seed_set": [
+    42
+  ],
+  "selected_task_key": "trial_a484a8772fa72e26deb7",
+  "selected_training_selection_sha256": "ced1048e7d44c2183b2bbdfa5397265e5d84ebd90a3bffb0251a871353ce3ce0",
+  "selected_validation_macro_f1": 0.4876561625628975,
+  "test_access_for_selection": false,
+  "test_loss_observed_each_epoch": true,
+  "test_used_for_early_stopping": false,
+  "unique_configurations": 36,
+  "worker_completion_gate": "All six current worker attempts and actual Slurm steps must finish with exit0 after artifact commit"
+}

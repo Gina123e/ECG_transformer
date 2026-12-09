@@ -1,0 +1,179 @@
+{
+  "epoch_selection": "earliest strict maximum, independent of patience min_delta",
+  "expected_totals": {
+    "additional_fits_beyond_external_R1": [
+      33,
+      35
+    ],
+    "distinct_config_seed_runs": [
+      42,
+      44
+    ],
+    "new_search_fits_excluding_original_V2_reference": [
+      41,
+      43
+    ],
+    "unique_configurations": 36
+  },
+  "heldout_metadata_policy": "No test waveforms, labels, predictions, or metrics are read for training/selection. Unchanged common trainer inspects heldout identifiers/provenance for split-leakage checks.",
+  "historical_deviation": "Completed external V2 R1 runs are reused rather than re-fitting them; their original source/config identities remain separate from the equivalent configurable adapter.",
+  "hp_grid": {
+    "dropouts": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "feedforwards": [
+      512,
+      1024,
+      2048
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "weight_decays": [
+      0.001,
+      0.01,
+      0.05
+    ]
+  },
+  "hp_tie_rule": "ascending full SHA256 of canonical four-key HP dictionary",
+  "ranking": "descending full-precision best fold9 Macro-F1; final descending arithmetic mean across42/43/44",
+  "ratio_weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ],
+  "schema_version": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "stages": [
+    "R1: import nine optimizer-grid seed42 runs, including one original reference",
+    "R2: R1 top two x four dropouts; eight references, six new configurations",
+    "R3: R2 top two x three FFN widths; six references, four new configurations",
+    "HP confirmation: top two across all 19 seed42 configurations x seeds43/44; select three-seed mean",
+    "Weights: fix selected HP; 18 vectors at seed42, reuse selected ratio baseline",
+    "Weight confirmation: seed42 top two union ratio baseline; reuse ratio seeds42/43/44; select three-seed mean"
+  ],
+  "test_evaluation_performed": false,
+  "validation_only": true,
+  "weight_tie_rule": "ascending full SHA256 of canonical raw weight LIST, not named weight-ID object",
+  "weight_vectors": [
+    [
+      1.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      2.0,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      2.0,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      5.0,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      5.0,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      2.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.0,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.0,
+      4.762615859938208
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      2.0
+    ],
+    [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ]
+  ],
+  "workers": 2
+}

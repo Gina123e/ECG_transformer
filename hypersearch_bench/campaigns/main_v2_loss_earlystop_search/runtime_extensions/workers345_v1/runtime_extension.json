@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "created_at_utc": "2026-12-07T08:45:40.842847+00:00",
+  "created_at_chicago": "2026-12-07T02:45:40.843331-06:00",
+  "reason": "User explicitly authorized two concurrent tasks per node, six worker slots total; preserve active workers0/1/2 and all frozen training/search identities.",
+  "plan_sha256": "087b9d6e811d4f0cd5c9661f3f87be79b2d1106ef685eb1c088ac6e9a0797bed",
+  "allowed_worker_indices": [
+    3,
+    4,
+    5
+  ],
+  "max_workers_per_allocation": 2,
+  "execution_policy": "claim_pending_unclaimed_preserve_frozen_task_identity",
+  "canonical_sources": {
+    "hypersearch_bench/sequential_search.py": "ab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7",
+    "hypersearch_bench/sequential_search.slurm": "74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17"
+  },
+  "extension_sources": {
+    "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py": "9b0131a7fddc14e00550c472c4f095eacac8a20336a937de00925af642ade6f6",
+    "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm": "0f1ecd07645e6f382db488211a7029d8927b1fa2abfe127496a068f423cb85ac"
+  },
+  "scheduler_source": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.py",
+  "scheduler_wrapper": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/workers345_v1/sequential_search.slurm",
+  "original_worker_attempt_ids": {
+    "0": "node_v330-001_worker_0_job_3646472_step_19_20261207T075800.361177Z_686172",
+    "1": "node_v330-004_worker_1_job_3648681_step_14_20261207T075745.976549Z_2605893",
+    "2": "node_v330-008_worker_2_job_3649318_step_0_20261207T082315.841479Z_2646212"
+  },
+  "placements": {
+    "3": {
+      "job_id": "3646472",
+      "hostname": "v330-001",
+      "co_worker_index": 0,
+      "co_worker_step_id": "19",
+      "cpu_threads_per_worker": 8,
+      "cpu_policy": "shared_os_scheduling_8_threads_each"
+    },
+    "4": {
+      "job_id": "3648681",
+      "hostname": "v330-004",
+      "co_worker_index": 1,
+      "co_worker_step_id": "14",
+      "cpu_threads_per_worker": 8,
+      "cpu_policy": "shared_os_scheduling_8_threads_each"
+    },
+    "5": {
+      "job_id": "3649318",
+      "hostname": "v330-008",
+      "co_worker_index": 2,
+      "co_worker_step_id": "0",
+      "cpu_threads_per_worker": 8,
+      "cpu_policy": "shared_os_scheduling_8_threads_each"
+    }
+  },
+  "prior_runtime_extensions": {
+    "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/runtime_extension.json": "7c003147c15e8ce83b62a06339de5e476ffc3fe08b829b09e49ea2e70a8e5de7"
+  },
+  "resource_evidence": "Original workers/trainers have CPUs0-31 available on32 independent cores; each trial retains8threads. Do not rebind existing processes."
+}

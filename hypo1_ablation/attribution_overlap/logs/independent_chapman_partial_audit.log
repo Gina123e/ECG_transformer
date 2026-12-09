@@ -1,0 +1,69 @@
+START_UTC=2026-12-08T06:31:48Z
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<PY; replay previous independent partial source for Chapman
+SOURCE_LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs/independent_main_partial_audit.log
+SOURCE_LOG_SHA256=a440b5d994d0c8c7a9bf9a5698ff521eee17e0bcb4edbc46bd3dd747e7957b10
+SOURCE_TRANSFORMATIONS={"co=run/'cohorts/test'": "co=run/'cohorts/chapman_shaoxing'", "'cohort':'test'": "'cohort':'chapman_shaoxing'", 'predictions/test_predictions.npz': 'predictions/chapman_shaoxing_predictions.npz', "f'20261208:test:": "f'20261208:chapman_shaoxing:"}
+EXECUTED_SOURCE_SHA256=8fd1f02b672399ca23217a1e3fccc392d0b79ac5dcce2bc7616305dab0ca6d3e
+PARTIAL_AUDIT_RESULT={
+  "checks": {
+    "absolute_completeness_max_error": 3.4853755401798026e-06,
+    "absolute_patch_max_error": 1.3317912817001343e-06,
+    "completeness_failed": 1,
+    "completeness_total": 2048,
+    "selection_and_both_cache_alignment": "passed; seed/perclass pending final plan verification",
+    "signed_completeness_max_error": 3.4853755401798026e-06,
+    "signed_patch_max_error": 8.885835995897651e-07,
+    "tolerance_max_error": 7.152557365830425e-09
+  },
+  "cohort": "chapman_shaoxing",
+  "failure_records": [
+    {
+      "baseline": "mean",
+      "error": 0.027270227670669556,
+      "model": "T",
+      "record_id": "ecg-arrhythmia/10/105/JS09935",
+      "steps": 1024,
+      "tolerance": 0.01154897641390562,
+      "true_class": 1
+    }
+  ],
+  "limitations": "Final summary/manifest/CI not yet synced; no reading remote original waveforms or inference. Tolerance formula/selection policy will be bound to final plan in full audit.",
+  "n": 512,
+  "numpy": "2.3.5",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "sensitivity": {
+    "C_cross_minus_own": {
+      "all_records": -0.037919667745328435,
+      "exclude_failed_mean_pair": -0.038005225506397594,
+      "excluded": 1
+    },
+    "C_cross_minus_random": {
+      "all_records": 0.04476310421528919,
+      "exclude_failed_mean_pair": 0.04472300698979017,
+      "excluded": 1
+    },
+    "T_cross_minus_own": {
+      "all_records": -0.03173578741772046,
+      "exclude_failed_mean_pair": -0.03173832313935735,
+      "excluded": 1
+    },
+    "T_cross_minus_random": {
+      "all_records": 0.06143795237776031,
+      "exclude_failed_mean_pair": 0.06148365246730379,
+      "excluded": 1
+    },
+    "mean_leadpatch_spearman": {
+      "all_records": 0.5475944964098499,
+      "exclude_failed_pair": 0.5477089511322736,
+      "excluded": 1
+    },
+    "zero_leadpatch_spearman": {
+      "all_records": 0.47936896610444407,
+      "exclude_failed_pair": 0.47936896610444407,
+      "excluded": 0
+    }
+  },
+  "started_at_utc": "2026-12-08T06:31:49.159710+00:00",
+  "status": "passed_partial"
+}
+END_UTC=2026-12-08T06:31:49Z PIPELINE_STATUS=0 0

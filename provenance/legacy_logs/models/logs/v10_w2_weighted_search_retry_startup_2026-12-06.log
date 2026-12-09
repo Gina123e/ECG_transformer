@@ -1,0 +1,17 @@
+Sun Dec  6 08:00:42 UTC 2026
+              STEPID %.10T         TIME NODELIST
+           3646472.6 %.10T         0:13 v330-001
+       3646472.batch %.10T      7:39:01 v330-001
+squeue: error: Invalid job step format specification: T
+START_UTC=2026-12-06T08:00:29Z HOST=v330-001.ls6.tacc.utexas.edu MODE=compute ALLOCATION=unset
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.slurm 
+RESOURCES=1_A100_GPU_8_CPUs_4hours ENVIRONMENT=/work/11260/jiafeng24/miniconda3/envs/mosaic JOB_ID=3646472 STEP_ID=6
+Python 3.11.18
+4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6  patch25_transformer_v10.py
+0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a  train_patch25_transformer_v10_w2_weighted.py
+ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185  search_patch25_v10_w2_weighted.py
+a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef  search_patch25_v10_w2_weighted.slurm
+782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441  train_cnn_transformer_nope.py
+7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29  cnn_transformer_nope.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search --device cuda --precision bf16 --epochs 100 --batch-size 64 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 
+2026-12-06 08:00:41,820Z INFO START command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/search_patch25_v10_w2_weighted.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search --device cuda --precision bf16 --epochs 100 --batch-size 64 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 job=3646472 step=6 source_sha256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 test_access=disabled

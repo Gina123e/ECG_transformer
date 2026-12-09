@@ -1,0 +1,53 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "bilstm",
+  "run_id": "historical_bilstm_seed42",
+  "seed": 42,
+  "original_directory": "3_benchmarking/bistm/results/seed42",
+  "legacy_directory": "model/runs/bilstm/historical_bilstm_seed42/legacy",
+  "run_fingerprint": "53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02",
+  "config_sha256": "0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e",
+  "selection_sha256": "6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": null,
+  "step_id": null,
+  "started_at": "2026-12-04T07:47:48.142933+00:00",
+  "ended_at": null,
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+  "checkpoint_local": true,
+  "checkpoint": "model/runs/bilstm/historical_bilstm_seed42/checkpoints/best.pt",
+  "best_epoch": 28,
+  "best_validation_macro_f1": 0.4415834089599827,
+  "epochs_completed": null,
+  "evaluation_predictions": [
+    "model/runs/bilstm/historical_bilstm_seed42/legacy/test_predictions.npz",
+    "model/runs/bilstm/historical_bilstm_seed42/legacy/chapman_shaoxing_predictions.npz",
+    "model/runs/bilstm/historical_bilstm_seed42/legacy/georgia_predictions.npz"
+  ],
+  "missing_local": [
+    "execution_log_not_local",
+    "per_run_source_snapshot_not_local_see_legacy_sources_and_recorded_hashes"
+  ],
+  "log_refs": "model/runs/bilstm/historical_bilstm_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "code_sha256",
+      "sha256": "909ae665c9377bac113568b83a2f684d5387e91e20f0c9694684ded4c1f064ac",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/3_benchmarking/run_ptbxl_baselines.py"
+      ]
+    },
+    {
+      "original_config_field": "model_sha256",
+      "sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/3_benchmarking/baseline_models.py"
+      ]
+    }
+  ]
+}

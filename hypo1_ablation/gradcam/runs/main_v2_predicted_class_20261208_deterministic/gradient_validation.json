@@ -1,0 +1,75 @@
+{
+  "analytic_cam_algebra": true,
+  "batch_vs_single_max_abs": {
+    "cnn_signed": 2.2351741790771484e-08,
+    "logits": 7.152557373046875e-07,
+    "transformer_input_signed": 9.313225746154785e-09,
+    "transformer_signed": 6.51925802230835e-09
+  },
+  "final_transformer_max_pool_gradient_support": "checked every batch",
+  "finite_difference": [
+    {
+      "absolute_error": 1.4081597328186035e-06,
+      "analytic": 0.07045409828424454,
+      "channel": 5,
+      "epsilon": 0.01,
+      "finite_difference": 0.07045269012451172,
+      "layer": "cnn",
+      "patch": 73,
+      "tolerance": 0.0015090819656848908
+    },
+    {
+      "absolute_error": 2.5019049644470215e-05,
+      "analytic": -0.07133601605892181,
+      "channel": 74,
+      "epsilon": 0.01,
+      "finite_difference": -0.07131099700927734,
+      "layer": "cnn",
+      "patch": 73,
+      "tolerance": 0.0015267203211784364
+    },
+    {
+      "absolute_error": 3.5136938095092773e-05,
+      "analytic": -0.08071723580360413,
+      "channel": 54,
+      "epsilon": 0.01,
+      "finite_difference": -0.08075237274169922,
+      "layer": "cnn",
+      "patch": 73,
+      "tolerance": 0.0017143447160720825
+    },
+    {
+      "absolute_error": 2.677273005247116e-05,
+      "analytic": -0.008365561254322529,
+      "channel": 4,
+      "epsilon": 0.01,
+      "finite_difference": -0.008392333984375,
+      "layer": "transformer",
+      "patch": 16,
+      "tolerance": 0.00026731122508645057
+    },
+    {
+      "absolute_error": 1.4880672097206116e-05,
+      "analytic": -0.009861567988991737,
+      "channel": 121,
+      "epsilon": 0.01,
+      "finite_difference": -0.009846687316894531,
+      "layer": "transformer",
+      "patch": 72,
+      "tolerance": 0.00029723135977983474
+    },
+    {
+      "absolute_error": 1.2299977242946625e-05,
+      "analytic": -0.011933228932321072,
+      "channel": 18,
+      "epsilon": 0.01,
+      "finite_difference": -0.011920928955078125,
+      "layer": "transformer",
+      "patch": 15,
+      "tolerance": 0.00033866457864642144
+    }
+  ],
+  "ordinary_vs_attribution_logits_max_abs": 0.0,
+  "repeated_batch_bitwise_equal": true,
+  "status": "passed"
+}

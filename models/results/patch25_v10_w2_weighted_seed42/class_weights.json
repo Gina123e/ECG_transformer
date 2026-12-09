@@ -1,0 +1,141 @@
+{
+  "augmentation": null,
+  "balanced_sampling": false,
+  "batch_reduction": "sum(w[y_i] * negative_log_probability_i) / sum(w[y_i])",
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "counts": [
+    9249,
+    1383,
+    1630,
+    1942
+  ],
+  "epoch_loss_aggregation": "sum(batch_weighted_loss * batch_target_weight_sum) / sum(all_target_weights)",
+  "fold_class_counts": {
+    "1": [
+      1143,
+      183,
+      208,
+      227
+    ],
+    "2": [
+      1174,
+      164,
+      193,
+      246
+    ],
+    "3": [
+      1165,
+      168,
+      193,
+      265
+    ],
+    "4": [
+      1147,
+      167,
+      223,
+      240
+    ],
+    "5": [
+      1156,
+      176,
+      203,
+      236
+    ],
+    "6": [
+      1152,
+      181,
+      207,
+      234
+    ],
+    "7": [
+      1147,
+      176,
+      201,
+      257
+    ],
+    "8": [
+      1165,
+      168,
+      202,
+      237
+    ]
+  },
+  "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+  "n_records": 14204,
+  "recorded_train_npz_sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+  "rows": [
+    {
+      "class": "Normal",
+      "class_count_over_normal": 1.0,
+      "class_index": 0,
+      "count": 9249,
+      "normal_count_over_class": 1.0,
+      "normal_minus_class_count": 0,
+      "proportion": 0.6511546043368065,
+      "training_loss_weight": 1.0,
+      "weighted_class_mass": 9249.0
+    },
+    {
+      "class": "CD",
+      "class_count_over_normal": 0.1495296788842037,
+      "class_index": 1,
+      "count": 1383,
+      "normal_count_over_class": 6.68763557483731,
+      "normal_minus_class_count": 7866,
+      "proportion": 0.09736693889045339,
+      "training_loss_weight": 6.68763557483731,
+      "weighted_class_mass": 9249.0
+    },
+    {
+      "class": "STTC",
+      "class_count_over_normal": 0.17623526867769487,
+      "class_index": 2,
+      "count": 1630,
+      "normal_count_over_class": 5.674233128834356,
+      "normal_minus_class_count": 7619,
+      "proportion": 0.1147564066460152,
+      "training_loss_weight": 5.674233128834356,
+      "weighted_class_mass": 9249.0
+    },
+    {
+      "class": "HYP",
+      "class_count_over_normal": 0.2099686452589469,
+      "class_index": 3,
+      "count": 1942,
+      "normal_count_over_class": 4.762615859938208,
+      "normal_minus_class_count": 7307,
+      "proportion": 0.13672205012672486,
+      "training_loss_weight": 4.762615859938208,
+      "weighted_class_mass": 9249.0
+    }
+  ],
+  "source": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz",
+  "source_folds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source_split": "train",
+  "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+  "training_label_hash_encoding": "int64 little-endian, C-order, existing record order",
+  "training_labels_sha256": "e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f",
+  "waveform_access": "none for class counting; reuse recorded archive hash",
+  "weight_formula": "w_c = N_Normal / N_c; Normal weight = 1; no clipping, exponent, or smoothing",
+  "weight_scope": "training objective only; validation/test losses and all metrics are unweighted",
+  "weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ]
+}

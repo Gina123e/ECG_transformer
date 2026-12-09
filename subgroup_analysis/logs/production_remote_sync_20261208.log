@@ -1,0 +1,111 @@
+Tue Dec  8 08:58:57 UTC 2026
+COMMAND: remote completed-output conflict check and shared benchmark-source checksum
+NO_PRODUCTION_MANIFEST453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2  baseline_bench/benchmark.py
+
+EXIT_STATUS=0
+
+PACKAGING {"time_utc": "2026-12-08T09:02:55.311134+00:00", "archive": "/private/tmp/subgroup_analysis_completed_20261208.tar.gz", "sha256": "84bd0d41e1fa92336ca1e5fed3e95976f56ac220fe4d5b208f7fa94b43d3b747", "bytes": 2681002, "files": 57, "excludes": ["__pycache__", "logs/matplotlib_cache"], "destination": "/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis"}
+
+AUTO_APPROVAL_REJECTION {
+  "time_utc": "2026-12-08T09:03:52.928957+00:00",
+  "status": "REJECTED_BEFORE_EXECUTION",
+  "operation": "SSH upload completed subgroup_analysis archive to /work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis/ and verify output/source hashes",
+  "archive": "/private/tmp/subgroup_analysis_completed_20261208.tar.gz",
+  "archive_sha256": "84bd0d41e1fa92336ca1e5fed3e95976f56ac220fe4d5b208f7fa94b43d3b747",
+  "reason": "自动审批认为归档包含模型分析结果、日志及敏感衍生数据，用户未明确授权将这些具体内容同步到该远端目的地。",
+  "command_started": false,
+  "process_exit_status": null,
+  "user_confirmation_requested": true,
+  "local_analysis_status": "complete"
+}
+
+USER_AUTHORIZED_RETRY {"time_utc": "2026-12-08T09:06:44.942296+00:00", "status": "AUTHORIZED_PENDING_UPLOAD", "authorization": "User explicitly instructed: 你上传到服务器上啊", "destination": "/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis", "local_analysis_status": "complete", "previous_rejection_preserved_in": "logs/production_remote_sync_20261208.log"}
+README_REPRODUCTION_FIX: export ECG_PROJECT_ROOT="$PWD" before sbatch to avoid Slurm spool path inference; production source hashes unchanged.
+
+START 2026-12-08T09:07:26.991710+00:00
+COMMAND ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 -c '"'"'from pathlib import Path; import hashlib; p=Path('"'"'"'"'"'"'"'"'subgroup_analysis/results/manifest.json'"'"'"'"'"'"'"'"'); assert not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()=='"'"'"'"'"'"'"'"'0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804'"'"'"'"'"'"'"'"', '"'"'"'"'"'"'"'"'Different remote production manifest: stop without overwrite'"'"'"'"'"'"'"'"''"'"' && tar -xzf - -C subgroup_analysis && python3 -c '"'"'from pathlib import Path
+import hashlib,json,datetime,subprocess,socket
+project=Path.cwd()
+root=project/'"'"'"'"'"'"'"'"'subgroup_analysis'"'"'"'"'"'"'"'"'
+index=json.loads('"'"'"'"'"'"'"'"'{"PLAN.md": "f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2", "README.md": "5edc869ebf91f90755ae3c4423376ea36eaca6fcbb4bd94bbf880518e2fea3bb", "REPORT.md": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455", "analyze.py": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545", "audit_subgroup_metadata.sh": "3f6400ec28f4d51bd213376861ef0743e99aca2350ebeb446a3a50b6c80eb3f4", "figures/01_cohort_confusion.pdf": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6", "figures/01_cohort_confusion.png": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc", "figures/02_age_error.pdf": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb", "figures/02_age_error.png": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930", "figures/03_age_recall.pdf": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61", "figures/03_age_recall.png": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c", "figures/04_sex_error.pdf": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e", "figures/04_sex_error.png": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da", "figures/05_sex_recall.pdf": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6", "figures/05_sex_recall.png": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20", "figures/06_quality_annotations.pdf": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37", "figures/06_quality_annotations.png": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120", "figures/07_site.pdf": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641", "figures/07_site.png": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f", "figures/08_device.pdf": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7", "figures/08_device.png": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490", "figures/09_label_multiplicity.pdf": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443", "figures/09_label_multiplicity.png": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9", "figures/plot_manifest.json": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc", "logs/analysis_20261208T085523Z_49852.log": "2c04c1a33169145aa6062e3c1baa20b2402b2b0f18bc1d69a53a5e69870f0501", "logs/analysis_20261208T085731Z_50127.log": "50268641b3f90a3a771fe67bbad6c2d85e6887bb418700c28a59e91b80f141e3", "logs/delivery_validation_20261208.json": "0f704e4bd5c7b7dc0caa5c6ed7d3e5519c870bd53bcbf15cb3ee1b9069bab3a9", "logs/figure_qa_20261208.json": "ac3dff210d0cf5f97f416070aead8e62e66a049c409bf7f44638ea725a89f505", "logs/final_results_review_20261208.json": "45aaac61c0148f83f979b9421ef3710dd4d9e3ba60aa9b26b3d511c0e6ad6418", "logs/final_results_review_20261208.log": "8df7d8c290bd4bdaa20be8ebe7df6ff3ca7de81f9fb75df48389359adf675e4a", "logs/implementation_20261208.log": "462b5f1fb34d92569bf1384f8a0bcc4f3fa33e2c7c6b4a5bdf46b997008451bd", "logs/independent_label_error_check_20261208.log": "39cfccbc9ba1fb03fd90f353bdcf9817fadd300e85c9706087fc202ac2507277", "logs/metadata_audit_source_before_move_20261208.zip": "fb55a3b4ded57d3a7205a0f4abbfb31be6a46432848cabdb0969c7a0346f8f69", "logs/production_remote_sync_20261208.log": "93f2667b292d8fac3eca7dabafb674422fcd8b41562e4a4d0da0dcbd66cd8877", "logs/remote_directory_receipt_20261208.json": "9e7d0cb4edc483459bf9de55abd0d52b2c292a44b564e364544f255650403785", "logs/remote_directory_setup_20261208.log": "5d0e17fbbfabcf233c7d810293c267ac3f449f6066c94a378e0c7ef666978751", "logs/remote_sync_status_20261208.json": "a453221e67faf53eb8723d3aa98726abcbf10d7200e5d19618779fca22b1a74b", "logs/reorganization_20261208.json": "a31d3d8d210430da62ef183d2913f18359487ac3e3476d2f83dbcd3d167348e1", "logs/reorganization_20261208.log": "8ab3f0209bea471f26721000d1838c0ab75070e80718b30e5007a51ce40238e4", "logs/source_snapshot_20261208T085731Z.tar.gz": "1131225c66fd5dc082499a61c9b092e6eab06baca144c2bbe8a9325437d240f1", "logs/statistical_code_review_20261208.log": "44e8d197ed836169cbb65e24be4a34618503ea8ea73351def54ad92914346a17", "logs/subgroup_analysis_planning_20261208.log": "ba0fa271c2ce9b5fcaeb5c8bbe035b8ce010aee4ef6e19f08ee9a7413631027a", "logs/subgroup_metadata_audit_20261208T082647Z_46341.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "logs/subgroup_metadata_audit_20261208T082657Z_46367.log": "16a63b55ca4286dc0def375ebd666842554951779027e54bfc3fb6e5156273af", "logs/subgroup_metadata_inventory_20261208.log": "50c44ce4e39a2ce5e708ddf3973c8a2dd52440902caacba80eda5671e60a5651", "results/class_distribution.csv": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1", "results/confusion_matrices.json": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b", "results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed", "results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774", "results/label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24", "results/manifest.json": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804", "results/representative_errors.csv": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129", "results/subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d", "results/subgroup_metadata_audit_20261208.json": "2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93", "results/subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac", "results/subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90", "results/training_metadata_coverage.csv": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab", "run_analysis.slurm": "72dd2601197b147a17867f3df97a456738306ef259bb5e27249c784d3a591926"}'"'"'"'"'"'"'"'"')
+for rel,want in index.items():
+ got=hashlib.sha256((root/rel).read_bytes()).hexdigest()
+ assert got==want,('"'"'"'"'"'"'"'"'transferred_file'"'"'"'"'"'"'"'"',rel,want,got)
+x=json.loads((root/'"'"'"'"'"'"'"'"'results/manifest.json'"'"'"'"'"'"'"'"').read_text())
+assert x['"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'complete'"'"'"'"'"'"'"'"'
+checked={}
+for group,base in [('"'"'"'"'"'"'"'"'outputs'"'"'"'"'"'"'"'"',root),('"'"'"'"'"'"'"'"'sources'"'"'"'"'"'"'"'"',project)]:
+ for rel,want in x[group].items():
+  got=hashlib.sha256((base/rel).read_bytes()).hexdigest()
+  assert got==want,(group,rel,want,got)
+ checked[group]=len(x[group])
+subprocess.run(['"'"'"'"'"'"'"'"'bash'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-n'"'"'"'"'"'"'"'"',str(root/'"'"'"'"'"'"'"'"'run_analysis.slurm'"'"'"'"'"'"'"'"')],check=True)
+counts={ext:len(list((root/'"'"'"'"'"'"'"'"'figures'"'"'"'"'"'"'"'"').glob('"'"'"'"'"'"'"'"'*.'"'"'"'"'"'"'"'"'+ext))) for ext in ['"'"'"'"'"'"'"'"'png'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'pdf'"'"'"'"'"'"'"'"']}
+assert counts=={'"'"'"'"'"'"'"'"'png'"'"'"'"'"'"'"'"':9,'"'"'"'"'"'"'"'"'pdf'"'"'"'"'"'"'"'"':9},counts
+training_metadata={}
+for rel in ['"'"'"'"'"'"'"'"'data/manifests/original/data_normalized_500hz/training_npz_manifest.json'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'data_normalized_500hz/training_npz_manifest.json'"'"'"'"'"'"'"'"']:
+ p=project/rel
+ training_metadata[rel]={'"'"'"'"'"'"'"'"'exists'"'"'"'"'"'"'"'"':p.exists(),'"'"'"'"'"'"'"'"'sha256'"'"'"'"'"'"'"'"':hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None}
+receipt={'"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'PASS'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'time_utc'"'"'"'"'"'"'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'"'"'"'"'"'"'host'"'"'"'"'"'"'"'"':socket.gethostname(),'"'"'"'"'"'"'"'"'project'"'"'"'"'"'"'"'"':str(project),'"'"'"'"'"'"'"'"'transferred_files_checked'"'"'"'"'"'"'"'"':len(index),'"'"'"'"'"'"'"'"'checked_hashes'"'"'"'"'"'"'"'"':checked,'"'"'"'"'"'"'"'"'figures'"'"'"'"'"'"'"'"':counts,'"'"'"'"'"'"'"'"'wrapper_bash_syntax'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'PASS'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'training_metadata_paths'"'"'"'"'"'"'"'"':training_metadata,'"'"'"'"'"'"'"'"'execution_origin'"'"'"'"'"'"'"'"':x['"'"'"'"'"'"'"'"'environment'"'"'"'"'"'"'"'"']['"'"'"'"'"'"'"'"'platform'"'"'"'"'"'"'"'"'],'"'"'"'"'"'"'"'"'note'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'Copied completed local CPU analysis under explicit user authorization. No additional training, inference, bootstrap or Slurm submission. Original input provenance is retained; this receipt validates transferred files and production output/source hashes.'"'"'"'"'"'"'"'"'}
+(root/'"'"'"'"'"'"'"'"'logs/remote_completion_validation_20261208.json'"'"'"'"'"'"'"'"').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+print(json.dumps(receipt,ensure_ascii=False,indent=2))
+'"'"''
+STDIN_ARCHIVE /private/tmp/subgroup_analysis_authorized_upload_20261208.tar.gz
+ARCHIVE_SHA256 82523db60d58ffbce4da74cb5e957523fa8ce6db611913eed71d0c16db5b4803
+{
+  "status": "PASS",
+  "time_utc": "2026-12-08T09:07:35.934993+00:00",
+  "host": "login2.ls6.tacc.utexas.edu",
+  "project": "/work/11260/jiafeng24/ML.course/transformer.EEG",
+  "transferred_files_checked": 58,
+  "checked_hashes": {
+    "outputs": 30,
+    "sources": 4
+  },
+  "figures": {
+    "png": 9,
+    "pdf": 9
+  },
+  "wrapper_bash_syntax": "PASS",
+  "training_metadata_paths": {
+    "data/manifests/original/data_normalized_500hz/training_npz_manifest.json": {
+      "exists": true,
+      "sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9"
+    },
+    "data_normalized_500hz/training_npz_manifest.json": {
+      "exists": true,
+      "sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9"
+    }
+  },
+  "execution_origin": "macOS-26.7.3-arm64-arm-64bit",
+  "note": "Copied completed local CPU analysis under explicit user authorization. No additional training, inference, bootstrap or Slurm submission. Original input provenance is retained; this receipt validates transferred files and production output/source hashes."
+}
+
+EXIT_STATUS=0
+END 2026-12-08T09:07:35.925995+00:00
+
+REPRODUCTION_REVIEW: ECG_PROJECT_ROOT explicitly exported before sbatch; Slurm stdout/stderr routed to task logs; both remote training manifest paths exist and match expected 63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9.
+FINAL_SYNC_START 2026-12-08T09:08:42.997513+00:00
+COMMAND ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path
+import sys,tarfile,json,hashlib,datetime
+root=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis'"'"'"'"'"'"'"'"')
+with tarfile.open(fileobj=sys.stdin.buffer,mode='"'"'"'"'"'"'"'"'r|gz'"'"'"'"'"'"'"'"') as archive:
+ payload={member.name:archive.extractfile(member).read() for member in archive if member.isfile()}
+index=json.loads(payload.pop('"'"'"'"'"'"'"'"'_transfer_index.json'"'"'"'"'"'"'"'"'))
+assert set(payload)==set(index)=={'"'"'"'"'"'"'"'"'README.md'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'logs/production_remote_sync_20261208.log'"'"'"'"'"'"'"'"'}
+for rel,data in payload.items():
+ assert hashlib.sha256(data).hexdigest()==index[rel],rel
+ (root/rel).write_bytes(data)
+ assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==index[rel],rel
+previous=json.loads((root/'"'"'"'"'"'"'"'"'logs/remote_completion_validation_20261208.json'"'"'"'"'"'"'"'"').read_text())
+assert previous['"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"']=='"'"'"'"'"'"'"'"'PASS'"'"'"'"'"'"'"'"'
+event={'"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'COMPLETE'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'time_utc'"'"'"'"'"'"'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'"'"'"'"'"'"'destination'"'"'"'"'"'"'"'"':str(root),'"'"'"'"'"'"'"'"'initial_transferred_files_checked'"'"'"'"'"'"'"'"':previous['"'"'"'"'"'"'"'"'transferred_files_checked'"'"'"'"'"'"'"'"'],'"'"'"'"'"'"'"'"'production_outputs_checked'"'"'"'"'"'"'"'"':previous['"'"'"'"'"'"'"'"'checked_hashes'"'"'"'"'"'"'"'"']['"'"'"'"'"'"'"'"'outputs'"'"'"'"'"'"'"'"'],'"'"'"'"'"'"'"'"'production_sources_checked'"'"'"'"'"'"'"'"':previous['"'"'"'"'"'"'"'"'checked_hashes'"'"'"'"'"'"'"'"']['"'"'"'"'"'"'"'"'sources'"'"'"'"'"'"'"'"'],'"'"'"'"'"'"'"'"'figures'"'"'"'"'"'"'"'"':previous['"'"'"'"'"'"'"'"'figures'"'"'"'"'"'"'"'"'],'"'"'"'"'"'"'"'"'final_documentation_files_checked'"'"'"'"'"'"'"'"':len(index),'"'"'"'"'"'"'"'"'verification_receipt'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'logs/remote_completion_validation_20261208.json'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'user_authorization'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'Explicit user upload instruction received after initial approval rejection'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'exit_status'"'"'"'"'"'"'"'"':0}
+serialized=json.dumps(event,ensure_ascii=False,sort_keys=True)
+with (root/'"'"'"'"'"'"'"'"'logs/production_remote_sync_20261208.log'"'"'"'"'"'"'"'"').open('"'"'"'"'"'"'"'"'a'"'"'"'"'"'"'"'"') as f:f.write('"'"'"'"'"'"'"'"'\nFINAL_DOCUMENTATION_SYNC '"'"'"'"'"'"'"'"'+serialized+'"'"'"'"'"'"'"'"'\nEXIT_STATUS=0\n'"'"'"'"'"'"'"'"')
+(root/'"'"'"'"'"'"'"'"'logs/remote_sync_status_20261208.json'"'"'"'"'"'"'"'"').write_text(json.dumps(event,ensure_ascii=False,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+print(json.dumps({'"'"'"'"'"'"'"'"'event'"'"'"'"'"'"'"'"':event,'"'"'"'"'"'"'"'"'final_log_sha256'"'"'"'"'"'"'"'"':hashlib.sha256((root/'"'"'"'"'"'"'"'"'logs/production_remote_sync_20261208.log'"'"'"'"'"'"'"'"').read_bytes()).hexdigest()},ensure_ascii=False,indent=2))
+'"'"''
+STDIN: gzip tar of updated README.md, complete sync log and embedded checksum index.
+
+FINAL_DOCUMENTATION_SYNC {"destination": "/work/11260/jiafeng24/ML.course/transformer.EEG/subgroup_analysis", "exit_status": 0, "figures": {"pdf": 9, "png": 9}, "final_documentation_files_checked": 2, "initial_transferred_files_checked": 58, "production_outputs_checked": 30, "production_sources_checked": 4, "status": "COMPLETE", "time_utc": "2026-12-08T09:08:44.544609+00:00", "user_authorization": "Explicit user upload instruction received after initial approval rejection", "verification_receipt": "logs/remote_completion_validation_20261208.json"}
+EXIT_STATUS=0

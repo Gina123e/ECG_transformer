@@ -1,0 +1,233 @@
+{
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --protocol baseline_bench/protocols/main_v2_patch_size_benchmark.yaml --runs baseline_bench/protocols/main_v2_patch_size_benchmark_runs.json --output baseline_bench/comparisons/main_v2_patch_size_benchmark --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia",
+  "comparison_status": "complete",
+  "execution_status": "completed",
+  "exit_status": 0,
+  "finished_at_utc": "2026-12-07T11:04:47.981722+00:00",
+  "inputs": {
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": 42,
+    "cohort_alignment": {
+      "chapman_shaoxing": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 8795,
+        "groups_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+        "labels_sha256": "9eb8e59a84f10bc91b2c69fbdbde6f9f301ba1257462798e514409debddddcd9",
+        "n_bootstrap_units": 8795,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "29fe215585064b319dded035c8841c30e32c14d6efc47828d93c3b5e96bd4662",
+        "primary_records": 8795,
+        "record_id_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e"
+      },
+      "georgia": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "record",
+        "excluded_nonprimary": 58,
+        "full_records": 8544,
+        "groups_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+        "labels_sha256": "a49627c89e2fcbdde57aa9fb68dfded8f5044eb9db41ca0835fc079199052ceb",
+        "n_bootstrap_units": 8486,
+        "patient_level_ci_requirement_complete": false,
+        "primary_mask_sha256": "80101a57090bde9d6c617f6fb2764eda01065fbf42a305091ae1bbb2a2d15af1",
+        "primary_records": 8486,
+        "record_id_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed"
+      },
+      "test": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 1798,
+        "groups_sha256": "fb3e19e2bc7e095e79bcceb705067189414aaae833c0e5cf3ece613ce5be6aa1",
+        "labels_sha256": "972b90f9418fa9a9307a789bf7f6584d812c019e88cb589e009440f41ee649a7",
+        "n_bootstrap_units": 1604,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "3957e015230d7ada6c7ad453f13a3ba9e13e068083a4ed776d01296705663b5d",
+        "primary_records": 1798,
+        "record_id_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6"
+      }
+    },
+    "files": {
+      "baseline_bench/protocols/main_v2_patch_size_benchmark.yaml": "b24c53fd92d894f6616e79a4a93ff3abfa3f6ac4d13097ba1b99e90ccf12f8f8",
+      "baseline_bench/protocols/main_v2_patch_size_benchmark_runs.json": "5f85b51bace074ad1f3f524d0bf91b9206cfa2d87141145676186353fa82e8a5",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/evaluation_plan.json": "c00256f756bcc9744138e9e3426d443cfabe9b4115d9f397ac311454343d91cf",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/manifest.json": "5ff9e636ad70cf36304eb9ecc3096f02e9aeebe9d450ba8e74dca95ca18c046a",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/metrics.json": "a82236b6c99d320588bd5be4fb21c1957469e2ab226d7cdd4ae0ca8f75a9c19a",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "a429510a767bd6a8d091b0f58baf6810c83e8a6a47f0f95083cc1e269904754b",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/evaluation.json": "ffbacab810f40e1a8bca61c87eb38287968f3a4d3846e309d47edd716586994e",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "bac7940fdbe66c364f032cf9db20ec561e7c57cb04440ce4fda9d3ab57946335",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8eaa56cc235624510112e19a072f5d49966f5ce0dd064840495a438bf43b13f6",
+      "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/checkpoints/best.pt": "52f96d2297f6cc201b710cc109b900396c2d4e93f0f6b9c5a8819ca5ca997833",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/config.resolved.yaml": "ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/evaluation_plan.json": "9b38c5617e0da7f8e339c4a56c114accc5eb3c622ab91eab2d26e7727a916afe",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/manifest.json": "94c32dd2bbeb753aadbadbee0cd91d2b5cf91f6cda5813927d24667893909e16",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/metrics.json": "ee2549e2a1236ad7520d2652baf5a8040559e35d4ff511312aff4a46ae04d74e",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "1623add31d83680d5e2701e9fe23ff48d68bb3204187c4a57de2d2d94cc17cc2",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/evaluation.json": "57f2c313f29f072ae4b9975b348ff3df328488ab37bff25ea398449e06bfff72",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "07b155a3b287dfce08fd71e5e3c17123ed8ef0cb330db6b2ef4133ca30cf723b",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "d6fe99d0675f1d50d6b3e2c3ecc5b3a495e00fc235f8996c919f9b80ea5da5ec",
+      "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44/selection.json": "e41a8926dc3a2a98a99215b5e80704ddaf5e8b602b1ae0de88fdcbc0c6eac9e1"
+    },
+    "protocol": {
+      "architecture_policy": "Only patch_points25 to5 and derived token count100 to500, PE length and mask dimensions change. Preserve256-D width, k7 fusion, fixed W2 attention, 2 layers, CLS/SE/head, dropout0.3/FFN2048. Physical receptive durations and first-convolution parameter count consequently change; this is not a matched-duration ablation.",
+      "bootstrap": {
+        "aggregation": "One selected-seed fitted checkpoint per model; paired sample/cluster bootstrap CI; no training-seed SD or ensemble.",
+        "ci_level": 0.95,
+        "method": "paired cluster percentile",
+        "repetitions": 1000,
+        "seed": 42,
+        "shared_draws_across_models_and_seeds": true,
+        "unit": {
+          "chapman_shaoxing": "patient",
+          "georgia": "record",
+          "test": "patient"
+        }
+      },
+      "comparison_type": "matched_training_conditions",
+      "data": {
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "folds": {
+          "train": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "validation": [
+            9
+          ]
+        },
+        "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+        "patient_counts": {
+          "train": 12685,
+          "validation": 1632
+        },
+        "patient_splits_disjoint": true,
+        "recorded_split_sha256": {
+          "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+          "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+        },
+        "split_counts": {
+          "train": 14204,
+          "validation": 1787
+        },
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+      },
+      "expected_seeds": [
+        44
+      ],
+      "limits": [
+        "Patch size5 was requested after the existing test results were examined; this is an exploratory comparison on previously examined test sets.",
+        "All common training parameters and seed44 remain fixed; no new hyperparameter search.",
+        "Patch count, physical fusion/attention spans and first-layer parameter count change with patch size.",
+        "Confidence intervals are conditional on these fitted checkpoints, not training-seed uncertainty.",
+        "Georgia bootstrap uses records because patient identities are unavailable."
+      ],
+      "models": [
+        "main_v2_patch5",
+        "main_v2"
+      ],
+      "optimizer_eps": {
+        "evidence": "Explicit selected V2 training.eps, copied identically to baselines.",
+        "value": 1e-08
+      },
+      "primary_metrics": [
+        "macro_f1",
+        "macro_auroc",
+        "CD_recall",
+        "STTC_recall",
+        "HYP_recall"
+      ],
+      "protocol_id": "main_v2_patch_size_benchmark",
+      "schema_version": 1,
+      "seeds": [
+        44
+      ],
+      "source_selected_config": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_640073218b9217635774.yaml",
+      "training": {
+        "augmentation": null,
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "checkpoint_monitor": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+        "device": "cuda",
+        "drop_last": false,
+        "early_stopping": {
+          "mode": "min",
+          "monitor": "train_loss"
+        },
+        "epochs": 100,
+        "eps": 1e-08,
+        "grad_clip": null,
+        "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+        "loss_weights": [
+          1.0,
+          2.0,
+          5.0,
+          2.0
+        ],
+        "lr": 0.0003,
+        "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+        "optimizer": "AdamW",
+        "patience": 12,
+        "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+        "precision": "bf16",
+        "sampling": "ordinary shuffle",
+        "scheduler": null,
+        "seed": 44,
+        "shuffle": true,
+        "threads": 8,
+        "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+        "validation_loss": "ordinary unweighted CE",
+        "weight_decay": 0.001,
+        "workers": 0
+      }
+    },
+    "report_code_sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "run_keys": [
+      [
+        "main_v2",
+        44
+      ],
+      [
+        "main_v2_patch5",
+        44
+      ]
+    ],
+    "secondary_georgia": false
+  },
+  "job_id": "local",
+  "log": "logs/statistics_20261207T110446.026244Z.log",
+  "missing_runs": [],
+  "no_training_or_inference": true,
+  "output_sha256": {
+    "reports/README.md": "2ea378093a0d12c3b818c346c19ea4a1f7643e3f816f9d86353da9fd8e1bb7ca",
+    "reports/confusion_matrices.json": "eb9fe2eb2c3846e0b7035c3ca9719dc6a4aba6db98511ce4b3f22953c266d179",
+    "reports/metrics.csv": "f272347e7f7534a7cf982ca81f162fdeddeb52740ba01ad3b4ef50bde9a91e23",
+    "reports/paired_differences.csv": "d24769fb09be5a89875a3bbb00134cb67265ed1fe09ad780afe00f76adc05ce4",
+    "reports/primary_metrics.csv": "eeec513b9d4ab455964b706c5a85459fa830e807959dea45919ddcaef09f0116"
+  },
+  "report_fingerprint": "aae873da63c81bd28fa47ca885116009fa517cde9ced63cfd19a39dc91af64c5",
+  "rows": 285,
+  "started_at_utc": "2026-12-07T11:04:46.040605+00:00"
+}

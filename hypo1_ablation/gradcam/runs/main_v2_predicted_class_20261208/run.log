@@ -1,0 +1,28 @@
+2026-12-07 23:19:54,594 INFO PLAN {"created_at_utc": "2026-12-08T05:19:54.387682+00:00", "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208", "args": {"command": "run", "output": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208", "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz", "label_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels", "device": "cuda", "batch_size": 64, "threads": 8, "seed": 44, "bootstrap": 1000, "limit": 0}, "checkpoint": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt", "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7", "best_epoch": 11, "source_sha256": {"gradcam/gradcam.py": "eb65efad6abef480a3a83c329875e094e3db94b89225d51754bc83ec9dd4405b", "gradcam/run.slurm": "93aec3470ac3fc33cdd7cebc561284297bff46efe461cba7c150faca4be2bb27", "gradcam/plotting.py": "722b2541522815d937f5d66ee9c24608325bbb136af399e1dbb14836659a90c8", "gradcam/README.md": "d4294bf3b765da529f31fe9ea38ac78f489958bd73e7a5cef84a65f389e4093e", "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/configs/best_hyperpara.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c"}, "target": "frozen BF16 cache argmax, first-index ties; same class at every layer", "precision": "FP32 activation and gradients; BF16 no-grad cache replay separately", "layers": {"cnn": "cnn_fusion output, after Conv/BN/GELU/SE", "transformer": "transformer_encoder final output, patch tokens only; CLS saved separately", "transformer_input": "last TransformerEncoderLayer input; supplemental, not final output"}, "cls": "CLS activations/gradients and signed dot product saved separately; dot is activation-times-gradient, not a 100-position Grad-CAM", "spatial_axis": "100 output positions, not exact raw-patch causal attributions", "environment": {"python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "packages": {"torch": "2.8.0+cu126", "numpy": "2.2.5", "scipy": "1.15.3", "matplotlib": "3.11.2", "scikit-learn": "1.9.1"}, "job_id": "3649318", "step_id": "13"}, "similarity": "descriptive spatial comparison only; final Transformer patch CAM has max branch, CNN includes CLS+max; normalized CAM not absolute importance", "bootstrap": "1000 percentile cluster draws by PTB patient, Chapman subject, Georgia record; one fitted seed only", "examples": "lowest SHA256(seed:record_id) per true class and correct/incorrect stratum; no CAM-based selection"}
+2026-12-07 23:22:09,388 INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 23:22:09,598 INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 23:22:09,626 INFO COHORT_START test n=1798 original_selected=1798 primary_excluded=0
+2026-12-07 23:22:43,296 ERROR RUN_FAILED
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py", line 478, in main
+    summary = run(args, output)
+              ^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py", line 350, in run
+    write_json(output / "gradient_validation.json", validate_gradients(model, x, targets))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py", line 177, in validate_gradients
+    np.testing.assert_allclose(ordinary, batch["logits"], atol=3e-5, rtol=3e-4)
+  File "/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 1715, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0.0003, atol=3e-05
+
+Mismatched elements: 1 / 8 (12.5%)
+Max absolute difference among violations: 0.00023371
+Max relative difference among violations: 0.00042889
+ ACTUAL: array([[ 4.538486, -0.625576, -1.898361,  0.257137],
+       [ 2.013359, -1.190296, -0.54469 ,  1.07095 ]], dtype=float32)
+ DESIRED: array([[ 4.53833 , -0.625403, -1.898401,  0.257068],
+       [ 2.013186, -1.189993, -0.544923,  1.070851]], dtype=float32)

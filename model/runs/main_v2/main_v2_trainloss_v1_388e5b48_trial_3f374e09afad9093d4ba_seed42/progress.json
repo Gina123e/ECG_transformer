@@ -1,0 +1,23 @@
+{
+  "bad_epochs": 2,
+  "best_epoch": 5,
+  "best_train_loss": 0.04348883040646375,
+  "best_validation_macro_f1": 0.47066037881615624,
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "checkpoint_tie_rule": "earlier epoch",
+  "early_stopping": {
+    "mode": "min",
+    "monitor": "train_loss"
+  },
+  "early_stopping_rule": "strict new minimum epoch training loss; no delta threshold",
+  "epoch": 100,
+  "selected_validation_loss": 0.9818781948516538,
+  "selected_validation_macro_f1": 0.47066037881615624,
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "status": "training",
+  "updated_at_utc": "2026-12-07T08:50:35.345053+00:00"
+}

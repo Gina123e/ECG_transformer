@@ -1,0 +1,235 @@
+START_CHICAGO=2026-12-07T16:55:42.637987-06:00
+INLINE_AUDIT_SHA256=4fcaf9634d1a960cc279eaec649dff4a49897325d4e0184d5429db7bc631401d
+REPRODUCIBLE_COMMAND_BEGIN
+env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'AUDIT_PY'
+import collections,csv,datetime as dt,hashlib,io,json,math,os,pickle,platform,sys,zipfile
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import numpy as np
+
+ROOT=Path.cwd()
+OUT=ROOT/'baseline_bench/protocols/main_v2_ablation_v1.completion_audit.json'
+PFX=ROOT/'baseline_bench/protocols/main_v2_ablation_v1'
+COHORTS=('test','chapman_shaoxing','georgia')
+CLASSES=('Normal','CD','STTC','HYP')
+INPUTS={}
+started=dt.datetime.now(dt.timezone.utc).isoformat()
+def require(ok,msg):
+    if not ok: raise AssertionError(msg)
+def sha(p):
+    p=Path(p);h=hashlib.sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    value=h.hexdigest();INPUTS[str(p.relative_to(ROOT))]=value;return value
+def read(p):
+    sha(p);return json.loads(Path(p).read_text())
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+def same(a,b,msg):
+    require(math.isfinite(float(a)) and math.isfinite(float(b)) and abs(float(a)-float(b))<=1e-12,msg)
+def storage_marker(*args):
+    return ('storage_type_placeholder',args)
+def tensor_metadata(storage,offset,size,stride,requires_grad,hooks,*args):
+    return {'storage':storage,'offset':offset,'shape':list(size),'stride':list(stride),'requires_grad':requires_grad}
+class MetadataOnly(pickle.Unpickler):
+    def find_class(self,module,name):
+        if (module,name)==('collections','OrderedDict'):return collections.OrderedDict
+        if (module,name)==('torch._utils','_rebuild_tensor_v2'):return tensor_metadata
+        if module=='torch' and name in ('FloatStorage','LongStorage','DoubleStorage','HalfStorage','BFloat16Storage','IntStorage','BoolStorage'):
+            return storage_marker
+        raise pickle.UnpicklingError('Rejected global '+module+'.'+name)
+    def persistent_load(self,pid):
+        require(isinstance(pid,tuple) and pid[0]=='storage','Unexpected persistent storage')
+        return {'kind':'storage_metadata_only','key':pid[2],'location':pid[3],'numel':pid[4]}
+def checkpoint_metadata(path):
+    with zipfile.ZipFile(path) as z:
+        matches=[x for x in z.namelist() if x.endswith('/data.pkl')]
+        require(len(matches)==1,'Expected one checkpoint metadata pickle')
+        obj=MetadataOnly(io.BytesIO(z.read(matches[0]))).load()
+        require('model' in obj and all(isinstance(v,dict) and 'shape' in v for v in obj['model'].values()),'Expected tensor shape metadata')
+        return {k:v for k,v in obj.items() if k!='model'},len(obj['model'])
+def point_metrics(y,p):
+    pred=p.argmax(axis=1)
+    cm=np.bincount(4*y+pred,minlength=16).reshape(4,4)
+    support=cm.sum(1);predicted=cm.sum(0);tp=cm.diagonal()
+    recall=np.divide(tp,support,out=np.zeros(4,dtype=float),where=support>0)
+    f1=np.divide(2*tp,support+predicted,out=np.zeros(4,dtype=float),where=(support+predicted)>0)
+    return {'macro_f1':float(f1.mean()),'accuracy':float(tp.sum()/cm.sum()),'balanced_accuracy':float(recall.mean()),
+            'recall':dict(zip(CLASSES,map(float,recall))),'support':dict(zip(CLASSES,map(int,support))),'confusion_matrix':cm.tolist()}
+
+request=read(Path(str(PFX)+'.request.json')); require(request['protocol_id']=='main_v2_ablation_v1','Request identity')
+require(sha(Path(str(PFX)+'.request.json'))=='401d3ce58f095ca732ece89d6358679eb4489221644ee37df6389fcf32e7c716','Frozen request changed')
+for group in ('source_sha256','artifacts_sha256','reference_sha256'):
+    for name,want in request[group].items():
+        require(sha(ROOT/name)==want,'Frozen request input changed: '+name)
+refs=read(Path(str(PFX)+'_runs.json'))['runs'];protocol=read(Path(str(PFX)+'.yaml'))
+require([r['model'] for r in refs]==protocol['models'],'Roster order')
+refcfg=read(ROOT/'model/configs/best_hyperpara.yaml')
+for k in ('training','data','loss_weighting','epoch_loss_diagnostics'):require(protocol[k]==refcfg[k],'Common protocol '+k)
+validation=read(ROOT/'model/reports/validation/main_v2_ablation_validation.json')
+require(validation['status']=='passed' and validation['skipped']==0 and validation['tests_run']==7,'Actual CPU validation')
+sacct_path=Path(str(PFX)+'.slurm_completion.txt');sha(sacct_path)
+slurm={r['JobID']:r for r in csv.DictReader(sacct_path.open(),delimiter='|')}
+expected_steps={'main_v2_no_positional':'3646472.27','main_v2_no_cnn_fusion':'3648681.30','main_v2_no_transformer_fusion':'3649318.8'}
+for step in expected_steps.values():require(slurm[step]['State']=='COMPLETED' and slurm[step]['ExitCode']=='0:0','Incomplete Slurm '+step)
+baseline_arrays={};runs={}
+for ref in refs:
+    model=ref['model'];run=(ROOT/ref['selection']).parent;print('AUDIT_RUN',model,flush=True)
+    cfg=read(ROOT/ref['training_config']);sel=read(ROOT/ref['selection']);man=read(run/'manifest.json');progress=read(run/'progress.json')
+    env=read(run/'environment.json');init=read(run/'initialization.json')
+    for k in ('training','data','loss_weighting','epoch_loss_diagnostics','seed','seeds'):
+        require(cfg[k]==refcfg[k],'Non-architecture change: '+model+'/'+k)
+    require(cfg['model_id']==model and cfg['training']['seed']==44,'Model/seed identity')
+    require(init['from_scratch'] is True and init['seed']==44,'Fresh seed44')
+    require(man['status']=='completed' and man['exit_code']==0 and progress['status']=='completed','Run incomplete')
+    if model!='main_v2':
+        require(man['job_id']+'.'+man['step_id']==expected_steps[model],'Actual Slurm identity')
+        task=request['launch'][model.removeprefix('main_v2_')]
+        require((ROOT/task['config']).read_bytes()==(ROOT/ref['training_config']).read_bytes(),'Submitted/resolved config mismatch')
+        require(cfg['architecture']['module']=='model.architectures.main_model_v2_ablation','Wrong ablation module')
+        expected_arch=dict(refcfg['architecture']);expected_arch['module']='model.architectures.main_model_v2_ablation'
+        expected_arch['kwargs']=dict(refcfg['architecture']['kwargs'],ablation=model.removeprefix('main_v2_'))
+        require(cfg['architecture']==expected_arch,'More than one architecture change')
+    checkpoint=ROOT/ref['checkpoint'];checkpoint_sha=sha(checkpoint)
+    require(checkpoint_sha==sel['best_checkpoint_sha256']==man['checkpoint_sha256'],'Checkpoint bytes/selection mismatch')
+    require(sha(ROOT/ref['training_config'])==man['config_sha256'],'Resolved config SHA')
+    for name,want in man['source_sha256'].items():
+        require(sha(run/'source_snapshot'/name)==want,'Training snapshot mismatch '+name)
+        require(sha(ROOT/name)==want,'Current source mismatch '+name)
+        require(request['source_sha256'][name]==want,'Frozen request/training source mismatch '+name)
+    identity={'config':cfg,'sources':man['source_sha256'],'data':{k:v for k,v in man['data'].items() if k!='directory'}}
+    runfp=digest(identity)
+    require(runfp==sel['run_fingerprint']==man['run_fingerprint'],'Recomputed run fingerprint mismatch')
+    require(digest({k:v for k,v in cfg['training'].items() if k!='seed'})==man['protocol_sha256'],'Training protocol digest')
+    for name,want in refcfg['data']['recorded_split_sha256'].items():
+        require(man['data']['split_hashes'][name]==want,'Training/validation split changed')
+    require(man['data']['stats_id']==refcfg['data']['stats_id'] and man['data']['manifest_sha256']==refcfg['data']['manifest_sha256'],'Data normalization provenance')
+    require(env['torch_threads']==8 and env['torch']=='2.8.0+cu126' and env['gpu']=='NVIDIA A100-PCIE-40GB','Training environment/resource mismatch')
+    attempts=[]
+    for path in sorted((run/'logs').glob('attempt_*/attempt.json')):
+        a=read(path);require(a['status']=='completed' and a['exit_code']==0,'Incomplete current attempt')
+        require(a['job_id']==man['job_id'] and a['step_id']==man['step_id'],'Attempt/job mismatch')
+        attempts.append({'path':str(path.relative_to(ROOT)),**a})
+        log=path.parent/'train.log'
+        require(log.exists(),'Missing training log');sha(log)
+    require(len(attempts)==1,'Expected one fresh completed training attempt')
+    sha(run/'command.sh')
+    history_path=run/'history.csv';sha(history_path);history=list(csv.DictReader(history_path.open()))
+    require(len(history)==sel['epochs_completed']==progress['epoch'],'History length mismatch')
+    best=-1.;best_epoch=0;bad=0;bad_counts=[]
+    t=cfg['training']
+    require(t['early_stopping']==t['checkpoint_monitor']=={'mode':'max','monitor':'validation_macro_f1'},'Stopping monitor')
+    require(t['patience']==12 and t['epochs']==100 and not any(k in t for k in ('min_delta','delta_loss')),'Stopping threshold')
+    for n,row in enumerate(history,1):
+        require(int(row['epoch'])==n,'Epoch sequence')
+        value=float(row['validation_macro_f1'])
+        require(math.isfinite(value),'Nonfinite F1')
+        if value>best:best=value;best_epoch=n;bad=0
+        else:bad+=1
+        require(int(row['best_epoch'])==best_epoch and int(row['bad_epochs'])==bad,'Independent history counter mismatch')
+        for key in ('best_f1','best_validation_macro_f1'):same(row[key],best,'History best F1 mismatch')
+        for key in ('train_loss','train_eval_loss','validation_loss','test_loss'):
+            require(math.isfinite(float(row[key])) and float(row[key])>=0,'Nonfinite loss '+key)
+        require(n==len(history) or bad<12,'Training continued after first patience stop')
+        bad_counts.append(bad)
+    require(bad==12 and len(history)==best_epoch+12 and sel['stopping_reason']=='patience','First exact patience12 stop')
+    require(sel['best_epoch']==progress['best_epoch']==best_epoch,'Best epoch mismatch')
+    same(sel['best_validation_macro_f1'],best,'Selection F1 mismatch')
+    same(sel['selected_validation_loss'],history[best_epoch-1]['validation_loss'],'Best validation loss mismatch')
+    for obj in (sel,progress):
+        require(obj['final_model_restored_from_best'] is True and obj['restore_final_best_epoch']==best_epoch
+                and obj['restore_final_best_checkpoint_sha256']==checkpoint_sha,'Best restoration record mismatch')
+    require(sel['test_access'] is True and sel['test_used_for_selection'] is False and sel['test_used_for_early_stopping'] is False,'Test observation disclosure/selection policy')
+    cpmeta,n_tensors=checkpoint_metadata(checkpoint)
+    require(cpmeta['epoch']==best_epoch and cpmeta['run_fingerprint']==runfp,'Checkpoint internal scalar identity')
+    same(cpmeta['validation_macro_f1'],best,'Checkpoint internal F1')
+    same(cpmeta['validation_loss'],sel['selected_validation_loss'],'Checkpoint internal loss')
+    ev=ROOT/ref['evaluation_dir'];eplan=read(ev/'evaluation_plan.json');em=read(ev/'manifest.json');metrics=read(ev/'metrics.json');ea=read(ev/'predictions/evaluation.json')
+    require(em['status']=='completed' and metrics['complete'] is True and em['seed']==metrics['seed']==44,'Evaluation incomplete')
+    require(em['model_id']==model and em['checkpoint_sha256']==checkpoint_sha,'Evaluation model/checkpoint')
+    require(eplan['run_fingerprint']==runfp and eplan['checkpoint_sha256']==checkpoint_sha
+            and eplan['selection_sha256']==sha(ROOT/ref['selection']),'Evaluation input identities')
+    require(eplan['config']==cfg and eplan['sources']==man['source_sha256'] and eplan['data']==man['data'],'Evaluation plan/config/data/source mismatch')
+    evalfp=digest(eplan);require(evalfp==em['evaluation_fingerprint'],'Independent evaluation fingerprint')
+    for p in ev.glob('*_cohort.json'):sha(p)
+    point={}
+    for cohort in COHORTS:
+        p=ev/'predictions'/(cohort+'_predictions.npz');predsha=sha(p)
+        require(predsha==metrics['cohorts'][cohort]['prediction_sha256']==em['cohorts'][cohort]['prediction_sha256'],'Cached prediction SHA')
+        require(ea[cohort]['status']=='completed' and ea[cohort]['checkpoint_sha256']==checkpoint_sha,'Cache completed checkpoint')
+        require(len(ea[cohort]['attempts'])==1 and ea[cohort]['attempts'][0]['status']=='completed','Cache attempt incomplete')
+        with np.load(p,allow_pickle=False) as arr:
+            require(str(arr['checkpoint_sha256'].item())==checkpoint_sha and str(arr['run_fingerprint'].item())==runfp,'NPZ checkpoint/run binding')
+            y=arr['y'].copy();prob=arr['probabilities'].copy();ids=arr['record_id'].astype(str);groups=arr['groups'].astype(str);primary=arr['primary'].copy()
+            cache_loss=float(arr['loss'].item())
+        require(len(ids)==len(np.unique(ids)) and len(y)==len(ids)==len(groups)==len(primary),'ID uniqueness/length')
+        require(y.dtype.kind in 'iu' and np.all((y>=0)&(y<4)) and primary.dtype.kind=='b','Labels/primary types')
+        require(prob.shape==(len(y),4) and np.isfinite(prob).all() and np.all(prob>=0) and np.all(prob<=1),'Probability range/shape')
+        require(np.max(np.abs(prob.sum(1)-1))<1e-5 and math.isfinite(cache_loss),'Probability sum/loss')
+        expected_full={'test':1798,'chapman_shaoxing':8795,'georgia':8544}[cohort]
+        expected_primary={'test':1798,'chapman_shaoxing':8795,'georgia':8486}[cohort]
+        require(len(y)==expected_full and int(primary.sum())==expected_primary,'Cohort sizes')
+        sort=np.argsort(ids,kind='stable');aligned={'record_id':ids[sort],'y':y[sort],'groups':groups[sort],'primary':primary[sort]}
+        if cohort not in baseline_arrays:baseline_arrays[cohort]=aligned
+        else:
+            for key,value in aligned.items():require(np.array_equal(value,baseline_arrays[cohort][key]),'Four-model alignment mismatch '+cohort+'/'+key)
+        values=point_metrics(y[primary],prob[primary])
+        for key in ('macro_f1','accuracy','balanced_accuracy'):
+            same(values[key],metrics['cohorts'][cohort][key],'Independent point metric mismatch '+model+'/'+cohort+'/'+key)
+            same(values[key],em['cohorts'][cohort][key],'Manifest point mismatch')
+        if cohort=='test':same(cache_loss,history[best_epoch-1]['test_loss'],'Epoch-best PTB test diagnostic/cache CE')
+        values.update(n_records=int(primary.sum()),n_cache_records=len(y),excluded_records=int((~primary).sum()),
+                      n_groups=int(len(np.unique(groups[primary]))),prediction_sha256=predsha,
+                      sorted_ids_sha256=hashlib.sha256(json.dumps(aligned['record_id'].tolist(),separators=(',',':')).encode()).hexdigest())
+        point[cohort]=values
+        print('POINT',model,cohort,json.dumps(values,sort_keys=True),flush=True)
+    runs[model]={'run_dir':str(run.relative_to(ROOT)),'seed':44,'parameter_count':init['parameter_count'],'run_fingerprint':runfp,
+                 'config_sha256':man['config_sha256'],'checkpoint_sha256':checkpoint_sha,'checkpoint_scalar_metadata':cpmeta,
+                 'checkpoint_tensor_descriptor_count':n_tensors,'history_sha256':INPUTS[str(history_path.relative_to(ROOT))],
+                 'best_epoch':best_epoch,'stop_epoch':len(history),'validation_macro_f1':best,'bad_epoch_sequence':bad_counts,
+                 'strict_first_patience12_stop_verified':True,'best_restore_record_verified':True,
+                 'evaluation_fingerprint':evalfp,'training_environment':env,'attempts':attempts,'point_metrics':point,
+                 'source_snapshot_verified':man['source_sha256'],'slurm':slurm.get(expected_steps.get(model,''))}
+result={'schema_version':1,'protocol_id':'main_v2_ablation_v1','status':'passed','exit_status':0,'started_at_utc':started,
+        'completed_at_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'completed_at_chicago':dt.datetime.now(ZoneInfo('America/Chicago')).isoformat(),
+        'scope':'Independent local artifact/hash/history/point-metric audit; no training, inference, waveform loading or bootstrap.',
+        'audit_environment':{'python':sys.version,'executable':sys.executable,'numpy':np.__version__,'platform':platform.platform(),
+                             'threads':{k:os.environ.get(k) for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS')}},
+        'method':{'confusion':'Integer bincount of 4*truth+argmax(probabilities), four fixed labels.',
+                  'macro_f1':'Arithmetic mean of per-class 2*TP/(true_support+predicted_support), zero denominator=0.',
+                  'recall':'TP/true_support, zero denominator=0. CD/STTC/HYP reported separately.',
+                  'history':'Independent strict global validation-F1 maximum and patience12 replay from initial best=-1.',
+                  'checkpoint':'Whole-file SHA and restricted metadata-only unpickler; tensor storage values never read or executed.',
+                  'alignment':'Exact record_id/y/groups/primary equality after lexical record-ID sorting across all four models.'},
+        'limits':['One seed44 per model; no training-seed uncertainty assessed.','No confidence intervals recomputed in this audit.',
+                  'Tests were previously inspected; per-epoch PTB test loss observed but never stopping/selection input.',
+                  'Best restoration is verified from selection/progress, exact checkpoint identity, source and tests; no new forward pass.',
+                  'Georgia primary excludes58 of8544 cached records and uses record bootstrap in the separate report.',
+                  'No-transformer variant retains original CLS+Max head; CLS lacks sample-dependent context.'],
+        'models':runs,'cohort_alignment_verified':True,'new_prediction_caches_verified':9,'reference_prediction_caches_verified':3,
+        'input_sha256':INPUTS,'reproduction_log':'baseline_bench/logs/main_v2_ablation_independent_audit_2026-12-07.log'}
+require(not OUT.exists(),'Audit output exists; inspect rather than overwrite')
+OUT.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n')
+print('AUDIT_PASSED',str(OUT.relative_to(ROOT)),'SHA256',hashlib.sha256(OUT.read_bytes()).hexdigest(),'INPUT_FILES',len(INPUTS),flush=True)
+
+AUDIT_PY
+REPRODUCIBLE_COMMAND_END
+AUDIT_RUN main_v2
+POINT main_v2 test {"accuracy": 0.5878754171301446, "balanced_accuracy": 0.4906122260303618, "confusion_matrix": [[778, 75, 158, 128], [32, 65, 39, 40], [38, 23, 145, 20], [65, 54, 69, 69]], "excluded_records": 0, "macro_f1": 0.4532037303552705, "n_cache_records": 1798, "n_groups": 1604, "n_records": 1798, "prediction_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374", "recall": {"CD": 0.3693181818181818, "HYP": 0.26848249027237353, "Normal": 0.6830553116769096, "STTC": 0.6415929203539823}, "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6", "support": {"CD": 176, "HYP": 257, "Normal": 1139, "STTC": 226}}
+POINT main_v2 chapman_shaoxing {"accuracy": 0.5821489482660602, "balanced_accuracy": 0.4430571825372428, "confusion_matrix": [[3872, 388, 885, 471], [201, 330, 500, 114], [167, 194, 799, 79], [257, 131, 288, 119]], "excluded_records": 0, "macro_f1": 0.41220697976027865, "n_cache_records": 8795, "n_groups": 8795, "n_records": 8795, "prediction_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71", "recall": {"CD": 0.28820960698689957, "HYP": 0.14968553459119496, "Normal": 0.6894586894586895, "STTC": 0.6448748991121872}, "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e", "support": {"CD": 1145, "HYP": 795, "Normal": 5616, "STTC": 1239}}
+POINT main_v2 georgia {"accuracy": 0.5086024039594627, "balanced_accuracy": 0.4855205170187413, "confusion_matrix": [[2032, 412, 823, 374], [140, 655, 212, 130], [361, 384, 1292, 188], [299, 396, 451, 337]], "excluded_records": 58, "macro_f1": 0.462912241350902, "n_cache_records": 8544, "n_groups": 8486, "n_records": 8486, "prediction_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40", "recall": {"CD": 0.5760773966578716, "HYP": 0.227242076871207, "Normal": 0.5580884372425158, "STTC": 0.5806741573033708}, "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed", "support": {"CD": 1137, "HYP": 1483, "Normal": 3641, "STTC": 2225}}
+AUDIT_RUN main_v2_no_positional
+POINT main_v2_no_positional test {"accuracy": 0.5906562847608454, "balanced_accuracy": 0.48371666855171414, "confusion_matrix": [[796, 103, 120, 120], [46, 72, 27, 31], [48, 15, 135, 28], [79, 52, 67, 59]], "excluded_records": 0, "macro_f1": 0.4519162199373577, "n_cache_records": 1798, "n_groups": 1604, "n_records": 1798, "prediction_sha256": "b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368", "recall": {"CD": 0.4090909090909091, "HYP": 0.22957198443579765, "Normal": 0.6988586479367866, "STTC": 0.5973451327433629}, "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6", "support": {"CD": 176, "HYP": 257, "Normal": 1139, "STTC": 226}}
+POINT main_v2_no_positional chapman_shaoxing {"accuracy": 0.6035247299602047, "balanced_accuracy": 0.4445248327980498, "confusion_matrix": [[4112, 422, 684, 398], [250, 305, 479, 111], [224, 150, 757, 108], [279, 131, 251, 134]], "excluded_records": 0, "macro_f1": 0.4213305991561458, "n_cache_records": 8795, "n_groups": 8795, "n_records": 8795, "prediction_sha256": "6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f", "recall": {"CD": 0.2663755458515284, "HYP": 0.16855345911949685, "Normal": 0.7321937321937322, "STTC": 0.6109765940274415}, "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e", "support": {"CD": 1145, "HYP": 795, "Normal": 5616, "STTC": 1239}}
+POINT main_v2_no_positional georgia {"accuracy": 0.5137874145651662, "balanced_accuracy": 0.47051883045011506, "confusion_matrix": [[2301, 393, 598, 349], [186, 583, 239, 129], [595, 243, 1147, 240], [407, 327, 420, 329]], "excluded_records": 58, "macro_f1": 0.45892009798021977, "n_cache_records": 8544, "n_groups": 8486, "n_records": 8486, "prediction_sha256": "ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231", "recall": {"CD": 0.5127528583992964, "HYP": 0.22184760620364127, "Normal": 0.6319692392199945, "STTC": 0.5155056179775281}, "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed", "support": {"CD": 1137, "HYP": 1483, "Normal": 3641, "STTC": 2225}}
+AUDIT_RUN main_v2_no_cnn_fusion
+POINT main_v2_no_cnn_fusion test {"accuracy": 0.6012235817575083, "balanced_accuracy": 0.47456439140976686, "confusion_matrix": [[822, 56, 123, 138], [49, 57, 23, 47], [58, 12, 125, 31], [79, 38, 63, 77]], "excluded_records": 0, "macro_f1": 0.4571078415064209, "n_cache_records": 1798, "n_groups": 1604, "n_records": 1798, "prediction_sha256": "6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418", "recall": {"CD": 0.32386363636363635, "HYP": 0.29961089494163423, "Normal": 0.7216856892010536, "STTC": 0.5530973451327433}, "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6", "support": {"CD": 176, "HYP": 257, "Normal": 1139, "STTC": 226}}
+POINT main_v2_no_cnn_fusion chapman_shaoxing {"accuracy": 0.6110289937464468, "balanced_accuracy": 0.4402030274670737, "confusion_matrix": [[4224, 241, 685, 466], [331, 215, 461, 138], [240, 120, 788, 91], [300, 90, 258, 147]], "excluded_records": 0, "macro_f1": 0.4162744694257167, "n_cache_records": 8795, "n_groups": 8795, "n_records": 8795, "prediction_sha256": "6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63", "recall": {"CD": 0.18777292576419213, "HYP": 0.18490566037735848, "Normal": 0.7521367521367521, "STTC": 0.6359967715899919}, "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e", "support": {"CD": 1145, "HYP": 795, "Normal": 5616, "STTC": 1239}}
+POINT main_v2_no_cnn_fusion georgia {"accuracy": 0.5214470893235919, "balanced_accuracy": 0.4768460325622683, "confusion_matrix": [[2367, 297, 566, 411], [218, 538, 167, 214], [580, 296, 1071, 278], [379, 287, 368, 449]], "excluded_records": 58, "macro_f1": 0.4709782151424206, "n_cache_records": 8544, "n_groups": 8486, "n_records": 8486, "prediction_sha256": "56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474", "recall": {"CD": 0.4731750219876869, "HYP": 0.30276466621712744, "Normal": 0.6500961274375172, "STTC": 0.4813483146067416}, "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed", "support": {"CD": 1137, "HYP": 1483, "Normal": 3641, "STTC": 2225}}
+AUDIT_RUN main_v2_no_transformer_fusion
+POINT main_v2_no_transformer_fusion test {"accuracy": 0.6290322580645161, "balanced_accuracy": 0.48432521514447213, "confusion_matrix": [[878, 58, 131, 72], [46, 62, 32, 36], [64, 8, 133, 21], [104, 31, 64, 58]], "excluded_records": 0, "macro_f1": 0.46810660506388824, "n_cache_records": 1798, "n_groups": 1604, "n_records": 1798, "prediction_sha256": "8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8", "recall": {"CD": 0.3522727272727273, "HYP": 0.22568093385214008, "Normal": 0.7708516242317822, "STTC": 0.588495575221239}, "sorted_ids_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6", "support": {"CD": 176, "HYP": 257, "Normal": 1139, "STTC": 226}}
+POINT main_v2_no_transformer_fusion chapman_shaoxing {"accuracy": 0.6146674246731098, "balanced_accuracy": 0.4395771281402163, "confusion_matrix": [[4233, 215, 945, 223], [239, 179, 605, 122], [187, 94, 892, 66], [300, 73, 320, 102]], "excluded_records": 0, "macro_f1": 0.4030667008060798, "n_cache_records": 8795, "n_groups": 8795, "n_records": 8795, "prediction_sha256": "1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291", "recall": {"CD": 0.15633187772925763, "HYP": 0.12830188679245283, "Normal": 0.7537393162393162, "STTC": 0.7199354317998385}, "sorted_ids_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e", "support": {"CD": 1145, "HYP": 795, "Normal": 5616, "STTC": 1239}}
+POINT main_v2_no_transformer_fusion georgia {"accuracy": 0.5292246052321471, "balanced_accuracy": 0.4660091646585376, "confusion_matrix": [[2488, 206, 707, 240], [255, 488, 213, 181], [603, 177, 1201, 244], [474, 260, 435, 314]], "excluded_records": 58, "macro_f1": 0.46368808795213, "n_cache_records": 8544, "n_groups": 8486, "n_records": 8486, "prediction_sha256": "310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0", "recall": {"CD": 0.4291996481970097, "HYP": 0.21173297370195548, "Normal": 0.6833287558363087, "STTC": 0.5397752808988764}, "sorted_ids_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed", "support": {"CD": 1137, "HYP": 1483, "Normal": 3641, "STTC": 2225}}
+AUDIT_PASSED baseline_bench/protocols/main_v2_ablation_v1.completion_audit.json SHA256 8b60b2ce84db655b7c89221b841cd6cf262b8f8b1e26f9f23d86d963c5a02826 INPUT_FILES 144
+
+END_CHICAGO=2026-12-07T16:55:42.840254-06:00 EXIT_STATUS=0

@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.47999556449605413,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4913184113554533,
+      "seed43_validation_macro_f1": 0.4757783691146984,
+      "seed44_validation_macro_f1": 0.4728899130180107,
+      "std_validation_macro_f1": 0.009911656794233604,
+      "weight_decay": 0.01
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.4790474611133475,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4918216596027322,
+      "seed43_validation_macro_f1": 0.47090740123396185,
+      "seed44_validation_macro_f1": 0.47441332250334833,
+      "std_validation_macro_f1": 0.011200802706566787,
+      "weight_decay": 0.05
+    }
+  ],
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "selection_rule": "descending mean of best fold-9 Macro-F1 over seeds 42,43,44; configuration SHA256 breaks exact ties; no seed selected",
+  "std_definition": "sample standard deviation, ddof=1 across seeds 42/43/44"
+}

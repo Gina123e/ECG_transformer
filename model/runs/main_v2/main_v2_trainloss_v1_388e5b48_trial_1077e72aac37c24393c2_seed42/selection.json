@@ -1,0 +1,28 @@
+{
+  "best_checkpoint_sha256": "3488bbc96d0497a36cc857e048989779eb53f765c50d7720e588c5722af20622",
+  "best_epoch": 6,
+  "best_train_loss": 0.06904849207593142,
+  "best_validation_macro_f1": 0.474852667646689,
+  "checkpoint_monitor": {
+    "mode": "max",
+    "monitor": "validation_macro_f1"
+  },
+  "checkpoint_tie_rule": "earlier epoch",
+  "completed_at_utc": "2026-12-07T08:17:20.310062+00:00",
+  "early_stopping": {
+    "mode": "min",
+    "monitor": "train_loss"
+  },
+  "early_stopping_rule": "strict new minimum epoch training loss; no delta threshold",
+  "epochs_completed": 100,
+  "model_id": "main_v2",
+  "run_fingerprint": "07d9a9b5d914256ef16eaba781c77f630319d215372d1165f3e03788bee0324b",
+  "seed": 42,
+  "selected_validation_loss": 0.9996191014040097,
+  "selected_validation_macro_f1": 0.474852667646689,
+  "selection_data": "PTB-XL fold 9 only",
+  "selection_metric": "validation_macro_f1",
+  "selection_mode": "max",
+  "stopping_reason": "epoch_limit",
+  "test_access": false
+}

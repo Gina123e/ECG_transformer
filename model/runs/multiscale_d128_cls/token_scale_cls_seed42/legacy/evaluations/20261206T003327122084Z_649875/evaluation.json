@@ -1,0 +1,77 @@
+{
+  "architecture": {
+    "blocks_per_branch": 1,
+    "branch_final_norm": true,
+    "classes": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "cls_readout": {
+      "cls_initialization": "normal_std_0.02",
+      "dropout": 0.1,
+      "embedding": 128,
+      "extra_encoder_blocks": 0,
+      "feedforward": false,
+      "heads": 4,
+      "key_value": "all_500_fused_patch_tokens",
+      "layer_norm": "after_residual",
+      "learned_tokens": 1,
+      "patch_positions": "existing_fixed_sinusoidal_added_before_local_branches",
+      "query": "learned_cls",
+      "residual": "cls_plus_attention"
+    },
+    "dropout": 0.1,
+    "embedding": 128,
+    "feedforward": 256,
+    "gate": [
+      384,
+      32,
+      3
+    ],
+    "heads": 4,
+    "input": [
+      12,
+      2500
+    ],
+    "patch_samples": 5,
+    "pooling": "cls_attention_pooling_after_scale_fusion",
+    "position": "fixed_sinusoidal",
+    "pre_norm": true,
+    "readout": "cls",
+    "sampling_rate": 500,
+    "tokens": 500,
+    "windows": [
+      5,
+      10,
+      20
+    ]
+  },
+  "batch_size": 64,
+  "bootstrap": 1000,
+  "cohorts": [
+    "test",
+    "chapman_shaoxing",
+    "georgia"
+  ],
+  "device": "cuda",
+  "readout": "cls",
+  "save_gates": 8,
+  "selection": {
+    "best_epoch": 15,
+    "best_validation_macro_f1": 0.43508379265131397,
+    "checkpoint": "best.pt",
+    "checkpoint_sha256": "09ae886a56e668abb6e985e2973db5a25689a58df0820c3e64b724572efc31ae",
+    "completed_epochs": 27,
+    "config_fingerprint": "82a205d8d13cae87a43c6e6c3a5ae9adaabbe479c6ace7f7e5d9857ff3f3eb49",
+    "data_fingerprint": "58d22acb061a10a0a717ea1b4c6391123265bbbc82e84e26c856e66b52c2e740",
+    "frozen": true,
+    "frozen_at": "2026-12-06T00:32:38.584536+00:00",
+    "reason": "early_stopping",
+    "source_sha256": "28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030",
+    "test_and_external_evaluated": false
+  },
+  "started_at": "2026-12-06T00:33:27.125319+00:00",
+  "workers": 0
+}

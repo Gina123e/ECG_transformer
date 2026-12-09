@@ -1,0 +1,73 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_config_projection",
+  "model_id": "v0_nope",
+  "run_id": "cnn_transformer_nope_seed42",
+  "seed": 42,
+  "original_config": "legacy/config.json",
+  "original_config_sha256": "e9e6034a4fccfe915122b5d495d253c80df02838f17164ae701c43763147b336",
+  "training": {
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "bootstrap": 1000,
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": true,
+    "epochs": 100,
+    "grad_clip": null,
+    "loss": "unweighted cross entropy",
+    "lr": 0.0003,
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "precision": "bf16",
+    "scheduler": null,
+    "seed": 42,
+    "selection": "highest validation Macro-F1, earlier on ties",
+    "shuffle": true,
+    "threads": 8,
+    "weight_decay": 0.01,
+    "workers": 0
+  },
+  "architecture": {
+    "d_model": 160,
+    "dropout": 0.3,
+    "feedforward": 2560,
+    "heads": 5,
+    "layers": 4,
+    "learned_positional_scale": false,
+    "patch": 32,
+    "pooling": "CLS plus mean",
+    "positional_encoding": "none",
+    "stride": 16,
+    "tokens_including_cls": 158,
+    "use_se": true
+  },
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "note": "Projected for inspection; unchanged original config remains authoritative. Not a new train.py input."
+}

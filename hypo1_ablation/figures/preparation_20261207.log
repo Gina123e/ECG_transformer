@@ -1,0 +1,19 @@
+START_UTC=2026-12-07T23:32:41.131408+00:00
+TASK=hypo1_ablation figures packaging and reproducible render
+RESOURCES=1_CPU_no_GPU
+LOCAL_ENV_PROBE=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -c import matplotlib,numpy
+LOCAL_ENV_PROBE_EXIT=1 ModuleNotFoundError: matplotlib; existing remote environment reused; no package installation
+REMOTE_ENV_PROBE=ssh TACC /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -c import matplotlib
+REMOTE_ENV_PROBE_EXIT=0 Matplotlib 3.11.2
+STATUS_PROBE=squeue -j 3649318,3648681 -s -o %.18i %.12j %.10T %.14N
+STATUS_PROBE_WARNING=Invalid job step format specification T; only .batch steps present on both allocations
+FAILED_RENDER_COMMAND=PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python srun --jobid=3649318 --nodes=1 --ntasks=1 --cpus-per-task=1 --gres=none --exact --exclusive --export=ALL bash figures/render.sh
+FAILED_RENDER_EXIT=1 TACC submission requires explicit -p partition; no compute step or figures generated
+RETRY_COMMAND=PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --nodes=1 --ntasks=1 --cpus-per-task=1 --gres=none --exact --exclusive --export=ALL bash figures/render.sh
+RETRY_1_EXIT=1 TACC submission requires explicit -t time; no compute step or figures generated
+RETRY_2_COMMAND=PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --time=00:05:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --gres=none --exact --exclusive --export=ALL bash figures/render.sh
+RETRY_2_EXIT=0
+SLURM_COMPLETION=3649318.9|bash|COMPLETED|0:0|2026-12-07T17:32:52_CST|2026-12-07T17:33:02_CST|AllocCPUS1
+SYNCHRONIZATION=rsync -a TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/figures/ hypo1_ablation/figures/ EXIT0
+VISUAL_QA=PASS original2PNGs + new2PNGs opened with view_image; no clipping/overlap, intervals within ranges, correct labels and directions
+END_UTC=2026-12-07T23:33:46.338894+00:00 EXIT_STATUS=0

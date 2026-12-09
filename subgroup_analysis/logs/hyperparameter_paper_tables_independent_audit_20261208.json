@@ -1,0 +1,1305 @@
+{
+  "status": "pass",
+  "started_at_utc": "2026-12-08T10:12:20.800287+00:00",
+  "ended_at_utc": "2026-12-08T10:12:20.852100+00:00",
+  "local_date": "2026-12-08",
+  "timezone": "America/Chicago",
+  "job_id": null,
+  "exit_status": 0,
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "command": "python3 - (inline read-only independent audit of CSVs, rendering manifest, captions, and SHA256 archives; only this audit JSON written)",
+  "audit_method": "Separate Python standard-library calculations; renderer module was not imported or executed. Source values, display formats, emphasis, coverage, stage codes, and reference differences recalculated directly from CSV. Full SHA256 checks against frozen manifests. PNGs visually inspected separately using view_image.",
+  "audit_target_manifest_sha256": "42d238aad91e0292e2635e572c8bc7657adb64281408b1521a632101fa4d4d74",
+  "audit_target_started_at_utc": "2026-12-08T10:10:42.762025+00:00",
+  "checked_counts": {
+    "row_coverage": 2,
+    "cell_count": 3,
+    "field_coverage": 86,
+    "cell_source_value": 645,
+    "cell_display_rounding": 645,
+    "cell_bold": 645,
+    "cell_fontsize": 645,
+    "reference": 43,
+    "seed_alignment": 43,
+    "best_run": 2,
+    "stage_count": 1,
+    "render_input_hash": 3,
+    "render_output_hash": 5,
+    "renderer_hash": 1,
+    "font_hash": 1,
+    "preserved_hpo_artifact_hash": 4,
+    "preserved_hpo_script_hash": 2,
+    "archive_source_hash": 225,
+    "preserved_subgroup_artifact_hash": 30,
+    "preserved_prior_paper_artifact_hash": 37,
+    "layout_metadata": 2,
+    "png_dimensions": 2,
+    "caption_semantic_check": 7,
+    "caption_ratio": 3
+  },
+  "source_stage_counts": {
+    "R1 LR/WD": 9,
+    "R2 dropout": 6,
+    "R3 FFN": 4,
+    "HP seed confirmation": 4,
+    "Class-weight grid": 17,
+    "Weight seed confirmation": 2,
+    "Prior retraining": 1
+  },
+  "source_seed_counts": {
+    "42": 36,
+    "43": 3,
+    "44": 4
+  },
+  "visual_review": {
+    "status": "pass",
+    "files": [
+      "figures/table1_model_macro_f1_paper.png",
+      "figures/table2_model_hyperparameters_paper.png"
+    ],
+    "findings": "Both PNGs inspected. All43rows present in each; aligned values; no clipping, overlap, or missing glyphs; appropriate black-and-white horizontal-rule styling. Table1 threeblocks and table2 stage rules readable. External captions required for publication context.",
+    "image_dimensions": {
+      "table1": [
+        4320,
+        1872
+      ],
+      "table2": [
+        4320,
+        4632
+      ]
+    }
+  },
+  "scope_exclusions": [
+    "README.md intentionally excluded from historical paper artifact preservation because this task updates reproducibility documentation.",
+    "Actual PDF rasterization and font embedding checked independently by root agent."
+  ],
+  "diagnostic_history": [
+    {
+      "command": "python3 - (manifest schema probe)",
+      "exit_status": 1,
+      "error": "TypeError: unhashable type: slice while probing previous paper files as a list; corrected to dictionary inspection; no artifacts changed."
+    }
+  ],
+  "sha256_checks": {
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/table1_model_macro_f1.csv": {
+      "expected": "1a1c435829f8af8897bdcc6f33332453d31d94f6cd1dfd461a72f97c777dae00",
+      "actual": "1a1c435829f8af8897bdcc6f33332453d31d94f6cd1dfd461a72f97c777dae00"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/table2_model_hyperparameters.csv": {
+      "expected": "ff8ee70a9ac413ef1891175fa3ec0ce88181d8633bfb335b701446f0d6d53615",
+      "actual": "ff8ee70a9ac413ef1891175fa3ec0ce88181d8633bfb335b701446f0d6d53615"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/hyperparameter_tables_manifest.json": {
+      "expected": "95d769d96c78f758c0cf092cbb29a868ce12b0058b2d7ead948895943058e3a7",
+      "actual": "95d769d96c78f758c0cf092cbb29a868ce12b0058b2d7ead948895943058e3a7"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/table1_model_macro_f1_paper.png": {
+      "expected": "d8926f855a3e9c9270fe469f8a17390b1864540d90ec64878ef469f5c2dffcde",
+      "actual": "d8926f855a3e9c9270fe469f8a17390b1864540d90ec64878ef469f5c2dffcde"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/table1_model_macro_f1_paper.pdf": {
+      "expected": "210ed9c79942864a11d73331a37e6e9a7c1eb6228966181dd55730cdc256b344",
+      "actual": "210ed9c79942864a11d73331a37e6e9a7c1eb6228966181dd55730cdc256b344"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/table2_model_hyperparameters_paper.png": {
+      "expected": "c938abb8e999b0d3e8fd5c16814c51e026aefa647bab34f3f36a0860f1adac5d",
+      "actual": "c938abb8e999b0d3e8fd5c16814c51e026aefa647bab34f3f36a0860f1adac5d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/table2_model_hyperparameters_paper.pdf": {
+      "expected": "9661d083d10edd218cbbb9f5fe5c6978ff7afa9bad4f775f1313d7c8a08e80ed",
+      "actual": "9661d083d10edd218cbbb9f5fe5c6978ff7afa9bad4f775f1313d7c8a08e80ed"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/HYPERPARAMETER_TABLE_CAPTIONS.md": {
+      "expected": "49f5100e19018a220b7d2c5c7ea730c0d7940c4481aa44beded8171b41c6640e",
+      "actual": "49f5100e19018a220b7d2c5c7ea730c0d7940c4481aa44beded8171b41c6640e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/render_hyperparameter_tables.py": {
+      "expected": "bd32c50e2a13b4c18aa46ceaee95b21122cbc1492be3c3bd94d56553820bfe90",
+      "actual": "bd32c50e2a13b4c18aa46ceaee95b21122cbc1492be3c3bd94d56553820bfe90"
+    },
+    "/System/Library/Fonts/Supplemental/Times New Roman.ttf": {
+      "expected": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+      "actual": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/HYPERPARAMETER_TABLES.md": {
+      "expected": "c5724b41dea097d4ca284cb2f4849d12a393164a1ad93fbb9eaae2b9ff1587c3",
+      "actual": "c5724b41dea097d4ca284cb2f4849d12a393164a1ad93fbb9eaae2b9ff1587c3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/hyperparameter_tables.xlsx": {
+      "expected": "bb1f894817952b46e38b291f299e4a3193438e410f6d7b2d430020cde9fb6aac",
+      "actual": "bb1f894817952b46e38b291f299e4a3193438e410f6d7b2d430020cde9fb6aac"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/export_hyperparameter_tables.mjs": {
+      "expected": "b647da702cb74f191c9caf75a764561d5931ceae6381e6417f6068204a4d9c14",
+      "actual": "b647da702cb74f191c9caf75a764561d5931ceae6381e6417f6068204a4d9c14"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_hyperparameter_tables.sh": {
+      "expected": "bbaac9edffdfcf486973f93e3c1b1a54f44fb9eb2ff74c1cef9e7dc6e98497bb",
+      "actual": "bbaac9edffdfcf486973f93e3c1b1a54f44fb9eb2ff74c1cef9e7dc6e98497bb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/artifact_manifest.json": {
+      "expected": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b",
+      "actual": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json": {
+      "expected": "7f5539caf72e38011975926df90640f3ea16f874d8e504640cb823894ca0576b",
+      "actual": "7f5539caf72e38011975926df90640f3ea16f874d8e504640cb823894ca0576b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/protocol.json": {
+      "expected": "0a53e981d8ad94f25d30c4c561640b7cff9b7d8b141c7ebb6531e54cad272f90",
+      "actual": "0a53e981d8ad94f25d30c4c561640b7cff9b7d8b141c7ebb6531e54cad272f90"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/data_contract.json": {
+      "expected": "b26dc786a135a8130a8cf3e2dc32d47945246163cab5a175cc6460ed46d0f60c",
+      "actual": "b26dc786a135a8130a8cf3e2dc32d47945246163cab5a175cc6460ed46d0f60c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r1_fresh_plan.json": {
+      "expected": "cb7acb8a4949bf3d7408cc34b6fecd61725a97b99a0ec2076e42c80b149f46c7",
+      "actual": "cb7acb8a4949bf3d7408cc34b6fecd61725a97b99a0ec2076e42c80b149f46c7"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r2_dropout_plan.json": {
+      "expected": "9a5e3dad77c6b76ddf5c9a59d6101bdcb992fe414ff30ede70ea9065a28fa5bf",
+      "actual": "9a5e3dad77c6b76ddf5c9a59d6101bdcb992fe414ff30ede70ea9065a28fa5bf"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r3_feedforward_plan.json": {
+      "expected": "a28d5bc8dcaad05c6d7182ad0da0fa121d07eae43d517108c614360216736be4",
+      "actual": "a28d5bc8dcaad05c6d7182ad0da0fa121d07eae43d517108c614360216736be4"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/hp_confirmation_plan.json": {
+      "expected": "3c29c9e44577b9e483673f7738bc9b84efe7e5cb396d87a7422763d29e2c58d4",
+      "actual": "3c29c9e44577b9e483673f7738bc9b84efe7e5cb396d87a7422763d29e2c58d4"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_grid_plan.json": {
+      "expected": "572e0a9f43cfdd4f1107a3a9eafe872317adaa5a422fe8572332710aff225499",
+      "actual": "572e0a9f43cfdd4f1107a3a9eafe872317adaa5a422fe8572332710aff225499"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_confirmation_plan.json": {
+      "expected": "3779acc8c73b23f6e3164fc9719dabe1db802a71de21017310d842d3a239037d",
+      "actual": "3779acc8c73b23f6e3164fc9719dabe1db802a71de21017310d842d3a239037d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/config.resolved.yaml": {
+      "expected": "cadfefd5e1dacac3415efa525bb78f857ec8e071789930e4d8990626756f1d77",
+      "actual": "cadfefd5e1dacac3415efa525bb78f857ec8e071789930e4d8990626756f1d77"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_001.yaml": {
+      "expected": "cadfefd5e1dacac3415efa525bb78f857ec8e071789930e4d8990626756f1d77",
+      "actual": "cadfefd5e1dacac3415efa525bb78f857ec8e071789930e4d8990626756f1d77"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/selection.json": {
+      "expected": "fba3683dc21df3719d63e327660df7e21ea2d07f03e1c832ef742aed83bcdb68",
+      "actual": "fba3683dc21df3719d63e327660df7e21ea2d07f03e1c832ef742aed83bcdb68"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/manifest.json": {
+      "expected": "903dfb8bb3a1680e930a39a54ff5018c5b44a7dc38354890a84b9ec036cfcb66",
+      "actual": "903dfb8bb3a1680e930a39a54ff5018c5b44a7dc38354890a84b9ec036cfcb66"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/history.csv": {
+      "expected": "92f8527b2a085dbb6662b8a84ab4b9d3ff87a1c45fcf26116ef8e14717a49c8d",
+      "actual": "92f8527b2a085dbb6662b8a84ab4b9d3ff87a1c45fcf26116ef8e14717a49c8d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/config.resolved.yaml": {
+      "expected": "c129993a848a5f8e4de511dfa0940d0a726a8f17ff79d42174af07b7405fd2a1",
+      "actual": "c129993a848a5f8e4de511dfa0940d0a726a8f17ff79d42174af07b7405fd2a1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_002.yaml": {
+      "expected": "c129993a848a5f8e4de511dfa0940d0a726a8f17ff79d42174af07b7405fd2a1",
+      "actual": "c129993a848a5f8e4de511dfa0940d0a726a8f17ff79d42174af07b7405fd2a1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/selection.json": {
+      "expected": "f908f94c5395d21ec9a7afea34f376711aef5fec823dd8088394d00dfa9129c6",
+      "actual": "f908f94c5395d21ec9a7afea34f376711aef5fec823dd8088394d00dfa9129c6"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/manifest.json": {
+      "expected": "ac9aef30f43ac12fac48c0036c1db7a95ac5686ff23aa121f6ab572f392bef88",
+      "actual": "ac9aef30f43ac12fac48c0036c1db7a95ac5686ff23aa121f6ab572f392bef88"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/history.csv": {
+      "expected": "caa82747bc7fde49058e82c2fc253aadec6dce52440d0d89c6d93268fbfb0789",
+      "actual": "caa82747bc7fde49058e82c2fc253aadec6dce52440d0d89c6d93268fbfb0789"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/config.resolved.yaml": {
+      "expected": "b3bf31d63979d6f5990da27f6207666086e64f6015483e62f0fd28821fb07904",
+      "actual": "b3bf31d63979d6f5990da27f6207666086e64f6015483e62f0fd28821fb07904"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_003.yaml": {
+      "expected": "b3bf31d63979d6f5990da27f6207666086e64f6015483e62f0fd28821fb07904",
+      "actual": "b3bf31d63979d6f5990da27f6207666086e64f6015483e62f0fd28821fb07904"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/selection.json": {
+      "expected": "786094e63ec338803dc82df6fd73dc99465cb9ba3eb89656ff3ae4a2c8d392a1",
+      "actual": "786094e63ec338803dc82df6fd73dc99465cb9ba3eb89656ff3ae4a2c8d392a1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/manifest.json": {
+      "expected": "5bb86f80e0f88488dbc18bc023a550dd5b8b62ae25ba0640fc4e46977784be73",
+      "actual": "5bb86f80e0f88488dbc18bc023a550dd5b8b62ae25ba0640fc4e46977784be73"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/history.csv": {
+      "expected": "d38ba750164e0cf35a1888e469ad74f54094f8325c31b4e8594f63d423f4a3d9",
+      "actual": "d38ba750164e0cf35a1888e469ad74f54094f8325c31b4e8594f63d423f4a3d9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/config.resolved.yaml": {
+      "expected": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62",
+      "actual": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_004.yaml": {
+      "expected": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62",
+      "actual": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/selection.json": {
+      "expected": "00088d0d22f3664eeb5d04102a61273bee0edd2fa11709803151f6b7a343359b",
+      "actual": "00088d0d22f3664eeb5d04102a61273bee0edd2fa11709803151f6b7a343359b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/manifest.json": {
+      "expected": "e957693af9a1bdc9c0b2faccf1f6914e78c356808c1fbe4093cdeee1b205ac6f",
+      "actual": "e957693af9a1bdc9c0b2faccf1f6914e78c356808c1fbe4093cdeee1b205ac6f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/history.csv": {
+      "expected": "e2e74ed3ceeb490fbe8c26a66973d97fb85f519cf63fda31a81607b0f152fd2b",
+      "actual": "e2e74ed3ceeb490fbe8c26a66973d97fb85f519cf63fda31a81607b0f152fd2b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/config.resolved.yaml": {
+      "expected": "b6b74c6d89a7e11d2377a83d6f03028f801b0fc11f727e8f86355115157d5b2f",
+      "actual": "b6b74c6d89a7e11d2377a83d6f03028f801b0fc11f727e8f86355115157d5b2f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_005.yaml": {
+      "expected": "b6b74c6d89a7e11d2377a83d6f03028f801b0fc11f727e8f86355115157d5b2f",
+      "actual": "b6b74c6d89a7e11d2377a83d6f03028f801b0fc11f727e8f86355115157d5b2f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/selection.json": {
+      "expected": "439b6714c73de83b716abdc7e83eb1aaaaf02f91195eaa05b372a13f85a535a5",
+      "actual": "439b6714c73de83b716abdc7e83eb1aaaaf02f91195eaa05b372a13f85a535a5"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/manifest.json": {
+      "expected": "f25355a886630c00fae099bf6195c20ebe193b5c16315bb989630a84e10d5aea",
+      "actual": "f25355a886630c00fae099bf6195c20ebe193b5c16315bb989630a84e10d5aea"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/history.csv": {
+      "expected": "09d6786c82f5da53fa1f2ebec3a874962d80f72191789d28cb2bb85d798528e0",
+      "actual": "09d6786c82f5da53fa1f2ebec3a874962d80f72191789d28cb2bb85d798528e0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/config.resolved.yaml": {
+      "expected": "2ee6ac3d189ee95ed18a25dc65ccb84dd080c6618e28144125a85e314ace7a87",
+      "actual": "2ee6ac3d189ee95ed18a25dc65ccb84dd080c6618e28144125a85e314ace7a87"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_006.yaml": {
+      "expected": "2ee6ac3d189ee95ed18a25dc65ccb84dd080c6618e28144125a85e314ace7a87",
+      "actual": "2ee6ac3d189ee95ed18a25dc65ccb84dd080c6618e28144125a85e314ace7a87"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/selection.json": {
+      "expected": "46002d134e159190996c0c6d75601274617ae79b3044243b7fe91169af67c741",
+      "actual": "46002d134e159190996c0c6d75601274617ae79b3044243b7fe91169af67c741"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/manifest.json": {
+      "expected": "d436a1057cf5438c56430954960f7e9e985ab7aa4ce8d24fe8c375e4ae7949bc",
+      "actual": "d436a1057cf5438c56430954960f7e9e985ab7aa4ce8d24fe8c375e4ae7949bc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/history.csv": {
+      "expected": "4d925bb2d5cd137401d672446d434d0f1c375143866aaefb3c732f6672085c8e",
+      "actual": "4d925bb2d5cd137401d672446d434d0f1c375143866aaefb3c732f6672085c8e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/config.resolved.yaml": {
+      "expected": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34",
+      "actual": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_007.yaml": {
+      "expected": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34",
+      "actual": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/selection.json": {
+      "expected": "303f4b52ac270b4876a4c9820bc2e24e0045542922ad87a7ea3dbb9cb1dd478e",
+      "actual": "303f4b52ac270b4876a4c9820bc2e24e0045542922ad87a7ea3dbb9cb1dd478e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/manifest.json": {
+      "expected": "658e1740f56f6d5948237c9a810b162029fd3f05bbcf1b3167824dd08ba58c6a",
+      "actual": "658e1740f56f6d5948237c9a810b162029fd3f05bbcf1b3167824dd08ba58c6a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/history.csv": {
+      "expected": "4014e35423b8c5579a5c69adefaede981bea09db4aabfd2dfc64ba77e7604725",
+      "actual": "4014e35423b8c5579a5c69adefaede981bea09db4aabfd2dfc64ba77e7604725"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/config.resolved.yaml": {
+      "expected": "8c05dd59c4f416f8ba7e3c1b845f6b1208e3447cf494bf060dd1e463710d9398",
+      "actual": "8c05dd59c4f416f8ba7e3c1b845f6b1208e3447cf494bf060dd1e463710d9398"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_008.yaml": {
+      "expected": "8c05dd59c4f416f8ba7e3c1b845f6b1208e3447cf494bf060dd1e463710d9398",
+      "actual": "8c05dd59c4f416f8ba7e3c1b845f6b1208e3447cf494bf060dd1e463710d9398"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/selection.json": {
+      "expected": "2b5e9683a17e759d19030886e2b6f4b9f37e9d172ed27b11c73f56cac29fd610",
+      "actual": "2b5e9683a17e759d19030886e2b6f4b9f37e9d172ed27b11c73f56cac29fd610"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/manifest.json": {
+      "expected": "f2925f35520a48fad83c1ea71b1af91ad599e5e88b42311280f801612a6d8b99",
+      "actual": "f2925f35520a48fad83c1ea71b1af91ad599e5e88b42311280f801612a6d8b99"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/history.csv": {
+      "expected": "af012eaa2bc91ad1170bf3a56c0740572feba64ee370a34d5c07cfe85334a907",
+      "actual": "af012eaa2bc91ad1170bf3a56c0740572feba64ee370a34d5c07cfe85334a907"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/config.resolved.yaml": {
+      "expected": "2853a286c3e789de47b494135e36f78c0baed194d178698eb45a19222fbe907d",
+      "actual": "2853a286c3e789de47b494135e36f78c0baed194d178698eb45a19222fbe907d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_009.yaml": {
+      "expected": "2853a286c3e789de47b494135e36f78c0baed194d178698eb45a19222fbe907d",
+      "actual": "2853a286c3e789de47b494135e36f78c0baed194d178698eb45a19222fbe907d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/selection.json": {
+      "expected": "2ffed81b607457138a34ae2b9fae7e7b735a0c9d0cc8593773594f98991c8b5a",
+      "actual": "2ffed81b607457138a34ae2b9fae7e7b735a0c9d0cc8593773594f98991c8b5a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/manifest.json": {
+      "expected": "597bcd6c8ad1d882adea71a41dbac31f37e189e65314e7fa2b89d86e5bab638b",
+      "actual": "597bcd6c8ad1d882adea71a41dbac31f37e189e65314e7fa2b89d86e5bab638b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/history.csv": {
+      "expected": "3140e81d2162216bc4e572e11e6e1fa03cf1862cd76d0acb5dc8891081523cb3",
+      "actual": "3140e81d2162216bc4e572e11e6e1fa03cf1862cd76d0acb5dc8891081523cb3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/config.resolved.yaml": {
+      "expected": "c98e2809972357600ceab34ecd37d9118d9ae85a9fcfbec05af5cb86ddb41dff",
+      "actual": "c98e2809972357600ceab34ecd37d9118d9ae85a9fcfbec05af5cb86ddb41dff"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_010.yaml": {
+      "expected": "c98e2809972357600ceab34ecd37d9118d9ae85a9fcfbec05af5cb86ddb41dff",
+      "actual": "c98e2809972357600ceab34ecd37d9118d9ae85a9fcfbec05af5cb86ddb41dff"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/selection.json": {
+      "expected": "d5dc978d188e1240bea8e4531d571d70d481fd60f45c44c64d5b8988053e0f0b",
+      "actual": "d5dc978d188e1240bea8e4531d571d70d481fd60f45c44c64d5b8988053e0f0b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/manifest.json": {
+      "expected": "adce59091f1e362ee6fb0b6057a6ee94ab472dbd4feb9ef887121322769b0a92",
+      "actual": "adce59091f1e362ee6fb0b6057a6ee94ab472dbd4feb9ef887121322769b0a92"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/history.csv": {
+      "expected": "a0a9bd163bd136b662d2c3700d074a1b94d65fc609486758d0dcfa2b1e148308",
+      "actual": "a0a9bd163bd136b662d2c3700d074a1b94d65fc609486758d0dcfa2b1e148308"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/config.resolved.yaml": {
+      "expected": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053",
+      "actual": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_011.yaml": {
+      "expected": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053",
+      "actual": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/selection.json": {
+      "expected": "b0142c38e2dac019da96384cab61bd7edee419e40f1a083f389f0035d4471405",
+      "actual": "b0142c38e2dac019da96384cab61bd7edee419e40f1a083f389f0035d4471405"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/manifest.json": {
+      "expected": "c863976ddef7537a6f61a630d843c4cc79238a9bfaa7b5a8ae9e9e88c5872a78",
+      "actual": "c863976ddef7537a6f61a630d843c4cc79238a9bfaa7b5a8ae9e9e88c5872a78"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/history.csv": {
+      "expected": "88b68063a82dcbdefb32036889acb86c9350d3ae1d05b33d4b4fb5f9571c77dc",
+      "actual": "88b68063a82dcbdefb32036889acb86c9350d3ae1d05b33d4b4fb5f9571c77dc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/config.resolved.yaml": {
+      "expected": "84e5a40d04489fd2009d585ad5cf94ba0668ae02d15255b72e4e57df3a684504",
+      "actual": "84e5a40d04489fd2009d585ad5cf94ba0668ae02d15255b72e4e57df3a684504"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_012.yaml": {
+      "expected": "84e5a40d04489fd2009d585ad5cf94ba0668ae02d15255b72e4e57df3a684504",
+      "actual": "84e5a40d04489fd2009d585ad5cf94ba0668ae02d15255b72e4e57df3a684504"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/selection.json": {
+      "expected": "8887f9600f3a9b3fac4ae50d510296df03695daec13ddd9962e4270836ef723a",
+      "actual": "8887f9600f3a9b3fac4ae50d510296df03695daec13ddd9962e4270836ef723a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/manifest.json": {
+      "expected": "7deb8ba47c0604434752e99a27dcc2fa53b0c720638357fb008d8f300b766763",
+      "actual": "7deb8ba47c0604434752e99a27dcc2fa53b0c720638357fb008d8f300b766763"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/history.csv": {
+      "expected": "3010bbd2905987619322e90220d0ac40406669e06d7183d084ac8b90caaa4caa",
+      "actual": "3010bbd2905987619322e90220d0ac40406669e06d7183d084ac8b90caaa4caa"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/config.resolved.yaml": {
+      "expected": "e7099c596a78dcba1d26e546589c34478892265ca014e71ddeac374abbc04d9d",
+      "actual": "e7099c596a78dcba1d26e546589c34478892265ca014e71ddeac374abbc04d9d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_013.yaml": {
+      "expected": "e7099c596a78dcba1d26e546589c34478892265ca014e71ddeac374abbc04d9d",
+      "actual": "e7099c596a78dcba1d26e546589c34478892265ca014e71ddeac374abbc04d9d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/selection.json": {
+      "expected": "75775e47b04f9a022694816b8dab0aa96a6970fa7b402488e5d0b78751714c9d",
+      "actual": "75775e47b04f9a022694816b8dab0aa96a6970fa7b402488e5d0b78751714c9d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/manifest.json": {
+      "expected": "429841d277ce84791dff436d47129ab09b8bf4532db8eddb2be17beefadc82b1",
+      "actual": "429841d277ce84791dff436d47129ab09b8bf4532db8eddb2be17beefadc82b1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/history.csv": {
+      "expected": "fa9d8e163439897149a1bdea9dcb0af45d4bb3cf7c4b83dde9d12eaf420b6c32",
+      "actual": "fa9d8e163439897149a1bdea9dcb0af45d4bb3cf7c4b83dde9d12eaf420b6c32"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/config.resolved.yaml": {
+      "expected": "b8cec96f63217e9c757dbd25d63f6bf2a767bb7a6e7be846bd626dd6b8702f5d",
+      "actual": "b8cec96f63217e9c757dbd25d63f6bf2a767bb7a6e7be846bd626dd6b8702f5d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_014.yaml": {
+      "expected": "b8cec96f63217e9c757dbd25d63f6bf2a767bb7a6e7be846bd626dd6b8702f5d",
+      "actual": "b8cec96f63217e9c757dbd25d63f6bf2a767bb7a6e7be846bd626dd6b8702f5d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/selection.json": {
+      "expected": "f8ef499e685b37b7abba7d8fb898d58384a4df8e50eafa97b33d6cd104defd98",
+      "actual": "f8ef499e685b37b7abba7d8fb898d58384a4df8e50eafa97b33d6cd104defd98"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/manifest.json": {
+      "expected": "58e8705f6f52ee48b319548c27e8e2b1f2c2020d6e07e74e6a02438dd41a859d",
+      "actual": "58e8705f6f52ee48b319548c27e8e2b1f2c2020d6e07e74e6a02438dd41a859d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/history.csv": {
+      "expected": "044ffe72e29f7185d1b45578a07d1d3d8e91bf4f4c7324e3e6cfef8de716cc8e",
+      "actual": "044ffe72e29f7185d1b45578a07d1d3d8e91bf4f4c7324e3e6cfef8de716cc8e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/config.resolved.yaml": {
+      "expected": "40072a74b36f9eb66df1b1fe0ca50bcf5df5984d98c8a43d6d5b6cab4ae80338",
+      "actual": "40072a74b36f9eb66df1b1fe0ca50bcf5df5984d98c8a43d6d5b6cab4ae80338"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_015.yaml": {
+      "expected": "40072a74b36f9eb66df1b1fe0ca50bcf5df5984d98c8a43d6d5b6cab4ae80338",
+      "actual": "40072a74b36f9eb66df1b1fe0ca50bcf5df5984d98c8a43d6d5b6cab4ae80338"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/selection.json": {
+      "expected": "ffca932465c8e85edf4c780bb3ccf1efa0a18759939881c3af07934cc5b5e7c3",
+      "actual": "ffca932465c8e85edf4c780bb3ccf1efa0a18759939881c3af07934cc5b5e7c3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/manifest.json": {
+      "expected": "b372187e3c2b9e66bf7e5519bf37882f8228c6527c4c7920fc99948e4c562411",
+      "actual": "b372187e3c2b9e66bf7e5519bf37882f8228c6527c4c7920fc99948e4c562411"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/history.csv": {
+      "expected": "119aaea9fc2dfa60c3665d6c707227a85d4feacf891558cf42388ddb802c323e",
+      "actual": "119aaea9fc2dfa60c3665d6c707227a85d4feacf891558cf42388ddb802c323e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/config.resolved.yaml": {
+      "expected": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea",
+      "actual": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_016.yaml": {
+      "expected": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea",
+      "actual": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/selection.json": {
+      "expected": "d0b7c03c0af04db9dd1a2be4f24b77d50ad5b0b9dfab36486b69bc2d06d03b98",
+      "actual": "d0b7c03c0af04db9dd1a2be4f24b77d50ad5b0b9dfab36486b69bc2d06d03b98"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/manifest.json": {
+      "expected": "6c7a4eff78fe4d974c8db4f0dc53b3123c61afc54faf003188ad936c96d4b4cd",
+      "actual": "6c7a4eff78fe4d974c8db4f0dc53b3123c61afc54faf003188ad936c96d4b4cd"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/history.csv": {
+      "expected": "01ca68d341c6e720a7d2245043baf2c775677ad4c8d71840ec26c52de953f041",
+      "actual": "01ca68d341c6e720a7d2245043baf2c775677ad4c8d71840ec26c52de953f041"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/config.resolved.yaml": {
+      "expected": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b",
+      "actual": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_017.yaml": {
+      "expected": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b",
+      "actual": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/selection.json": {
+      "expected": "adb04997f423df2ed12e2e0f1c47ec17213afc2ea6899ec0a1441fad0e64af39",
+      "actual": "adb04997f423df2ed12e2e0f1c47ec17213afc2ea6899ec0a1441fad0e64af39"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/manifest.json": {
+      "expected": "3cc64106e6f1dce0cf7017d57939babb33e24765c7712bea5325c256886b828d",
+      "actual": "3cc64106e6f1dce0cf7017d57939babb33e24765c7712bea5325c256886b828d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/history.csv": {
+      "expected": "c07242326c2fddf2a1fe04a63ad900c7733fc91a96a1fcfea4ca5c645aff6419",
+      "actual": "c07242326c2fddf2a1fe04a63ad900c7733fc91a96a1fcfea4ca5c645aff6419"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/config.resolved.yaml": {
+      "expected": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261",
+      "actual": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_018.yaml": {
+      "expected": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261",
+      "actual": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/selection.json": {
+      "expected": "993021e86796c397e4d99f55b36f3ee499760c9515d5213605f9c54a1cb80cca",
+      "actual": "993021e86796c397e4d99f55b36f3ee499760c9515d5213605f9c54a1cb80cca"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/manifest.json": {
+      "expected": "9b252864a34c36e1042c114ea5a373e37cecca53c30d20adb6f3bdee9c7df1bb",
+      "actual": "9b252864a34c36e1042c114ea5a373e37cecca53c30d20adb6f3bdee9c7df1bb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/history.csv": {
+      "expected": "6a067cd2313195bef52b76e9b83ba86a914ee0c0785e81938d6fe150d779fc05",
+      "actual": "6a067cd2313195bef52b76e9b83ba86a914ee0c0785e81938d6fe150d779fc05"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/config.resolved.yaml": {
+      "expected": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c",
+      "actual": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_019.yaml": {
+      "expected": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c",
+      "actual": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/selection.json": {
+      "expected": "fcd571d8c3a0b9e1e93a52cf7e2958ab55222f7bcb6ae540bf7025a6e7a70760",
+      "actual": "fcd571d8c3a0b9e1e93a52cf7e2958ab55222f7bcb6ae540bf7025a6e7a70760"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/manifest.json": {
+      "expected": "d2e19fe8722178588bd5adbc8c0b0318cd5185cdf38f8b6f7f5c8d68b87f214a",
+      "actual": "d2e19fe8722178588bd5adbc8c0b0318cd5185cdf38f8b6f7f5c8d68b87f214a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/history.csv": {
+      "expected": "328cb206c51c144a04c5c37639fceeedd5bcfc8699fe55fbde0b84042c76f416",
+      "actual": "328cb206c51c144a04c5c37639fceeedd5bcfc8699fe55fbde0b84042c76f416"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/config.resolved.yaml": {
+      "expected": "80f6dc0470ba9a795a4a275baa2a4161b882aee4c741d2fa0a88093e5763e387",
+      "actual": "80f6dc0470ba9a795a4a275baa2a4161b882aee4c741d2fa0a88093e5763e387"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_020.yaml": {
+      "expected": "80f6dc0470ba9a795a4a275baa2a4161b882aee4c741d2fa0a88093e5763e387",
+      "actual": "80f6dc0470ba9a795a4a275baa2a4161b882aee4c741d2fa0a88093e5763e387"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/selection.json": {
+      "expected": "1d4e2705281fe71eb7fbfd6116fdb97aa13e146a716956caafaa828ce9dada4a",
+      "actual": "1d4e2705281fe71eb7fbfd6116fdb97aa13e146a716956caafaa828ce9dada4a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/manifest.json": {
+      "expected": "5b86b28a5311fe09111206b447f6c336cb503208a6ff8175b74a4aaae3a6261a",
+      "actual": "5b86b28a5311fe09111206b447f6c336cb503208a6ff8175b74a4aaae3a6261a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/history.csv": {
+      "expected": "222128b3a13a6b8af3463480304280b84c2b232a984fb80a04686221043ee105",
+      "actual": "222128b3a13a6b8af3463480304280b84c2b232a984fb80a04686221043ee105"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/config.resolved.yaml": {
+      "expected": "33d92a307f87229edf4cef048adbb7b03ca6dfac4498cb82e62dc6824cefb5d0",
+      "actual": "33d92a307f87229edf4cef048adbb7b03ca6dfac4498cb82e62dc6824cefb5d0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_021.yaml": {
+      "expected": "33d92a307f87229edf4cef048adbb7b03ca6dfac4498cb82e62dc6824cefb5d0",
+      "actual": "33d92a307f87229edf4cef048adbb7b03ca6dfac4498cb82e62dc6824cefb5d0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/selection.json": {
+      "expected": "b2a1613d6dd7a0b37f0ef61cb291dfe60337859e372d8a55502dd64de3de463b",
+      "actual": "b2a1613d6dd7a0b37f0ef61cb291dfe60337859e372d8a55502dd64de3de463b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/manifest.json": {
+      "expected": "020f0ce0f51e459131bcff3afcc9ca5bcfe20f519e75af70b17a43dc3ac74f28",
+      "actual": "020f0ce0f51e459131bcff3afcc9ca5bcfe20f519e75af70b17a43dc3ac74f28"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/history.csv": {
+      "expected": "990058e14c5a43724e9c0633e111e04dc059bb6900dbf87f36c765fef3c50224",
+      "actual": "990058e14c5a43724e9c0633e111e04dc059bb6900dbf87f36c765fef3c50224"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/config.resolved.yaml": {
+      "expected": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e",
+      "actual": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_022.yaml": {
+      "expected": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e",
+      "actual": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/selection.json": {
+      "expected": "124c87446175965bcfd07a9185c7b09b98967008eb13a00c3192bbf35a89f7cd",
+      "actual": "124c87446175965bcfd07a9185c7b09b98967008eb13a00c3192bbf35a89f7cd"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/manifest.json": {
+      "expected": "65d321d0598f2773173ea853b74ffcf160c62c6651098075ff81a5af15116000",
+      "actual": "65d321d0598f2773173ea853b74ffcf160c62c6651098075ff81a5af15116000"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/history.csv": {
+      "expected": "5bf2b9290b725f0a37308f154ed2aafddae9e3431dbda2d1ba021e3860d918e4",
+      "actual": "5bf2b9290b725f0a37308f154ed2aafddae9e3431dbda2d1ba021e3860d918e4"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/config.resolved.yaml": {
+      "expected": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615",
+      "actual": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_023.yaml": {
+      "expected": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615",
+      "actual": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/selection.json": {
+      "expected": "dc1a344c07351475fb867b3e1c77c30876b78cd253a1d70c6af755d002c4b9e0",
+      "actual": "dc1a344c07351475fb867b3e1c77c30876b78cd253a1d70c6af755d002c4b9e0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/manifest.json": {
+      "expected": "f2e9f18c96407bf98f35d2958eb0c37cd14ade7e2a6743cbd11f8ea0c4b75432",
+      "actual": "f2e9f18c96407bf98f35d2958eb0c37cd14ade7e2a6743cbd11f8ea0c4b75432"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/history.csv": {
+      "expected": "e35741d357d752808d189994667fb4718585bb0095f6ab9f5380f99ba17dd09a",
+      "actual": "e35741d357d752808d189994667fb4718585bb0095f6ab9f5380f99ba17dd09a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/config.resolved.yaml": {
+      "expected": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a",
+      "actual": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_024.yaml": {
+      "expected": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a",
+      "actual": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/selection.json": {
+      "expected": "ec28c11b6c8cdc63ca017521a69b095abbd0197a63eeea5aaab2f79f37fd4771",
+      "actual": "ec28c11b6c8cdc63ca017521a69b095abbd0197a63eeea5aaab2f79f37fd4771"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/manifest.json": {
+      "expected": "70ee043421255ebe87425620d481d2136c39e5855cdfb8242cd0b51112132d2a",
+      "actual": "70ee043421255ebe87425620d481d2136c39e5855cdfb8242cd0b51112132d2a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/history.csv": {
+      "expected": "da91519a4bd34a68a6bcd0b0aca30971befd3c7156fc1b441165f85690033ab6",
+      "actual": "da91519a4bd34a68a6bcd0b0aca30971befd3c7156fc1b441165f85690033ab6"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/config.resolved.yaml": {
+      "expected": "daf4b47e7fc19233889813c545062b1b316bd2cf8ea02830d3421304dec1af90",
+      "actual": "daf4b47e7fc19233889813c545062b1b316bd2cf8ea02830d3421304dec1af90"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_025.yaml": {
+      "expected": "daf4b47e7fc19233889813c545062b1b316bd2cf8ea02830d3421304dec1af90",
+      "actual": "daf4b47e7fc19233889813c545062b1b316bd2cf8ea02830d3421304dec1af90"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/selection.json": {
+      "expected": "8046bf5808a81d7ddc47ac088c44d03b4a86fba76a780c47fd436fc61bbcfa92",
+      "actual": "8046bf5808a81d7ddc47ac088c44d03b4a86fba76a780c47fd436fc61bbcfa92"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/manifest.json": {
+      "expected": "15aadd286f8d3ed2fe72a9331e63366868d7d06eb78d436456078b3be03a7849",
+      "actual": "15aadd286f8d3ed2fe72a9331e63366868d7d06eb78d436456078b3be03a7849"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/history.csv": {
+      "expected": "e9973730d3555e29a7c449ddd80310657a6e9d217d6e68510168147e7d277370",
+      "actual": "e9973730d3555e29a7c449ddd80310657a6e9d217d6e68510168147e7d277370"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/config.resolved.yaml": {
+      "expected": "0898799d44869cd88b9e8629656b96982c659c627a633c5c570f812dd111d991",
+      "actual": "0898799d44869cd88b9e8629656b96982c659c627a633c5c570f812dd111d991"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_026.yaml": {
+      "expected": "0898799d44869cd88b9e8629656b96982c659c627a633c5c570f812dd111d991",
+      "actual": "0898799d44869cd88b9e8629656b96982c659c627a633c5c570f812dd111d991"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/selection.json": {
+      "expected": "5e8b96fc24de9bedc2a22c862a9e4fb576ad7e251716976d9385b0b32bd8b120",
+      "actual": "5e8b96fc24de9bedc2a22c862a9e4fb576ad7e251716976d9385b0b32bd8b120"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/manifest.json": {
+      "expected": "70896695686a34e40de459cd7a78f420bcf9d192b6a8512cc4a1e918c3eb5b78",
+      "actual": "70896695686a34e40de459cd7a78f420bcf9d192b6a8512cc4a1e918c3eb5b78"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/history.csv": {
+      "expected": "f752b073753f5f82e28b1e7d3d2490950f89cd1ecc8d40a3cb8d460d9b013f89",
+      "actual": "f752b073753f5f82e28b1e7d3d2490950f89cd1ecc8d40a3cb8d460d9b013f89"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/config.resolved.yaml": {
+      "expected": "95b11278439cba8aac5ebaaa1d8df55e3dad61f9b97e262b413e86db7f1b7e3b",
+      "actual": "95b11278439cba8aac5ebaaa1d8df55e3dad61f9b97e262b413e86db7f1b7e3b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_027.yaml": {
+      "expected": "95b11278439cba8aac5ebaaa1d8df55e3dad61f9b97e262b413e86db7f1b7e3b",
+      "actual": "95b11278439cba8aac5ebaaa1d8df55e3dad61f9b97e262b413e86db7f1b7e3b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/selection.json": {
+      "expected": "8430b8eedf95d6c54a06b462e03ca68c0f2d5d60ddbdf61f459d16e57dd46e7c",
+      "actual": "8430b8eedf95d6c54a06b462e03ca68c0f2d5d60ddbdf61f459d16e57dd46e7c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/manifest.json": {
+      "expected": "311b597cbd87ed0bfc40ea2b56ed78b14dc42a3c66d69a5d5b4c4a14e5a4c496",
+      "actual": "311b597cbd87ed0bfc40ea2b56ed78b14dc42a3c66d69a5d5b4c4a14e5a4c496"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/history.csv": {
+      "expected": "f882657fc89e815230db1a76f66b16306a3087ed6f0abcba99e7b35a23ab1bff",
+      "actual": "f882657fc89e815230db1a76f66b16306a3087ed6f0abcba99e7b35a23ab1bff"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/config.resolved.yaml": {
+      "expected": "336ba6eba95b86ae512e48e7b21bea892a4d8a5bf45a93d3733e7c9487184c6d",
+      "actual": "336ba6eba95b86ae512e48e7b21bea892a4d8a5bf45a93d3733e7c9487184c6d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_028.yaml": {
+      "expected": "336ba6eba95b86ae512e48e7b21bea892a4d8a5bf45a93d3733e7c9487184c6d",
+      "actual": "336ba6eba95b86ae512e48e7b21bea892a4d8a5bf45a93d3733e7c9487184c6d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/selection.json": {
+      "expected": "2a71f49e75b20f8dda2848652843063b823786faeba3f947a05f7de7df10c80a",
+      "actual": "2a71f49e75b20f8dda2848652843063b823786faeba3f947a05f7de7df10c80a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/manifest.json": {
+      "expected": "d70309a274fa7b91a85b9c0bfebbcc573098a13c86752dfc63601e86fdfffc77",
+      "actual": "d70309a274fa7b91a85b9c0bfebbcc573098a13c86752dfc63601e86fdfffc77"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/history.csv": {
+      "expected": "a960a0505b3855c0bef8f1c92bec6704ed3e357a137814f0a9cd8818be815039",
+      "actual": "a960a0505b3855c0bef8f1c92bec6704ed3e357a137814f0a9cd8818be815039"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/config.resolved.yaml": {
+      "expected": "9dcfdf64970122382d7468e28b6461dd5efdb343be70eacff04e730a58c5a407",
+      "actual": "9dcfdf64970122382d7468e28b6461dd5efdb343be70eacff04e730a58c5a407"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_029.yaml": {
+      "expected": "9dcfdf64970122382d7468e28b6461dd5efdb343be70eacff04e730a58c5a407",
+      "actual": "9dcfdf64970122382d7468e28b6461dd5efdb343be70eacff04e730a58c5a407"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/selection.json": {
+      "expected": "aaa8a12c024e917741208809d961d265de4cfeae559631910c575cd41a2adbf3",
+      "actual": "aaa8a12c024e917741208809d961d265de4cfeae559631910c575cd41a2adbf3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/manifest.json": {
+      "expected": "fcc402f448fdf912d6b26f5bbf57d2335cc81929476dfb76fb894d6148d544eb",
+      "actual": "fcc402f448fdf912d6b26f5bbf57d2335cc81929476dfb76fb894d6148d544eb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/history.csv": {
+      "expected": "34301b36ef54d357c009456299526d8ea4b7791548bfea9eef3b208152bfbc31",
+      "actual": "34301b36ef54d357c009456299526d8ea4b7791548bfea9eef3b208152bfbc31"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/config.resolved.yaml": {
+      "expected": "9c86b66d755cb2ed0d15529fd474d4773039133ff59c7194bac31830f8fc726e",
+      "actual": "9c86b66d755cb2ed0d15529fd474d4773039133ff59c7194bac31830f8fc726e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_030.yaml": {
+      "expected": "9c86b66d755cb2ed0d15529fd474d4773039133ff59c7194bac31830f8fc726e",
+      "actual": "9c86b66d755cb2ed0d15529fd474d4773039133ff59c7194bac31830f8fc726e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/selection.json": {
+      "expected": "d023ce87b252fd8609558c9efabaa434e8367064e8aa1117006523b43de41c37",
+      "actual": "d023ce87b252fd8609558c9efabaa434e8367064e8aa1117006523b43de41c37"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/manifest.json": {
+      "expected": "c557faea21bd3706ebbd88a970b973c89e76989b94b82dfd7ceb243b013832bf",
+      "actual": "c557faea21bd3706ebbd88a970b973c89e76989b94b82dfd7ceb243b013832bf"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/history.csv": {
+      "expected": "16b92edd7359312b4dc3f31414c8b8162251fec9835823e06e6d15f82c71fbd1",
+      "actual": "16b92edd7359312b4dc3f31414c8b8162251fec9835823e06e6d15f82c71fbd1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/config.resolved.yaml": {
+      "expected": "6e30d2a8439fb136a878d2d5274aa4e7fcfdefb55a1ac7f82edcf47197d1fcfe",
+      "actual": "6e30d2a8439fb136a878d2d5274aa4e7fcfdefb55a1ac7f82edcf47197d1fcfe"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_031.yaml": {
+      "expected": "6e30d2a8439fb136a878d2d5274aa4e7fcfdefb55a1ac7f82edcf47197d1fcfe",
+      "actual": "6e30d2a8439fb136a878d2d5274aa4e7fcfdefb55a1ac7f82edcf47197d1fcfe"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/selection.json": {
+      "expected": "59f8c60d06b4776cc7a0cc79ccc7c18324d6d827a2d5d557627da33890715ca0",
+      "actual": "59f8c60d06b4776cc7a0cc79ccc7c18324d6d827a2d5d557627da33890715ca0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/manifest.json": {
+      "expected": "f0aa4fe936eeae0365a25be5beaee9db67b2436be3c157bd0515fcd2f38302ac",
+      "actual": "f0aa4fe936eeae0365a25be5beaee9db67b2436be3c157bd0515fcd2f38302ac"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/history.csv": {
+      "expected": "5deb8efe74232b30ce95dce3eedd154accb5a82dbd25fbdffee3fa2cf7959ad3",
+      "actual": "5deb8efe74232b30ce95dce3eedd154accb5a82dbd25fbdffee3fa2cf7959ad3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/config.resolved.yaml": {
+      "expected": "08bba566d724e6e88cc984556ba897caaaa6aa99538f431da369022caac5a04c",
+      "actual": "08bba566d724e6e88cc984556ba897caaaa6aa99538f431da369022caac5a04c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_032.yaml": {
+      "expected": "08bba566d724e6e88cc984556ba897caaaa6aa99538f431da369022caac5a04c",
+      "actual": "08bba566d724e6e88cc984556ba897caaaa6aa99538f431da369022caac5a04c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/selection.json": {
+      "expected": "f2d927f476a26805eb1bf5f7f047a54bdd011ed1344e38ed29a294bd817848eb",
+      "actual": "f2d927f476a26805eb1bf5f7f047a54bdd011ed1344e38ed29a294bd817848eb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/manifest.json": {
+      "expected": "e12a368c4823e168116f8b9895c0041f3235b5be2584a1a671b0ec0cf74adab5",
+      "actual": "e12a368c4823e168116f8b9895c0041f3235b5be2584a1a671b0ec0cf74adab5"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/history.csv": {
+      "expected": "a7c8f5ea5929b758b9f6cba3b9ce1c67af0f9f4dc8aa3fbf5433bf54701c5e54",
+      "actual": "a7c8f5ea5929b758b9f6cba3b9ce1c67af0f9f4dc8aa3fbf5433bf54701c5e54"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/config.resolved.yaml": {
+      "expected": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df",
+      "actual": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_033.yaml": {
+      "expected": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df",
+      "actual": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/selection.json": {
+      "expected": "ced1048e7d44c2183b2bbdfa5397265e5d84ebd90a3bffb0251a871353ce3ce0",
+      "actual": "ced1048e7d44c2183b2bbdfa5397265e5d84ebd90a3bffb0251a871353ce3ce0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/manifest.json": {
+      "expected": "524bafcb55e435ce20f85d470e9c5a2b901ba2c0c12d3997d3ff47a9abcd5efc",
+      "actual": "524bafcb55e435ce20f85d470e9c5a2b901ba2c0c12d3997d3ff47a9abcd5efc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/history.csv": {
+      "expected": "e221b16a4bb14b6699a7ba9112cdd232c5f4fe664ae73fcb0c91fb1fb69bd85d",
+      "actual": "e221b16a4bb14b6699a7ba9112cdd232c5f4fe664ae73fcb0c91fb1fb69bd85d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/config.resolved.yaml": {
+      "expected": "a0f37a1355abeb7d168184312e3ed2ed114bfa607083f34db0ca54a1c41b668f",
+      "actual": "a0f37a1355abeb7d168184312e3ed2ed114bfa607083f34db0ca54a1c41b668f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_034.yaml": {
+      "expected": "a0f37a1355abeb7d168184312e3ed2ed114bfa607083f34db0ca54a1c41b668f",
+      "actual": "a0f37a1355abeb7d168184312e3ed2ed114bfa607083f34db0ca54a1c41b668f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/selection.json": {
+      "expected": "8b25e3687bdb3470b0df19274cf5a4e9d3dc9bfb6c17bc3c4671c71e5023087f",
+      "actual": "8b25e3687bdb3470b0df19274cf5a4e9d3dc9bfb6c17bc3c4671c71e5023087f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/manifest.json": {
+      "expected": "1640eb1ab5d9c5c77ab6b8394b7729e6cc66cdce4dcd913d8e1b89c790134469",
+      "actual": "1640eb1ab5d9c5c77ab6b8394b7729e6cc66cdce4dcd913d8e1b89c790134469"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/history.csv": {
+      "expected": "bf4bfc0bf18200b6fe1ed8c4884362a8cdff5a59e157ad59ad489afdc8302fc7",
+      "actual": "bf4bfc0bf18200b6fe1ed8c4884362a8cdff5a59e157ad59ad489afdc8302fc7"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/config.resolved.yaml": {
+      "expected": "fdfd841f98c19f83d3b78ca76f315e6bf9686c98520e5de88da5023d85ca5edd",
+      "actual": "fdfd841f98c19f83d3b78ca76f315e6bf9686c98520e5de88da5023d85ca5edd"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_035.yaml": {
+      "expected": "fdfd841f98c19f83d3b78ca76f315e6bf9686c98520e5de88da5023d85ca5edd",
+      "actual": "fdfd841f98c19f83d3b78ca76f315e6bf9686c98520e5de88da5023d85ca5edd"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/selection.json": {
+      "expected": "6444aad4a8f6b814cafd095d89b59a924222072e13172e553943672adc4a490b",
+      "actual": "6444aad4a8f6b814cafd095d89b59a924222072e13172e553943672adc4a490b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/manifest.json": {
+      "expected": "4ab504cea18572d4da2b8e46ca4749b9073fcf558c0eb90987c200bd23d661a0",
+      "actual": "4ab504cea18572d4da2b8e46ca4749b9073fcf558c0eb90987c200bd23d661a0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/history.csv": {
+      "expected": "567d12f769c21d84f294eeb0933a5f1963b81b3e703832a636fdd8b2c9eec967",
+      "actual": "567d12f769c21d84f294eeb0933a5f1963b81b3e703832a636fdd8b2c9eec967"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/config.resolved.yaml": {
+      "expected": "35e0b1683e6ea9bde5e432c41cf11ec781e1be2dbfb5f98a7d27a3582b1ed7da",
+      "actual": "35e0b1683e6ea9bde5e432c41cf11ec781e1be2dbfb5f98a7d27a3582b1ed7da"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_036.yaml": {
+      "expected": "35e0b1683e6ea9bde5e432c41cf11ec781e1be2dbfb5f98a7d27a3582b1ed7da",
+      "actual": "35e0b1683e6ea9bde5e432c41cf11ec781e1be2dbfb5f98a7d27a3582b1ed7da"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/selection.json": {
+      "expected": "4db5abd72380b9e70e04bbe85c0965a184688c8ae94cfc2ae29ada53ab422833",
+      "actual": "4db5abd72380b9e70e04bbe85c0965a184688c8ae94cfc2ae29ada53ab422833"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/manifest.json": {
+      "expected": "eea1af8a4bf24d62e170abfe6fca0a532ef3eed11dc94228e713d2a7657db9db",
+      "actual": "eea1af8a4bf24d62e170abfe6fca0a532ef3eed11dc94228e713d2a7657db9db"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/history.csv": {
+      "expected": "c53d4dec29b7efb7bb563e691c2da5a820213994bfc37a8a71f604e6c5fc0ddf",
+      "actual": "c53d4dec29b7efb7bb563e691c2da5a820213994bfc37a8a71f604e6c5fc0ddf"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/config.resolved.yaml": {
+      "expected": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d",
+      "actual": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_037.yaml": {
+      "expected": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d",
+      "actual": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/selection.json": {
+      "expected": "34474c609fc5a16f68c9b3b09b77028f4df69fe5ba0285a69651ffc6d95d2b49",
+      "actual": "34474c609fc5a16f68c9b3b09b77028f4df69fe5ba0285a69651ffc6d95d2b49"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/manifest.json": {
+      "expected": "2691a6d100e37e6446e4ba9ee87e2f8e5a0ef5e0edf1a1f80a415dc0e2095b51",
+      "actual": "2691a6d100e37e6446e4ba9ee87e2f8e5a0ef5e0edf1a1f80a415dc0e2095b51"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/history.csv": {
+      "expected": "4b794376d0dc9cbbf276deb94a9dfc02d50d199e94fe33065c22f22388ddb14e",
+      "actual": "4b794376d0dc9cbbf276deb94a9dfc02d50d199e94fe33065c22f22388ddb14e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/config.resolved.yaml": {
+      "expected": "78a8cdf76d3046ae3b4d4b9eb1fdde4d92079868971b7742ea6e7fc3f1c816ff",
+      "actual": "78a8cdf76d3046ae3b4d4b9eb1fdde4d92079868971b7742ea6e7fc3f1c816ff"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_038.yaml": {
+      "expected": "78a8cdf76d3046ae3b4d4b9eb1fdde4d92079868971b7742ea6e7fc3f1c816ff",
+      "actual": "78a8cdf76d3046ae3b4d4b9eb1fdde4d92079868971b7742ea6e7fc3f1c816ff"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/selection.json": {
+      "expected": "9494b956366164e5b741a8559b556038281fb9aa75ee1a7bbfa3a8bd2819742a",
+      "actual": "9494b956366164e5b741a8559b556038281fb9aa75ee1a7bbfa3a8bd2819742a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/manifest.json": {
+      "expected": "226764aac16c5054c777770458f875045dc7f551d341e27907421b89603c026a",
+      "actual": "226764aac16c5054c777770458f875045dc7f551d341e27907421b89603c026a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/history.csv": {
+      "expected": "787dd28ca83c0111f1d1a40be3167ddcf28276777dc2a5644094e204e26fa5dd",
+      "actual": "787dd28ca83c0111f1d1a40be3167ddcf28276777dc2a5644094e204e26fa5dd"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/config.resolved.yaml": {
+      "expected": "f804ae3bac7b677b5ceee016e31b286de337f3a8f136ffc8f1acf3682fb53846",
+      "actual": "f804ae3bac7b677b5ceee016e31b286de337f3a8f136ffc8f1acf3682fb53846"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_039.yaml": {
+      "expected": "f804ae3bac7b677b5ceee016e31b286de337f3a8f136ffc8f1acf3682fb53846",
+      "actual": "f804ae3bac7b677b5ceee016e31b286de337f3a8f136ffc8f1acf3682fb53846"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/selection.json": {
+      "expected": "1737ff235ffac9868f12418927ac3eddb6be812609d85953e6e9009ac52fe70c",
+      "actual": "1737ff235ffac9868f12418927ac3eddb6be812609d85953e6e9009ac52fe70c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/manifest.json": {
+      "expected": "1e19008f6d502cf9ee58b9c4d32706c4f42928e1fc8bd8bd83ff07ecd39d60da",
+      "actual": "1e19008f6d502cf9ee58b9c4d32706c4f42928e1fc8bd8bd83ff07ecd39d60da"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/history.csv": {
+      "expected": "dbe6bc1fd57be80ba9565e7c68a4b7a9346ef322c0b576833d5f7fcb70a6f4b5",
+      "actual": "dbe6bc1fd57be80ba9565e7c68a4b7a9346ef322c0b576833d5f7fcb70a6f4b5"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/config.resolved.yaml": {
+      "expected": "5817d9fbb7b6025a8575073e03728ba4641c22da4bd9f2982cc66cecc38c928f",
+      "actual": "5817d9fbb7b6025a8575073e03728ba4641c22da4bd9f2982cc66cecc38c928f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_040.yaml": {
+      "expected": "5817d9fbb7b6025a8575073e03728ba4641c22da4bd9f2982cc66cecc38c928f",
+      "actual": "5817d9fbb7b6025a8575073e03728ba4641c22da4bd9f2982cc66cecc38c928f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/selection.json": {
+      "expected": "bda4336970d3b1c9a362015c46bdc91bdd5ca9040bf5cbaed2f88121c6746b56",
+      "actual": "bda4336970d3b1c9a362015c46bdc91bdd5ca9040bf5cbaed2f88121c6746b56"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/manifest.json": {
+      "expected": "d561f1d2d939251332f96f204931bdb1b3d2696171ec49e26211ab30e4c40406",
+      "actual": "d561f1d2d939251332f96f204931bdb1b3d2696171ec49e26211ab30e4c40406"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/history.csv": {
+      "expected": "d90239add574d1db45ad34a71891cabc316b0a37b27b11f030f8b801a9be61e2",
+      "actual": "d90239add574d1db45ad34a71891cabc316b0a37b27b11f030f8b801a9be61e2"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/config.resolved.yaml": {
+      "expected": "1b2366377090089f79393674760cbb084a96b6560bb60e910ffe3cfa4b6a0dba",
+      "actual": "1b2366377090089f79393674760cbb084a96b6560bb60e910ffe3cfa4b6a0dba"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_041.yaml": {
+      "expected": "1b2366377090089f79393674760cbb084a96b6560bb60e910ffe3cfa4b6a0dba",
+      "actual": "1b2366377090089f79393674760cbb084a96b6560bb60e910ffe3cfa4b6a0dba"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/selection.json": {
+      "expected": "9883810533d175602c48144bc75be884f0420d9d4c8bec89ec7f7e43e42cb6b5",
+      "actual": "9883810533d175602c48144bc75be884f0420d9d4c8bec89ec7f7e43e42cb6b5"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/manifest.json": {
+      "expected": "26b2cadbae9ad8074310e5210f186e9c314df9806755fe1a0eca9b02e79f32ba",
+      "actual": "26b2cadbae9ad8074310e5210f186e9c314df9806755fe1a0eca9b02e79f32ba"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/history.csv": {
+      "expected": "32ea43c904f00524d4abd8e93bb062b482994f3bda0d0865505de7b0e8e52e38",
+      "actual": "32ea43c904f00524d4abd8e93bb062b482994f3bda0d0865505de7b0e8e52e38"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/config.resolved.yaml": {
+      "expected": "0ca0760ebd6f027d72ae203845cc7f8e2e0ec9737409c1ebbc84df9f5e96c817",
+      "actual": "0ca0760ebd6f027d72ae203845cc7f8e2e0ec9737409c1ebbc84df9f5e96c817"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_042.yaml": {
+      "expected": "0ca0760ebd6f027d72ae203845cc7f8e2e0ec9737409c1ebbc84df9f5e96c817",
+      "actual": "0ca0760ebd6f027d72ae203845cc7f8e2e0ec9737409c1ebbc84df9f5e96c817"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/selection.json": {
+      "expected": "01f398d036c5d2c61c251275dc8e9305a5c1e94397ad54d7e067a131ac92f510",
+      "actual": "01f398d036c5d2c61c251275dc8e9305a5c1e94397ad54d7e067a131ac92f510"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/manifest.json": {
+      "expected": "6ba549839ba4456aa5a4eb66bbd65d78c841e3031179533243a1fc5744f2d1c1",
+      "actual": "6ba549839ba4456aa5a4eb66bbd65d78c841e3031179533243a1fc5744f2d1c1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/history.csv": {
+      "expected": "93a5c7af60febf8e5e2e070a7c33ece255c8fe44c59a1dacba7ad6285b3558a4",
+      "actual": "93a5c7af60febf8e5e2e070a7c33ece255c8fe44c59a1dacba7ad6285b3558a4"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/config.resolved.yaml": {
+      "expected": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "actual": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_043.yaml": {
+      "expected": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "actual": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/selection.json": {
+      "expected": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+      "actual": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/manifest.json": {
+      "expected": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+      "actual": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/history.csv": {
+      "expected": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+      "actual": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/REPORT.md": {
+      "expected": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+      "actual": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion.pdf": {
+      "expected": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6",
+      "actual": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion.png": {
+      "expected": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc",
+      "actual": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error.pdf": {
+      "expected": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb",
+      "actual": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error.png": {
+      "expected": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930",
+      "actual": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall.pdf": {
+      "expected": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61",
+      "actual": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall.png": {
+      "expected": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c",
+      "actual": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error.pdf": {
+      "expected": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e",
+      "actual": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error.png": {
+      "expected": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da",
+      "actual": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall.pdf": {
+      "expected": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6",
+      "actual": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall.png": {
+      "expected": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20",
+      "actual": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations.pdf": {
+      "expected": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37",
+      "actual": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations.png": {
+      "expected": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120",
+      "actual": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site.pdf": {
+      "expected": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641",
+      "actual": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site.png": {
+      "expected": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f",
+      "actual": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device.pdf": {
+      "expected": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7",
+      "actual": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device.png": {
+      "expected": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490",
+      "actual": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity.pdf": {
+      "expected": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443",
+      "actual": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity.png": {
+      "expected": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9",
+      "actual": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/plot_manifest.json": {
+      "expected": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc",
+      "actual": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/class_distribution.csv": {
+      "expected": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+      "actual": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/confusion_matrices.json": {
+      "expected": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+      "actual": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/confusion_rates.csv": {
+      "expected": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+      "actual": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/joined_records.csv": {
+      "expected": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+      "actual": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/label_difference_summary.csv": {
+      "expected": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+      "actual": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/representative_errors.csv": {
+      "expected": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129",
+      "actual": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_differences.csv": {
+      "expected": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+      "actual": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_metrics.csv": {
+      "expected": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+      "actual": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_support.csv": {
+      "expected": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+      "actual": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/training_metadata_coverage.csv": {
+      "expected": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab",
+      "actual": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/PAPER_FIGURES.html": {
+      "expected": "f32d56ecb77600961e54ac3fb57bf895e071d45aea2ef9dbfbebd04830edcf84",
+      "actual": "f32d56ecb77600961e54ac3fb57bf895e071d45aea2ef9dbfbebd04830edcf84"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/FIGURE_CAPTIONS.md": {
+      "expected": "4e675b7ada6454b98d30dd63a442f6ecd65861eb1b906f15970e1898bb191574",
+      "actual": "4e675b7ada6454b98d30dd63a442f6ecd65861eb1b906f15970e1898bb191574"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/render_paper_figures.py": {
+      "expected": "63dcc2b9c74bb606f40573dfe392fcd5a83ac0e5bacdb1f5a1755f1b570c12f2",
+      "actual": "63dcc2b9c74bb606f40573dfe392fcd5a83ac0e5bacdb1f5a1755f1b570c12f2"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/run_paper_figures.sh": {
+      "expected": "e9df30beeae68115627977c6fad17c21f668f6e6607c210cd6150c7bf0170331",
+      "actual": "e9df30beeae68115627977c6fad17c21f668f6e6607c210cd6150c7bf0170331"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/analyze.py": {
+      "expected": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545",
+      "actual": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_tables.xlsx": {
+      "expected": "20e865fd954fad24780a06307c9a34bd60fcc5e31f623750e1c7013069f63386",
+      "actual": "20e865fd954fad24780a06307c9a34bd60fcc5e31f623750e1c7013069f63386"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/manifest.json": {
+      "expected": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804",
+      "actual": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/paper_plot_manifest.json": {
+      "expected": "7c9e39275fdb1331c35f8ad15c69be71e3e2804d0db7e2fa9472d28154b604bb",
+      "actual": "7c9e39275fdb1331c35f8ad15c69be71e3e2804d0db7e2fa9472d28154b604bb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion_paper.txt": {
+      "expected": "e1f3858771f5f6ef9f1c9936f62b7e4c425f43734161f43a5918e942076b8590",
+      "actual": "e1f3858771f5f6ef9f1c9936f62b7e4c425f43734161f43a5918e942076b8590"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error_paper.txt": {
+      "expected": "653780012d1ec0f6c4d5e0e9e8d0d777628e222860d864c076ae2dfececdd6f4",
+      "actual": "653780012d1ec0f6c4d5e0e9e8d0d777628e222860d864c076ae2dfececdd6f4"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall_paper.txt": {
+      "expected": "428e607ed2fab0918a20829b5d0b7bd11a213dac79131c3c8cdf42372220c2c2",
+      "actual": "428e607ed2fab0918a20829b5d0b7bd11a213dac79131c3c8cdf42372220c2c2"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error_paper.txt": {
+      "expected": "41dced9d1cca4ca1cc01e3862f63bb1653064379a173dcb13dcccd0b16bf94f3",
+      "actual": "41dced9d1cca4ca1cc01e3862f63bb1653064379a173dcb13dcccd0b16bf94f3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall_paper.txt": {
+      "expected": "653753796113c3f0874345c63719a5b23250db3d89b9f5e67a8c7221a944ebcc",
+      "actual": "653753796113c3f0874345c63719a5b23250db3d89b9f5e67a8c7221a944ebcc"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations_paper.txt": {
+      "expected": "df1a2a365d86a99cadb0e9ab212c4be52d03b4ea8fd05b607519be6bd0a4b849",
+      "actual": "df1a2a365d86a99cadb0e9ab212c4be52d03b4ea8fd05b607519be6bd0a4b849"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site_paper.txt": {
+      "expected": "9a590faffca73335699ccc75cc5b6c9ad410dcbbd6155aa82a97b61c16a027cb",
+      "actual": "9a590faffca73335699ccc75cc5b6c9ad410dcbbd6155aa82a97b61c16a027cb"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device_paper.txt": {
+      "expected": "128d74fde9ca4c5d65fbe389413ef8ef62b8142a7f56b8e3ed32809572a30886",
+      "actual": "128d74fde9ca4c5d65fbe389413ef8ef62b8142a7f56b8e3ed32809572a30886"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity_paper.txt": {
+      "expected": "a927678b0799239ba045b63d6daa159fa722125376700c94def2f8537a88825c",
+      "actual": "a927678b0799239ba045b63d6daa159fa722125376700c94def2f8537a88825c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion_paper.png": {
+      "expected": "ff3ef4c46136f64cb06079f97d0d187eb06363d86158b70c83db1d052db03d04",
+      "actual": "ff3ef4c46136f64cb06079f97d0d187eb06363d86158b70c83db1d052db03d04"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/01_cohort_confusion_paper.pdf": {
+      "expected": "c63aee92c8f866850c6231ecccc3dd9355a0cd59b3c43fa2015680cdde18500d",
+      "actual": "c63aee92c8f866850c6231ecccc3dd9355a0cd59b3c43fa2015680cdde18500d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error_paper.png": {
+      "expected": "41d8be3057bac8e75ad188b3031feaf35c71bf136397db8d13923bf8d2abff4b",
+      "actual": "41d8be3057bac8e75ad188b3031feaf35c71bf136397db8d13923bf8d2abff4b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/02_age_error_paper.pdf": {
+      "expected": "11686181f9509057776c03855621f7dd998ceea502817a324047ef1c7392b547",
+      "actual": "11686181f9509057776c03855621f7dd998ceea502817a324047ef1c7392b547"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall_paper.png": {
+      "expected": "bbc92749e46f106c79b8f96d9ac1a17988589d5ddd35cba377222bc29013152f",
+      "actual": "bbc92749e46f106c79b8f96d9ac1a17988589d5ddd35cba377222bc29013152f"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/03_age_recall_paper.pdf": {
+      "expected": "e0d3a0596738e48ccbb039a3c6cfd878b794c2d20ada7e03540643984f5afcd2",
+      "actual": "e0d3a0596738e48ccbb039a3c6cfd878b794c2d20ada7e03540643984f5afcd2"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error_paper.png": {
+      "expected": "abd8ad5a04cc64f6f74ec08ea893a92162a8bac6e911627ce0a117dd95380e44",
+      "actual": "abd8ad5a04cc64f6f74ec08ea893a92162a8bac6e911627ce0a117dd95380e44"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/04_sex_error_paper.pdf": {
+      "expected": "666e5656131c6230683ba016ed417b2672814607348d0008576c7fe57c225c88",
+      "actual": "666e5656131c6230683ba016ed417b2672814607348d0008576c7fe57c225c88"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall_paper.png": {
+      "expected": "6db6334c1d5ee204f30e07da436c68424e3768ea0fe51aeaca7f0470825ce68c",
+      "actual": "6db6334c1d5ee204f30e07da436c68424e3768ea0fe51aeaca7f0470825ce68c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/05_sex_recall_paper.pdf": {
+      "expected": "989c7a5c986b517c0dc742e0669b2f01ed5c1682623e43f45745a2d839fc60c6",
+      "actual": "989c7a5c986b517c0dc742e0669b2f01ed5c1682623e43f45745a2d839fc60c6"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations_paper.png": {
+      "expected": "f5fad722e661fabc6f198790949cbda5dbc6f35c2d3eb58525b95a9ab036a98d",
+      "actual": "f5fad722e661fabc6f198790949cbda5dbc6f35c2d3eb58525b95a9ab036a98d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/06_quality_annotations_paper.pdf": {
+      "expected": "532993c56cd0738004c6fdb752351ef33856e9944eafecf4b9beb341c01f743e",
+      "actual": "532993c56cd0738004c6fdb752351ef33856e9944eafecf4b9beb341c01f743e"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site_paper.png": {
+      "expected": "c5fd429b00744e9dab21791297080438dc9dc8a6dd2ea26ea7a1a29b24dd7ed0",
+      "actual": "c5fd429b00744e9dab21791297080438dc9dc8a6dd2ea26ea7a1a29b24dd7ed0"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/07_site_paper.pdf": {
+      "expected": "7753e90cb192aba2dc5be7f95d48f42207908965e2bc6405c6b60dd7170442d1",
+      "actual": "7753e90cb192aba2dc5be7f95d48f42207908965e2bc6405c6b60dd7170442d1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device_paper.png": {
+      "expected": "d20a2dc17a04fe2afb8c257a0057512284184a396ee571485935812022667b2c",
+      "actual": "d20a2dc17a04fe2afb8c257a0057512284184a396ee571485935812022667b2c"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/08_device_paper.pdf": {
+      "expected": "77c8e30db0c14c98bfc5be4d4283c0a392b82856a56f5b4823c9ed89fd11d848",
+      "actual": "77c8e30db0c14c98bfc5be4d4283c0a392b82856a56f5b4823c9ed89fd11d848"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity_paper.png": {
+      "expected": "8a6c4870821ff93b336ba8aa9346293bb6b5990b0a3e8d5ae7c1ebf8775942b3",
+      "actual": "8a6c4870821ff93b336ba8aa9346293bb6b5990b0a3e8d5ae7c1ebf8775942b3"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/figures/09_label_multiplicity_paper.pdf": {
+      "expected": "94fde9577a445433120500a45f3c391c10ad743afb80d26badcc42390bd4dbdc",
+      "actual": "94fde9577a445433120500a45f3c391c10ad743afb80d26badcc42390bd4dbdc"
+    }
+  },
+  "errors": []
+}

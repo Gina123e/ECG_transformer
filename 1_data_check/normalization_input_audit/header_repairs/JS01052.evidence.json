@@ -1,0 +1,82 @@
+{
+  "alternative_dataset": "challenge-2021/1.0.3",
+  "alternative_header_relative_path": "training/chapman_shaoxing/g2/JS01052.hea",
+  "alternative_header_sha256": "cc0aa97e79d9a343f2f2e8620235eb64a1b75065ae69d22789e0816dfc4d5be5",
+  "alternative_signal_sha256": "32e2439df07f87e439f0ae97897e687825b2ab4a5c08f586782bd8a02b316b97",
+  "correction_scope": "Use checksum-pinned alternate technical header fields only. Preserve original source diagnostic/comment metadata. Never apply to another header or signal checksum.",
+  "official_manifest_sha256": {
+    "challenge2021": "f29c2609343c38734f3a3d62be4a9052ca56a9e560e7ad2efc2118563fca2473",
+    "ecg_arrhythmia": "dfad0c26a276ce7e450e5002051f4c749304552d9add4d592928bbdcb6e4f31c"
+  },
+  "official_urls": {
+    "alternative_header": "https://physionet.org/files/challenge-2021/1.0.3/training/chapman_shaoxing/g2/JS01052.hea",
+    "alternative_manifest": "https://physionet.org/files/challenge-2021/1.0.3/SHA256SUMS.txt",
+    "alternative_signal": "https://physionet.org/files/challenge-2021/1.0.3/training/chapman_shaoxing/g2/JS01052.mat",
+    "original_header": "https://physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/01/019/JS01052.hea",
+    "original_manifest": "https://physionet.org/files/ecg-arrhythmia/1.0.0/SHA256SUMS.txt",
+    "original_signal": "https://physionet.org/files/ecg-arrhythmia/1.0.0/WFDBRecords/01/019/JS01052.mat"
+  },
+  "original_header_relative_path": "WFDBRecords/01/019/JS01052.hea",
+  "original_header_sha256": "64103cf4725ce4acbc8377cd5fa2173f16f81417ae7067326652185ce4c04f6b",
+  "original_signal_sha256": "32e2439df07f87e439f0ae97897e687825b2ab4a5c08f586782bd8a02b316b97",
+  "original_source_modified": false,
+  "record": "JS01052",
+  "semantic_comparisons": {
+    "alternative_noncomment_line_count": 13,
+    "clinical_comments_equal": false,
+    "first_signal_tail_equal": true,
+    "original_noncomment_line_count": 12,
+    "remaining11_calibration_equal": true,
+    "remaining11_other_signal_fields_equal": true,
+    "same_signal_file_sha256": true
+  },
+  "source_dataset": "ecg_arrhythmia/1.0.0",
+  "verified_at_utc": "2026-12-03T10:31:38.990304+00:00",
+  "verified_record_metadata": {
+    "baseline_adc_units": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gain_adc_units_per_mV": [
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "lead_order": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "n_leads": 12,
+    "n_samples": 5000,
+    "sampling_rate": 500
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "analyzed_source_sha256": "f1a7c5e754a4fb6d2856814f1f7900656330b54c3b1b8345bf75cfdb58c63600",
+  "audit_source_sha256": "1bd04ea22294eb2b70324bfb8e8e296b999cd19166f87092577ced1552b9e489",
+  "checks": {
+    "base_completeness_failures": 0,
+    "doubled_completeness_failures": 5,
+    "doubled_node_maps_verified": 192,
+    "manifest_files_verified": 242,
+    "unrequested_nan_check_scope": "Pilot requests every class; no unrequested cells exist here. Main-run sparse cells must be checked separately."
+  },
+  "cohorts": {
+    "chapman_shaoxing": {
+      "base_completeness_failed": 0,
+      "base_node_counts": {
+        "128": 46,
+        "256": 17,
+        "512": 1
+      },
+      "doubled_completeness_failures": [
+        {
+          "absolute_patch_spearman": 0.9999935555510803,
+          "absolute_patch_top10_overlap": 1.0,
+          "baseline": "mean",
+          "cohort": "chapman_shaoxing",
+          "fine_completeness_error": 0.021265506744384766,
+          "fine_completeness_tolerance": 0.016691017895936966,
+          "fine_to_tolerance": 1.2740974645242977,
+          "record_id": "ecg-arrhythmia/08/080/JS07359",
+          "signed_raw_cosine": 0.999997079372406,
+          "signed_raw_relative_l1": 0.002608681097626686,
+          "steps_fine": 512,
+          "steps_original": 256,
+          "target_class": "STTC"
+        },
+        {
+          "absolute_patch_spearman": 0.9999888958256221,
+          "absolute_patch_top10_overlap": 1.0,
+          "baseline": "zero",
+          "cohort": "chapman_shaoxing",
+          "fine_completeness_error": 0.02108168601989746,
+          "fine_completeness_tolerance": 0.014897053129971027,
+          "fine_to_tolerance": 1.4151261325856772,
+          "record_id": "ecg-arrhythmia/06/061/JS05409",
+          "signed_raw_cosine": 0.9999918341636658,
+          "signed_raw_relative_l1": 0.0036520352587103844,
+          "steps_fine": 256,
+          "steps_original": 128,
+          "target_class": "CD"
+        }
+      ],
+      "doubled_node_maps": 64,
+      "endpoint_score_max_abs_difference": 6.830637633292724e-07,
+      "fp32_cached_argmax_changes": 0,
+      "frozen_cache_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+      "max_raw_relative_l1": 0.013341756537556648,
+      "min_absolute_patch_spearman": 0.9999078818804735,
+      "min_raw_cosine": 0.9998793601989746,
+      "min_top10_overlap": 0.9833333333333333,
+      "patch_and_lead_sums_bitwise_equal": true,
+      "records": 8,
+      "requested_attributions": 64,
+      "residual_max_abs_difference": 1.3854068221519356e-06,
+      "showcase_selection_verified": true,
+      "unrequested_cells": 0
+    },
+    "georgia": {
+      "base_completeness_failed": 0,
+      "base_node_counts": {
+        "128": 53,
+        "256": 10,
+        "512": 1
+      },
+      "doubled_completeness_failures": [
+        {
+          "absolute_patch_spearman": 0.999976618039318,
+          "absolute_patch_top10_overlap": 1.0,
+          "baseline": "zero",
+          "cohort": "georgia",
+          "fine_completeness_error": 0.01104724407196045,
+          "fine_completeness_tolerance": 0.010709856636822224,
+          "fine_to_tolerance": 1.0315247780774688,
+          "record_id": "georgia/g5/E04631",
+          "signed_raw_cosine": 0.9999951124191284,
+          "signed_raw_relative_l1": 0.0038597406819462776,
+          "steps_fine": 256,
+          "steps_original": 128,
+          "target_class": "Normal"
+        },
+        {
+          "absolute_patch_spearman": 0.9999826874879775,
+          "absolute_patch_top10_overlap": 1.0,
+          "baseline": "zero",
+          "cohort": "georgia",
+          "fine_completeness_error": 0.03667497634887695,
+          "fine_completeness_tolerance": 0.014711632393300533,
+          "fine_to_tolerance": 2.4929560639876125,
+          "record_id": "georgia/g5/E04631",
+          "signed_raw_cosine": 0.99998539686203,
+          "signed_raw_relative_l1": 0.00485364580526948,
+          "steps_fine": 256,
+          "steps_original": 128,
+          "target_class": "CD"
+        },
+        {
+          "absolute_patch_spearman": 0.9999814652649064,
+          "absolute_patch_top10_overlap": 1.0,
+          "baseline": "zero",
+          "cohort": "georgia",
+          "fine_completeness_error": 0.017038583755493164,
+          "fine_completeness_tolerance": 0.012062985450029373,
+          "fine_to_tolerance": 1.4123891761085787,
+          "record_id": "georgia/g1/E00795",
+          "signed_raw_cosine": 0.9999950528144836,
+          "signed_raw_relative_l1": 0.0036865188740193844,
+          "steps_fine": 256,
+          "steps_original": 128,
+          "target_class": "HYP"
+        }
+      ],
+      "doubled_node_maps": 64,
+      "endpoint_score_max_abs_difference": 7.851681766979368e-07,
+      "fp32_cached_argmax_changes": 0,
+      "frozen_cache_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+      "max_raw_relative_l1": 0.008028101176023483,
+      "min_absolute_patch_spearman": 0.9999647569199701,
+      "min_raw_cosine": 0.9999657869338989,
+      "min_top10_overlap": 0.9916666666666667,
+      "patch_and_lead_sums_bitwise_equal": true,
+      "records": 8,
+      "requested_attributions": 64,
+      "residual_max_abs_difference": 1.2412990102461663e-06,
+      "showcase_selection_verified": true,
+      "unrequested_cells": 0
+    },
+    "test": {
+      "base_completeness_failed": 0,
+      "base_node_counts": {
+        "1024": 1,
+        "128": 61,
+        "256": 2
+      },
+      "doubled_completeness_failures": [],
+      "doubled_node_maps": 64,
+      "endpoint_score_max_abs_difference": 9.721691363040463e-07,
+      "fp32_cached_argmax_changes": 0,
+      "frozen_cache_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+      "max_raw_relative_l1": 0.009725317358970642,
+      "min_absolute_patch_spearman": 0.9999556458025318,
+      "min_raw_cosine": 0.9999359846115112,
+      "min_top10_overlap": 0.9916666666666667,
+      "patch_and_lead_sums_bitwise_equal": true,
+      "records": 8,
+      "requested_attributions": 64,
+      "residual_max_abs_difference": 6.879154490491146e-07,
+      "showcase_selection_verified": true,
+      "unrequested_cells": 0
+    }
+  },
+  "ended_at_utc": "2026-12-08T09:08:00.841991+00:00",
+  "exit_status": 0,
+  "manifest_sha256": "5edf2237252ae3dedfdead0df6653bac18704826aa667f1a4a111f96b540a327",
+  "map_distribution": {
+    "absolute_patch_spearman": {
+      "max": 0.9999989791659577,
+      "median": 0.9999890486035059,
+      "min": 0.9999078818804735,
+      "p95": 0.999997152428578
+    },
+    "absolute_patch_top10_overlap": {
+      "max": 1.0,
+      "median": 1.0,
+      "min": 0.9833333333333333,
+      "p95": 1.0
+    },
+    "fine_to_tolerance": {
+      "max": 2.4929560639876125,
+      "median": 0.15470490634910625,
+      "min": 0.00019026799048263657,
+      "p95": 0.7634553872191809
+    },
+    "signed_raw_cosine": {
+      "max": 0.9999997615814209,
+      "median": 0.9999926090240479,
+      "min": 0.9998793601989746,
+      "p95": 0.9999994039535522
+    },
+    "signed_raw_relative_l1": {
+      "max": 0.013341756537556648,
+      "median": 0.004135272698476911,
+      "min": 0.0005863374681212008,
+      "p95": 0.007905636820942164
+    }
+  },
+  "numpy": "2.3.5",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "remote_job": "3649318",
+  "remote_step": "23",
+  "run": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/runs/main_v2_input_ig_pilot_v1",
+  "started_at_utc": "2026-12-08T09:08:00.587213+00:00",
+  "status": "passed_saved_array_consistency"
+}

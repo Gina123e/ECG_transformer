@@ -1,0 +1,27 @@
+{
+  "command": "bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/configs/trial_b3c183e40f760b184b1b.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_b3c183e40f760b184b1b_seed42",
+  "config_sha256": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34",
+  "ended_at_utc": "2026-12-07T18:03:21.296237+00:00",
+  "exit_code": 0,
+  "frozen_worker_index": 0,
+  "hostname": "v330-004.ls6.tacc.utexas.edu",
+  "job_id": "3648681",
+  "result_sha256": "820eabbac148b4e4735d16da0e275b0806785db111eec06bac65f8a0fa641f25",
+  "resume": false,
+  "run_dir": "model/runs/main_v2/main_v2_valf1_v1_db7e2d24_trial_b3c183e40f760b184b1b_seed42",
+  "runtime_extension_sha256": null,
+  "runtime_revision_sha256": null,
+  "started_at_utc": "2026-12-07T18:01:04.704200+00:00",
+  "status": "completed",
+  "step_id": "27",
+  "task_key": "trial_b3c183e40f760b184b1b",
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "worker_index": 1
+}

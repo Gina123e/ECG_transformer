@@ -1,0 +1,21 @@
+你好，
+
+已按你的要求新增提交一个 TACC Lonestar6 A100-small 节点申请。
+
+作业号：3649318
+提交时间：2026-12-07 02:06:50 America/Chicago
+分区：gpu-a100-small
+账户：MCB25081
+资源：1 节点，1 task，8 CPU
+时长：48 小时（从开始运行计算，排队时间不计入）
+当前状态：PENDING；原因：Priority
+
+已核验 Slurm 的 MailUser=Jiafeng.Liao@UTSouthwestern.edu、MailType=BEGIN；分配成功、开始运行时，集群会再发送启动通知。
+
+重新连接会话：
+ssh -t jiafeng24@login1.ls6.tacc.utexas.edu tmux attach -t eeg_a100_48h_dec07
+
+完整申请日志：
+/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261207.log
+
+现有两个节点申请仍保留。本次新增节点尚未自动启动训练。

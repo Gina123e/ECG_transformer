@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "comparison_type": "historical_conditions_not_matched_to_main",
+  "source": "3_benchmarking/token_scale_cls_macro_f1.json",
+  "baseline_training_settings": {
+    "bilstm": {
+      "batch_size": 128,
+      "crop": "first 2500 samples; no random crop or normalization",
+      "drop_last": true,
+      "early_stopping": false,
+      "epochs": 50,
+      "grad_clip": 0.25,
+      "loss": "unweighted cross entropy",
+      "max_lr": 0.001,
+      "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+      "precision": "fp32",
+      "scheduler": "fastai1 cosine OneCycle phase indexing",
+      "seed": 42,
+      "selection": "highest validation Macro-F1, earlier on ties",
+      "threads": 8,
+      "weight_decay": 0.01,
+      "workers": 0
+    },
+    "resnet": {
+      "batch_size": 128,
+      "crop": "first 2500 samples; no random crop or normalization",
+      "drop_last": true,
+      "early_stopping": false,
+      "epochs": 50,
+      "grad_clip": null,
+      "loss": "unweighted cross entropy",
+      "max_lr": 0.01,
+      "optimizer": "AdamW betas scheduled (.95 to .85 to .95, .99)",
+      "precision": "fp32",
+      "scheduler": "fastai1 cosine OneCycle phase indexing",
+      "seed": 42,
+      "selection": "highest validation Macro-F1, earlier on ties",
+      "threads": 8,
+      "weight_decay": 0.01,
+      "workers": 0
+    }
+  },
+  "baseline_selections": {
+    "bilstm": {
+      "best_checkpoint_sha256": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+      "best_epoch": 28,
+      "best_validation_macro_f1": 0.4415834089599827,
+      "run_fingerprint": "53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02"
+    },
+    "resnet": {
+      "best_checkpoint_sha256": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+      "best_epoch": 32,
+      "best_validation_macro_f1": 0.4436788699889871,
+      "run_fingerprint": "9014778956590c90840d073bf02936fe29bfc7faf69285a11fda5a29ceed62b5"
+    }
+  },
+  "warning": "Preserve historical values separately; do not insert these seed42 baselines into the new matched comparison."
+}

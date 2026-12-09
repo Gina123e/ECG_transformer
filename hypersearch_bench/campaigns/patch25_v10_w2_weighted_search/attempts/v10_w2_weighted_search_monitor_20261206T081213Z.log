@@ -1,0 +1,42 @@
+Sun Dec  6 08:12:33 UTC 2026
+              STEPID         TIME NODELIST
+           3646472.6        12:04 v330-001
+       3646472.batch      7:50:52 v330-001
+JobID|JobName|State|Start|End|Elapsed|ExitCode
+3646472.6|ecg_v10_w2_search|RUNNING|2026-12-06T02:00:29|Unknown|00:12:04|0:0
+{
+  "completed_training_runs": 6,
+  "completed_trials": [
+    "cfg_5d69aec3a5765897_seed42",
+    "cfg_7d92c6e20a03a038_seed42",
+    "cfg_8297a439ab5f4435_seed42",
+    "cfg_a0f2128be4fbc2ee_seed42",
+    "cfg_a5be217e74f4f281_seed42",
+    "cfg_e090e0f2fa1d0874_seed42"
+  ],
+  "current_bad_epochs": 3,
+  "current_best_epoch": 22,
+  "current_best_validation_macro_f1": 0.4802303200306008,
+  "current_epoch": 25,
+  "current_stage": "round1",
+  "current_trial": "cfg_0001889c5faff33d_seed42",
+  "current_validation_macro_f1": 0.4470319939488685,
+  "job_id": "3646472",
+  "planned_training_runs": 23,
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "status": "running",
+  "step_id": "6",
+  "updated_at_utc": "2026-12-06T08:12:31.583978+00:00"
+}
+trial,config_id,seed,lr,weight_decay,dropout,feedforward,best_validation_macro_f1,best_epoch,epochs_completed,best_checkpoint_sha256,selection_path
+cfg_8297a439ab5f4435_seed42,cfg_8297a439ab5f4435,42,0.0003,0.01,0.3,2048,0.4913184113554533,23,35,7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json
+cfg_a0f2128be4fbc2ee_seed42,cfg_a0f2128be4fbc2ee,42,0.0003,0.05,0.3,2048,0.4861665235551216,20,32,4a18e68fb3afb020df490a437fb662fe1e37d5fbec259add7a1d1cb57ae9cb47,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_a0f2128be4fbc2ee_seed42/selection.json
+cfg_e090e0f2fa1d0874_seed42,cfg_e090e0f2fa1d0874,42,0.0001,0.001,0.3,2048,0.485515853232693,11,23,5afd5cdf428a69a92947b012d3ea3d867f6633a90af4684d9652da7275f4f476,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_e090e0f2fa1d0874_seed42/selection.json
+cfg_7d92c6e20a03a038_seed42,cfg_7d92c6e20a03a038,42,0.0003,0.001,0.3,2048,0.4848353342513836,11,23,aeb87d03c81fa08733ec63ad23e06bf405b6e12c89507556812a96fd352f4e77,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_7d92c6e20a03a038_seed42/selection.json
+cfg_a5be217e74f4f281_seed42,cfg_a5be217e74f4f281,42,0.0001,0.05,0.3,2048,0.4757707142436883,18,30,a1c2e98ea8b8bcc2f3a54db8db01e8d9a7cbd2e1abebe7fd3ebbed6deb5b5133,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_a5be217e74f4f281_seed42/selection.json
+cfg_5d69aec3a5765897_seed42,cfg_5d69aec3a5765897,42,0.0001,0.01,0.3,2048,0.4757345808878291,11,23,d3f0e3742b9c32cefe1cce94b8350e8dd4f32aa06f95e065419f10d31a5c91f5,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_5d69aec3a5765897_seed42/selection.json
+2026-12-06 08:12:17,312Z INFO EPOCH stage=round1 trial=cfg_0001889c5faff33d_seed42 epoch=21 train_weighted_loss=0.921864 train_f1=0.50161 validation_loss=0.983253 validation_macro_f1=0.454240 seconds=3.3 best_epoch=12 patience=9/12
+2026-12-06 08:12:20,929Z INFO EPOCH stage=round1 trial=cfg_0001889c5faff33d_seed42 epoch=22 train_weighted_loss=0.914993 train_f1=0.50724 validation_loss=0.991376 validation_macro_f1=0.480230 seconds=3.3 best_epoch=22 patience=0/12
+2026-12-06 08:12:24,492Z INFO EPOCH stage=round1 trial=cfg_0001889c5faff33d_seed42 epoch=23 train_weighted_loss=0.902946 train_f1=0.50246 validation_loss=0.958356 validation_macro_f1=0.458423 seconds=3.3 best_epoch=22 patience=1/12
+2026-12-06 08:12:28,072Z INFO EPOCH stage=round1 trial=cfg_0001889c5faff33d_seed42 epoch=24 train_weighted_loss=0.896179 train_f1=0.51018 validation_loss=1.073870 validation_macro_f1=0.460300 seconds=3.3 best_epoch=22 patience=2/12
+2026-12-06 08:12:31,593Z INFO EPOCH stage=round1 trial=cfg_0001889c5faff33d_seed42 epoch=25 train_weighted_loss=0.887630 train_f1=0.51621 validation_loss=1.049323 validation_macro_f1=0.447032 seconds=3.3 best_epoch=22 patience=3/12

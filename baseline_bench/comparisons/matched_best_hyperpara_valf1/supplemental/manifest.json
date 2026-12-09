@@ -1,0 +1,202 @@
+{
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 baseline_bench/confusion_report.py --comparison /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1 --project-dir /Users/s441944/Documents/ChatGPT/ML_code --pdftoppm /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+  "completed_at_chicago": "2026-12-07T14:25:47.278494-06:00",
+  "confusion_panels": 9,
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "renderer": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+    "reportlab": "4.4.9",
+    "threads": 1
+  },
+  "execution_status": "completed",
+  "exit_status": 0,
+  "fingerprint": "1146e447ef4b22bb150db7d0ca1837331faaa3b5909b461e8f47dd884f114d0f",
+  "inputs": {
+    "benchmark_sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": 42,
+    "cohort_alignment": {
+      "chapman_shaoxing": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 8795,
+        "groups_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+        "labels_sha256": "9eb8e59a84f10bc91b2c69fbdbde6f9f301ba1257462798e514409debddddcd9",
+        "n_bootstrap_units": 8795,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "29fe215585064b319dded035c8841c30e32c14d6efc47828d93c3b5e96bd4662",
+        "primary_records": 8795,
+        "record_id_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e"
+      },
+      "georgia": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "record",
+        "excluded_nonprimary": 58,
+        "full_records": 8544,
+        "groups_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+        "labels_sha256": "a49627c89e2fcbdde57aa9fb68dfded8f5044eb9db41ca0835fc079199052ceb",
+        "n_bootstrap_units": 8486,
+        "patient_level_ci_requirement_complete": false,
+        "primary_mask_sha256": "80101a57090bde9d6c617f6fb2764eda01065fbf42a305091ae1bbb2a2d15af1",
+        "primary_records": 8486,
+        "record_id_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed"
+      },
+      "test": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 1798,
+        "groups_sha256": "fb3e19e2bc7e095e79bcceb705067189414aaae833c0e5cf3ece613ce5be6aa1",
+        "labels_sha256": "972b90f9418fa9a9307a789bf7f6584d812c019e88cb589e009440f41ee649a7",
+        "n_bootstrap_units": 1604,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "3957e015230d7ada6c7ad453f13a3ba9e13e068083a4ed776d01296705663b5d",
+        "primary_records": 1798,
+        "record_id_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6"
+      }
+    },
+    "metric_keys": [
+      [
+        "all",
+        "mcc"
+      ],
+      [
+        "all",
+        "cohen_kappa"
+      ],
+      [
+        "all",
+        "multiclass_brier"
+      ],
+      [
+        "all",
+        "unweighted_log_loss"
+      ],
+      [
+        "Normal",
+        "specificity"
+      ],
+      [
+        "Normal",
+        "npv"
+      ],
+      [
+        "CD",
+        "specificity"
+      ],
+      [
+        "CD",
+        "npv"
+      ],
+      [
+        "STTC",
+        "specificity"
+      ],
+      [
+        "STTC",
+        "npv"
+      ],
+      [
+        "HYP",
+        "specificity"
+      ],
+      [
+        "HYP",
+        "npv"
+      ],
+      [
+        "Normal",
+        "predicted_Normal"
+      ],
+      [
+        "Normal",
+        "predicted_CD"
+      ],
+      [
+        "Normal",
+        "predicted_STTC"
+      ],
+      [
+        "Normal",
+        "predicted_HYP"
+      ],
+      [
+        "CD",
+        "predicted_Normal"
+      ],
+      [
+        "CD",
+        "predicted_CD"
+      ],
+      [
+        "CD",
+        "predicted_STTC"
+      ],
+      [
+        "CD",
+        "predicted_HYP"
+      ],
+      [
+        "STTC",
+        "predicted_Normal"
+      ],
+      [
+        "STTC",
+        "predicted_CD"
+      ],
+      [
+        "STTC",
+        "predicted_STTC"
+      ],
+      [
+        "STTC",
+        "predicted_HYP"
+      ],
+      [
+        "HYP",
+        "predicted_Normal"
+      ],
+      [
+        "HYP",
+        "predicted_CD"
+      ],
+      [
+        "HYP",
+        "predicted_STTC"
+      ],
+      [
+        "HYP",
+        "predicted_HYP"
+      ]
+    ],
+    "parent_fingerprint": "01274d81814c51983358515703e047cf9aaf2a4b2194c679883374e128ba7406",
+    "parent_manifest_sha256": "de09e74582d0ffd024a14b2df41c825cf2fddc0a90bc5ce518e1067c3673cdda",
+    "program_sha256": "7f8131de04b32d8472c0e8e05d55335914d27db0be25d00eee8c72c3713bb7d2",
+    "validation_fixture": false
+  },
+  "metric_rows": 252,
+  "no_training_or_inference": true,
+  "output_sha256": {
+    "SUMMARY.md": "98e0ae32272cdcc7f3c42e456a38b43832f81d0954d81d9846034b3b36719660",
+    "cohort_alignment.json": "f8d9ddf1a0f8b190eea27c6947487be3dda120ce8c250e875e1c1fa6d073f582",
+    "confusion_counts.pdf": "987e6eb6b268ae01c61bf155f5b14b920a24969c51fd79d6ed05362e52744608",
+    "confusion_counts.png": "ace156151c1a7b7bda8005624b31c7b8db71dfbdb3c8766f713c84295f40dbbf",
+    "confusion_counts.svg": "da8550d57f4aed2eb481f6f06694436464a6ad00f559a674905b664a4b7165bb",
+    "confusion_matrices.json": "751664ccbca1bba916ec555cc471016847fefc2709c1b34be38f57f4707dd3fa",
+    "confusion_report.py": "7f8131de04b32d8472c0e8e05d55335914d27db0be25d00eee8c72c3713bb7d2",
+    "confusion_row_normalized.pdf": "805bc5398f39213f630a386e3439149f85eb6e5b0290cbb474719403c6e9ba36",
+    "confusion_row_normalized.png": "ec94330b8f84208158f4178ca5c9f477ee68fd51fe53ffea089ce9925ae39db9",
+    "confusion_row_normalized.svg": "3f282090e8e49768e83c87caaef818186bd1b1ab32947b300e77c00b7eb41f43",
+    "paired_differences.csv": "8a2ba972bd531b2be82fa54f86ec52b72132c86cd65daaf63be46e5b1837e67d",
+    "recall_ci_crosscheck.json": "332874a4bbeb240e7601e8b0e43ab4152b77cb0744b663a34ba34807c6a086ce",
+    "row_normalized_confusion_ci.csv": "a196a021afdd5dea2a4bd804ab995cb6fa1b80541ab1fe2835c3092793afc467",
+    "run_evidence.json": "35e168404aad40327943372c5acc5d5e735cfd2047604b5f29dba496bc28f738",
+    "supplemental_metrics.csv": "9ecee6080049bca6820b88b12497b2035c1d77ce637888747c2b66a98b9b9183"
+  },
+  "paired_difference_rows": 252,
+  "started_at_chicago": "2026-12-07T14:25:45.394683-06:00",
+  "validation_fixture_not_current_results": false
+}

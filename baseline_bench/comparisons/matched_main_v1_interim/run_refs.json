@@ -1,0 +1,345 @@
+{
+  "runs": [
+    {
+      "checkpoint": "model/runs/d256_w2/weights_5a508720514921fd_seed42/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy",
+      "model": "d256_w2",
+      "seed": 42,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/config.json"
+    },
+    {
+      "checkpoint": "model/runs/d256_w2/weights_5a508720514921fd_seed43/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy",
+      "model": "d256_w2",
+      "seed": 43,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/config.json"
+    },
+    {
+      "checkpoint": "model/runs/d256_w2/weights_5a508720514921fd_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy",
+      "model": "d256_w2",
+      "seed": 44,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/config.json"
+    }
+  ],
+  "verified_runs": [
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy",
+      "input_sha256": {
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "cf003b3849b64da9f2d2c79fc14b1613bdad6d131fd1dce615a825ec3963cf0a",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/evaluation.json": "ff685feda83e08f6341606ad336f17ead7ecd014a6ebaba2a5b40b7ff4f87b98",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/georgia_predictions.npz": "21d6b7f7df4e2e362ec6b556624d6f09ca75c65c569a15040f8c86b2235f002d",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/metrics.json": "a4a5506202ac8d377b11144efd606d6e93b3f0b83822861e11eef5ace27e0e7b",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/test_predictions.npz": "368080db4b310f57f2f1faeec22e68215f16539e750f3353346f7414b9ed7a2e",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/best.pt": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/config.json": "59f7f6967d0f726d031ac688a2bd568cc053a5365f88a4d0d3ef3adcd414f05a",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58"
+      },
+      "model": "d256_w2",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 42,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+          "device": "cuda",
+          "drop_last": false,
+          "epochs": 100,
+          "grad_clip": null,
+          "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+          "loss_weights": [
+            1.0,
+            5.0,
+            2.0,
+            4.762615859938208
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "min_delta": 0.0001,
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.01,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016",
+      "seed": 42,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/config.json"
+    },
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy",
+      "input_sha256": {
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "24293976ca9e2c12e5f87714226ce889cb7f994c5c599ffa6aca9cc60de9d272",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/evaluation.json": "c2499d26548f8799b00cd16ffd3b6ed9585ca2833511494ce5b6a7986ca38f6a",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/georgia_predictions.npz": "4ea03c3737eece9e2be786840d5d3357bd9127e4feba8842d658ac2020a09e4f",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/metrics.json": "91015187c5c11835ecd84ae08c852675a3208fe3461b11dd3c963d5e082609b1",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/test_predictions.npz": "cd2fa9fd8e8f7696de4bfaf76772c68b756113a3f5783650ff9693405a4d2c1a",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/best.pt": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/config.json": "6a9e185432bf9e60d80851f8a9a483a3f390bca410158c7ecdc6dc06b0918353",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json": "f00258145524304e52afb0493214bdf709ead8034fe7facfdc2d464ef027c7ca"
+      },
+      "model": "d256_w2",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 43,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+          "device": "cuda",
+          "drop_last": false,
+          "epochs": 100,
+          "grad_clip": null,
+          "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+          "loss_weights": [
+            1.0,
+            5.0,
+            2.0,
+            4.762615859938208
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "min_delta": 0.0001,
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.01,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "ffef505bfdf5889e56cd855ec73097766c244c82298e3ab0a5d64de5df37fe8f",
+      "seed": 43,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/config.json"
+    },
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "evaluation_dir": "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy",
+      "input_sha256": {
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "7d5bd6563fb50845c526573eae313e0c627dde8b44719c3485122503de484664",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/evaluation.json": "8169f945503fa890891c69a75fec7d7c49a5a7e528fde6ca8114c363c1081432",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/georgia_predictions.npz": "d3dbdac6231d46a84604d3a5b62c8d89e1311a3b61b0af76cb899d1ec2baae39",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/metrics.json": "8eb78b05ea32b30f7f6d766c67553abaf0273040a32bdce18f0d0af344682693",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/test_predictions.npz": "75e807de18e357e8eb2d5e38edc50c7f9e80640008af87a475a988e1a7016bed",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/best.pt": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/config.json": "1a331023e3cff2f8fea105810a817784b7fdb7dddd4d433a0d6ea5e2ce2502df",
+        "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json": "7350073a63f4517a5a4212b5d0109e8732db82f16148413f0840e318012f631b"
+      },
+      "model": "d256_w2",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+          "device": "cuda",
+          "drop_last": false,
+          "epochs": 100,
+          "grad_clip": null,
+          "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+          "loss_weights": [
+            1.0,
+            5.0,
+            2.0,
+            4.762615859938208
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "min_delta": 0.0001,
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.01,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "cc8a93cb99e536510571d3463d314075334b90b892cf52933ce8d0fe1e410b07",
+      "seed": 44,
+      "selection": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json",
+      "training_config": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/config.json"
+    }
+  ]
+}

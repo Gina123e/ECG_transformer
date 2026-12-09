@@ -1,0 +1,57 @@
+{
+  "architecture_check": {
+    "backward_mode": "train_bfloat16_autocast",
+    "cls_max_abs_change": 0.01977592706680298,
+    "cross_window_max_abs_error": 0.0,
+    "encoder_shape": [
+      2,
+      101,
+      128
+    ],
+    "finite_backward_passed": true,
+    "gradient_norms": {
+      "attention": 0.8912928104400635,
+      "cls": 0.08422806859016418,
+      "conv1": 2.1925957202911377
+    },
+    "locality_mode": "eval_float32, encoder input only; excludes CNN/SE/BatchNorm global dependencies",
+    "logit_shape": [
+      2,
+      4
+    ],
+    "mask_contract_passed": true,
+    "parameter_count": 1321237,
+    "passed": true,
+    "patch_shape": [
+      2,
+      100,
+      128
+    ],
+    "pooling_contract_passed": true,
+    "reads_ecg_data": false,
+    "rng_restored": true,
+    "within_window_max_abs_change": 0.9268128871917725
+  },
+  "autocast": "bf16",
+  "complete": true,
+  "completed_at_utc": "2026-12-06T07:28:27.391090+00:00",
+  "gradient_max_abs_error": 1.4901161193847656e-08,
+  "identity": {
+    "class_weight_fingerprint": "da683088fa0a2b32db70e4fcf3a491b08882725c1ed133f20871c29ea3178106",
+    "environment": {
+      "cuda_runtime": "12.6",
+      "cudnn": 91002,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "torch": "2.8.0+cu126"
+    },
+    "model_adapter_sha256": "31ad3a5f855c861e1448fabf9cf16ab29132f5e6b8049c0ebfd42e4930348202",
+    "v7_backbone_sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a",
+    "w2_mask_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6"
+  },
+  "manual_loss": 1.9497203826904297,
+  "passed": true,
+  "precision_of_ce": "torch.float32",
+  "rng_consumed_outside_fork": false,
+  "test_labels_or_waveforms_read": false,
+  "weighted_loss": 1.9497203826904297
+}

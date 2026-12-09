@@ -1,0 +1,7712 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "start_utc": "2026-12-08T09:44:55.582102+00:00",
+  "end_utc": "2026-12-08T09:44:55.600883+00:00",
+  "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,csv,hashlib,collections,math,platform,sys,datetime,os\nstart=datetime.datetime.now(datetime.timezone.utc).isoformat()\np=Path('hypersearch_bench/campaigns/main_v2_valf1_43_runs')\nidx=json.loads((p/'run_index.json').read_text()); checks=[];epochs=0\nsources={}\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\nfor f in [p/'run_index.json',p/'protocol.json',Path('model/configs/best_hyperpara.selection.json')]:sources[str(f)]=sha(f)\nfor r in idx['rows']:\n def ck(b,label):\n  checks.append({'run_id':r['run_id'],'check':label,'passed':bool(b)})\n  assert b,(r['run_id'],label)\n for path,key in [(r['config_path'],'config_sha256'),(r['run_path']+'/history.csv','history_sha256'),(r['run_path']+'/selection.json','selection_sha256')]:\n  f=p/path;sources[str(f)]=sha(f);ck(sources[str(f)]==r[key],key)\n cfg=json.loads((p/r['config_path']).read_text());sel=json.loads((p/r['run_path']/'selection.json').read_text());hist=list(csv.DictReader((p/r['run_path']/'history.csv').open()))\n ck(cfg['training']['lr']==r['hyperparameters']['lr'],'lr');ck(cfg['training']['weight_decay']==r['hyperparameters']['weight_decay'],'wd');ck(cfg['architecture']['kwargs']['dropout']==r['hyperparameters']['dropout'],'dropout');ck(cfg['architecture']['kwargs']['feedforward']==r['hyperparameters']['feedforward'],'FFN');ck(cfg['training']['loss_weights']==r['loss_weights'],'weights');ck(cfg['seed']==r['seed'],'seed');ck(sel['selected_validation_macro_f1']==r['validation_macro_f1'],'selection F1');ck(sel['best_epoch']==r['best_epoch'],'best epoch');ck(sel['epochs_completed']==r['stop_epoch'],'stop epoch')\n best=-1.;be=0;bad=0\n for h in hist:\n  v=float(h['validation_macro_f1']);ep=int(h['epoch'])\n  if v>best:best=v;be=ep;bad=0\n  else:bad+=1\n  ck(float(h['best_validation_macro_f1'])==best and int(h['best_epoch'])==be and int(h['bad_epochs'])==bad,f'strict F1 state epoch {ep}')\n ck(best==r['validation_macro_f1'] and be==r['best_epoch'],'history best');ck(len(hist)==r['stop_epoch'] and bad==12,'history stop');epochs+=len(hist)\nstages=collections.defaultdict(list)\nfor f in sorted((p/'provenance/hpo42/stages').glob('*_plan.json')):\n sources[str(f)]=sha(f);s=json.loads(f.read_text())\n for k in s['new_task_keys']:\n  rr=next(r for r in idx['rows'] if r['original_task_key']==k);stages[s['stage']].append(rr['run_id'])\nstages['prior_compatible_retraining']=['run_043']\nbest=next(r for r in idx['rows'] if r['run_id']=='run_043');registration=json.loads(Path('model/configs/best_hyperpara.selection.json').read_text())\nregistration_match=best['checkpoint_sha256']==registration['checkpoint_sha256'] and best['validation_macro_f1']==registration['validation_macro_f1']\nassert registration_match\nassert len(checks)==1492\nout={'schema_version':1,'status':'PASS','start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':os.environ.get('AUDIT_COMMAND_EXACT','python3 inline independent audit via functions.exec; see audit_description'),'audit_description':'Read-only metadata audit over all 43 portable archive entries. Verify config/history/selection SHA256 against run_index; compare LR/weight_decay/dropout/FFN/weights/seed to config; compare selected F1/best/stop to selection; independently replay strict global maximum F1 and bad_epochs state for each recorded epoch; validate history maximum and patience12 terminal stop. Derive stages only from new_task_keys, not repeated references. Match run_043 to subgroup selected checkpoint registration. No training or inference; no checkpoint payload verification.','environment':{'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'working_directory':str(Path.cwd()),'job_id':os.environ.get('SLURM_JOB_ID'),'step_id':os.environ.get('SLURM_STEP_ID'),'pid':os.getpid()},'counts':{'runs':len(idx['rows']),'epochs':epochs,'assertions':len(checks),'passed':sum(c['passed'] for c in checks),'failed':sum(not c['passed'] for c in checks),'per_run_hashed_metadata_files':129,'unique_parameter_weight_configurations':37,'fresh_hpo':42,'prior_retraining':1},'stage_mapping':dict(stages),'stage_counts':{k:len(v) for k,v in stages.items()},'all_1492_check_outcomes':checks,'source_sha256':sources,'selected_registration_match':registration_match,'conclusions':{'metric':'PTB-XL fold9 validation Macro-F1, individual run score; no seed average or test ranking','stable_identifiers':'run_001 to run_043','scope':'42 fresh HPO trials plus 1 earlier compatible strict-F1 retraining; 37 distinct hyperparameter/class-weight configurations','best_collection_run':'run_043','best_collection_validation_macro_f1':0.4954673944381526,'frozen_fresh_hpo_winner':'run_033','frozen_fresh_hpo_winner_validation_macro_f1':0.4876561625628975,'architecture':'All use V2 patch25 W2, 256 dimensions, 2 layers, 4 heads; model variation means hyperparameter variation','excluded_sources':'Historical reports/current/d256_w2_* use different architecture/search semantics and must not be merged','checkpoint_bytes_checked':False},'exit_status':0}\noutput=Path('subgroup_analysis/logs/hyperparameter_tables_independent_source_audit_20261208.json');output.write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\\n');print(json.dumps({'audit':str(output),'status':out['status'],'checks':len(checks),'sha256':sha(output)}))\nPY",
+  "audit_description": "Read-only metadata audit over all 43 portable archive entries. Verify config/history/selection SHA256 against run_index; compare LR/weight_decay/dropout/FFN/weights/seed to config; compare selected F1/best/stop to selection; independently replay strict global maximum F1 and bad_epochs state for each recorded epoch; validate history maximum and patience12 terminal stop. Derive stages only from new_task_keys, not repeated references. Match run_043 to subgroup selected checkpoint registration. No training or inference; no checkpoint payload verification.",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "working_directory": "/Users/s441944/Documents/ChatGPT/ML_code",
+    "job_id": null,
+    "step_id": null,
+    "pid": 60338
+  },
+  "counts": {
+    "runs": 43,
+    "epochs": 890,
+    "assertions": 1492,
+    "passed": 1492,
+    "failed": 0,
+    "per_run_hashed_metadata_files": 129,
+    "unique_parameter_weight_configurations": 37,
+    "fresh_hpo": 42,
+    "prior_retraining": 1
+  },
+  "stage_mapping": {
+    "hp_confirmation": [
+      "run_020",
+      "run_021",
+      "run_022",
+      "run_023"
+    ],
+    "r1_fresh": [
+      "run_001",
+      "run_002",
+      "run_003",
+      "run_004",
+      "run_005",
+      "run_006",
+      "run_007",
+      "run_008",
+      "run_009"
+    ],
+    "r2_dropout": [
+      "run_010",
+      "run_011",
+      "run_012",
+      "run_013",
+      "run_014",
+      "run_015"
+    ],
+    "r3_feedforward": [
+      "run_016",
+      "run_017",
+      "run_018",
+      "run_019"
+    ],
+    "weight_confirmation": [
+      "run_041",
+      "run_042"
+    ],
+    "weight_grid": [
+      "run_024",
+      "run_025",
+      "run_026",
+      "run_027",
+      "run_028",
+      "run_029",
+      "run_030",
+      "run_031",
+      "run_032",
+      "run_033",
+      "run_034",
+      "run_035",
+      "run_036",
+      "run_037",
+      "run_038",
+      "run_039",
+      "run_040"
+    ],
+    "prior_compatible_retraining": [
+      "run_043"
+    ]
+  },
+  "stage_counts": {
+    "hp_confirmation": 4,
+    "r1_fresh": 9,
+    "r2_dropout": 6,
+    "r3_feedforward": 4,
+    "weight_confirmation": 2,
+    "weight_grid": 17,
+    "prior_compatible_retraining": 1
+  },
+  "all_1492_check_outcomes": [
+    {
+      "run_id": "run_001",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_001",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_002",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_003",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_004",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_005",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_006",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_007",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_008",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_009",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_010",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_011",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_012",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_013",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_014",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_015",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_016",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_017",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_018",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_019",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_020",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_021",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_022",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_023",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_024",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 29",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "strict F1 state epoch 30",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_025",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_026",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 29",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 30",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "strict F1 state epoch 31",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_027",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_028",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_029",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_030",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_031",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_032",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_033",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_034",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_035",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_036",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_037",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 29",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 30",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 31",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 32",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 33",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 34",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 35",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "strict F1 state epoch 36",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_038",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_039",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 24",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 25",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 26",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 27",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "strict F1 state epoch 28",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_040",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_041",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_042",
+      "check": "history stop",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "config_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "history_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "selection_sha256",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "lr",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "wd",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "dropout",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "FFN",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "weights",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "seed",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "selection F1",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "best epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "stop epoch",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 1",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 2",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 3",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 4",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 5",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 6",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 7",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 8",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 9",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 10",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 11",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 12",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 13",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 14",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 15",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 16",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 17",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 18",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 19",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 20",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 21",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 22",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "strict F1 state epoch 23",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "history best",
+      "passed": true
+    },
+    {
+      "run_id": "run_043",
+      "check": "history stop",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json": "7f5539caf72e38011975926df90640f3ea16f874d8e504640cb823894ca0576b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/protocol.json": "0a53e981d8ad94f25d30c4c561640b7cff9b7d8b141c7ebb6531e54cad272f90",
+    "model/configs/best_hyperpara.selection.json": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_001.yaml": "cadfefd5e1dacac3415efa525bb78f857ec8e071789930e4d8990626756f1d77",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/history.csv": "92f8527b2a085dbb6662b8a84ab4b9d3ff87a1c45fcf26116ef8e14717a49c8d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_001/selection.json": "fba3683dc21df3719d63e327660df7e21ea2d07f03e1c832ef742aed83bcdb68",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_002.yaml": "c129993a848a5f8e4de511dfa0940d0a726a8f17ff79d42174af07b7405fd2a1",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/history.csv": "caa82747bc7fde49058e82c2fc253aadec6dce52440d0d89c6d93268fbfb0789",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_002/selection.json": "f908f94c5395d21ec9a7afea34f376711aef5fec823dd8088394d00dfa9129c6",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_003.yaml": "b3bf31d63979d6f5990da27f6207666086e64f6015483e62f0fd28821fb07904",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/history.csv": "d38ba750164e0cf35a1888e469ad74f54094f8325c31b4e8594f63d423f4a3d9",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_003/selection.json": "786094e63ec338803dc82df6fd73dc99465cb9ba3eb89656ff3ae4a2c8d392a1",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_004.yaml": "6187195d1eb79c1797fee797541b61519f17a15084a4abe4112d072dc02a8d62",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/history.csv": "e2e74ed3ceeb490fbe8c26a66973d97fb85f519cf63fda31a81607b0f152fd2b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_004/selection.json": "00088d0d22f3664eeb5d04102a61273bee0edd2fa11709803151f6b7a343359b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_005.yaml": "b6b74c6d89a7e11d2377a83d6f03028f801b0fc11f727e8f86355115157d5b2f",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/history.csv": "09d6786c82f5da53fa1f2ebec3a874962d80f72191789d28cb2bb85d798528e0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_005/selection.json": "439b6714c73de83b716abdc7e83eb1aaaaf02f91195eaa05b372a13f85a535a5",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_006.yaml": "2ee6ac3d189ee95ed18a25dc65ccb84dd080c6618e28144125a85e314ace7a87",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/history.csv": "4d925bb2d5cd137401d672446d434d0f1c375143866aaefb3c732f6672085c8e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_006/selection.json": "46002d134e159190996c0c6d75601274617ae79b3044243b7fe91169af67c741",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_007.yaml": "3248141462adff8d1ee071303ff1a029072736047f65e6a79af419c455a5fb34",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/history.csv": "4014e35423b8c5579a5c69adefaede981bea09db4aabfd2dfc64ba77e7604725",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_007/selection.json": "303f4b52ac270b4876a4c9820bc2e24e0045542922ad87a7ea3dbb9cb1dd478e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_008.yaml": "8c05dd59c4f416f8ba7e3c1b845f6b1208e3447cf494bf060dd1e463710d9398",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/history.csv": "af012eaa2bc91ad1170bf3a56c0740572feba64ee370a34d5c07cfe85334a907",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_008/selection.json": "2b5e9683a17e759d19030886e2b6f4b9f37e9d172ed27b11c73f56cac29fd610",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_009.yaml": "2853a286c3e789de47b494135e36f78c0baed194d178698eb45a19222fbe907d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/history.csv": "3140e81d2162216bc4e572e11e6e1fa03cf1862cd76d0acb5dc8891081523cb3",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_009/selection.json": "2ffed81b607457138a34ae2b9fae7e7b735a0c9d0cc8593773594f98991c8b5a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_010.yaml": "c98e2809972357600ceab34ecd37d9118d9ae85a9fcfbec05af5cb86ddb41dff",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/history.csv": "a0a9bd163bd136b662d2c3700d074a1b94d65fc609486758d0dcfa2b1e148308",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_010/selection.json": "d5dc978d188e1240bea8e4531d571d70d481fd60f45c44c64d5b8988053e0f0b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_011.yaml": "a93cd1cd2a459a47a45b1be11ac16c9ce65e71344df8d0191136c3906911e053",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/history.csv": "88b68063a82dcbdefb32036889acb86c9350d3ae1d05b33d4b4fb5f9571c77dc",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_011/selection.json": "b0142c38e2dac019da96384cab61bd7edee419e40f1a083f389f0035d4471405",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_012.yaml": "84e5a40d04489fd2009d585ad5cf94ba0668ae02d15255b72e4e57df3a684504",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/history.csv": "3010bbd2905987619322e90220d0ac40406669e06d7183d084ac8b90caaa4caa",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_012/selection.json": "8887f9600f3a9b3fac4ae50d510296df03695daec13ddd9962e4270836ef723a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_013.yaml": "e7099c596a78dcba1d26e546589c34478892265ca014e71ddeac374abbc04d9d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/history.csv": "fa9d8e163439897149a1bdea9dcb0af45d4bb3cf7c4b83dde9d12eaf420b6c32",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_013/selection.json": "75775e47b04f9a022694816b8dab0aa96a6970fa7b402488e5d0b78751714c9d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_014.yaml": "b8cec96f63217e9c757dbd25d63f6bf2a767bb7a6e7be846bd626dd6b8702f5d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/history.csv": "044ffe72e29f7185d1b45578a07d1d3d8e91bf4f4c7324e3e6cfef8de716cc8e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_014/selection.json": "f8ef499e685b37b7abba7d8fb898d58384a4df8e50eafa97b33d6cd104defd98",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_015.yaml": "40072a74b36f9eb66df1b1fe0ca50bcf5df5984d98c8a43d6d5b6cab4ae80338",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/history.csv": "119aaea9fc2dfa60c3665d6c707227a85d4feacf891558cf42388ddb802c323e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_015/selection.json": "ffca932465c8e85edf4c780bb3ccf1efa0a18759939881c3af07934cc5b5e7c3",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_016.yaml": "20492cbcd9b7b4501220fb0821d11d3ce3c2139a50034555d05f4b3ae7e616ea",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/history.csv": "01ca68d341c6e720a7d2245043baf2c775677ad4c8d71840ec26c52de953f041",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_016/selection.json": "d0b7c03c0af04db9dd1a2be4f24b77d50ad5b0b9dfab36486b69bc2d06d03b98",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_017.yaml": "340963c2ffcb1ab4257e4d09221e40ec437c117f996a07850fd3cae7e21ea19b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/history.csv": "c07242326c2fddf2a1fe04a63ad900c7733fc91a96a1fcfea4ca5c645aff6419",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_017/selection.json": "adb04997f423df2ed12e2e0f1c47ec17213afc2ea6899ec0a1441fad0e64af39",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_018.yaml": "1f0f6cca22ec4971ce9ee03cf255e90124f1f795e2d00c2cf5b2105dfc95b261",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/history.csv": "6a067cd2313195bef52b76e9b83ba86a914ee0c0785e81938d6fe150d779fc05",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_018/selection.json": "993021e86796c397e4d99f55b36f3ee499760c9515d5213605f9c54a1cb80cca",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_019.yaml": "d0b62720c759a8973efbc678d9cc5ba655549f403a4a0b2d9a52858eff0dbe1c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/history.csv": "328cb206c51c144a04c5c37639fceeedd5bcfc8699fe55fbde0b84042c76f416",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_019/selection.json": "fcd571d8c3a0b9e1e93a52cf7e2958ab55222f7bcb6ae540bf7025a6e7a70760",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_020.yaml": "80f6dc0470ba9a795a4a275baa2a4161b882aee4c741d2fa0a88093e5763e387",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/history.csv": "222128b3a13a6b8af3463480304280b84c2b232a984fb80a04686221043ee105",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_020/selection.json": "1d4e2705281fe71eb7fbfd6116fdb97aa13e146a716956caafaa828ce9dada4a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_021.yaml": "33d92a307f87229edf4cef048adbb7b03ca6dfac4498cb82e62dc6824cefb5d0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/history.csv": "990058e14c5a43724e9c0633e111e04dc059bb6900dbf87f36c765fef3c50224",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_021/selection.json": "b2a1613d6dd7a0b37f0ef61cb291dfe60337859e372d8a55502dd64de3de463b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_022.yaml": "5d0f9e2a3e00b4f2ef14942bcfc3cb3cf1ac64a02f8c09cade9e74cb82de103e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/history.csv": "5bf2b9290b725f0a37308f154ed2aafddae9e3431dbda2d1ba021e3860d918e4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_022/selection.json": "124c87446175965bcfd07a9185c7b09b98967008eb13a00c3192bbf35a89f7cd",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_023.yaml": "73f586b81bda4ef54d616927876ef384d618cf7b1605fd40a027d039e24a8615",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/history.csv": "e35741d357d752808d189994667fb4718585bb0095f6ab9f5380f99ba17dd09a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_023/selection.json": "dc1a344c07351475fb867b3e1c77c30876b78cd253a1d70c6af755d002c4b9e0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_024.yaml": "02e4c33f2d0639adcacd8c90ea5699519b1fbbd146365d220586e9c666c02f0a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/history.csv": "da91519a4bd34a68a6bcd0b0aca30971befd3c7156fc1b441165f85690033ab6",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_024/selection.json": "ec28c11b6c8cdc63ca017521a69b095abbd0197a63eeea5aaab2f79f37fd4771",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_025.yaml": "daf4b47e7fc19233889813c545062b1b316bd2cf8ea02830d3421304dec1af90",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/history.csv": "e9973730d3555e29a7c449ddd80310657a6e9d217d6e68510168147e7d277370",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_025/selection.json": "8046bf5808a81d7ddc47ac088c44d03b4a86fba76a780c47fd436fc61bbcfa92",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_026.yaml": "0898799d44869cd88b9e8629656b96982c659c627a633c5c570f812dd111d991",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/history.csv": "f752b073753f5f82e28b1e7d3d2490950f89cd1ecc8d40a3cb8d460d9b013f89",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_026/selection.json": "5e8b96fc24de9bedc2a22c862a9e4fb576ad7e251716976d9385b0b32bd8b120",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_027.yaml": "95b11278439cba8aac5ebaaa1d8df55e3dad61f9b97e262b413e86db7f1b7e3b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/history.csv": "f882657fc89e815230db1a76f66b16306a3087ed6f0abcba99e7b35a23ab1bff",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_027/selection.json": "8430b8eedf95d6c54a06b462e03ca68c0f2d5d60ddbdf61f459d16e57dd46e7c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_028.yaml": "336ba6eba95b86ae512e48e7b21bea892a4d8a5bf45a93d3733e7c9487184c6d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/history.csv": "a960a0505b3855c0bef8f1c92bec6704ed3e357a137814f0a9cd8818be815039",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_028/selection.json": "2a71f49e75b20f8dda2848652843063b823786faeba3f947a05f7de7df10c80a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_029.yaml": "9dcfdf64970122382d7468e28b6461dd5efdb343be70eacff04e730a58c5a407",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/history.csv": "34301b36ef54d357c009456299526d8ea4b7791548bfea9eef3b208152bfbc31",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_029/selection.json": "aaa8a12c024e917741208809d961d265de4cfeae559631910c575cd41a2adbf3",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_030.yaml": "9c86b66d755cb2ed0d15529fd474d4773039133ff59c7194bac31830f8fc726e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/history.csv": "16b92edd7359312b4dc3f31414c8b8162251fec9835823e06e6d15f82c71fbd1",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_030/selection.json": "d023ce87b252fd8609558c9efabaa434e8367064e8aa1117006523b43de41c37",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_031.yaml": "6e30d2a8439fb136a878d2d5274aa4e7fcfdefb55a1ac7f82edcf47197d1fcfe",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/history.csv": "5deb8efe74232b30ce95dce3eedd154accb5a82dbd25fbdffee3fa2cf7959ad3",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_031/selection.json": "59f8c60d06b4776cc7a0cc79ccc7c18324d6d827a2d5d557627da33890715ca0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_032.yaml": "08bba566d724e6e88cc984556ba897caaaa6aa99538f431da369022caac5a04c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/history.csv": "a7c8f5ea5929b758b9f6cba3b9ce1c67af0f9f4dc8aa3fbf5433bf54701c5e54",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_032/selection.json": "f2d927f476a26805eb1bf5f7f047a54bdd011ed1344e38ed29a294bd817848eb",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_033.yaml": "1a22431ba1858d04f6ffb29bb6bf1d9ed9dbc596abea9a92feb3bb94b821c2df",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/history.csv": "e221b16a4bb14b6699a7ba9112cdd232c5f4fe664ae73fcb0c91fb1fb69bd85d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_033/selection.json": "ced1048e7d44c2183b2bbdfa5397265e5d84ebd90a3bffb0251a871353ce3ce0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_034.yaml": "a0f37a1355abeb7d168184312e3ed2ed114bfa607083f34db0ca54a1c41b668f",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/history.csv": "bf4bfc0bf18200b6fe1ed8c4884362a8cdff5a59e157ad59ad489afdc8302fc7",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_034/selection.json": "8b25e3687bdb3470b0df19274cf5a4e9d3dc9bfb6c17bc3c4671c71e5023087f",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_035.yaml": "fdfd841f98c19f83d3b78ca76f315e6bf9686c98520e5de88da5023d85ca5edd",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/history.csv": "567d12f769c21d84f294eeb0933a5f1963b81b3e703832a636fdd8b2c9eec967",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_035/selection.json": "6444aad4a8f6b814cafd095d89b59a924222072e13172e553943672adc4a490b",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_036.yaml": "35e0b1683e6ea9bde5e432c41cf11ec781e1be2dbfb5f98a7d27a3582b1ed7da",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/history.csv": "c53d4dec29b7efb7bb563e691c2da5a820213994bfc37a8a71f604e6c5fc0ddf",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_036/selection.json": "4db5abd72380b9e70e04bbe85c0965a184688c8ae94cfc2ae29ada53ab422833",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_037.yaml": "55c7ce8e6640cf46d72021c98e3ec1ffa455674f2312a2a0a4234e09cee2e41d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/history.csv": "4b794376d0dc9cbbf276deb94a9dfc02d50d199e94fe33065c22f22388ddb14e",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_037/selection.json": "34474c609fc5a16f68c9b3b09b77028f4df69fe5ba0285a69651ffc6d95d2b49",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_038.yaml": "78a8cdf76d3046ae3b4d4b9eb1fdde4d92079868971b7742ea6e7fc3f1c816ff",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/history.csv": "787dd28ca83c0111f1d1a40be3167ddcf28276777dc2a5644094e204e26fa5dd",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_038/selection.json": "9494b956366164e5b741a8559b556038281fb9aa75ee1a7bbfa3a8bd2819742a",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_039.yaml": "f804ae3bac7b677b5ceee016e31b286de337f3a8f136ffc8f1acf3682fb53846",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/history.csv": "dbe6bc1fd57be80ba9565e7c68a4b7a9346ef322c0b576833d5f7fcb70a6f4b5",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_039/selection.json": "1737ff235ffac9868f12418927ac3eddb6be812609d85953e6e9009ac52fe70c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_040.yaml": "5817d9fbb7b6025a8575073e03728ba4641c22da4bd9f2982cc66cecc38c928f",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/history.csv": "d90239add574d1db45ad34a71891cabc316b0a37b27b11f030f8b801a9be61e2",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_040/selection.json": "bda4336970d3b1c9a362015c46bdc91bdd5ca9040bf5cbaed2f88121c6746b56",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_041.yaml": "1b2366377090089f79393674760cbb084a96b6560bb60e910ffe3cfa4b6a0dba",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/history.csv": "32ea43c904f00524d4abd8e93bb062b482994f3bda0d0865505de7b0e8e52e38",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_041/selection.json": "9883810533d175602c48144bc75be884f0420d9d4c8bec89ec7f7e43e42cb6b5",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_042.yaml": "0ca0760ebd6f027d72ae203845cc7f8e2e0ec9737409c1ebbc84df9f5e96c817",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/history.csv": "93a5c7af60febf8e5e2e070a7c33ece255c8fe44c59a1dacba7ad6285b3558a4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_042/selection.json": "01f398d036c5d2c61c251275dc8e9305a5c1e94397ad54d7e067a131ac92f510",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/configs/run_043.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/runs/run_043/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/hp_confirmation_plan.json": "3c29c9e44577b9e483673f7738bc9b84efe7e5cb396d87a7422763d29e2c58d4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r1_fresh_plan.json": "cb7acb8a4949bf3d7408cc34b6fecd61725a97b99a0ec2076e42c80b149f46c7",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r2_dropout_plan.json": "9a5e3dad77c6b76ddf5c9a59d6101bdcb992fe414ff30ede70ea9065a28fa5bf",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/r3_feedforward_plan.json": "a28d5bc8dcaad05c6d7182ad0da0fa121d07eae43d517108c614360216736be4",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_confirmation_plan.json": "3779acc8c73b23f6e3164fc9719dabe1db802a71de21017310d842d3a239037d",
+    "hypersearch_bench/campaigns/main_v2_valf1_43_runs/provenance/hpo42/stages/weight_grid_plan.json": "572e0a9f43cfdd4f1107a3a9eafe872317adaa5a422fe8572332710aff225499"
+  },
+  "selected_registration_match": true,
+  "conclusions": {
+    "metric": "PTB-XL fold9 validation Macro-F1, individual run score; no seed average or test ranking",
+    "stable_identifiers": "run_001 to run_043",
+    "scope": "42 fresh HPO trials plus 1 earlier compatible strict-F1 retraining; 37 distinct hyperparameter/class-weight configurations",
+    "best_collection_run": "run_043",
+    "best_collection_validation_macro_f1": 0.4954673944381526,
+    "frozen_fresh_hpo_winner": "run_033",
+    "frozen_fresh_hpo_winner_validation_macro_f1": 0.4876561625628975,
+    "architecture": "All use V2 patch25 W2, 256 dimensions, 2 layers, 4 heads; model variation means hyperparameter variation",
+    "excluded_sources": "Historical reports/current/d256_w2_* use different architecture/search semantics and must not be merged",
+    "checkpoint_bytes_checked": false
+  },
+  "exit_status": 0
+}

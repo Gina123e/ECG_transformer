@@ -1,0 +1,71 @@
+{
+  "cached_fp32_argmax_changes": 7,
+  "endpoint_max_logit_error": 0.0,
+  "records": 4316,
+  "seconds": 525.5322709530592,
+  "stages": {
+    "patch_embedding": {
+      "max_completeness_error": 0.04752540588378906,
+      "max_doubled_node_relative_l1": 0.005324746016412973,
+      "max_nodes": 512,
+      "median_doubled_node_relative_l1": 0.003939623478800058,
+      "n_completeness_failed": 0,
+      "n_doubled_node_audits": 16,
+      "n_fine_completeness_failed": 0,
+      "n_maps": 8632
+    },
+    "transformer_input": {
+      "max_completeness_error": 0.030571937561035156,
+      "max_doubled_node_relative_l1": 0.007533145137131214,
+      "max_nodes": 512,
+      "median_doubled_node_relative_l1": 0.00425333552993834,
+      "n_completeness_failed": 0,
+      "n_doubled_node_audits": 16,
+      "n_fine_completeness_failed": 0,
+      "n_maps": 8632
+    }
+  },
+  "status": "computed",
+  "strata": [
+    {
+      "cached_correct": true,
+      "n": 2032,
+      "true_class": "Normal"
+    },
+    {
+      "cached_correct": false,
+      "n": 0,
+      "true_class": "Normal"
+    },
+    {
+      "cached_correct": true,
+      "n": 655,
+      "true_class": "CD"
+    },
+    {
+      "cached_correct": false,
+      "n": 0,
+      "true_class": "CD"
+    },
+    {
+      "cached_correct": true,
+      "n": 1292,
+      "true_class": "STTC"
+    },
+    {
+      "cached_correct": false,
+      "n": 0,
+      "true_class": "STTC"
+    },
+    {
+      "cached_correct": true,
+      "n": 337,
+      "true_class": "HYP"
+    },
+    {
+      "cached_correct": false,
+      "n": 0,
+      "true_class": "HYP"
+    }
+  ]
+}

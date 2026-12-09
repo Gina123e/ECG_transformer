@@ -1,0 +1,85 @@
+START_CHICAGO=2026-12-08T19:03:46.939362-06:00
+JOB_ID=none; EXECUTION=local read-only audit; RESOURCES=1 CPU, no GPU
+PYTHON=3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)]
+ENVIRONMENT=macOS-26.7.3-arm64-arm-64bit
+REVIEW_CODE_SHA256=ee985a6f9d0e144efcd9f8cabf6741122653387fff3ff60cb83a0b18470e7d8a
+PREFLIGHT_NOTE=initial optional config.json lookup did not exist (rg exit 2); resolved authoritative best_hyperpara.selection.json instead. No data were changed.
+REPRODUCE_COMMAND_BEGIN
+python3 - <<'AUDIT'
+RUN_STAMP='20261208T190346'
+import csv, hashlib, json, math
+from collections import Counter
+from pathlib import Path
+root=Path.cwd(); task=root/'subgroup_analysis'; results=task/'results'
+sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+manifest=json.loads((results/'manifest.json').read_text())
+checks=[]
+for name,digest in manifest['outputs'].items():
+    assert sha(task/name)==digest, 'Frozen output changed: '+name
+    checks.append(name)
+for name,digest in manifest['sources'].items():
+    assert sha(root/name)==digest, 'Frozen source changed: '+name
+def table(name):
+    with (results/name).open(newline='') as f: return list(csv.DictReader(f))
+records=table('joined_records.csv'); metrics=table('subgroup_metrics.csv')
+rates=table('confusion_rates.csv'); labels=table('label_difference_summary.csv')
+supports=table('subgroup_support.csv'); distributions=table('class_distribution.csv')
+coverage=table('training_metadata_coverage.csv'); differences=table('subgroup_differences.csv')
+classes=['Normal','CD','STTC','HYP']; cohorts=['test','chapman_shaoxing','georgia']
+selection=json.loads((root/'model/configs/best_hyperpara.selection.json').read_text())
+assert selection['checkpoint_sha256']==manifest['model_selection']['checkpoint_sha256']
+for r in records:
+    assert int(r['error'])==int(r['y_true']!=r['y_pred'])
+    assert int(r['alternate_positive_error'])==int(r['error']=='1' and r['indicator_'+r['predicted_class']]=='1')
+def m(d,dim,g,metric='error_rate',c='all'):
+    return next(r for r in metrics if (r['dataset'],r['analysis'],r['dimension'],r['group'],r['metric'],r['class'])==(d,'primary',dim,g,metric,c))
+findings={}
+for d,expected in zip(cohorts,[1798,8795,8486]):
+    rows=[r for r in records if r['dataset']==d and r['primary']=='True']
+    assert len(rows)==expected
+    errors=sum(int(r['error']) for r in rows); alternate=sum(int(r['alternate_positive_error']) for r in rows)
+    lab=next(r for r in labels if r['dataset']==d and r['analysis']=='primary' and r['metric']=='alternate_positive_among_errors')
+    assert (int(lab['numerator']),int(lab['denominator']))==(alternate,errors)
+    assert math.isclose(float(m(d,'overall','All')['estimate']),errors/len(rows),abs_tol=1e-12)
+    modes=[]
+    for true,pred in [('Normal','STTC'),('HYP','STTC'),('CD','STTC')]:
+        subset=[r for r in rows if r['true_class']==true]
+        wrong=[r for r in subset if r['predicted_class']==pred]
+        saved=next(r for r in rates if (r['dataset'],r['analysis'],r['dimension'],r['true_class'],r['predicted_class'])==(d,'primary','overall',true,pred))
+        assert (int(saved['count']),int(saved['class_support']))==(len(wrong),len(subset))
+        modes.append(dict(direction=true+' -> '+pred,numerator=len(wrong),denominator=len(subset),rate=len(wrong)/len(subset),ci_low=float(saved['ci_low']),ci_high=float(saved['ci_high']),predicted_class_originally_positive=sum(int(r['alternate_positive_error']) for r in wrong)))
+    label_groups=[]
+    for group in ['single_target','multiple_targets']:
+        subset=[r for r in rows if r['label_multiplicity']==group]
+        error=sum(int(r['error']) for r in subset)/len(subset)
+        assert math.isclose(error,float(m(d,'label_multiplicity',group)['estimate']),abs_tol=1e-12)
+        label_groups.append(dict(group=group,n=len(subset),error_rate=error))
+    ages=[]
+    for g in ['<40','>=80']:
+        s=next(r for r in supports if (r['dataset'],r['analysis'],r['dimension'],r['group'])==(d,'primary','age_group',g))
+        ages.append(dict(group=g,n=int(s['n_records']),normal_fraction=int(s['n_Normal'])/int(s['n_records']),error_rate=float(m(d,'age_group',g)['estimate']),normal_recall=float(m(d,'age_group',g,'recall','Normal')['estimate'])))
+    findings[d]=dict(n=len(rows),errors=errors,alternate_positive_errors=alternate,alternate_fraction=alternate/errors,modes=modes,label_groups=label_groups,ages=ages)
+unseen=[r for r in coverage if r['dimension'] in ['site','device'] and r['group']!='Unknown' and int(r['n_test'])>0 and int(r['n_train'])==0]
+assert not unseen
+q=next(r for r in differences if (r['dataset'],r['analysis'],r['dimension'],r['group'],r['class'],r['metric'])==('test','primary','quality','artifact_annotated','all','error_rate'))
+review=dict(status='PASS',scope='Read-only review and exact count cross-check of existing results; no retraining, inference, bootstrap, waveform inspection or label changes.',
+frozen_output_hashes_verified=len(checks),frozen_source_hashes_verified=len(manifest['sources']),record_rows_checked=len(records),
+groups=len(supports),metric_rows=len(metrics),confusion_rate_rows=len(rates),difference_rows=len(differences),
+model=dict(seed=selection['selected_seed'],epoch=selection['best_epoch'],checkpoint_sha256=selection['checkpoint_sha256'],class_order=selection['class_order'],loss_weights=selection['loss_weights']),
+cohorts=findings,class_distribution=distributions,quality_error_difference=q,unseen_test_sites_devices=unseen,
+interpretation=dict(strongest_evidence='Some single-label errors predict another positive original target label; this is an evaluation-definition mismatch, not proof of incorrect clinical annotation.',
+distribution_shift='Observed class-prevalence differences and class-conditional error changes; no isolation of waveform, site, device, or annotation causes.',
+imbalance='Normal is the majority training class. HYP is not the rarest abnormal class; weighted training CE already used [1,2,5,2]. No controlled retraining establishes an imbalance effect.',
+unsupported=['Noise annotations cause increased errors','Unseen PTB devices explain errors','Sex has a consistent disadvantage across cohorts','Age or device causally determines errors','Every alternate-positive prediction should be relabelled correct']),
+source_manifest_sha256=sha(results/'manifest.json'),
+input_hashes={str(p.relative_to(root)):sha(p) for p in [results/n for n in ['joined_records.csv','subgroup_metrics.csv','subgroup_support.csv','confusion_rates.csv','label_difference_summary.csv','class_distribution.csv','training_metadata_coverage.csv','subgroup_differences.csv']]+[root/'model/configs/best_hyperpara.selection.json']})
+out=task/'logs'/('failure_mode_review_'+RUN_STAMP+'.json')
+out.write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'status':'PASS','audit_json':str(out),'frozen_outputs':len(checks),'frozen_sources':len(manifest['sources']),'records':len(records),'groups':len(supports),'model':review['model'],'cohorts':findings},ensure_ascii=False))
+
+AUDIT
+REPRODUCE_COMMAND_END
+{"status": "PASS", "audit_json": "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/logs/failure_mode_review_20261208T190346.json", "frozen_outputs": 30, "frozen_sources": 4, "records": 19137, "groups": 94, "model": {"seed": 44, "epoch": 11, "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7", "class_order": ["Normal", "CD", "STTC", "HYP"], "loss_weights": [1.0, 2.0, 5.0, 2.0]}, "cohorts": {"test": {"n": 1798, "errors": 741, "alternate_positive_errors": 507, "alternate_fraction": 0.6842105263157895, "modes": [{"direction": "Normal -> STTC", "numerator": 158, "denominator": 1139, "rate": 0.13871817383669885, "ci_low": 0.11804221525892314, "ci_high": 0.15918201140918128, "predicted_class_originally_positive": 90}, {"direction": "HYP -> STTC", "numerator": 69, "denominator": 257, "rate": 0.26848249027237353, "ci_low": 0.2136991033160388, "ci_high": 0.3228407026044821, "predicted_class_originally_positive": 50}, {"direction": "CD -> STTC", "numerator": 39, "denominator": 176, "rate": 0.2215909090909091, "ci_low": 0.15696294010653503, "ci_high": 0.28948536281532233, "predicted_class_originally_positive": 19}], "label_groups": [{"group": "single_target", "n": 827, "error_rate": 0.15840386940749698}, {"group": "multiple_targets", "n": 971, "error_rate": 0.6282183316168898}], "ages": [{"group": "<40", "n": 268, "normal_fraction": 0.8432835820895522, "error_rate": 0.20895522388059706, "normal_recall": 0.9026548672566371}, {"group": ">=80", "n": 233, "normal_fraction": 0.36909871244635195, "error_rate": 0.6051502145922747, "normal_recall": 0.23255813953488372}]}, "chapman_shaoxing": {"n": 8795, "errors": 3675, "alternate_positive_errors": 1513, "alternate_fraction": 0.4117006802721088, "modes": [{"direction": "Normal -> STTC", "numerator": 885, "denominator": 5616, "rate": 0.15758547008547008, "ci_low": 0.14803000096430924, "ci_high": 0.16696496094950625, "predicted_class_originally_positive": 404}, {"direction": "HYP -> STTC", "numerator": 288, "denominator": 795, "rate": 0.3622641509433962, "ci_low": 0.3304537497798133, "ci_high": 0.39676919391369997, "predicted_class_originally_positive": 175}, {"direction": "CD -> STTC", "numerator": 500, "denominator": 1145, "rate": 0.4366812227074236, "ci_low": 0.4085418476686939, "ci_high": 0.46533467288911934, "predicted_class_originally_positive": 159}], "label_groups": [{"group": "single_target", "n": 5454, "error_rate": 0.28657865786578657}, {"group": "multiple_targets", "n": 3341, "error_rate": 0.6321460640526788}], "ages": [{"group": "<40", "n": 1246, "normal_fraction": 0.7897271268057785, "error_rate": 0.304975922953451, "normal_recall": 0.801829268292683}, {"group": ">=80", "n": 910, "normal_fraction": 0.2846153846153846, "error_rate": 0.5648351648351648, "normal_recall": 0.3745173745173745}]}, "georgia": {"n": 8486, "errors": 4170, "alternate_positive_errors": 1585, "alternate_fraction": 0.3800959232613909, "modes": [{"direction": "Normal -> STTC", "numerator": 823, "denominator": 3641, "rate": 0.226036803076078, "ci_low": 0.21326944216114477, "ci_high": 0.23955203496312483, "predicted_class_originally_positive": 314}, {"direction": "HYP -> STTC", "numerator": 451, "denominator": 1483, "rate": 0.30411328388401887, "ci_low": 0.2809907809091408, "ci_high": 0.3276735472486245, "predicted_class_originally_positive": 250}, {"direction": "CD -> STTC", "numerator": 212, "denominator": 1137, "rate": 0.1864555848724714, "ci_low": 0.16266558849955076, "ci_high": 0.20903917670190778, "predicted_class_originally_positive": 125}], "label_groups": [{"group": "single_target", "n": 4985, "error_rate": 0.38495486459378137}, {"group": "multiple_targets", "n": 3501, "error_rate": 0.6429591545272779}], "ages": [{"group": "<40", "n": 961, "normal_fraction": 0.6014568158168574, "error_rate": 0.44016649323621226, "normal_recall": 0.6747404844290658}, {"group": ">=80", "n": 804, "normal_fraction": 0.27611940298507465, "error_rate": 0.5360696517412935, "normal_recall": 0.3783783783783784}]}}}
+END_CHICAGO=2026-12-08T19:03:47.049565-06:00
+EXIT_STATUS=0

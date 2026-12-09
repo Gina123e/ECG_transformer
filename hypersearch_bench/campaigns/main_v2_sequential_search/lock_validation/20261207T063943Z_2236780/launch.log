@@ -1,0 +1,41 @@
+START_UTC=2026-12-07T06:39:43Z COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh 3646472 3648681 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.59% allocated...OK
+OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.59% allocated...OK
+START_UTC=2026-12-07T06:39:43Z NODE=v330-001.ls6.tacc.utexas.edu WORKER=0 JOB=3646472 STEP=16 RESOURCES=1CPU_0GPU
+START_UTC=2026-12-07T06:39:43Z NODE=v330-004.ls6.tacc.utexas.edu WORKER=1 JOB=3648681 STEP=9 RESOURCES=1CPU_0GPU
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+f30d99790279d450c31bceeeac12d099e5535ec107666a4147ab3ab3052cccd4  /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+f30d99790279d450c31bceeeac12d099e5535ec107666a4147ab3ab3052cccd4  /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh
+ENVIRONMENT 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] HOST v330-001.ls6.tacc.utexas.edu
+ENVIRONMENT 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] HOST v330-004.ls6.tacc.utexas.edu
+WORKER_PASS 0
+END_UTC=2026-12-07T06:39:45Z NODE=v330-001.ls6.tacc.utexas.edu WORKER=0 EXIT_STATUS=0
+WORKER_PASS 1
+END_UTC=2026-12-07T06:39:46Z NODE=v330-004.ls6.tacc.utexas.edu WORKER=1 EXIT_STATUS=0
+CROSS_NODE_LOCK_PASS {"total": 40, "workers": {"0": {"hostname": "v330-001.ls6.tacc.utexas.edu", "updates": 20}, "1": {"hostname": "v330-004.ls6.tacc.utexas.edu", "updates": 20}}}
+END_UTC=2026-12-07T06:39:46Z EXIT_STATUS=0

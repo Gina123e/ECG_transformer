@@ -1,0 +1,53 @@
+Control socket connect(/Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22): Operation not permitted
+ssh: Could not resolve hostname login1.ls6.tacc.utexas.edu: nodename nor servname provided, or not known
+Tue Dec  8 06:03:53 UTC 2026
+             JOBID    PARTITION                     NAME      STATE       TIME TIME_LIMIT     NODELIST(REASON)
+           3653440  development             syn_nr_annot    RUNNING       5:34      30:00             c310-006
+           3648681 gpu-a100-sma       ecg_idev_48h_dec06    RUNNING 1-04:32:15 2-00:00:00             v330-004
+           3649318 gpu-a100-sma       ecg_idev_48h_dec07    RUNNING   21:49:54 2-00:00:00             v330-008
+              STEPID                           NAME %.10T       TIME             NODELIST
+       3653440.batch                          batch %.10T       5:34             c310-006
+       3648681.batch                          batch %.10T 1-04:32:15             v330-004
+       3649318.batch                          batch %.10T   21:49:54             v330-008
+squeue: error: Invalid job step format specification: T
+              STEPID                           NAME       TIME             NODELIST
+       3653440.batch                          batch      11:24             c310-006
+       3648681.batch                          batch 1-04:38:05             v330-004
+       3649318.batch                          batch   21:55:44             v330-008
+JobId=3649318 JobName=ecg_idev_48h_dec07
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=2851 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=21:55:44 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-07T02:06:50 EligibleTime=2026-12-07T02:06:50
+   AccrueTime=2026-12-07T02:06:50
+   StartTime=2026-12-07T02:13:59 EndTime=2026-12-09T02:13:59 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-07T02:13:59 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login1:3123343
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-008
+   BatchHost=v330-008
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.3123411
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv23411.o3649318
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv23411.o3649318
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
+Host key verification failed.
+To access the system:
+
+1) If not using ssh-keys, please enter your TACC password at the password prompt
+2) At the TACC Token prompt, enter your 6-digit code followed by <return>.
+jiafeng24@login2.ls6.tacc.utexas.edu: Permission denied (publickey,keyboard-interactive).

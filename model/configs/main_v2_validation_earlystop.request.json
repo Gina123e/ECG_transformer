@@ -1,0 +1,45 @@
+{
+  "checkpoint_selection": "highest fold9 validation Macro-F1; earlier epoch on tie",
+  "config": "model/configs/main_v2_validation_earlystop.yaml",
+  "diagnostic_test": "PTB-XL fold10; observation only",
+  "files_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/main_v2_trainloss_best.selection.json": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+    "model/configs/main_v2_trainloss_best.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "model/configs/main_v2_validation_earlystop.yaml": "2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b",
+    "model/plot_ptbxl_partitions.py": "bc63514fd5aab09d4cc80a1f85ecd88ea1d8d94686abe22d8f72dd823657e6e2",
+    "model/reports/validation/main_v2_validation_earlystop_2026-12-07.json": "40bb96700ed436ff13e1a683903c75a171a0a855115276f9fc3a212086848e71",
+    "model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log": "601913f52365f1a2e5d1dd04e1acd1288739fab047bf400df61fdf5698a64648",
+    "model/run_main_v2_validation_earlystop.sh": "bd9ab64bbfb1577bcd090a3b26b6594acc7b411429d8cd3cd66cea7c44d42266",
+    "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "tests/test_training.py": "b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea",
+    "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"
+  },
+  "reference_config": "model/configs/main_v2_trainloss_best.yaml",
+  "registered_at_chicago": "2026-12-07T10:53:38.217888-06:00",
+  "run_dir": "model/runs/main_v2/main_v2_validation_earlystop_seed44",
+  "schema_version": 1,
+  "seed": 44,
+  "user_request": "Retrain original V2 with validation loss early stopping: initial best=100, strict improvement resets count, otherwise count+=1, stop at12 consecutive epochs; record train/validation/test losses.",
+  "validation": {
+    "actual_tests": 21,
+    "completed_at_chicago": "2026-12-07T10:53:38.216603-06:00",
+    "exit_code": 0,
+    "log": "model/reports/validation/synthetic_20261207T165016Z_3648681_23_2612863.log",
+    "log_sha256": "601913f52365f1a2e5d1dd04e1acd1288739fab047bf400df61fdf5698a64648",
+    "passed": true,
+    "scope": "CPU FP32 synthetic regression; actual A100 BF16 preflight still to run",
+    "skipped_tests": 0,
+    "source_sha256": {
+      "model/train.py": "101bc6df961f1cf404337019965005a367f61374d2f4aa97e52516d9143f3d48",
+      "tests/test_training.py": "b10f9bc5ac0e5a03f4945e9f203b90ef50e20da48a3dce024e7051e4921058ea",
+      "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"
+    },
+    "step": "3648681.23",
+    "step_state": "COMPLETED"
+  }
+}

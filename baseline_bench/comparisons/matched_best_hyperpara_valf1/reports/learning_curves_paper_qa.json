@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "audited_at_utc": "2026-12-09T00:43:23.482314+00:00",
+  "auditor": "independent audit_main_loss subagent",
+  "audit_scope": "Focused final artifact verification against previously audited matched seed44 training runs; all345CSVvalues,9SVGcurves, model/split encodings and every rendered marker, actual run lengths/stops, PDF/PNGspecifications and visual review. Only this QA JSON is written.",
+  "checks": {
+    "protocol_and_run_refs_match_frozen_request": true,
+    "registered_three_model_set": true,
+    "main_v2_registered_run": true,
+    "main_v2_all_values_exact_csv": true,
+    "main_v2_all_values_finite": true,
+    "main_v2_complete_actual_epochs_no_padding": true,
+    "main_v2_recorded_best_and_stop_match_prior_strict_replay": true,
+    "main_v2_same_training_data_protocol": true,
+    "main_v2_model_marker_linecode": true,
+    "main_v2_marker_epoch_policy": true,
+    "main_v2_history_hash": true,
+    "resnet_registered_run": true,
+    "resnet_all_values_exact_csv": true,
+    "resnet_all_values_finite": true,
+    "resnet_complete_actual_epochs_no_padding": true,
+    "resnet_recorded_best_and_stop_match_prior_strict_replay": true,
+    "resnet_same_training_data_protocol": true,
+    "resnet_model_marker_linecode": true,
+    "resnet_marker_epoch_policy": true,
+    "resnet_history_hash": true,
+    "bilstm_registered_run": true,
+    "bilstm_all_values_exact_csv": true,
+    "bilstm_all_values_finite": true,
+    "bilstm_complete_actual_epochs_no_padding": true,
+    "bilstm_recorded_best_and_stop_match_prior_strict_replay": true,
+    "bilstm_same_training_data_protocol": true,
+    "bilstm_model_marker_linecode": true,
+    "bilstm_marker_epoch_policy": true,
+    "bilstm_history_hash": true,
+    "345_values_115_model_epochs": true,
+    "left6_loss_right3_validationF1_only": true,
+    "two_split_colors_consistent": true,
+    "all_current_input_hashes_match": true,
+    "all_current_output_hashes_match": true,
+    "all9_svg_curves_345points_match": true,
+    "svg_curve_split_colors_model_linecodes": true,
+    "all_plotted_marker_shapes_positions_policy": true,
+    "filled_best_markers_only_other_markers_hollow": true,
+    "six_stop_lines_at_actual23_40_52": true,
+    "caption_loss_eval_mode_valF1_only_shapes_stops": true,
+    "pdf_single_page7p2x3p8in": true,
+    "all_pdf_drawn_text_embedded_ttf": true,
+    "pdf_vector_no_raster": true,
+    "pdf_required_legends_and_labels": true,
+    "png4320x2280_600dpi": true,
+    "visual_legends_labels_shapes_no_clipping_collisions": true
+  },
+  "failures": [],
+  "observations_verified": 345,
+  "recorded_model_epochs": 115,
+  "svg_curves": 9,
+  "svg_markers_verified": 189,
+  "max_svg_coordinate_rounding_error_pt": 4.977250351601015e-05,
+  "models": [
+    {
+      "model": "main_v2",
+      "epochs": 23,
+      "best_epoch": 11,
+      "early_stop_epoch": 23,
+      "best_validation_macro_f1": 0.4954673944381526,
+      "marker": "circle",
+      "line_dash": null
+    },
+    {
+      "model": "resnet",
+      "epochs": 40,
+      "best_epoch": 28,
+      "early_stop_epoch": 40,
+      "best_validation_macro_f1": 0.4870267794731745,
+      "marker": "square",
+      "line_dash": [
+        4,
+        2
+      ]
+    },
+    {
+      "model": "bilstm",
+      "epochs": 52,
+      "best_epoch": 40,
+      "early_stop_epoch": 52,
+      "best_validation_macro_f1": 0.4911180638690305,
+      "marker": "triangle",
+      "line_dash": [
+        5,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "pdf": {
+    "pages": 1,
+    "size_pt": [
+      518.4,
+      273.6
+    ],
+    "size_inches": [
+      7.199999999999999,
+      3.8000000000000003
+    ],
+    "fonts": {
+      "/F1": {
+        "base_font": "/Times-Roman",
+        "subtype": "/Type1",
+        "embedded_ttf": false
+      },
+      "/F2+0": {
+        "base_font": "/AAAAAA+TimesNewRomanPSMT",
+        "subtype": "/TrueType",
+        "embedded_ttf": true
+      }
+    },
+    "drawn_font_ids": [
+      "/F2+0"
+    ],
+    "raster_image_count": 0
+  },
+  "png": {
+    "dimensions": [
+      4320,
+      2280
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ]
+  },
+  "visual_review": "Viewed full PNG. Left panel six loss curves use blue train and orange validation. Both panels use circle/solid V2, square/dashed ResNet, triangle/dash-dot BiLSTM; right shows validation F1 only. Shared model legend and per-panel labels are legible; best and stop annotations do not collide; no clipping. Curves end at own23/40/52epochs.",
+  "source_sha256": {
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/history.csv": "5dd637ee449ad96942cf9779059c90bfc694b5600f9f494fbd5ad8544e365262",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/selection.json": "82dea1dc983811f8469355371a10ad95d441ca7458eaf42d6072c6bef0915857",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "56f74fa1359acd14f2c03231c3176861e4edfa0a442a53652a4a78ca24901d0d",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/manifest.json": "ab80415cc2a9b9e6d46c6b8c9a016143bd9ad138819d2a73ab9cb04bea01abf4",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/history.csv": "2d19ce4cd4da62840f2fe8c5688ce401bb4ea3d85d8b45edc7ef921c6ef0102a",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json": "52056ef11f5051ea2038eb80c995ceea58760d74b6868110c476ad78e59708bb",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "b4d657e7ca8af2fe899e90ded3c5b5e56254b7732d1cb68b9563ca86445c142d",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/manifest.json": "2c094e6df9805b9261d8ee0fbf7bf2e1a377b7123d02a87e7fae52ad2fb01641",
+    "baseline_bench/protocols/matched_best_hyperpara_valf1.yaml": "f26b60f32f71bfa9c20641502b82b543f206e6221905b58afaaae6299f54ef26",
+    "baseline_bench/protocols/matched_best_hyperpara_valf1_runs.json": "d8706ce17d0260402a80ae62c769461fa7364d98cdb3d1237ce0d3e4cf03d7c6",
+    "baseline_bench/protocols/matched_best_hyperpara_valf1.request.json": "c44cde6e680bc9cb57b1d6aa66c449a06c34f833075311f923a0ae71ca811574",
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "1d54276434ef277db5a17d91f2fac6782982e82162cb86da360b2b8bb4f529a5"
+  },
+  "output_sha256": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.png": "94a053923d537279ca3ac3ef5cc2250aec154d6787b091d19163ec50b1c99922",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.pdf": "5b5d75be85a37f5896da212ad90bc324581ffd19a2cdcf779fb2295e898e9857",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.svg": "87aae8948d43b8a39a5fc4c615c244e2d03101c34d9a2f7df5fd63b721944fe0",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.json": "35fff1fbbb9590e1430ecadf002f198c08019679cadd7a46c098a44a22d54ac9",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_caption.md": "b8248fbbdf1289de34e298bb2d37011fd60899c85a2f02a3a6e093259fca0e40"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "python_executable": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  }
+}

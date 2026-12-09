@@ -1,0 +1,509 @@
+FIGURE_REQUEST_UTC=2026-12-07T01:34:55.289040+00:00
+USER_REQUEST=Create architecture figure based on mainmodel using supplied paperdiagram style, emphasize attention over two adjacent patches.
+INSPECTION=AGENTS,existingREADME,modelsource,frozensearchsource,existingfigurelocations;referenceimageviewed.
+METHOD=builtin image_gen, modelarchitecture independently reviewedPASS; no training/source/results changed.
+PROMPT=models/figures/d256_w2_architecture_v1.md
+OUTPUT=Pending imagegenerator; intended models/figures/d256_w2_architecture_v1.png.
+CRITICAL_INVARIANTS=100patch256+CLS=101x256;2CNN+SE;2encoder4headsFFN2048;W2fixed50pairs,2x2perhead,100tokensretained;onewayCLSglobalread;CLSplusmax=512;MLP4logits;no multiscalebranches,shiftorclaimedperformancegain.
+GENERATION_COMPLETE_UTC=2026-12-07T01:35:39.502606+00:00
+GENERATOR=builtin image_gen; originalretained /Users/s441944/.codex/generated_images/01a2487d-89dc-7c51-8c60-07d877dca156/exec-672921fd-03ca-4584-965a-6d67008efb49.png
+OUTPUT=models/figures/d256_w2_architecture_v1.png;1752x897px;SHA2566f1c1baf2832c643719e6aba7ec67b32880b256139498ae2bf9687ebb411a045
+VISUAL_QA_ROOT=PASS;three stages correct;fixed2patch pairs/2x2allfourattentionentries/100retained;101x256inputoutput;CLSplusmax512MLP4;no source/trainingchanges. Independentvisualreview pending.
+README_UPDATED=Figurelink/caption/sourceaudit/generationprompt, separatefromongoingsearchstatus.
+INDEPENDENT_VISUAL_QA=PASS;fixed50pairs,all4matrixentries,query/keyorientation,scalingsqrt64,100retained,101x256,onewayCLS,CLSplusmax512,head4andweightedCEaccurate;no requiredchanges.
+DELIVERY_READY_UTC=2026-12-07T01:35:46.413031+00:00;PNG+caption/prompt/sourceaudit+README/logsaved;source/trainingunchanged.
+REDELIVERY_UTC=2026-12-07T02:34:29.735971+00:00; repeatedsamefigurerequest; reusedexistingv1PNGafterviewandSHAverification6f1c1baf2832c643719e6aba7ec67b32880b256139498ae2bf9687ebb411a045; matchescurrentD256W2architecture,weightsearchdoesnotchangefigure; no regeneration/sourcechanges.
+
+SIMPLIFY_V2_START_UTC=2026-12-07T03:57:59.231187+00:00
+USER_REQUEST=Simplify only upper diagram to one named block per module; preserve lower attention inset.
+INSPECTION=Existing AGENTS, models README, v1 figure specification and figure log; user image inspected.
+SOURCE=/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/codex-clipboard-2329939a-da9c-43a2-879e-f72772b55384.png;SHA256=8edf6a5342e0e4a056662921495f040eccc16fd6bdd7a8231febb5f74c6a0c2b
+METHOD=builtin image_gen edit; transparent_background=false; no model computation or Slurm submission.
+ENVIRONMENT=macOS-26.7.3-arm64-arm-64bit;Python=3.9.6;image_gen model/version not exposed
+OUTPUT_INTENDED=models/figures/d256_w2_architecture_v2.png
+PROGRESS=Preparing simplified block layout; preserving CLS branch with a plain bypass into Predictor Head.
+INDEPENDENT_STRUCTURE_REVIEW=Confirmed CLS plus patch max; one thin bypass labeled CLS avoids implying max-only readout. Module boxes retain single names.
+PROMPT=models/figures/d256_w2_architecture_v1.md;Exact v2 image editing prompt
+TOOL_CALL=image_gen.imagegen(prompt=stored exact v2 prompt,referenced_image_paths=[user PNG],transparent_background=false)
+V2_GENERATION_COMPLETE_UTC=2026-12-07T03:59:01.275040+00:00
+GENERATOR_OUTPUT=/Users/s441944/.codex/generated_images/01a24ea5-2a66-7581-af7c-8386fc264d3c/exec-7af23356-7299-4d63-a3f2-500dac5bd982.png
+SAVE_COMMAND=shutil.copy2(generator_output,models/figures/d256_w2_architecture_v2.png);original retained
+OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/models/figures/d256_w2_architecture_v2.png;DIMENSIONS=1752x897;SHA256=2ee1d318f772df52fa45af98ace505668a88401067fd76f1c3ce3f11ba4b38f3
+VISUAL_QA_ROOT=PASS;seven label-only upper blocks;CNN Module/SE/Transformer/MaxPooling/Predictor Head/Output;CLS bypass;lower fixed pairs and matrix text visually preserved. No pixel-identity claim.
+ENVIRONMENT=image_gen built-in;backend model/version unavailable;JOB_ID=not applicable;TOOL_INVOCATION=exec-7af23356-7299-4d63-a3f2-500dac5bd982;ERRORS=none;EXIT_STATUS=0
+DOC_UPDATE=models/README.md and existing models/figures/d256_w2_architecture_v1.md;exact prompt and abstraction decisions recorded.
+INDEPENDENT_VISUAL_QA_V2=PASS;seven single-name blocks,correct CLS bypass,lower scientific contents preserved,no clipping/overlap.
+SIMPLIFY_V2_END_UTC=2026-12-07T03:59:06.554824+00:00;STATUS=COMPLETE;EXIT_STATUS=0
+
+REMOTE_SOURCE_AUDIT_START_UTC=2026-12-07T05:18:23.711310+00:00
+COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=15 TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && pwd && ls -la && find . -maxdepth 3 -name AGENTS.md -print && find . -maxdepth 3 -iname '"'"'*main*'"'"' -print'
+Control socket connect(/Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22): Operation not permitted
+ssh: Could not resolve hostname login1.ls6.tacc.utexas.edu: nodename nor servname provided, or not known
+
+EXIT_STATUS=255
+REMOTE_AUDIT_RETRY_UTC=2026-12-07T05:18:34.922367+00:00
+COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=15 TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && pwd && ls -la && find . -maxdepth 3 -name AGENTS.md -print && find . -maxdepth 3 -iname '"'"'*main*'"'"' -print'
+/work/11260/jiafeng24/ML.course/transformer.EEG
+total 44
+drwx------ 10 jiafeng24 G-828562 4096 Dec  3 04:53 .
+drwx------ 11 jiafeng24 G-828562 4096 Nov 10 00:10 ..
+drwx------  6 jiafeng24 G-828562 4096 Dec  5 17:15 1_data_check
+drwx------  4 jiafeng24 G-828562 4096 Dec  5 18:09 2_transformer_implementation
+drwxr-xr-x  7 jiafeng24 G-828562 4096 Dec  6 20:39 3_benchmarking
+-rw-------  1 jiafeng24 G-828562 1055 Dec  3 04:53 AGENTS.md
+drwx------  5 jiafeng24 G-828562 4096 Oct 12 14:30 data
+drwx------ 10 jiafeng24 G-828562 4096 Dec  3 13:40 data_normalized_500hz
+drwxr-xr-x  5 jiafeng24 G-828562 4096 Dec  6 21:10 models
+drwx------  2 jiafeng24 G-828562 4096 Oct 12 03:07 res
+drwx------  3 jiafeng24 G-828562 4096 Dec  3 04:11 scripts
+./AGENTS.md
+
+EXIT_STATUS=0
+REMOTE_SOURCE_READ_UTC=2026-12-07T05:18:51.089928+00:00
+COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=15 TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && cat AGENTS.md && sed -n '"'"'1,55p'"'"' models/README.md && ls -lt models/*.py && sha256sum models/patch25_transformer_v10.py models/search_patch25_v10_w2_weighted.py models/evaluate_patch25_v10_w2_selected.py models/results/patch25_v10_w2_loss_weight_search/selection.json models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/config.json && sed -n '"'"'50,185p'"'"' models/patch25_transformer_v10.py && sed -n '"'"'175,210p'"'"' models/evaluate_patch25_v10_w2_selected.py && cat models/results/patch25_v10_w2_loss_weight_search/selection.json'
+# 用户长期工作约定
+
+- 每个任务开始前先检查项目已有目录、代码、结果和日志，优先复用对应位置；将本任务代码和结果放入相应目录，避免重复创建平行目录。
+- 每个任务尽量只有一个职责清晰的主程序；不要无必要地拆成五六个脚本。复用已有模块和测试，不为每一步检查另建代码文件。
+- CPU 或 GPU 计算任务提供一个可复现的 Bash 提交脚本（`.sh` 或含 Bash shebang 的 `.slurm`），明确资源、环境、输入、输出和参数；执行已授权的提交并跟踪完成状态。
+- 必须把日志保存为文件，包括执行命令、关键参数、代码版本或校验和、环境版本、作业号、开始/结束时间、进度、错误和退出状态。保留失败与重试日志，不能只在聊天里描述执行过程。
+- 在已有 README 或任务说明中记录方法、数据划分、处理决定、运行命令、结果路径和验证结论，让 PI 或另一位 AI 无需聊天上下文即可复核和复现。
+# 当前主模型：D256窗口2，搜索选定类别加权交叉熵
+
+## 2026-12-06 21:16 America/Chicago：最佳参数的三个测试集评估完成
+
+用户明确授权在超参及权重搜索冻结后评估三个test数据集。本次使用已选定的 `weights_5a508720514921fd` 全部seed42/43/44最佳checkpoint（各自fold9选出的epoch19/9/3），完成3seed × 3cohort共9次推理。无重新训练、无根据test改参数或挑seed、无ensemble。
+
+| 测试集 | 主分析记录数 | seed42 | seed43 | seed44 | 均值 ± 样本SD |
+|---|---:|---:|---:|---:|---:|
+| PTB-XL fold 10 | 1,798 | 0.475415 | 0.447798 | 0.466902 | **0.463372 ± 0.014143** |
+| Chapman-Shaoxing | 8,795 | 0.445543 | 0.436196 | 0.444078 | **0.441939 ± 0.005027** |
+| Georgia | 8,486 | 0.469334 | 0.454558 | 0.486780 | **0.470224 ± 0.016129** |
+
+指标为四类Normal/CD/STTC/HYP等权Macro-F1（argmax，zero_division=0）；训练损失权重不用于加权测试指标。±是三个训练seed的样本标准差（ddof=1），不是置信区间。固定D256/W2、2encoder、4heads、FFN2048、dropout0.3、CLS+Max、AdamW训练lr3e-4/WD0.01、类别权重[1,5,2,9249/1942]；推理batch64、BF16、8CPU/0workers，沿用原归一化12×2500输入。
+
+PTB-XL fold10有1,798条/1,604患者，与folds1–8训练及fold9验证患者不重叠；Chapman为8,795条。Georgia缓存8,544条，继续按既有规则排除58条全零标签指示记录后，以8,486条计算。每个cohort的三个seed使用同一标签、ID、顺序及primary mask。外部标签/归一化manifest和原固定规则一致。三个测试队列曾用于更早的结构探索，因此不声称它们从未被查看；本次未根据测试结果重选参数、checkpoint或seed。
+
+作业 **3646472.8** 在原A100 Small分配 **3646472 / v330-001** 上执行，**2026-12-07 03:12:03–03:16:42 UTC（12月6日21:12:03–21:16:42 America/Chicago）**，耗时 **4分39秒**，**COMPLETED / 0:0**。无失败推理或恢复。原父分配及备用3648681均未取消或改动。环境Python3.11.18、PyTorch2.8.0+cu126、CUDA12.6、A100-PCIE-40GB，与搜索环境相同。
+
+[最终报告](results/patch25_v10_w2_selected_test/final_report.md) · [三seed汇总CSV](results/patch25_v10_w2_selected_test/macro_f1_summary.csv) · [9次推理明细CSV](results/patch25_v10_w2_selected_test/per_seed_metrics.csv) · [审计汇总JSON](results/patch25_v10_w2_selected_test/summary.json)。完整预测概率、标签、ID、primary mask、混淆矩阵及逐类F1保存在对应seed目录；evaluation_plan.json和source_snapshot保存冻结输入与源码身份。主审计：`logs/v10_w2_selected_test_2026-12-06.log`；独立复核：`logs/v10_w2_selected_test_independent_review_20261206.log`。
+
+独立完成审核 **PASS**：从9个预测缓存重新累计混淆矩阵、逐类指标及Macro-F1，复算三seed均值/样本SD；同时核对三seed样本一致性、外部标签/primary mask、原检查点和源码身份。详见[完成核验及文件哈希](results/patch25_v10_w2_selected_test/completion_validation.json)。本地保存全部结果与预测缓存，原PTB-XL输入留在远端，其原始划分与标签匹配由冻结评估程序核验。
+
+唯一评估主程序 `evaluate_patch25_v10_w2_selected.py`，Bash入口 `evaluate_patch25_v10_w2_selected.slurm`。已执行命令（结果已完成，请直接读取，勿重复提交）：
+
+```bash
+cd /work/11260/jiafeng24/ML.course/transformer.EEG/models
+bash evaluate_patch25_v10_w2_selected.slurm --on-allocation 3646472
+```
+
+程序SHA256：`9f1bc83e8ce34e86958bd92f1e666d28306473ee6ef1b5f6dd92932d166a5277`；入口SHA256：`c23f5eb0df72d80e9f935c49fcf0437e9b9079835e20fc265963ff7297060849`；评估指纹：`1aa8407742f290bf4e201eb813812c3c3a476d1c3726fc2fc30155bf86071125`。三个训练checkpoint及原搜索selection保持只读。以下搜索段落中“尚未测试”描述的是当时状态；最终测试状态以本节为准。
+
+---
+
+**全部超参搜索统一总表：** [Excel](../3_benchmarking/d256_w2_hyperparameter_benchmark.xlsx) · [报告](../3_benchmarking/d256_w2_hyperparameter_benchmark.md)。两轮去重后36配置、42训练；3组三seed候选按fold9 validation Macro-F1均值排名。最佳完整参数为lr3e-4/WD0.01/dropout0.3/FFN2048、类别权重[1,5,2,9249/1942]，均值0.482928±样本SD0.024863。详见总表；搜索排名仍仅依据验证集，冻结最佳参数的测试结果见本页最新评估。
+
+架构图：[D256 W2主模型架构 PNG](figures/d256_w2_architecture_v1.png)。三阶段展示CNN＋SE、位置编码/CLS、两层W2 encoder和CLS＋Max分类；下方突出50个固定双patch窗口与每头2×2 attention矩阵，保留100个patch输出。图的英文caption、源码核对及生成说明见[图说明](figures/d256_w2_architecture_v1.md)。类别权重现已冻结为[1,5,2,4.762615859938208]，图中使用通用class-weighted CE标注，架构不变。
+
+## 2026-12-06：类别损失权重搜索已完成
+
+本轮按三个seed的 **fold9 validation Macro-F1均值**，选定 **Normal/CD/STTC/HYP = [1,5,2,4.762615859938208]**（HYP保留精确训练比例9249/1942）。D256 W2架构和其余超参保持不变。最终权重ID为 `weights_5a508720514921fd`，详见[最终报告](results/patch25_v10_w2_loss_weight_search/final_report.md)、[冻结选择](results/patch25_v10_w2_loss_weight_search/selection.json)及[多seed汇总](results/patch25_v10_w2_loss_weight_search/finalist_seed_summary.csv)。
+
+| Seed | 最佳epoch | 实际训练epoch | Validation Macro-F1 | 本地best checkpoint |
+| --- | ---: | ---: | ---: | --- |
+| 42 | 19 | 31 | 0.5116218680 | [seed42](results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt) |
+| 43 | 9 | 21 | 0.4694054927 | [seed43](results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/best.pt) |
+| 44 | 3 | 15 | 0.4677580208 | [seed44](results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/best.pt) |
+| 均值 ± 样本标准差 | — | — | **0.4829284605 ± 0.0248628692** | 保留全部三个seed，不挑最好seed |
+
+原频率比例 `[1,6.68763557483731,5.674233128834356,4.762615859938208]` 的验证均值±样本标准差为 **0.4799955645 ± 0.0099116568**。本轮均值高 **0.0029328960（0.2933个百分点）**，但seed43和44低于各自原基准、标准差更大。遵循事先约定的均值规则选择新权重；这些结果不能证明稳定或显著提升。fold9已用于模型超参和权重的适应性选择，以上均为验证结果，**尚未进行新模型的fold10或外部测试**。
+
+已完成18个精确权重组合：Normal固定1；CD取2、5、9249/1383；STTC取2、5、9249/1630；HYP取2、9249/1942。所有异常权重严格大于1，不含全1对照。原比例三个seed已核验配置/数据/协议/checkpoint身份后只读引用，未重训或改写；其余17组各新训seed42。全部18组的seed42排名前2为新权重和原比例，因此仅为新权重补seed43/44，实际 **19次新训练、602个新epoch，另有3次复用结果，共22条记录**。最终比较前2与原基准的并集，按三个seed均值选择，样本标准差使用ddof=1。D128 cap5和其他已完成实验不混入本轮。
+
+固定：D256、100patch＋CLS、窗口2、两层encoder、4heads、FFN2048、dropout0.3、CNN＋SE、位置编码、单向CLS、CLS＋Max、AdamW lr3e-4/weight_decay0.01、batch64、BF16、100epochs上限、patience12、min_delta1e-4、8CPU/0workers。每个新trial从头初始化，普通shuffle；无新增scheduler、增强、balanced sampler或梯度裁剪。每个候选使用自己的实际权重；`class_weights.json`仅为训练计数/原始比例审计，实际损失权重在各trial配置中。
+
+数据沿用既有归一化PTB-XL folds1–8训练（14204条）、fold9验证（1787条），patient/record划分核验不变。checkpoint选择严格取最高普通四类等权validation Macro-F1；patience仅在相对参考值提升超过min_delta时重置。所有晋级和最终选模均只用fold9。本轮未读取或运行fold10、Chapman、Georgia测试数据或指标。
+-rw-r--r-- 1 jiafeng24 G-828562 20619 Dec  6 21:11 models/evaluate_patch25_v10_w2_selected.py
+-rw------- 1 jiafeng24 G-828562 42632 Dec  6 19:26 models/search_patch25_v10_w2_loss_weights.py
+-rw------- 1 jiafeng24 G-828562 52343 Dec  6 02:00 models/search_patch25_v10_w2_weighted.py
+-rw------- 1 jiafeng24 G-828562 58535 Dec  6 01:26 models/train_patch25_transformer_v11_w2_cap5.py
+-rw------- 1 jiafeng24 G-828562 43393 Dec  5 23:56 models/train_patch25_transformer_v10_w2_weighted.py
+-rw------- 1 jiafeng24 G-828562 42487 Dec  5 23:26 models/train_patch25_transformer_v10.py
+-rw------- 1 jiafeng24 G-828562 16697 Dec  5 23:25 models/patch25_transformer_v10.py
+-rw------- 1 jiafeng24 G-828562 46815 Dec  4 17:42 models/train_patch25_transformer_v7_gaussian.py
+-rw------- 1 jiafeng24 G-828562 45712 Dec  4 17:12 models/train_patch_transformer_v9.py
+-rw------- 1 jiafeng24 G-828562  8791 Dec  4 17:12 models/patch_transformer_v9.py
+-rw------- 1 jiafeng24 G-828562 45196 Dec  4 16:52 models/train_patch_transformer_v8.py
+-rw------- 1 jiafeng24 G-828562  8715 Dec  4 16:52 models/patch_transformer_v8.py
+-rw------- 1 jiafeng24 G-828562 43972 Dec  4 16:24 models/train_patch25_transformer_v7.py
+-rw------- 1 jiafeng24 G-828562  7270 Dec  4 16:24 models/patch25_transformer_v7.py
+-rw------- 1 jiafeng24 G-828562 44064 Dec  4 15:43 models/train_patch25_transformer_v6.py
+-rw------- 1 jiafeng24 G-828562  6266 Dec  4 15:42 models/patch25_transformer_v6.py
+-rw------- 1 jiafeng24 G-828562 35032 Dec  4 01:46 models/evaluate_patch25_transformer.py
+-rw------- 1 jiafeng24 G-828562 80041 Dec  4 01:46 models/train_cnn_transformer_nope.py
+-rw------- 1 jiafeng24 G-828562  7062 Dec  4 01:12 models/cnn_transformer_nope.py
+-rw------- 1 jiafeng24 G-828562 36522 Dec  4 00:16 models/train_patch25_transformer_v5.py
+-rw------- 1 jiafeng24 G-828562 11260 Dec  4 00:16 models/patch25_transformer_v5.py
+-rw------- 1 jiafeng24 G-828562 36527 Dec  4 00:12 models/train_patch25_transformer_v4.py
+-rw------- 1 jiafeng24 G-828562 11292 Dec  4 00:12 models/patch25_transformer_v4.py
+-rw------- 1 jiafeng24 G-828562 31607 Dec  3 23:20 models/train_patch25_transformer_v3.py
+-rw------- 1 jiafeng24 G-828562  4945 Dec  3 23:19 models/patch25_transformer_v3.py
+-rw------- 1 jiafeng24 G-828562 36511 Dec  3 23:11 models/train_patch25_transformer_v2.py
+-rw------- 1 jiafeng24 G-828562 10712 Dec  3 23:10 models/patch25_transformer_v2.py
+-rw------- 1 jiafeng24 G-828562 31603 Dec  3 22:53 models/train_patch25_transformer.py
+-rw------- 1 jiafeng24 G-828562  5252 Dec  3 22:53 models/patch25_transformer.py
+4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6  models/patch25_transformer_v10.py
+ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185  models/search_patch25_v10_w2_weighted.py
+9f1bc83e8ce34e86958bd92f1e666d28306473ee6ef1b5f6dd92932d166a5277  models/evaluate_patch25_v10_w2_selected.py
+5452d31451ea88e86c26f25dfc323e572571639fdd12489dbd7f8f0bca4fbeb2  models/results/patch25_v10_w2_loss_weight_search/selection.json
+59f7f6967d0f726d031ac688a2bd568cc053a5365f88a4d0d3ef3adcd414f05a  models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/config.json
+            "window must be 1, 2, 5, 10, 100, or 'global'")
+    return window
+
+
+def attention_mask(window: Window, *, device=None) -> torch.Tensor:
+    """101 x 101 bool mask: True blocks a query-to-key connection.
+
+    Index 0 is CLS. Patch j has sequence index j+1 and group floor(j/W).
+    The same fixed, non-overlapping groups are used in both encoder layers.
+    This is dense masked attention, not a sparse-compute implementation.
+    """
+    width = normalize_window(window)
+    groups = torch.arange(PATCH_COUNT, device=device) // width
+    mask = torch.zeros(PATCH_COUNT + 1, PATCH_COUNT + 1,
+                       dtype=torch.bool, device=device)
+    mask[1:, 0] = True
+    mask[1:, 1:] = groups[:, None] != groups[None, :]
+    return mask
+
+
+class SE1D(nn.Module):
+    """Sample-specific feature-channel gates derived from all patch positions."""
+
+    def __init__(self, ch: int, r: int = 8):
+        super().__init__()
+        self.pool = nn.AdaptiveAvgPool1d(1)
+        self.fc = nn.Sequential(
+            nn.Linear(ch, ch // r), nn.GELU(),
+            nn.Linear(ch // r, ch), nn.Sigmoid(),
+        )
+
+    def forward(self, x):
+        b, c, _ = x.shape
+        return x * self.fc(self.pool(x).view(b, c)).view(b, c, 1)
+
+
+class SinusoidalPositionalEncoding(nn.Module):
+    """V7's fixed sinusoidal positions with one learnable global scale."""
+
+    def __init__(self, d_model: int, max_len: int = 101):
+        super().__init__()
+        pe = torch.zeros(max_len, d_model)
+        position = torch.arange(max_len, dtype=torch.float32).unsqueeze(1)
+        div_term = torch.exp(torch.arange(0, d_model, 2, dtype=torch.float32)
+                             * (-math.log(10000.0) / d_model))
+        pe[:, 0::2] = torch.sin(position * div_term)
+        pe[:, 1::2] = torch.cos(position * div_term)
+        self.register_buffer("pe", pe.unsqueeze(0))
+        self.scale = nn.Parameter(torch.tensor(1.0))
+
+    def forward(self, x):
+        return x + self.scale * self.pe[:, :x.size(1), :]
+
+
+class Patch25TransformerV10(nn.Module):
+    """D256 V7 stem and two masked encoders, followed by CLS + patch-max."""
+
+    def __init__(self, window: Window = "global"):
+        super().__init__()
+        self.window = normalize_window(window)
+        self.window_label = "global" if self.window == PATCH_COUNT else str(self.window)
+        self.d_model = 256
+        self.num_classes = 4
+        self.patch = nn.Sequential(
+            nn.Conv1d(12, 64, kernel_size=51, stride=25, padding=25, bias=False),
+            nn.BatchNorm1d(64), nn.GELU(),
+            nn.Conv1d(64, 256, kernel_size=7, stride=1, padding=3, bias=False),
+            nn.BatchNorm1d(256), nn.GELU(), SE1D(256, r=8),
+        )
+        self.cls = nn.Parameter(torch.zeros(1, 1, 256))
+        self.posenc = SinusoidalPositionalEncoding(256, max_len=101)
+        layer = nn.TransformerEncoderLayer(
+            d_model=256, nhead=4, dim_feedforward=2048, dropout=0.30,
+            activation="gelu", batch_first=True, norm_first=True,
+        )
+        self.transformer_encoder = nn.TransformerEncoder(
+            layer, num_layers=2, enable_nested_tensor=False,
+        )
+        self.head = nn.Sequential(
+            nn.LayerNorm(512), nn.Linear(512, 128), nn.GELU(),
+            nn.Dropout(0.30), nn.Linear(128, 4),
+        )
+        # Deterministic configuration, not a learned tensor. Record window in
+        # checkpoint metadata; excluding it from state_dict permits same-weight
+        # cross-window checks without overwriting the receiving model's mask.
+        self.register_buffer("attn_mask", attention_mask(self.window), persistent=False)
+        nn.init.trunc_normal_(self.cls, std=0.02)
+
+    def encode_tokens(self, patch_tokens: torch.Tensor) -> torch.Tensor:
+        """Encode pre-position CNN features [B,100,256], returning [B,101,256].
+
+        This entry point isolates encoder connectivity from the CNN, global SE
+        gates, and training-mode BatchNorm for meaningful locality checks.
+        """
+        require(patch_tokens.ndim == 3 and patch_tokens.shape[1:] == (100, 256),
+                "encode_tokens requires patch features [B,100,256]")
+        tokens = torch.cat(
+            [self.cls.expand(patch_tokens.size(0), -1, -1), patch_tokens], dim=1,
+        )
+        return self.transformer_encoder(
+            self.posenc(tokens), mask=self.attn_mask, is_causal=False,
+        )
+
+    def forward_features(self, x: torch.Tensor) -> torch.Tensor:
+        """Return encoded CLS and patch features [B,101,256]."""
+        require(x.ndim == 3 and x.shape[1:] == (12, 2500),
+                "Patch25 V10 requires X[B,12,2500], without input padding or truncation")
+        return self.encode_tokens(self.patch(x).transpose(1, 2))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        tokens = self.forward_features(x)
+        pooled = torch.cat([tokens[:, 0], tokens[:, 1:].amax(dim=1)], dim=1)
+        return self.head(pooled)
+
+
+def build_model(window: Window = "global") -> Patch25TransformerV10:
+    return Patch25TransformerV10(window=window)
+
+
+def architecture(window: Window = "global") -> dict:
+    width = normalize_window(window)
+    label = "global" if width == PATCH_COUNT else str(width)
+    return {
+        "variant": "patch25_v10_" + ("global" if width == PATCH_COUNT else "w" + label),
+        "base_variant": "patch25_v7", "d_model": 256, "heads": 4,
+        "head_dimension": 64, "layers": 2, "feedforward": 2048,
+        "feedforward_expansion": 8, "dropout": 0.3,
+        "convolutions": [
+            {"in_channels": 12, "out_channels": 64, "kernel": 51,
+             "stride": 25, "padding": 25, "bias": False},
+            {"in_channels": 64, "out_channels": 256, "kernel": 7,
+             "stride": 1, "padding": 3, "bias": False},
+        ],
+        "patch": 51, "stride": 25, "patches": 100,
+        "tokens_including_cls": 101, "raw_patch_overlap": True,
+        "patch_duration_ms": 102, "patch_stride_ms": 50,
+        y, prob = z['y'].copy(), z['probabilities'].copy()
+    require(prob.shape==(len(y),4) and np.isfinite(prob).all() and ((prob>=0)&(prob<=1)).all()
+            and np.allclose(prob.sum(1),1,atol=1e-5),'Invalid probabilities')
+    return y,prob
+
+
+def execute(args, output, device):
+    refs,metadata,data,external,plan = establish(args,output,device)
+    require(not (output/'summary.json').exists(), 'Evaluation is already complete; read existing summary instead of resubmitting')
+    rows = []
+    expected_internal_y = None
+    # Labels are read only after the complete checkpoint/cohort plan is frozen.
+    with np.load(args.data_dir/'test.npz',allow_pickle=False) as z:
+        expected_internal_y = z['y'].copy()
+    common = dict(batch_size=args.batch_size,num_workers=args.workers,pin_memory=True,persistent_workers=False)
+    for seed in SEEDS:
+        ref = refs[seed];sel = ref['selection']
+        seed_dir = output/f'seed{seed}';seed_dir.mkdir(exist_ok=True)
+        immutable(seed_dir/'checkpoint_reference.json',ref)
+        h.seed_all(seed)
+        selected = h.load_checkpoint(ref['checkpoint'],'cpu')
+        require(selected['run_fingerprint']==sel['run_fingerprint'] and selected['epoch']==sel['best_epoch']
+                and selected['validation_macro_f1']==sel['best_validation_macro_f1'],'Checkpoint embedded selection mismatch')
+        model = model_module.build_model(2)
+        model.load_state_dict(selected['model'],strict=True)
+        require(sum(p.numel() for p in model.parameters())==2868773,'Model parameter count changed')
+        model = model.to(device);model.eval();del selected
+        metrics = {}
+        for cohort in COHORTS:
+            if cohort=='test':
+                ids,groups = metadata['test']['record_id'],metadata['test']['patient_id']
+                mask = np.ones(EXPECTED_COUNTS[cohort],dtype=bool)
+                expected_y = expected_internal_y
+                factory = lambda:DataLoader(h.load_split(args.data_dir,'test',data['split_hashes']['test']),shuffle=False,**common)
+            else:
+                entry = external[cohort]
+{
+  "all_one_control_included": false,
+  "artifacts_sha256": {
+    "finalist_seed_summary.csv": "6011580a6db4d0aac8deff2440d3b1defbf50f208937f297a63a9890aa089c2e",
+    "finalist_seed_summary.json": "45a0ac2809e1620447dc23f85ecc19b50bc40b271bd0c8fc5377ffd72aa523f5",
+    "leaderboard.csv": "fb088b1352534ab991d228cb2a2a2581b26185efc5501f3e160e0471d75644b9",
+    "leaderboard.json": "b580686a82dd2823d5427b83f47a4db2c3c5af63846a1e618f0958ce613d226d",
+    "seed42_selection.json": "92c1f385ca18baec1e42f3e52f8f25f1ff8663e02dcbb865fc56c4736cd39e8f"
+  },
+  "available_result_records": 22,
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "complete": true,
+  "completed_new_training_runs": 19,
+  "finalist_plan_sha256": "4dc0eff4fe5c81bc60dedb7a454f2f8217d4355d24094d62412fddd202474293",
+  "finalist_summary": [
+    {
+      "mean_difference_vs_original_baseline": 0.0029328959772818575,
+      "mean_validation_macro_f1": 0.482928460473336,
+      "n_seeds": 3,
+      "origin": "this_loss_search",
+      "original_ratio_baseline": false,
+      "seed42_validation_macro_f1": 0.5116218679645401,
+      "seed43_validation_macro_f1": 0.46940549267511544,
+      "seed44_validation_macro_f1": 0.46775802078035233,
+      "std_validation_macro_f1": 0.024862869223064875,
+      "weight_CD": 5.0,
+      "weight_HYP": 4.762615859938208,
+      "weight_Normal": 1.0,
+      "weight_STTC": 2.0,
+      "weight_id": "weights_5a508720514921fd"
+    },
+    {
+      "mean_difference_vs_original_baseline": 0.0,
+      "mean_validation_macro_f1": 0.47999556449605413,
+      "n_seeds": 3,
+      "origin": "frozen_reference",
+      "original_ratio_baseline": true,
+      "seed42_validation_macro_f1": 0.4913184113554533,
+      "seed43_validation_macro_f1": 0.4757783691146984,
+      "seed44_validation_macro_f1": 0.4728899130180107,
+      "std_validation_macro_f1": 0.009911656794233604,
+      "weight_CD": 6.68763557483731,
+      "weight_HYP": 4.762615859938208,
+      "weight_Normal": 1.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_id": "weights_7971bb59f77e3be3"
+    }
+  ],
+  "fixed_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "interpretation": "Freeze one weight vector and all three seed checkpoints; no best-seed selection or test evaluation.",
+  "mean_difference_vs_original_baseline": 0.0029328959772818575,
+  "mean_validation_macro_f1": 0.482928460473336,
+  "new_seed42_training_runs": 17,
+  "original_baseline_always_in_mean_comparison": true,
+  "original_baseline_retained_as_winner": false,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "seed42_leader": {
+    "best_checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+    "best_epoch": 19,
+    "best_validation_macro_f1": 0.5116218679645401,
+    "checkpoint_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt",
+    "epochs_completed": 31,
+    "loss_weights": [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    "origin": "this_loss_search",
+    "run_fingerprint": "e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016",
+    "seed": 42,
+    "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json",
+    "selection_sha256": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+    "trained_in_this_search": true,
+    "weight_id": "weights_5a508720514921fd"
+  },
+  "seed42_result_records": 18,
+  "selected_checkpoints": [
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt",
+      "seed": 42,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json",
+      "selection_sha256": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+      "sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "trained_in_this_search": true
+    },
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/best.pt",
+      "seed": 43,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/selection.json",
+      "selection_sha256": "f00258145524304e52afb0493214bdf709ead8034fe7facfdc2d464ef027c7ca",
+      "sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "trained_in_this_search": true
+    },
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/best.pt",
+      "seed": 44,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/selection.json",
+      "selection_sha256": "7350073a63f4517a5a4212b5d0109e8732db82f16148413f0840e318012f631b",
+      "sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "trained_in_this_search": true
+    }
+  ],
+  "selected_loss_weights": [
+    1.0,
+    5.0,
+    2.0,
+    4.762615859938208
+  ],
+  "selected_seed": null,
+  "selected_seed_set": [
+    42,
+    43,
+    44
+  ],
+  "selected_weight_id": "weights_5a508720514921fd",
+  "selection_rule": "descending mean fold-9 Macro-F1 over seeds42/43/44, then ascending weight-vector SHA256; never select a best seed",
+  "std_validation_macro_f1": 0.024862869223064875,
+  "test_access": false,
+  "test_evaluation_performed": false,
+  "unique_loss_weight_vectors": 18,
+  "validation_only": true
+}
+
+EXIT_STATUS=0
+V3_GENERATION_START_UTC=2026-12-07T05:19:39.787214+00:00
+LOCAL_IDENTITY=models/patch25_transformer_v10.py;SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6;MATCH_REMOTE=true
+LOCAL_IDENTITY=models/search_patch25_v10_w2_weighted.py;SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185;MATCH_REMOTE=true
+LOCAL_IDENTITY=models/evaluate_patch25_v10_w2_selected.py;SHA256=9f1bc83e8ce34e86958bd92f1e666d28306473ee6ef1b5f6dd92932d166a5277;MATCH_REMOTE=true
+LOCAL_IDENTITY=models/results/patch25_v10_w2_loss_weight_search/selection.json;SHA256=5452d31451ea88e86c26f25dfc323e572571639fdd12489dbd7f8f0bca4fbeb2;MATCH_REMOTE=true
+LOCAL_IDENTITY=models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/config.json;SHA256=59f7f6967d0f726d031ac688a2bd568cc053a5365f88a4d0d3ef3adcd414f05a;MATCH_REMOTE=true
+AUDIT=Remote primary README+selected evaluator build_model(2)+selected config verified; independent local source review agrees.
+V3_CHANGES=Expose CLS+PE before encoder; expose Concat before head; CLS branch terminates at Concat; MaxPooling excludes CLS.
+TOOL_CALL=image_gen.imagegen(prompt=Exact v3 image editing prompt in existing figure doc,referenced_image_paths=[models/figures/d256_w2_architecture_v2.png],transparent_background=false)
+ENVIRONMENT=built-in image_gen backend version unavailable;RESOURCE=hosted image editor;SLURM_JOB_ID=not applicable;PROGRESS=source audit complete, image generation starting
+V3_GENERATION_COMPLETE_UTC=2026-12-07T05:20:40.099255+00:00
+GENERATOR_OUTPUT=/Users/s441944/.codex/generated_images/01a24ea5-2a66-7581-af7c-8386fc264d3c/exec-1d8b2b01-d6a4-414e-a0a5-f0e09e1e8cd6.png
+SAVE_COMMAND=shutil.copy2(generator_output,models/figures/d256_w2_architecture_v3.png);original retained
+OUTPUT=models/figures/d256_w2_architecture_v3.png;DIMENSIONS=1754x897;SHA256=bd84e975f38feda041a1a05a3a2db7d522539a3ad7f69f6ceaadbcb4ca35b081
+VISUAL_QA_ROOT_V3=PASS;explicit CLS+PE,serial Transformerx2,patch-only max,encoded CLS and patch max both feed Concat before head;lower scientific contents preserved visually.
+ERRORS_GENERATION=none;TOOL_INVOCATION=exec-1d8b2b01-d6a4-414e-a0a5-f0e09e1e8cd6;EXIT_STATUS=0
+DOCS=models/README.md and existing models/figures/d256_w2_architecture_v1.md updated;remote source unchanged;no datasets opened or jobs submitted.
+INDEPENDENT_VISUAL_QA_V3=PASS;correct order and connectivity against remotely verified source;one short name per block;lower attention explanation retained.
+REMOTE_SOURCE_AUDIT_AND_V3_END_UTC=2026-12-07T05:20:44.945301+00:00;STATUS=COMPLETE;EXIT_STATUS=0
+
+V4_START_UTC=2026-12-07T05:29:05.018124+00:00
+INSPECTION=Existing figure doc,README,logs,v3 image,model forward,class mapping reused.
+INPUT=models/figures/d256_w2_architecture_v3.png;SHA256=bd84e975f38feda041a1a05a3a2db7d522539a3ad7f69f6ceaadbcb4ca35b081
+INPUT=models/patch25_transformer_v10.py;SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6
+INPUT=models/evaluate_patch25_v10_w2_selected.py;SHA256=9f1bc83e8ce34e86958bd92f1e666d28306473ee6ef1b5f6dd92932d166a5277
+REQUEST=Change Transformer branch annotation to Encoded patch tokens;replace Output with Normal/CD/STTC/HYP;explain encoded CLS plus patch-max readout.
+TOOL_CALL=image_gen.imagegen(prompt=Exact v4 image editing prompt in existing figure doc,referenced_image_paths=[models/figures/d256_w2_architecture_v3.png],transparent_background=false)
+ENVIRONMENT=macOS-26.7.3-arm64-arm-64bit;Python=3.9.6;image_gen backend version not exposed;SLURM_JOB_ID=not applicable
+PROGRESS=Source class order and concat reviewed;generation starting;OUTPUT_INTENDED=models/figures/d256_w2_architecture_v4.png
+V4_GENERATION_COMPLETE_UTC=2026-12-07T05:29:54.821051+00:00
+GENERATOR_OUTPUT=/Users/s441944/.codex/generated_images/01a24ea5-2a66-7581-af7c-8386fc264d3c/exec-7490e5eb-e0fa-43ba-a66c-c867dfdabb82.png
+SAVE_COMMAND=shutil.copy2(generator_output,models/figures/d256_w2_architecture_v4.png);original retained
+OUTPUT=models/figures/d256_w2_architecture_v4.png;DIMENSIONS=1754x897;SHA256=6d6bae087c507766aeecf1f37eba6e3b0308d37d79d4b8f0373ce781119a2dd9
+VISUAL_QA_ROOT=PASS;Encoded patch tokens legible;Normal/CD/STTC/HYP correct order;CLS and patch-max enter Concat;lower panel contents retained visually.
+INDEPENDENT_SOURCE_QA=PASS;class order and concat checked;CLS256+max256=512;not mandatory Transformer rule;no accuracy advantage asserted.
+TOOL_INVOCATION=exec-7490e5eb-e0fa-43ba-a66c-c867dfdabb82;ERRORS=none;EXIT_STATUS=0
+DOCS=existing models/README.md and figure specification updated with prompt and semantic explanation.
+INDEPENDENT_VISUAL_QA_V4=PASS;exact requested label changes,class order,readout connectivity,lower panel and legibility.
+V4_END_UTC=2026-12-07T05:30:00.336854+00:00;STATUS=COMPLETE;EXIT_STATUS=0

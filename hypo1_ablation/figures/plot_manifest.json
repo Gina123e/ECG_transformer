@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "start_utc": "2026-12-07T23:32:56Z",
+  "end_utc": "2026-12-07T23:33:02Z",
+  "command": "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/figures/plot_results.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/figures",
+  "working_directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation",
+  "resources": "1 CPU thread; no GPU; no inference; no bootstrap recomputation",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "numpy": "2.2.5",
+  "matplotlib": "3.11.2",
+  "program_sha256": "9cfc20720756794c447150d4ed4c68aca63c7540ac2833e31165eb599de8a05d",
+  "inputs": {
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/metrics.csv": "8c9b4fc07d494b9e3cd29d30987938893fbc983babd5dbc83fae6a02dab75104",
+    "baseline_bench/comparisons/main_v2_ablation_v1/reports/paired_differences.csv": "0cef947198dcf6af485a0f814f85bb0c65fb27b42c5711ad2929b1824df3c17e"
+  },
+  "report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+  "plotted_contrasts": 36,
+  "contrast_point_checks": 36,
+  "archival_table_validation": {
+    "status": "pass",
+    "checks": {
+      "macro_f1_values": 12,
+      "recall_values": 36,
+      "recall_deltas": 27
+    },
+    "files": {
+      "model_ablation_macro_f1_table": {
+        "model_ablation_macro_f1_table.json": "320c26f839e2b31d4c4e82c110dcec1c42c12d49afeadd9193fb4c2fb58324e1",
+        "model_ablation_macro_f1_table.png": "a61e671a21804b97621ff9f83a58617abf91ffc51e9192a02aae1138e97dbd4e",
+        "model_ablation_macro_f1_table_source.md": "7c799ac0f1781333effad28afeb5c9088582960a1a1745bc932606115b07aef5"
+      },
+      "model_ablation_recall_table": {
+        "model_ablation_recall_table.json": "7257637b0d6545798d6bc8165283378c4b3c59d5b6911fbc56533e88515e1c9e",
+        "model_ablation_recall_table.png": "d25f80b90d0d670198bc4195fa8d420b234d78263100fefb4f37e5c26b39fdb0",
+        "model_ablation_recall_table_source.md": "10887e4a757d0f6a86e737704721495a9bf592c9e8c5b4beb15b1a101f0b2343"
+      }
+    }
+  },
+  "direction": "full V2 minus ablation; recall scaled by 100 to percentage points",
+  "ci_scope": "single fitted seed44; 1000 paired bootstrap draws; test sampling only; unadjusted",
+  "outputs": [
+    {
+      "file": "macro_f1_paired_difference.png",
+      "sha256": "cd322a94b9f3d760ffd3e0253fa390430e8261ca46a1180f0267061a26abb714"
+    },
+    {
+      "file": "macro_f1_paired_difference.pdf",
+      "sha256": "78065e105549c051a2aa7d0ea3798242468139372f604125e299509221e2e461"
+    },
+    {
+      "file": "abnormal_recall_paired_difference.png",
+      "sha256": "4a8bcc3e2aaeda2e5bb56a53866c4d3fe84b7c26d1b8e525832f0a47e34a9464"
+    },
+    {
+      "file": "abnormal_recall_paired_difference.pdf",
+      "sha256": "04f7618e30b90a88eb27f283dd3177d1d7b807047dbb86b4b57533191bd85498"
+    },
+    {
+      "file": "plotted_contrasts.csv",
+      "sha256": "8cf49e638909751acc9b8f0e70cbcb9cd1414cd68c2708d10cb962cd3e865065"
+    }
+  ]
+}

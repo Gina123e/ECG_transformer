@@ -1,0 +1,170 @@
+
+START_UTC=2026-12-08T09:43:20.562026+00:00
+COMMAND=ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && ls -ld subgroup_analysis hypersearch_bench/campaigns/main_v2_valf1_43_runs && find subgroup_analysis -maxdepth 2 -type f | sort && sha256sum hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/leaderboard.csv model/configs/best_hyperpara.selection.json'
+ENV=macOS-26.7.3-arm64-arm-64bit
+JOB_ID=none; read-only remote audit
+Control socket connect(/Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22): Operation not permitted
+ssh: Could not resolve hostname login2.ls6.tacc.utexas.edu: nodename nor servname provided, or not known
+EXIT_STATUS=255
+END_UTC=2026-12-08T09:43:20.588594+00:00
+
+START_UTC=2026-12-08T09:43:40.595008+00:00
+COMMAND=ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && ls -ld subgroup_analysis hypersearch_bench/campaigns/main_v2_valf1_43_runs && find subgroup_analysis -maxdepth 2 -type f | sort && sha256sum hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/leaderboard.csv model/configs/best_hyperpara.selection.json'
+ENV=macOS-26.7.3-arm64-arm-64bit
+JOB_ID=none; read-only remote audit retry
+drwx------ 11 jiafeng24 G-828562 4096 Dec  7 13:00 hypersearch_bench/campaigns/main_v2_valf1_43_runs
+drwx------  5 jiafeng24 G-828562 4096 Dec  8 03:37 subgroup_analysis
+subgroup_analysis/FIGURES_AND_TABLES.html
+subgroup_analysis/FIGURE_CAPTIONS.md
+subgroup_analysis/PAPER_FIGURES.html
+subgroup_analysis/PLAN.md
+subgroup_analysis/README.md
+subgroup_analysis/REPORT.md
+subgroup_analysis/analyze.py
+subgroup_analysis/audit_subgroup_metadata.sh
+subgroup_analysis/export_tables.mjs
+subgroup_analysis/figures/01_cohort_confusion.pdf
+subgroup_analysis/figures/01_cohort_confusion.png
+subgroup_analysis/figures/01_cohort_confusion_paper.pdf
+subgroup_analysis/figures/01_cohort_confusion_paper.png
+subgroup_analysis/figures/01_cohort_confusion_paper.txt
+subgroup_analysis/figures/02_age_error.pdf
+subgroup_analysis/figures/02_age_error.png
+subgroup_analysis/figures/02_age_error_paper.pdf
+subgroup_analysis/figures/02_age_error_paper.png
+subgroup_analysis/figures/02_age_error_paper.txt
+subgroup_analysis/figures/03_age_recall.pdf
+subgroup_analysis/figures/03_age_recall.png
+subgroup_analysis/figures/03_age_recall_paper.pdf
+subgroup_analysis/figures/03_age_recall_paper.png
+subgroup_analysis/figures/03_age_recall_paper.txt
+subgroup_analysis/figures/04_sex_error.pdf
+subgroup_analysis/figures/04_sex_error.png
+subgroup_analysis/figures/04_sex_error_paper.pdf
+subgroup_analysis/figures/04_sex_error_paper.png
+subgroup_analysis/figures/04_sex_error_paper.txt
+subgroup_analysis/figures/05_sex_recall.pdf
+subgroup_analysis/figures/05_sex_recall.png
+subgroup_analysis/figures/05_sex_recall_paper.pdf
+subgroup_analysis/figures/05_sex_recall_paper.png
+subgroup_analysis/figures/05_sex_recall_paper.txt
+subgroup_analysis/figures/06_quality_annotations.pdf
+subgroup_analysis/figures/06_quality_annotations.png
+subgroup_analysis/figures/06_quality_annotations_paper.pdf
+subgroup_analysis/figures/06_quality_annotations_paper.png
+subgroup_analysis/figures/06_quality_annotations_paper.txt
+subgroup_analysis/figures/07_site.pdf
+subgroup_analysis/figures/07_site.png
+subgroup_analysis/figures/07_site_paper.pdf
+subgroup_analysis/figures/07_site_paper.png
+subgroup_analysis/figures/07_site_paper.txt
+subgroup_analysis/figures/08_device.pdf
+subgroup_analysis/figures/08_device.png
+subgroup_analysis/figures/08_device_paper.pdf
+subgroup_analysis/figures/08_device_paper.png
+subgroup_analysis/figures/08_device_paper.txt
+subgroup_analysis/figures/09_label_multiplicity.pdf
+subgroup_analysis/figures/09_label_multiplicity.png
+subgroup_analysis/figures/09_label_multiplicity_paper.pdf
+subgroup_analysis/figures/09_label_multiplicity_paper.png
+subgroup_analysis/figures/09_label_multiplicity_paper.txt
+subgroup_analysis/figures/paper_plot_manifest.json
+subgroup_analysis/figures/plot_manifest.json
+subgroup_analysis/logs/analysis_20261208T085523Z_49852.log
+subgroup_analysis/logs/analysis_20261208T085731Z_50127.log
+subgroup_analysis/logs/delivery_validation_20261208.json
+subgroup_analysis/logs/export_20261208T091954Z_54606.log
+subgroup_analysis/logs/figure_qa_20261208.json
+subgroup_analysis/logs/final_results_review_20261208.json
+subgroup_analysis/logs/final_results_review_20261208.log
+subgroup_analysis/logs/gallery_preview_desktop.png
+subgroup_analysis/logs/gallery_preview_mobile.png
+subgroup_analysis/logs/gallery_preview_site_device.png
+subgroup_analysis/logs/html_preview_20261208.log
+subgroup_analysis/logs/html_preview_validation_20261208.json
+subgroup_analysis/logs/implementation_20261208.log
+subgroup_analysis/logs/independent_label_error_check_20261208.log
+subgroup_analysis/logs/metadata_audit_source_before_move_20261208.zip
+subgroup_analysis/logs/paper_age_browser_preview.png
+subgroup_analysis/logs/paper_caption_qa_20261208.json
+subgroup_analysis/logs/paper_figures_20261208T093358Z_57470.log
+subgroup_analysis/logs/paper_figures_20261208T093533Z_57723.log
+subgroup_analysis/logs/paper_final_validation_20261208.json
+subgroup_analysis/logs/paper_html_validation_20261208.json
+subgroup_analysis/logs/paper_html_validation_20261208.log
+subgroup_analysis/logs/paper_quality_browser_preview.png
+subgroup_analysis/logs/paper_remote_receipt_20261208.json
+subgroup_analysis/logs/paper_remote_sync_20261208.log
+subgroup_analysis/logs/paper_render_20261208T093020Z_57042.log
+subgroup_analysis/logs/paper_render_20261208T093041Z_57120.log
+subgroup_analysis/logs/paper_render_20261208T093119Z_57183.log
+subgroup_analysis/logs/paper_render_20261208T093141Z_57218.log
+subgroup_analysis/logs/paper_render_20261208T093150Z_57245.log
+subgroup_analysis/logs/paper_render_20261208T093208Z_57275.log
+subgroup_analysis/logs/paper_render_20261208T093358Z_57485.log
+subgroup_analysis/logs/paper_render_20261208T093533Z_57738.log
+subgroup_analysis/logs/paper_renderer_visual_qa_20261208.json
+subgroup_analysis/logs/paper_revision_20261208.log
+subgroup_analysis/logs/presentation_package_validation_20261208.json
+subgroup_analysis/logs/presentation_precheck_20261208.json
+subgroup_analysis/logs/presentation_remote_receipt_20261208.json
+subgroup_analysis/logs/presentation_remote_sync_20261208.log
+subgroup_analysis/logs/production_remote_sync_20261208.log
+subgroup_analysis/logs/remote_completion_validation_20261208.json
+subgroup_analysis/logs/remote_directory_receipt_20261208.json
+subgroup_analysis/logs/remote_directory_setup_20261208.log
+subgroup_analysis/logs/remote_sync_status_20261208.json
+subgroup_analysis/logs/reorganization_20261208.json
+subgroup_analysis/logs/reorganization_20261208.log
+subgroup_analysis/logs/source_snapshot_20261208T085731Z.tar.gz
+subgroup_analysis/logs/statistical_code_review_20261208.log
+subgroup_analysis/logs/subgroup_analysis_planning_20261208.log
+subgroup_analysis/logs/subgroup_metadata_audit_20261208T082647Z_46341.log
+subgroup_analysis/logs/subgroup_metadata_audit_20261208T082657Z_46367.log
+subgroup_analysis/logs/subgroup_metadata_inventory_20261208.log
+subgroup_analysis/logs/subgroup_tables.inspect.ndjson
+subgroup_analysis/logs/table_export_20261208T091814Z_54190.log
+subgroup_analysis/logs/table_export_20261208T091914Z_54495.log
+subgroup_analysis/logs/table_export_20261208T091955Z_54621.log
+subgroup_analysis/logs/table_export_validation.json
+subgroup_analysis/logs/table_preview_Acquisition.png
+subgroup_analysis/logs/table_preview_Demographics.png
+subgroup_analysis/logs/table_preview_Failures.png
+subgroup_analysis/logs/table_preview_Overall.png
+subgroup_analysis/logs/table_values_review_20261208.json
+subgroup_analysis/logs/table_values_review_20261208_initial_na_count_assertion.json
+subgroup_analysis/render_paper_figures.py
+subgroup_analysis/results/class_distribution.csv
+subgroup_analysis/results/confusion_matrices.json
+subgroup_analysis/results/confusion_rates.csv
+subgroup_analysis/results/joined_records.csv
+subgroup_analysis/results/label_difference_summary.csv
+subgroup_analysis/results/manifest.json
+subgroup_analysis/results/paper_figure_manifest.json
+subgroup_analysis/results/presentation_manifest.json
+subgroup_analysis/results/representative_errors.csv
+subgroup_analysis/results/subgroup_differences.csv
+subgroup_analysis/results/subgroup_figures_and_tables.zip
+subgroup_analysis/results/subgroup_metadata_audit_20261208.json
+subgroup_analysis/results/subgroup_metrics.csv
+subgroup_analysis/results/subgroup_paper_figures.zip
+subgroup_analysis/results/subgroup_support.csv
+subgroup_analysis/results/subgroup_tables.xlsx
+subgroup_analysis/results/training_metadata_coverage.csv
+subgroup_analysis/run_analysis.slurm
+subgroup_analysis/run_export.sh
+subgroup_analysis/run_paper_figures.sh
+7f5539caf72e38011975926df90640f3ea16f874d8e504640cb823894ca0576b  hypersearch_bench/campaigns/main_v2_valf1_43_runs/run_index.json
+d1e2f91cd426488c89498c9b539055cc60558e46215f08f110fe81967caacd38  hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/leaderboard.csv
+11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653  model/configs/best_hyperpara.selection.json
+EXIT_STATUS=0
+END_UTC=2026-12-08T09:43:42.341544+00:00
+
+START_UTC=2026-12-08T09:44:38.784896+00:00
+COMMAND=ssh -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 hypersearch_bench/v2_training_archive.py verify --checkpoints none'
+JOB_ID=none; read-only metadata verification; CPU=1 GPU=none
+ARCHIVE_OPERATION {"mode": "verify", "started_at_chicago": "2026-12-08T03:44:40.690842-06:00", "argv": ["hypersearch_bench/v2_training_archive.py", "verify", "--checkpoints", "none"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.9.7 (default, Sep 30 2021, 18:59:18) \n[GCC Intel(R) C++ gcc 9.4 mode]", "archive": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+{"artifact_manifest_sha256": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b", "checkpoint_payloads_verified": 0, "checkpoint_policy": "none", "counts": {"origins": {"fresh_hpo": 42, "prior_compatible_retraining": 1}, "parameter_weight_configurations": 37, "recorded_epochs": 890, "runs": 43, "seed_counts": {"42": 36, "43": 3, "44": 4}}, "history_audits_passed": 43, "metadata_artifacts_verified": 1153, "missing_checkpoint_payloads": [], "status": "passed", "unique_training_checkpoints_verified": 0}
+END_CHICAGO=2026-12-08T03:45:10.846252-06:00 EXIT_STATUS=0
+EXIT_STATUS=0
+END_UTC=2026-12-08T09:45:10.792228+00:00

@@ -1,0 +1,61 @@
+             JOBID                     NAME      STATE         TIME    TIME_LEFT             NODELIST(REASON)
+           3646472        ecg_idev_extra48h    PENDING         0:00   2-00:00:00                  (Resources)
+           3642365             ecg_idev_48h    RUNNING   1-17:29:46      6:30:14                     v330-007
+3642365.17 ecg_token_scale 0:16 v330-007
+3642365.batch batch 1-17:29:46 v330-007
+ERROR_UTC=2026-12-06T00:08:33Z LINE=99 COMMAND="${ECG_SRUN_COMMAND[@]}"
+END_UTC=2026-12-06T00:08:33Z EXIT_CODE=1 JOB_ID=none STEP_ID=none
+LAUNCH_REQUEST_UTC=2026-12-06T00:09:06Z HOST=login1.ls6.tacc.utexas.edu ALLOCATION=3642365 MODE=train
+STEP_REQUEST_UTC=2026-12-06T00:09:06Z ALLOCATION=3642365 NODE=v330-007
+COMMAND: srun --partition=gpu-a100-small --account=MCB25081 --jobid=3642365 --nodelist=v330-007 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --kill-on-bad-exit=1 --unbuffered --time=04:00:00 --job-name=ecg_token_scale --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/logs/token_scale_train_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm train
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+START_UTC=2026-12-06T00:09:06Z JOB_ID=3642365 STEP_ID=17 NODE=v330-007.ls6.tacc.utexas.edu
+MODE=train PARTITION=gpu-a100-small NODES=1 TASKS=1 CPUS_PER_TASK=8 DEFAULT_DEVICE=cuda
+INPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz DEFAULT_OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42
+POLICY=folds1-8_train; fold9_validation; fold10_internal_test; frozen_external_cohorts; no_repeat_normalization
+6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py
+dd2789de8dc6b4d13d0900d3b7a8d58c5f80d37574752e950ad7f15738c3089c  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+ENVIRONMENT {'python': '3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]', 'executable': '/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python', 'platform': 'Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28', 'packages': {'torch': '2.8.0+cu126', 'numpy': '2.2.5', 'scikit-learn': '1.9.1'}}
+COMMAND: /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py train --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8
+JobId=3646472 JobName=ecg_idev_extra48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3105 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=PENDING Reason=Resources Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T18:08:36 EligibleTime=2026-12-05T18:08:36
+   AccrueTime=2026-12-05T18:08:36
+   StartTime=2026-12-05T18:26:37 EndTime=2026-12-07T18:26:37 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T18:09:08 Scheduler=Backfill:*
+   Partition=gpu-a100-small AllocNode:Sid=login1:2629901
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList= SchedNodeList=v330-001
+   NumNodes=1-1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.2630133
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation
+   StdErr=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv30133.o3646472
+   Power=
+   TresPerTask=cpu:8
+   
+

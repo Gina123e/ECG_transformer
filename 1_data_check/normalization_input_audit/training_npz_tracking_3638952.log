@@ -1,0 +1,166 @@
+TRACK_START_UTC=2026-12-03T19:39:59Z JOB_ID=3638952
+SUBMISSION_NOTE=Job was submitted successfully once. TACC banner in sbatch --parsable stdout caused initial squeue parse error; stored numeric job ID corrected. No resubmission.
+             JOBID                           NAME      STATE         TIME               NODELIST(REASON)
+           3638952               ecg_training_npz    RUNNING         0:10                       c310-005
+JobID|JobName|State|ExitCode|Start|End|Elapsed|AllocCPUS|MaxRSS
+3638952|ecg_training_npz|RUNNING|0:0|2026-12-03T13:39:49|Unknown|00:00:10|128|
+3638952.batch|batch|RUNNING|0:0|2026-12-03T13:39:49|Unknown|00:00:10|128|
+test_five_splits_use_only_train_statistics_and_stale_cache_is_rejected (test_normalize_ecg.EndToEndNormalizationTests) ... 2026-12-03T13:39:52 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:39:52 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-03T13:39:52 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-03T13:39:52 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-03T13:39:52 Fit train: 2/2 recordings
+2026-12-03T13:39:52 Write ptbxl_train: 2/2 recordings
+2026-12-03T13:39:52 Write ptbxl_validation: 1/1 recordings
+2026-12-03T13:39:52 Write ptbxl_test: 1/1 recordings
+2026-12-03T13:39:52 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-03T13:39:52 Write external2_artificial_source: 1/1 recordings
+2026-12-03T13:39:52 Complete: normalized datasets and aggregate validation saved in /tmp/tmpfdidoaz4/normalized_a
+2026-12-03T13:39:52 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:39:52 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-03T13:39:52 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-03T13:39:52 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-03T13:39:52 Fit train: 2/2 recordings
+2026-12-03T13:39:52 Write ptbxl_train: 2/2 recordings
+2026-12-03T13:39:52 Write ptbxl_validation: 1/1 recordings
+2026-12-03T13:39:52 Write ptbxl_test: 1/1 recordings
+2026-12-03T13:39:52 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-03T13:39:52 Write external2_artificial_source: 1/1 recordings
+2026-12-03T13:39:52 Complete: normalized datasets and aggregate validation saved in /tmp/tmpfdidoaz4/normalized_b
+2026-12-03T13:39:52 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:39:52 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-03T13:39:52 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-03T13:39:52 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-03T13:39:52 Reusing frozen PTB-XL train statistics: 92f97b7830d09e4a
+2026-12-03T13:39:52 Validating existing split: ptbxl_train
+2026-12-03T13:39:52 Validating existing split: ptbxl_validation
+2026-12-03T13:39:52 Validating existing split: ptbxl_test
+2026-12-03T13:39:52 Validating existing split: external1_ecg_arrhythmia
+2026-12-03T13:39:52 Validating existing split: external2_artificial_source
+2026-12-03T13:39:52 Complete: normalized datasets and aggregate validation saved in /tmp/tmpfdidoaz4/normalized_b
+2026-12-03T13:39:52 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:39:52 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-03T13:39:52 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-03T13:39:52 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+2026-12-03T13:39:52 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:39:52 Inventory ptbxl_train: 2 recordings, 8 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_validation: 1 recordings, 6 timepoints
+2026-12-03T13:39:52 Inventory ptbxl_test: 1 recordings, 4 timepoints
+2026-12-03T13:39:52 Inventory external1_ecg_arrhythmia: 1 recordings, 7 timepoints
+2026-12-03T13:39:52 Inventory external2_artificial_source: 1 recordings, 9 timepoints
+ok
+test_disagreement_with_an_intact_original_lead_is_rejected (test_normalize_ecg.HeaderRepairTests) ... ok
+test_donor_repairs_technical_fields_and_preserves_original_labels (test_normalize_ecg.HeaderRepairTests) ... ok
+test_effective_header_digest_invalidates_input_identity (test_normalize_ecg.HeaderRepairTests) ... ok
+test_joined_record_and_signal_line_is_split_losslessly (test_normalize_ecg.HeaderRepairTests) ... ok
+test_original_header_donor_header_and_signal_hashes_are_enforced (test_normalize_ecg.HeaderRepairTests) ... ok
+test_dat_and_mat_calibration_units_reorder_and_baseline (test_normalize_ecg.NormalizationNumericsTests) ... ok
+test_distinct_lead_statistics_match_all_valid_training_timepoints (test_normalize_ecg.NormalizationNumericsTests) ... ok
+test_missing_lead_missing_file_and_nonfinite_input_are_rejected (test_normalize_ecg.NormalizationNumericsTests) ... ok
+test_incomplete_output_stats_mismatch_and_corrupt_offsets_are_rejected (test_normalize_ecg.NormalizedLoaderTests) ... ok
+test_lengths_offsets_original_metadata_and_no_second_normalization (test_normalize_ecg.NormalizedLoaderTests) ... ok
+test_pickle_reopens_memmaps_and_metadata_can_cross_worker_boundary (test_normalize_ecg.NormalizedLoaderTests) ... ok
+test_cross_partition_patient_is_rejected (test_normalize_ecg.PTBXLExtractionTests) ... ok
+test_fold_archives_preserve_values_metadata_and_reuse (test_normalize_ecg.PTBXLExtractionTests) ... TRACK_END_UTC=2026-12-03T19:39:59Z EXIT_STATUS=0
+POLL_UTC=2026-12-03T19:40:35Z
+JobID|JobName|State|ExitCode|Start|End|Elapsed|AllocCPUS|MaxRSS
+3638952|ecg_training_npz|RUNNING|0:0|2026-12-03T13:39:49|Unknown|00:00:46|128|
+3638952.batch|batch|RUNNING|0:0|2026-12-03T13:39:49|Unknown|00:00:46|128|
+2026-12-03T13:40:06 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-03T13:40:06 Write external2_artificial_source: 1/1 recordings
+2026-12-03T13:40:06 Complete: normalized datasets and aggregate validation saved in /tmp/tmp92x4j4b5/project/data_normalized_500hz
+ok
+test_wrong_fold_and_real_patient_leakage_are_rejected (test_normalize_ecg.TrainingNPZTests) ... 2026-12-03T13:40:06 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:40:06 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-03T13:40:06 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-03T13:40:06 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-03T13:40:06 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-03T13:40:06 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-03T13:40:06 Fit train: 7/7 recordings
+2026-12-03T13:40:06 Write ptbxl_train: 7/7 recordings
+2026-12-03T13:40:06 Write ptbxl_validation: 1/1 recordings
+2026-12-03T13:40:06 Write ptbxl_test: 1/1 recordings
+2026-12-03T13:40:06 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-03T13:40:06 Write external2_artificial_source: 1/1 recordings
+2026-12-03T13:40:06 Complete: normalized datasets and aggregate validation saved in /tmp/tmpqbgk1lam/project/data_normalized_500hz
+ok
+test_wrong_label_checksum_is_rejected_before_publication (test_normalize_ecg.TrainingNPZTests) ... 2026-12-03T13:40:06 Inventorying required sources and checking PTB-XL patient separation
+2026-12-03T13:40:06 Inventory ptbxl_train: 7 recordings, 35000 timepoints
+2026-12-03T13:40:06 Inventory ptbxl_validation: 1 recordings, 5000 timepoints
+2026-12-03T13:40:06 Inventory ptbxl_test: 1 recordings, 5000 timepoints
+2026-12-03T13:40:06 Inventory external1_ecg_arrhythmia: 1 recordings, 5 timepoints
+2026-12-03T13:40:06 Inventory external2_artificial_source: 1 recordings, 5 timepoints
+2026-12-03T13:40:06 Fit train: 7/7 recordings
+2026-12-03T13:40:06 Write ptbxl_train: 7/7 recordings
+2026-12-03T13:40:06 Write ptbxl_validation: 1/1 recordings
+2026-12-03T13:40:06 Write ptbxl_test: 1/1 recordings
+2026-12-03T13:40:06 Write external1_ecg_arrhythmia: 1/1 recordings
+2026-12-03T13:40:06 Write external2_artificial_source: 1/1 recordings
+2026-12-03T13:40:06 Complete: normalized datasets and aggregate validation saved in /tmp/tmp9kk68yt8/project/data_normalized_500hz
+ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 13.933s
+
+OK
+COMMAND: /opt/apps/intel19/python3/3.9.7/bin/python3 -u /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/3_export_training_npz.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --source-root /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-csv /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv --compression stored
+2026-12-03 13:40:07,320 INFO START args={'project_root': '/work/11260/jiafeng24/ML.course/transformer.EEG', 'source_root': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'output_dir': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'label_csv': '/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv', 'compression': 'stored', 'verify': False} python=3.9.7 numpy=1.21.2 job=3638952 program_sha256=e8a50b42c48fbe93939511b67a61b1c740ad4e91dab7d20a83aee7e1cb604b9f
+2026-12-03 13:40:07,594 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/offsets.npy 6501409378901ad0700ad39bb1862b6f458ae960b338931d497299ddbea8960d
+2026-12-03 13:40:19,288 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/records.jsonl b6f4054b1d7e700b74dff57591b53567f66182a0deb637ac950ebed85bfe41ad
+2026-12-03 13:40:33,088 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/signals.npy 8dd8c0bb197ba0009188ff91abae8e26a6b0b5fb139b073819509930e785e1d6
+2026-12-03 13:40:33,670 INFO SELECT train source=17418 retained=14204 excluded=3214
+2026-12-03 13:40:33,674 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/offsets.npy fee6bc499c8f5a42e7f54e7befe8a34677de62b245eb185ebb2e4ee6c89ca493
+2026-12-03 13:40:33,741 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/records.jsonl e897bfab51298acf71d7bda174a73fe5046ef25454041c4930f8a79b8aa88d50
+POLL_EXIT_STATUS=0
+POLL_UTC=2026-12-03T19:41:19Z
+JobID|JobName|State|ExitCode|Start|End|Elapsed|AllocCPUS|MaxRSS
+3638952|ecg_training_npz|COMPLETED|0:0|2026-12-03T13:39:49|2026-12-03T13:40:54|00:01:05|128|
+3638952.batch|batch|COMPLETED|0:0|2026-12-03T13:39:49|2026-12-03T13:40:54|00:01:05|128|
+OK
+COMMAND: /opt/apps/intel19/python3/3.9.7/bin/python3 -u /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/3_export_training_npz.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --source-root /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-csv /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv --compression stored
+2026-12-03 13:40:07,320 INFO START args={'project_root': '/work/11260/jiafeng24/ML.course/transformer.EEG', 'source_root': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'output_dir': '/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz', 'label_csv': '/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv', 'compression': 'stored', 'verify': False} python=3.9.7 numpy=1.21.2 job=3638952 program_sha256=e8a50b42c48fbe93939511b67a61b1c740ad4e91dab7d20a83aee7e1cb604b9f
+2026-12-03 13:40:07,594 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/offsets.npy 6501409378901ad0700ad39bb1862b6f458ae960b338931d497299ddbea8960d
+2026-12-03 13:40:19,288 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/records.jsonl b6f4054b1d7e700b74dff57591b53567f66182a0deb637ac950ebed85bfe41ad
+2026-12-03 13:40:33,088 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_train/signals.npy 8dd8c0bb197ba0009188ff91abae8e26a6b0b5fb139b073819509930e785e1d6
+2026-12-03 13:40:33,670 INFO SELECT train source=17418 retained=14204 excluded=3214
+2026-12-03 13:40:33,674 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/offsets.npy fee6bc499c8f5a42e7f54e7befe8a34677de62b245eb185ebb2e4ee6c89ca493
+2026-12-03 13:40:33,741 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/records.jsonl e897bfab51298acf71d7bda174a73fe5046ef25454041c4930f8a79b8aa88d50
+2026-12-03 13:40:39,234 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_validation/signals.npy f6c00bcad2ec570507eec973be47f2ef271513230df0e2cde03d1f973c1afec7
+2026-12-03 13:40:39,382 INFO SELECT validation source=2183 retained=1787 excluded=396
+2026-12-03 13:40:39,385 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/offsets.npy cfe84d041d0b11137e57c607522d8e0bcdeab5c6e2080a0033156d5b70d44667
+2026-12-03 13:40:39,430 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/records.jsonl 055f0e421b791530330226b2bb9b3eb71a4aaccdad415d07e3aae6354bb96f42
+2026-12-03 13:40:43,598 INFO SOURCE_SHA256 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/ptbxl_test/signals.npy 1c76a5db36eb69a5579331de1eda8a460d6d661f822d0152666d1ebaf9df01f3
+2026-12-03 13:40:43,677 INFO SELECT test source=2198 retained=1798 excluded=400
+2026-12-03 13:40:44,738 INFO WRITE train 2000/14204
+2026-12-03 13:40:45,321 INFO WRITE train 4000/14204
+2026-12-03 13:40:45,908 INFO WRITE train 6000/14204
+2026-12-03 13:40:46,482 INFO WRITE train 8000/14204
+2026-12-03 13:40:47,043 INFO WRITE train 10000/14204
+2026-12-03 13:40:47,596 INFO WRITE train 12000/14204
+2026-12-03 13:40:48,151 INFO WRITE train 14000/14204
+2026-12-03 13:40:48,590 INFO VALIDATE .train.5bc3stp0.npz 2000/14204
+2026-12-03 13:40:48,938 INFO VALIDATE .train.5bc3stp0.npz 4000/14204
+2026-12-03 13:40:49,259 INFO VALIDATE .train.5bc3stp0.npz 6000/14204
+2026-12-03 13:40:49,581 INFO VALIDATE .train.5bc3stp0.npz 8000/14204
+2026-12-03 13:40:49,901 INFO VALIDATE .train.5bc3stp0.npz 10000/14204
+2026-12-03 13:40:50,220 INFO VALIDATE .train.5bc3stp0.npz 12000/14204
+2026-12-03 13:40:50,539 INFO VALIDATE .train.5bc3stp0.npz 14000/14204
+2026-12-03 13:40:51,827 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz records=14204 bytes=1713178123 sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a
+2026-12-03 13:40:52,968 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz records=1787 bytes=215546087 sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a
+2026-12-03 13:40:54,008 INFO PUBLISHED /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz records=1798 bytes=216800919 sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3
+2026-12-03 13:40:54,068 INFO COMPLETE run_id=1b6c2da2d325d65e8644b79c769eb1e8529d0224177a871b5f9820a9cea7bcf4 retained=17789 excluded=4010
+2026-12-03 13:40:54,176 INFO END EXIT_STATUS=0
+END_UTC=2026-12-03T19:40:54Z EXIT_CODE=0 JOB_ID=3638952
+DELIVERY_SUMMARY {"complete": true, "job_id": "3638952", "completed_at_utc": "2026-12-03T19:40:54.062328+00:00", "excluded_records": 4010, "label_reference_unmatched_records": 38, "patient_splits_disjoint": true, "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5"}
+NPZ {"split": "train", "n_records": 14204, "shape": [14204, 12, 2500], "dtype": "float32", "class_counts": {"CD": 1383, "HYP": 1942, "Normal": 9249, "STTC": 1630}, "bytes": 1713178123, "npz_sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a", "validation": {"all_metadata_equal": true, "all_records_exact_source_crop": true, "all_values_finite": true}}
+NPZ {"split": "validation", "n_records": 1787, "shape": [1787, 12, 2500], "dtype": "float32", "class_counts": {"CD": 173, "HYP": 260, "Normal": 1130, "STTC": 224}, "bytes": 215546087, "npz_sha256": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a", "validation": {"all_metadata_equal": true, "all_records_exact_source_crop": true, "all_values_finite": true}}
+NPZ {"split": "test", "n_records": 1798, "shape": [1798, 12, 2500], "dtype": "float32", "class_counts": {"CD": 176, "HYP": 257, "Normal": 1139, "STTC": 226}, "bytes": 216800919, "npz_sha256": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3", "validation": {"all_metadata_equal": true, "all_records_exact_source_crop": true, "all_values_finite": true}}
+POLL_EXIT_STATUS=0

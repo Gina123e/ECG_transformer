@@ -1,0 +1,751 @@
+
+{"started_utc": "2026-12-07T22:41:12.653595+00:00", "command": ["ssh", "TACC", "date -Is; squeue -u jiafeng24 -o '%.18i %.18P %.28j %.10T %.10M %.10l %.10L %.6D %R'; squeue --steps -u jiafeng24 -o '%.20i %.28j %.10M %N'; sha256sum /work/11260/jiafeng24/ML.course/transformer.EEG/model/configs/best_hyperpara.yaml /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm"], "exit_status": 0}
+2026-12-07T16:41:12-06:00
+             JOBID          PARTITION                         NAME      STATE       TIME TIME_LIMIT  TIME_LEFT  NODES NODELIST(REASON)
+           3646472     gpu-a100-small            ecg_idev_extra48h    RUNNING 1-22:19:31 2-00:00:00    1:40:29      1 v330-001
+           3648681     gpu-a100-small           ecg_idev_48h_dec06    RUNNING   21:09:34 2-00:00:00 1-02:50:26      1 v330-004
+           3649318     gpu-a100-small           ecg_idev_48h_dec07    RUNNING   14:27:13 2-00:00:00 1-09:32:47      1 v330-008
+              STEPID                         NAME       TIME NODELIST
+       3646472.batch                        batch 1-22:19:31 v330-001
+       3648681.batch                        batch   21:09:34 v330-004
+       3649318.batch                        batch   14:27:13 v330-008
+4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c  /work/11260/jiafeng24/ML.course/transformer.EEG/model/configs/best_hyperpara.yaml
+454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03  /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm
+
+
+Architecture implementer validation: first py_compile could not write macOS global cache (permission); in-memory compile passed. AST test passed locally; 6 runtime tests await real allocated environment. No frozen model/trainer source modified.
+{"utc": "2026-12-07T22:43:04.999735+00:00", "command": ["rsync", "-aR", "model/architectures/main_model_v2_ablation.py", "tests/test_main_v2_ablation.py", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"], "exit_status": 0}
+{"utc": "2026-12-07T22:44:06.395144+00:00", "audit": "independent_common_config_alignment", "results": [{"config": "model/configs/ablations/main_v2_no_cnn_fusion.yaml", "sha256": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea", "identical_reference_fields": ["training", "data", "loss_weighting", "epoch_loss_diagnostics", "seed", "seeds"], "model_id": "main_v2_no_cnn_fusion", "ablation": "no_cnn_fusion"}, {"config": "model/configs/ablations/main_v2_no_positional.yaml", "sha256": "c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f", "identical_reference_fields": ["training", "data", "loss_weighting", "epoch_loss_diagnostics", "seed", "seeds"], "model_id": "main_v2_no_positional", "ablation": "no_positional"}, {"config": "model/configs/ablations/main_v2_no_transformer_fusion.yaml", "sha256": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c", "identical_reference_fields": ["training", "data", "loss_weighting", "epoch_loss_diagnostics", "seed", "seeds"], "model_id": "main_v2_no_transformer_fusion", "ablation": "no_transformer_fusion"}]}
+Independent launcher review: reference hashes, shared training settings, model/run paths and full-minus-ablation report sign verified. Before freezing, fixed report Python selection to explicit PYTHON_BIN or the locked ECG_PYTHON environment; Bash/embedded-Python syntax passes.
+
+{"started_utc": "2026-12-07T22:43:08.173623+00:00", "ended_utc": "2026-12-07T22:45:20.246681+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && srun --jobid=3646472 --nodes=1 --ntasks=1 --cpus-per-task=1 --exact --time=00:09:00 --account=MCB25081 --partition=gpu-a100-small env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash tests/validate.slurm test_main_v2_ablation.py"], "exit_status": 0}
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.38% allocated...OK
+START_UTC=2026-12-07T22:43:10Z HOST=v330-001.ls6.tacc.utexas.edu JOB_ID=3646472 STEP_ID=26
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T224310Z_3646472_26_697740.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm test_main_v2_ablation.py 
+ENVIRONMENT={"cpu_threads": 1, "cuda_available": false, "cuda_runtime": "12.6", "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "resources": {"CUDA_VISIBLE_DEVICES": "-1", "ECG_TEST_DEVICE": "cpu", "ECG_TEST_THREADS": "1", "OMP_NUM_THREADS": "1", "SLURM_CPUS_PER_TASK": "1", "SLURM_JOB_ID": "3646472", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_NODELIST": "v330-001", "SLURM_STEP_ID": "26"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126"}
+GIT_REVISION=unavailable; file SHA256 below is authoritative
+SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+SHA256=454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03 FILE=model/train.py
+SHA256=26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e FILE=model/common/protocol.py
+SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 FILE=hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/source_snapshot/search_patch25_v10_w2_weighted.py
+SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 FILE=model/architectures/__init__.py
+SHA256=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd FILE=model/architectures/baselines.py
+SHA256=7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29 FILE=model/architectures/cnn_transformer_nope.py
+SHA256=ed032b0ab7bb6a300d1fe89a82f6103eea75ad4da7861de0c882a5947f623c26 FILE=model/architectures/d256_configurable.py
+SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+SHA256=d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6 FILE=model/architectures/main_model_v2_ablation.py
+SHA256=a7423d079c5bb4adf958fc4fcf288dce2855093aed7f8cf03b852aef5a89fa6d FILE=model/architectures/main_model_v2_patch_size.py
+SHA256=b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61 FILE=model/architectures/main_model_v2_search.py
+SHA256=f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540 FILE=model/architectures/patch25_transformer.py
+SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+SHA256=d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60 FILE=model/architectures/patch25_transformer_v11.py
+SHA256=1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d FILE=model/architectures/patch25_transformer_v2.py
+SHA256=cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5 FILE=model/architectures/patch25_transformer_v3.py
+SHA256=0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3 FILE=model/architectures/patch25_transformer_v4.py
+SHA256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9 FILE=model/architectures/patch25_transformer_v5.py
+SHA256=694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484 FILE=model/architectures/patch25_transformer_v6.py
+SHA256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a FILE=model/architectures/patch25_transformer_v7.py
+SHA256=78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518 FILE=model/architectures/patch_transformer_v8.py
+SHA256=3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8 FILE=model/architectures/patch_transformer_v9.py
+SHA256=50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382 FILE=model/architectures/ptbxl_official.py
+SHA256=c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9 FILE=model/architectures/reference_transformer.py
+SHA256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 FILE=model/architectures/token_scale_transformer.py
+SHA256=4bf30ffd0212b2fe25f3b0ba079c44bb7dc64c13ab4d4e4af4760f2f43b4f4c5 FILE=model/configs/alternatives/d128_w2_cap5.yaml
+SHA256=ca8e90e3c8bfee347351847c1e577a0bb790f5be03f68df3eea4437f718f6f42 FILE=model/configs/alternatives/d256_global.yaml
+SHA256=da9c8580f80c1b90a43fe8ebdc7565d3744f7c83a7adb12b5d0506c6698b29c8 FILE=model/configs/alternatives/d256_w1.yaml
+SHA256=d40bdc08e4f914655fa2971cbd57ba31cbada7203dc57518e0eceaf0d8c41fa8 FILE=model/configs/alternatives/d256_w10.yaml
+SHA256=f928aa126c663895a766d16c020d05cdb75334c8edb09bb22ff28cf409261672 FILE=model/configs/alternatives/d256_w5.yaml
+SHA256=9f66827184dfd90a800bcd4127547f5e5aa1dddaf153398899168b16b5faf3d3 FILE=model/configs/alternatives/multiscale_d128_cls.yaml
+SHA256=124724089b1513660baef503b5e9788d82cc44fec7889e73fe2f3d268474e6f1 FILE=model/configs/alternatives/multiscale_d128_mean.yaml
+SHA256=ded8ec53abaebb530e3b6056b9425e7dbb851833ab5b450ba4c7463a4bc0178f FILE=model/configs/alternatives/v0_nope.yaml
+SHA256=511fda5e774c923e73e0d0e427d334c841c4c2150f5739600e49192ec243712c FILE=model/configs/alternatives/v0_reference_pe.yaml
+SHA256=b648cf82c375c6fad126195a299be0b629450603b990e196b14ef2c598dc3fe1 FILE=model/configs/alternatives/v10_frequency_weighted_w2.yaml
+SHA256=54e5d63ba28d0ea166824ea7769297d379491b8f350cfeb1687454d4f1c51dfa FILE=model/configs/alternatives/v10_unweighted_w2.yaml
+SHA256=2d0033f36f0d289c33c035300619a189370ecb8bb89aae5421ebb4bc04fa6a82 FILE=model/configs/alternatives/v1_cls_mean.yaml
+SHA256=647ac4a946d4e9182ac822696f2ed1d1a07e9c7219532f5905620948171d36cc FILE=model/configs/alternatives/v2_cls_attention.yaml
+SHA256=b123688919c0c24d5ad66fff3e936e7fa55daf88ed3155c5448f696fd8ebf8aa FILE=model/configs/alternatives/v3_nope.yaml
+SHA256=c718228665bc82f5a8c71563bfb94dbb4ef3d3ffb06e0f7b22faef7e72deaa05 FILE=model/configs/alternatives/v4_d160.yaml
+SHA256=55ffa1707d74993688a116ad08ab55d0cc7b9fd223deade5200094aea5909bdc FILE=model/configs/alternatives/v5_four_layers.yaml
+SHA256=1e90283eb475d59be94d1a30bce921814ac56b2bc62ace589aa00e6b4a498d7f FILE=model/configs/alternatives/v6_patch_fusion.yaml
+SHA256=c5f775716009ffe192ee2ae65b688550a4858778bd7afe27ec19041d6636612c FILE=model/configs/alternatives/v7_cls_max.yaml
+SHA256=e30f54244dcc5e082b1d18f0f3ee0b026e5def2322dc46555ccf06a21ca1758d FILE=model/configs/alternatives/v7_gaussian.yaml
+SHA256=f568ced55edce5a5414c2d33ec133ddf92fb4819f02eb39edbd253297c3ff74f FILE=model/configs/alternatives/v8_p15.yaml
+SHA256=425979f4a691100844f938f6e1e6f29f35006fd19d0fe4fcf5f9a58947fd0516 FILE=model/configs/alternatives/v8_p20.yaml
+SHA256=9f8eac1f0f1d98194fc3425f355dfe67cd9826f67fbdbcad801f3231207ba98c FILE=model/configs/alternatives/v9_p30.yaml
+SHA256=21dff844daea688efde6eebf27dbd49dd40de9cab08df135de36a963f4e0483a FILE=model/configs/alternatives/v9_p40.yaml
+SHA256=6fd367298ac3e1b7b5da3ee433daf9feb0017dfb344de372cf42c5f1475a7735 FILE=model/configs/alternatives/v9_p50.yaml
+SHA256=3203d5e910dfface069f536b14d61b9f156a316be488aaeed4f6c1a599cb0e10 FILE=model/configs/baselines/bilstm.yaml
+SHA256=b4d657e7ca8af2fe899e90ded3c5b5e56254b7732d1cb68b9563ca86445c142d FILE=model/configs/baselines/bilstm_best_hyperpara_valf1.yaml
+SHA256=7e0ffa0d77ffe457468c8d514354c1c047845861915fd29bb29ebe7079211435 FILE=model/configs/baselines/bilstm_main_v2_best_seed44.yaml
+SHA256=11646f1464db7315a9879768a90a3d0e6776401dc98908530518c25d4848d3ce FILE=model/configs/baselines/bilstm_main_v2_trainloss_best.yaml
+SHA256=cc2ba9965a1c735938b0473fcbf41093c1908df3d5deb579931e27cf4b800b21 FILE=model/configs/baselines/resnet.yaml
+SHA256=56f74fa1359acd14f2c03231c3176861e4edfa0a442a53652a4a78ca24901d0d FILE=model/configs/baselines/resnet_best_hyperpara_valf1.yaml
+SHA256=5b9c1dd25cf4a779b330e7660d64f7a5e96cce42da49951438fe6accf0f71621 FILE=model/configs/baselines/resnet_main_v2_best_seed44.yaml
+SHA256=d714fd318af66e318ae072501580a4f7c410b83ddefce14e4f8adbd6260ac0fa FILE=model/configs/baselines/resnet_main_v2_trainloss_best.yaml
+SHA256=4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c FILE=model/configs/best_hyperpara.yaml
+SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+SHA256=02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721 FILE=model/configs/main_v2.yaml
+SHA256=7bee6935db2d20ad7e9fcfe60e9177d7df8df10b776f2f299bbf9c4a9bf14a00 FILE=model/configs/main_v2_best.yaml
+SHA256=7394ab8ec16ad0980a5630c075070400a9bcf556c4121d93dfa7a04875e9b755 FILE=model/configs/main_v2_loss_earlystop.yaml
+SHA256=ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366 FILE=model/configs/main_v2_patch5.yaml
+SHA256=5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0 FILE=model/configs/main_v2_trainloss_best.yaml
+SHA256=4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c FILE=model/configs/main_v2_valf1_earlystop.yaml
+SHA256=8493d96af8c2f41795d2c2970b7aba5e53c11aeed2f2e8e53ef26e2609ebc55e FILE=model/configs/main_v2_valf1_search.yaml
+SHA256=2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b FILE=model/configs/main_v2_validation_earlystop.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+SHA256=c7085c0ec0d8b18a903a41eede14eef6a2bd21c546eb2b4e7b03b4a2edfdf2aa FILE=tests/test_hypersearch.py
+SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+SHA256=67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716 FILE=tests/test_main_v2_ablation.py
+SHA256=640590723d359cb0e140839d17dd9bbc47617f228bd6ac8351381cef57aa2940 FILE=tests/test_main_v2_patch_size.py
+SHA256=e41d435ec8369fc8c3b89dd5b18f2569193fae71aecf1ba1dfc97d1250815c4b FILE=tests/test_main_v2_search.py
+SHA256=616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5 FILE=tests/test_ptbxl_official.py
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=5733eb5b6f2ee5f63c5ade7f6614bace4fc068fc95c3b07556bd663396abd634 FILE=tests/test_sequential_search.py
+SHA256=4fd1f2317eb0cd3a3c76191e0cf5a5289330ca980c492b026c516cf3c6fda427 FILE=tests/test_training.py
+SHA256=bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994 FILE=tests/test_v2_training_archive.py
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_main_v2_ablation.py -v 
+test_adapter_inherits_frozen_model_and_only_overrides_required_methods (test_main_v2_ablation.AblationStructure.test_adapter_inherits_frozen_model_and_only_overrides_required_methods) ... ok
+test_all_retained_parameters_have_finite_gradients (test_main_v2_ablation.MainModelV2AblationContracts.test_all_retained_parameters_have_finite_gradients) ... ok
+test_each_ablation_preserves_retained_initialization_and_rng (test_main_v2_ablation.MainModelV2AblationContracts.test_each_ablation_preserves_retained_initialization_and_rng) ... ok
+test_factory_passes_search_settings_and_rejects_invalid_ablation_without_rng (test_main_v2_ablation.MainModelV2AblationContracts.test_factory_passes_search_settings_and_rejects_invalid_ablation_without_rng) ... ok
+test_module_bypass_matches_manual_reference_and_preserves_shapes (test_main_v2_ablation.MainModelV2AblationContracts.test_module_bypass_matches_manual_reference_and_preserves_shapes) ... ok
+test_no_transformer_cls_is_trainable_but_sample_independent (test_main_v2_ablation.MainModelV2AblationContracts.test_no_transformer_cls_is_trainable_but_sample_independent) ... ok
+test_none_is_exact_complete_model_in_train_and_eval (test_main_v2_ablation.MainModelV2AblationContracts.test_none_is_exact_complete_model_in_train_and_eval) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 18.450s
+
+OK
+END_UTC=2026-12-07T22:45:20Z EXIT_STATUS=0 JOB_ID=3646472 STEP_ID=26
+
+
+{"utc": "2026-12-07T22:45:29.315181+00:00", "command": ["rsync", "-aR", "baseline_bench/run_main_v2_ablation.sh", "baseline_bench/protocols/main_v2_ablation_v1.yaml", "baseline_bench/protocols/main_v2_ablation_v1_runs.json", "model/configs/ablations/main_v2_no_cnn_fusion.yaml", "model/configs/ablations/main_v2_no_positional.yaml", "model/configs/ablations/main_v2_no_transformer_fusion.yaml", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"], "exit_status": 0}
+{"utc": "2026-12-07T22:45:49.714725+00:00", "validation": "passed", "record": "model/reports/validation/main_v2_ablation_validation.json", "record_sha256": "d40d992c7c50848bf63b05f766d86ee0ff3b6007b84aefdc75ae481a934cd8a8", "tests_run": 7, "skipped": 0}
+{"utc": "2026-12-07T22:45:52.845238+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && bash baseline_bench/run_main_v2_ablation.sh prepare"], "exit_status": 0}
+2026-12-07T16:45:52.372073-06:00 START command=bash baseline_bench/run_main_v2_ablation.sh prepare python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 script_sha256=7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406
+2026-12-07T16:45:52.872690-06:00 PREPARED request_sha256=401d3ce58f095ca732ece89d6358679eb4489221644ee37df6389fcf32e7c716
+2026-12-07T16:45:52.873527-06:00 END exit_status=0
+
+
+{"started_utc": "2026-12-07T22:46:02.536871+00:00", "ended_utc": "2026-12-07T22:46:04.358369+00:00", "experiment": "1", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && bash baseline_bench/run_main_v2_ablation.sh train 1 3646472"], "exit_status": 0}
+2026-12-07T16:46:03.985980-06:00 START command=bash baseline_bench/run_main_v2_ablation.sh train 1 3646472 python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 script_sha256=7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406
+2026-12-07T16:46:04.124873-06:00 COMMAND=squeue -h -j 3646472 -o '%T|%N'
+2026-12-07T16:46:04.180267-06:00 COMMAND_EXIT=0 STDOUT='RUNNING|v330-001\n' STDERR=''
+2026-12-07T16:46:04.181989-06:00 COMMAND=scontrol show hostnames v330-001
+2026-12-07T16:46:04.194772-06:00 COMMAND_EXIT=0 STDOUT='v330-001\n' STDERR=''
+2026-12-07T16:46:04.196540-06:00 COMMAND=squeue --steps -h -j 3646472 -o '%i|%j|%N'
+2026-12-07T16:46:04.225911-06:00 COMMAND_EXIT=0 STDOUT='3646472.batch|batch|v330-001\n' STDERR=''
+2026-12-07T16:46:04.227815-06:00 COMMAND=tmux has-session -t ecg_matched_3646472
+2026-12-07T16:46:04.235605-06:00 COMMAND_EXIT=1 STDOUT='' STDERR="can't find session ecg_matched_3646472\n"
+2026-12-07T16:46:04.254317-06:00 LAUNCH_COMMAND=bash model/train.slurm --on-allocation 3646472 train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test
+2026-12-07T16:46:04.382567-06:00 LAUNCH_EXIT=0 STDOUT='START_UTC=2026-12-07T22:46:04Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3646472 train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test \nQUEUED_UTC=2026-12-07T22:46:04Z TMUX=ecg_matched_3646472 ALLOCATION=3646472 NODE=v330-001\nEND_UTC=2026-12-07T22:46:04Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n' STDERR=''
+2026-12-07T16:46:04.383776-06:00 SUBMITTED experiment=no_positional allocation=3646472 node=v330-001; actual completion pending
+2026-12-07T16:46:04.384960-06:00 END exit_status=0
+
+
+{"started_utc": "2026-12-07T22:46:04.358979+00:00", "ended_utc": "2026-12-07T22:46:06.139638+00:00", "experiment": "2", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && bash baseline_bench/run_main_v2_ablation.sh train 2 3648681"], "exit_status": 0}
+2026-12-07T16:46:05.817232-06:00 START command=bash baseline_bench/run_main_v2_ablation.sh train 2 3648681 python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 script_sha256=7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406
+2026-12-07T16:46:05.957492-06:00 COMMAND=squeue -h -j 3648681 -o '%T|%N'
+2026-12-07T16:46:05.980014-06:00 COMMAND_EXIT=0 STDOUT='RUNNING|v330-004\n' STDERR=''
+2026-12-07T16:46:05.981627-06:00 COMMAND=scontrol show hostnames v330-004
+2026-12-07T16:46:05.992780-06:00 COMMAND_EXIT=0 STDOUT='v330-004\n' STDERR=''
+2026-12-07T16:46:05.994548-06:00 COMMAND=squeue --steps -h -j 3648681 -o '%i|%j|%N'
+2026-12-07T16:46:06.021684-06:00 COMMAND_EXIT=0 STDOUT='3648681.batch|batch|v330-004\n' STDERR=''
+2026-12-07T16:46:06.023383-06:00 COMMAND=tmux has-session -t ecg_matched_3648681
+2026-12-07T16:46:06.030622-06:00 COMMAND_EXIT=1 STDOUT='' STDERR="can't find session ecg_matched_3648681\n"
+2026-12-07T16:46:06.054138-06:00 LAUNCH_COMMAND=bash model/train.slurm --on-allocation 3648681 train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test
+2026-12-07T16:46:06.166901-06:00 LAUNCH_EXIT=0 STDOUT='START_UTC=2026-12-07T22:46:06Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test \nQUEUED_UTC=2026-12-07T22:46:06Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004\nEND_UTC=2026-12-07T22:46:06Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n' STDERR=''
+2026-12-07T16:46:06.168420-06:00 SUBMITTED experiment=no_cnn_fusion allocation=3648681 node=v330-004; actual completion pending
+2026-12-07T16:46:06.169616-06:00 END exit_status=0
+
+
+{"started_utc": "2026-12-07T22:46:06.140139+00:00", "ended_utc": "2026-12-07T22:46:07.871529+00:00", "experiment": "3", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && bash baseline_bench/run_main_v2_ablation.sh train 3 3649318"], "exit_status": 0}
+2026-12-07T16:46:07.579487-06:00 START command=bash baseline_bench/run_main_v2_ablation.sh train 3 3649318 python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 script_sha256=7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406
+2026-12-07T16:46:07.702529-06:00 COMMAND=squeue -h -j 3649318 -o '%T|%N'
+2026-12-07T16:46:07.723168-06:00 COMMAND_EXIT=0 STDOUT='RUNNING|v330-008\n' STDERR=''
+2026-12-07T16:46:07.724649-06:00 COMMAND=scontrol show hostnames v330-008
+2026-12-07T16:46:07.734035-06:00 COMMAND_EXIT=0 STDOUT='v330-008\n' STDERR=''
+2026-12-07T16:46:07.735299-06:00 COMMAND=squeue --steps -h -j 3649318 -o '%i|%j|%N'
+2026-12-07T16:46:07.761672-06:00 COMMAND_EXIT=0 STDOUT='3649318.batch|batch|v330-008\n' STDERR=''
+2026-12-07T16:46:07.763691-06:00 COMMAND=tmux has-session -t ecg_matched_3649318
+2026-12-07T16:46:07.772340-06:00 COMMAND_EXIT=1 STDOUT='' STDERR="can't find session ecg_matched_3649318\n"
+2026-12-07T16:46:07.791543-06:00 LAUNCH_COMMAND=bash model/train.slurm --on-allocation 3649318 train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test
+2026-12-07T16:46:07.898943-06:00 LAUNCH_EXIT=0 STDOUT='START_UTC=2026-12-07T22:46:07Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3649318 train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test \nQUEUED_UTC=2026-12-07T22:46:07Z TMUX=ecg_matched_3649318 ALLOCATION=3649318 NODE=v330-008\nEND_UTC=2026-12-07T22:46:07Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n' STDERR=''
+2026-12-07T16:46:07.900253-06:00 SUBMITTED experiment=no_transformer_fusion allocation=3649318 node=v330-008; actual completion pending
+2026-12-07T16:46:07.901617-06:00 END exit_status=0
+
+
+{"utc": "2026-12-07T22:46:29.877142+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:46:31.258581+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": false
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": false
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": false
+    }
+  ],
+  "queue": "3646472.27|ecg_matched|0:27|v330-001\n3646472.batch|batch|1-22:24:50|v330-001\n3648681.30|ecg_matched|0:25|v330-004\n3648681.batch|batch|21:14:53|v330-004\n3649318.8|ecg_matched|0:23|v330-008\n3649318.batch|batch|14:32:32|v330-008\n"
+}
+
+{"utc": "2026-12-07T22:46:44.223223+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1*", "baseline_bench/protocols/"], "exit_status": 0}
+
+{"utc": "2026-12-07T22:47:10.855321+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:47:12.223906+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": false
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": false
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": false
+    }
+  ],
+  "queue": "3646472.27|ecg_matched|1:08|v330-001\n3646472.batch|batch|1-22:25:31|v330-001\n3648681.30|ecg_matched|1:06|v330-004\n3648681.batch|batch|21:15:34|v330-004\n3649318.8|ecg_matched|1:04|v330-008\n3649318.batch|batch|14:33:13|v330-008\n"
+}
+
+
+{"utc": "2026-12-07T22:48:02.862845+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:48:04.263316+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training"
+      },
+      "epochs": 2,
+      "last_epoch": {
+        "epoch": "2",
+        "validation_macro_f1": "0.4737218659460299",
+        "completed_at_utc": "2026-12-07T22:48:00.743082+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "running",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:47:55,848Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_positional seed=44 epoch=1 observations={\"test_loss\":1.0349781006674081,\"test_seconds\":0.18084952142089605,\"train_eval_loss\":1.0085727666103146,\"train_eval_seconds\":1.240409049205482} purpose=observation_only",
+        "2026-12-07 22:48:01,076Z INFO EPOCH model=main_v2_no_positional seed=44 epoch=2 train_loss=1.019259 validation_loss=0.924144 validation_macro_f1=0.473722 seconds=3.3 best_epoch=2 patience=0/12",
+        "2026-12-07 22:48:01,076Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_positional seed=44 epoch=2 observations={\"test_loss\":0.9289519552128996,\"test_seconds\":0.16607222519814968,\"train_eval_loss\":0.8681315681995455,\"train_eval_seconds\":1.3831067951396108} purpose=observation_only"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": false
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": false
+    }
+  ],
+  "queue": "3646472.27|ecg_matched|2:00|v330-001\n3646472.batch|batch|1-22:26:23|v330-001\n3648681.30|ecg_matched|1:58|v330-004\n3648681.batch|batch|21:16:26|v330-004\n3649318.8|ecg_matched|1:56|v330-008\n3649318.batch|batch|14:34:05|v330-008\n"
+}
+
+
+{"utc": "2026-12-07T22:48:49.941654+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:49:16.491435+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training"
+      },
+      "epochs": 17,
+      "last_epoch": {
+        "epoch": "17",
+        "validation_macro_f1": "0.4656164862477084",
+        "completed_at_utc": "2026-12-07T22:49:15.970859+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "running",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:49:11,326Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_positional seed=44 epoch=16 observations={\"test_loss\":0.9872952674466855,\"test_seconds\":0.1615177346393466,\"train_eval_loss\":0.6286126956473737,\"train_eval_seconds\":1.2110346462577581} purpose=observation_only",
+        "2026-12-07 22:49:16,184Z INFO EPOCH model=main_v2_no_positional seed=44 epoch=17 train_loss=0.703489 validation_loss=1.039298 validation_macro_f1=0.465616 seconds=3.3 best_epoch=16 patience=1/12",
+        "2026-12-07 22:49:16,184Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_positional seed=44 epoch=17 observations={\"test_loss\":1.0432611534141991,\"test_seconds\":0.1600158680230379,\"train_eval_loss\":0.7051651486709937,\"train_eval_seconds\":1.2135391533374786} purpose=observation_only"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training"
+      },
+      "epochs": 1,
+      "last_epoch": {
+        "epoch": "1",
+        "validation_macro_f1": "0.3185149610390759",
+        "completed_at_utc": "2026-12-07T22:49:14.407144+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+        "status": "running",
+        "step_id": "30"
+      },
+      "log_tail": [
+        "2026-12-07 22:49:09,284Z INFO TRAIN_START model=main_v2_no_cnn_fusion seed=44 config={\"augmentation\":null,\"batch_size\":64,\"betas\":[0.9,0.999],\"checkpoint_monitor\":{\"mode\":\"max\",\"monitor\":\"validation_macro_f1\"},\"checkpoint_selection\":\"Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.\",\"device\":\"cuda\",\"drop_last\":false,\"early_stopping\":{\"mode\":\"max\",\"monitor\":\"validation_macro_f1\"},\"epochs\":100,\"eps\":1e-08,\"grad_clip\":null,\"initialization\":\"from scratch; seed44; no warm start or checkpoint reuse\",\"loss_weights\":[1.0,2.0,5.0,2.0],\"lr\":0.0003,\"metric\":\"Macro-F1 over four fixed classes; argmax; zero division=0\",\"optimizer\":\"AdamW\",\"patience\":12,\"patience_rule\":\"Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.\",\"precision\":\"bf16\",\"sampling\":\"ordinary shuffle\",\"scheduler\":null,\"seed\":44,\"shuffle\":true,\"threads\":8,\"training_loss\":\"weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights\",\"validation_loss\":\"ordinary unweighted CE\",\"weight_decay\":0.001,\"workers\":0}",
+        "2026-12-07 22:49:14,725Z INFO EPOCH model=main_v2_no_cnn_fusion seed=44 epoch=1 train_loss=1.190595 validation_loss=1.069446 validation_macro_f1=0.318515 seconds=3.9 best_epoch=1 patience=0/12",
+        "2026-12-07 22:49:14,725Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_cnn_fusion seed=44 epoch=1 observations={\"test_loss\":1.0521749427772071,\"test_seconds\":0.15205703675746918,\"train_eval_loss\":1.0385078036325208,\"train_eval_seconds\":1.0997042953968048} purpose=observation_only"
+      ]
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training"
+      },
+      "epochs": 2,
+      "last_epoch": {
+        "epoch": "2",
+        "validation_macro_f1": "0.4385785710795505",
+        "completed_at_utc": "2026-12-07T22:49:15.929694+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+        "status": "running",
+        "step_id": "8"
+      },
+      "log_tail": [
+        "2026-12-07 22:49:13,323Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_transformer_fusion seed=44 epoch=1 observations={\"test_loss\":1.0166431127056,\"test_seconds\":0.1232114676386118,\"train_eval_loss\":0.9960202879047636,\"train_eval_seconds\":0.7567886412143707} purpose=observation_only",
+        "2026-12-07 22:49:16,128Z INFO EPOCH model=main_v2_no_transformer_fusion seed=44 epoch=2 train_loss=0.972819 validation_loss=0.907078 validation_macro_f1=0.438579 seconds=1.7 best_epoch=2 patience=0/12",
+        "2026-12-07 22:49:16,128Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_transformer_fusion seed=44 epoch=2 observations={\"test_loss\":0.901795927091223,\"test_seconds\":0.10305220261216164,\"train_eval_loss\":0.8310460762318274,\"train_eval_seconds\":0.7780927438288927} purpose=observation_only"
+      ]
+    }
+  ],
+  "queue": "3646472.27|ecg_matched|3:13|v330-001\n3646472.batch|batch|1-22:27:36|v330-001\n3648681.30|ecg_matched|3:11|v330-004\n3648681.batch|batch|21:17:39|v330-004\n3649318.8|ecg_matched|3:09|v330-008\n3649318.batch|batch|14:35:18|v330-008\n"
+}
+
+
+{"utc": "2026-12-07T22:50:12.743762+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:50:33.693028+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training_completed"
+      },
+      "selection.json": {
+        "best_epoch": 16,
+        "selected_validation_macro_f1": 0.49165845819934567,
+        "epochs_completed": 28
+      },
+      "epochs": 28,
+      "last_epoch": {
+        "epoch": "28",
+        "validation_macro_f1": "0.4472846374648526",
+        "completed_at_utc": "2026-12-07T22:50:12.004123+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "running",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:50:19,568Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=4.6",
+        "2026-12-07 22:50:24,629Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=9.6",
+        "2026-12-07 22:50:30,306Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=15.3"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training"
+      },
+      "epochs": 19,
+      "last_epoch": {
+        "epoch": "19",
+        "validation_macro_f1": "0.4567441546136497",
+        "completed_at_utc": "2026-12-07T22:50:33.604716+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+        "status": "running",
+        "step_id": "30"
+      },
+      "log_tail": [
+        "2026-12-07 22:50:25,168Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_cnn_fusion seed=44 epoch=17 observations={\"test_loss\":1.0329939488972122,\"test_seconds\":0.1517391186207533,\"train_eval_loss\":0.8220065220816979,\"train_eval_seconds\":1.1048555094748735} purpose=observation_only",
+        "2026-12-07 22:50:29,491Z INFO EPOCH model=main_v2_no_cnn_fusion seed=44 epoch=18 train_loss=0.837964 validation_loss=0.974875 validation_macro_f1=0.445551 seconds=2.9 best_epoch=11 patience=7/12",
+        "2026-12-07 22:50:29,491Z INFO EPOCH_LOSS_DIAGNOSTICS model=main_v2_no_cnn_fusion seed=44 epoch=18 observations={\"test_loss\":0.967316115260522,\"test_seconds\":0.1469868402928114,\"train_eval_loss\":0.7075636649729332,\"train_eval_seconds\":1.0638997443020344} purpose=observation_only"
+      ]
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training_completed"
+      },
+      "selection.json": {
+        "best_epoch": 6,
+        "selected_validation_macro_f1": 0.45939186740794097,
+        "epochs_completed": 18
+      },
+      "epochs": 18,
+      "last_epoch": {
+        "epoch": "18",
+        "validation_macro_f1": "0.4283360488440155",
+        "completed_at_utc": "2026-12-07T22:49:59.506696+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+        "status": "running",
+        "step_id": "8"
+      },
+      "log_tail": [
+        "2026-12-07 22:50:20,145Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=17.6",
+        "2026-12-07 22:50:25,304Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=22.7",
+        "2026-12-07 22:50:31,292Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=28.7"
+      ]
+    }
+  ],
+  "queue": "3646472.27|ecg_matched|4:29|v330-001\n3646472.batch|batch|1-22:28:52|v330-001\n3648681.30|ecg_matched|4:27|v330-004\n3648681.batch|batch|21:18:55|v330-004\n3649318.8|ecg_matched|4:25|v330-008\n3649318.batch|batch|14:36:34|v330-008\n"
+}
+
+
+{"utc": "2026-12-07T22:51:39.494029+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:51:41.606630+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 16,
+        "selected_validation_macro_f1": 0.49165845819934567,
+        "epochs_completed": 28
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 28,
+      "last_epoch": {
+        "epoch": "28",
+        "validation_macro_f1": "0.4472846374648526",
+        "completed_at_utc": "2026-12-07T22:50:12.004123+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.122035+00:00",
+        "exit_code": 0,
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "completed",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,902Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,062Z INFO EVALUATION_RESULT model=main_v2_no_positional seed=44 cohort=georgia metrics={\"accuracy\":0.5137874145651662,\"balanced_accuracy\":0.47051883045011506,\"macro_f1\":0.45892009798021977,\"n_records\":8486,\"prediction_sha256\":\"ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231\"}",
+        "2026-12-07 22:51:34,131Z INFO ATTEMPT_END exit_status=0"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "training_completed"
+      },
+      "selection.json": {
+        "best_epoch": 11,
+        "selected_validation_macro_f1": 0.49243458904041754,
+        "epochs_completed": 23
+      },
+      "epochs": 23,
+      "last_epoch": {
+        "epoch": "23",
+        "validation_macro_f1": "0.44297964059998557",
+        "completed_at_utc": "2026-12-07T22:50:51.120164+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+        "status": "running",
+        "step_id": "30"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:28,840Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=34.8",
+        "2026-12-07 22:51:34,453Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=40.4",
+        "2026-12-07 22:51:40,382Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=46.3"
+      ]
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 6,
+        "selected_validation_macro_f1": 0.45939186740794097,
+        "epochs_completed": 18
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 18,
+      "last_epoch": {
+        "epoch": "18",
+        "validation_macro_f1": "0.4283360488440155",
+        "completed_at_utc": "2026-12-07T22:49:59.506696+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.111592+00:00",
+        "exit_code": 0,
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+        "status": "completed",
+        "step_id": "8"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,908Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,063Z INFO EVALUATION_RESULT model=main_v2_no_transformer_fusion seed=44 cohort=georgia metrics={\"accuracy\":0.5292246052321471,\"balanced_accuracy\":0.4660091646585376,\"macro_f1\":0.46368808795213,\"n_records\":8486,\"prediction_sha256\":\"310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0\"}",
+        "2026-12-07 22:51:34,121Z INFO ATTEMPT_END exit_status=0"
+      ]
+    }
+  ],
+  "queue": "3646472.batch|batch|1-22:30:00|v330-001\n3648681.30|ecg_matched|5:35|v330-004\n3648681.batch|batch|21:20:03|v330-004\n3649318.8|ecg_matched|5:33|v330-008\n3649318.batch|batch|14:37:42|v330-008\n"
+}
+
+{"utc": "2026-12-07T22:52:10.963656+00:00", "command": ["rsync", "-aR", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/runs/main_v2_no_positional", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/runs/main_v2_no_transformer_fusion", "./"], "exit_status": 0}
+
+{"utc": "2026-12-07T22:52:50.480358+00:00", "command": ["ssh", "TACC", "python3 -c 'from pathlib import Path\nimport json,csv,datetime,subprocess\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\nsummary={'\"'\"'checked_utc'\"'\"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\"'\"'experiments'\"'\"':[]}\nfor variant in ('\"'\"'no_positional'\"'\"','\"'\"'no_cnn_fusion'\"'\"','\"'\"'no_transformer_fusion'\"'\"'):\n run=root/'\"'\"'model/runs'\"'\"'/('\"'\"'main_v2_'\"'\"'+variant)/'\"'\"'main_v2_ablation_v1_seed44'\"'\"'\n item={'\"'\"'variant'\"'\"':variant,'\"'\"'run_exists'\"'\"':run.exists()}\n for name in ('\"'\"'manifest.json'\"'\"','\"'\"'selection.json'\"'\"','\"'\"'evaluations/frozen_test/manifest.json'\"'\"','\"'\"'evaluations/frozen_test/metrics.json'\"'\"'):\n  p=run/name\n  if p.exists():\n   x=json.loads(p.read_text())\n   item[name]={k:x[k] for k in ('\"'\"'status'\"'\"','\"'\"'complete'\"'\"','\"'\"'best_epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'selected_validation_macro_f1'\"'\"','\"'\"'epochs_completed'\"'\"') if k in x}\n if (run/'\"'\"'history.csv'\"'\"').exists():\n  rows=list(csv.DictReader((run/'\"'\"'history.csv'\"'\"').open())); item['\"'\"'epochs'\"'\"']=len(rows)\n  if rows:item['\"'\"'last_epoch'\"'\"']={k:rows[-1][k] for k in ('\"'\"'epoch'\"'\"','\"'\"'validation_macro_f1'\"'\"','\"'\"'completed_at_utc'\"'\"') if k in rows[-1]}\n attempts=sorted((run/'\"'\"'logs'\"'\"').glob('\"'\"'attempt_*/attempt.json'\"'\"')) if run.exists() else []\n if attempts:\n  item['\"'\"'attempt'\"'\"']=json.loads(attempts[-1].read_text())\n  log=attempts[-1].parent/'\"'\"'train.log'\"'\"'\n  if log.exists():item['\"'\"'log_tail'\"'\"']=log.read_text().splitlines()[-3:]\n summary['\"'\"'experiments'\"'\"'].append(item)\nsummary['\"'\"'queue'\"'\"']=subprocess.run(['\"'\"'squeue'\"'\"','\"'\"'--steps'\"'\"','\"'\"'-h'\"'\"','\"'\"'-j'\"'\"','\"'\"'3646472,3648681,3649318'\"'\"','\"'\"'-o'\"'\"','\"'\"'%i|%j|%M|%N'\"'\"'],capture_output=True,text=True).stdout\nprint(json.dumps(summary,indent=2))\n'"], "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T22:53:09.257472+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 16,
+        "selected_validation_macro_f1": 0.49165845819934567,
+        "epochs_completed": 28
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 28,
+      "last_epoch": {
+        "epoch": "28",
+        "validation_macro_f1": "0.4472846374648526",
+        "completed_at_utc": "2026-12-07T22:50:12.004123+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.122035+00:00",
+        "exit_code": 0,
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "completed",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,902Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,062Z INFO EVALUATION_RESULT model=main_v2_no_positional seed=44 cohort=georgia metrics={\"accuracy\":0.5137874145651662,\"balanced_accuracy\":0.47051883045011506,\"macro_f1\":0.45892009798021977,\"n_records\":8486,\"prediction_sha256\":\"ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231\"}",
+        "2026-12-07 22:51:34,131Z INFO ATTEMPT_END exit_status=0"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 11,
+        "selected_validation_macro_f1": 0.49243458904041754,
+        "epochs_completed": 23
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 23,
+      "last_epoch": {
+        "epoch": "23",
+        "validation_macro_f1": "0.44297964059998557",
+        "completed_at_utc": "2026-12-07T22:50:51.120164+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:52:38.722082+00:00",
+        "exit_code": 0,
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+        "status": "completed",
+        "step_id": "30"
+      },
+      "log_tail": [
+        "2026-12-07 22:52:38,468Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=36.1",
+        "2026-12-07 22:52:38,661Z INFO EVALUATION_RESULT model=main_v2_no_cnn_fusion seed=44 cohort=georgia metrics={\"accuracy\":0.5214470893235919,\"balanced_accuracy\":0.4768460325622683,\"macro_f1\":0.4709782151424206,\"n_records\":8486,\"prediction_sha256\":\"56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474\"}",
+        "2026-12-07 22:52:38,731Z INFO ATTEMPT_END exit_status=0"
+      ]
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 6,
+        "selected_validation_macro_f1": 0.45939186740794097,
+        "epochs_completed": 18
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 18,
+      "last_epoch": {
+        "epoch": "18",
+        "validation_macro_f1": "0.4283360488440155",
+        "completed_at_utc": "2026-12-07T22:49:59.506696+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.111592+00:00",
+        "exit_code": 0,
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+        "status": "completed",
+        "step_id": "8"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,908Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,063Z INFO EVALUATION_RESULT model=main_v2_no_transformer_fusion seed=44 cohort=georgia metrics={\"accuracy\":0.5292246052321471,\"balanced_accuracy\":0.4660091646585376,\"macro_f1\":0.46368808795213,\"n_records\":8486,\"prediction_sha256\":\"310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0\"}",
+        "2026-12-07 22:51:34,121Z INFO ATTEMPT_END exit_status=0"
+      ]
+    }
+  ],
+  "queue": "3646472.batch|batch|1-22:31:29|v330-001\n3648681.batch|batch|21:21:32|v330-004\n3649318.batch|batch|14:39:11|v330-008\n"
+}
+
+
+{"started_utc": "2026-12-07T22:53:37.376165+00:00", "operation": "paired_bootstrap_report", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && srun --jobid=3646472 --nodes=1 --ntasks=1 --cpus-per-task=1 --exact --time=00:30:00 --account=MCB25081 --partition=gpu-a100-small env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python CUDA_VISIBLE_DEVICES=-1 bash baseline_bench/run_main_v2_ablation.sh report"], "status": "starting"}
+{"utc": "2026-12-07T22:53:43.972357+00:00", "command": ["rsync", "-aR", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/./model/runs/main_v2_no_cnn_fusion", "./"], "exit_status": 0}
+
+{"utc": "2026-12-07T22:53:45.225487+00:00", "command": ["ssh", "TACC", "sacct -j 3646472.27,3648681.30,3649318.8 --format=JobID,State,ExitCode,Start,End -P"], "exit_status": 0}
+JobID|State|ExitCode|Start|End
+3646472.27|COMPLETED|0:0|2026-12-07T16:46:04|2026-12-07T16:51:37
+3648681.30|COMPLETED|0:0|2026-12-07T16:46:06|2026-12-07T16:52:50
+3649318.8|COMPLETED|0:0|2026-12-07T16:46:08|2026-12-07T16:51:45
+
+
+{"started_utc": "2026-12-07T22:53:37.376165+00:00", "ended_utc": "2026-12-07T22:53:51.671567+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && srun --jobid=3646472 --nodes=1 --ntasks=1 --cpus-per-task=1 --exact --time=00:30:00 --account=MCB25081 --partition=gpu-a100-small env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python CUDA_VISIBLE_DEVICES=-1 bash baseline_bench/run_main_v2_ablation.sh report"], "exit_status": 0}
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.40% allocated...OK
+2026-12-07T16:53:39.112554-06:00 START command=bash baseline_bench/run_main_v2_ablation.sh report python=3.9.7 (default, Sep 30 2021, 18:59:18)  [GCC Intel(R) C++ gcc 9.4 mode] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 script_sha256=7c58b6e2ea699a1d1a109feae5e192a71d63aebd791f306723658ce573866406
+2026-12-07T16:53:39.636218-06:00 COMMAND=env PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash baseline_bench/benchmark.slurm --protocol /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1.yaml --runs /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1_runs.json --output /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia
+2026-12-07T16:53:51.620910-06:00 COMMAND_EXIT=0 STDOUT='START_UTC=2026-12-07T22:53:39Z JOB_ID=3646472 CPU_THREADS=1 GPU=none\nPROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG INPUT=frozen_prediction_caches OUTPUT=explicit_output_argument\nCOMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --protocol /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1.yaml --runs /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1_runs.json --output /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia \nPython 3.11.18\nnumpy=2.2.5\nSOURCE_SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2 /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.py\nSOURCE_SHA256 e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782 /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.slurm\n2026-12-07 22:53:41,001Z INFO START command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --protocol /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1.yaml --runs /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1_runs.json --output /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia job_id=3646472 threads=1 python=3.11.18 numpy=2.2.5 platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28\n2026-12-07 22:53:41,616Z INFO INPUT_SHA256 da56702789ab1635d318153262840da83d2145bb8043222a2d16818c58ff291e baseline_bench/protocols/main_v2_ablation_v1.yaml\n2026-12-07 22:53:41,616Z INFO INPUT_SHA256 b3501cc30a42256e8f90de065d0db40d473d09d099c8d3ed6c60dd69371db3c7 baseline_bench/protocols/main_v2_ablation_v1_runs.json\n2026-12-07 22:53:41,616Z INFO INPUT_SHA256 6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7 model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json\n2026-12-07 22:53:41,617Z INFO INPUT_SHA256 6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374 model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0 model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 35356e0070d3d6cbffe1c742073952ad7e424ed61577134fae343cf960b1a013 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json\n2026-12-07 22:53:41,618Z INFO INPUT_SHA256 63681be207a9fdb6eeb6c6f9e2c0abbf06cabd8d2d87406e575916d42ecd5d14 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 d18c094a1b3d55a81c57ceb2d8d20a0c33f2cb6c1473a9576dd96bdf5b04b05d model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 6945766af9072db007d565005af018003e76183a5be515ee3abb8f9c3f8daa63 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 8bc1357f4863b7f3d17a82348160413b7d300455c5a87a5f6c71f9bf8ca58abc model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 6b81a0beca5020d3b60fba751c8b14894063d709d076f68b292dfa8bd19f6418 model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json\n2026-12-07 22:53:41,619Z INFO INPUT_SHA256 2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 c845c65d1583af1536b972466a5faea8ed1341e34acadd7e5825d01ea4ccd58f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 7a47e9197af978c56c8ec6897e84c3797126f9b4ac1902610b785433f7ad2711 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 030214934998e64a6e8b91a999fca9996fc9628db1df58c93bc42aa83adf4e53 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 d6b9ec66e5e2abcdddf54375760360682a3a30d05c2db274ab1a1ed50b55057a model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 6f3823dae0261f25762b6ad0c84b0d82bf18a64429d09bb9e481fa785942d18f model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz\n2026-12-07 22:53:41,620Z INFO INPUT_SHA256 c538b14da623422fe6c970ceb4bb6e22cb30f0e7168cc9ef01c42eadebb337b5 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 b68944affef60116f377cbdc0e83ea7d2181c2645ce0a2c740d126870a87c368 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 152b6b59f9f36cba53d672e90bf3fd80d21b3607241cb495d3602248024755c7 model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 c0445178ee33fb9431589e7d31dd095d46acc64a3b12d3dbb0db929eada20f0b model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/evaluation_plan.json\n2026-12-07 22:53:41,621Z INFO INPUT_SHA256 0f0ba58d11de22a0cb3360fdb8d4daa7f0fb3fbc378e6982b883345084198c8e model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/manifest.json\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 de6f83d06deaac4329f043f893685df393e2a65c88ab11e1ce092149f2d4e4e0 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/metrics.json\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 1ff7d4e495facde5378c97066d0c549ae10db93e43f35823441328c875b95291 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 d00a7a4b618f34458b395eaedc65fdd5e9eebe85615303a537ba7ffddff79080 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/evaluation.json\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 8ddc79299c3004e20b8cad899204fd761764322a26a36c11d19c649e88f594b8 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test/predictions/test_predictions.npz\n2026-12-07 22:53:41,622Z INFO INPUT_SHA256 467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094 model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json\n2026-12-07 22:53:41,683Z INFO BOOTSTRAP_START cohort=test analysis=primary records=1798 groups=1604 runs=4 repetitions=1000 seed=10042\n2026-12-07 22:53:41,898Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=100/1000 seconds=0.2\n2026-12-07 22:53:42,069Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=200/1000 seconds=0.4\n2026-12-07 22:53:42,243Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=300/1000 seconds=0.6\n2026-12-07 22:53:42,414Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=400/1000 seconds=0.7\n2026-12-07 22:53:42,587Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=500/1000 seconds=0.9\n2026-12-07 22:53:42,761Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=600/1000 seconds=1.1\n2026-12-07 22:53:42,932Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=700/1000 seconds=1.2\n2026-12-07 22:53:43,105Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=800/1000 seconds=1.4\n2026-12-07 22:53:43,279Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=900/1000 seconds=1.6\n2026-12-07 22:53:43,451Z INFO BOOTSTRAP_PROGRESS cohort=test analysis=primary draw=1000/1000 seconds=1.8\n2026-12-07 22:53:43,505Z INFO BOOTSTRAP_START cohort=chapman_shaoxing analysis=primary records=8795 groups=8795 runs=4 repetitions=1000 seed=10043\n2026-12-07 22:53:43,909Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=100/1000 seconds=0.4\n2026-12-07 22:53:44,312Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=200/1000 seconds=0.8\n2026-12-07 22:53:44,714Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=300/1000 seconds=1.2\n2026-12-07 22:53:45,116Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=400/1000 seconds=1.6\n2026-12-07 22:53:45,521Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=500/1000 seconds=2.0\n2026-12-07 22:53:45,923Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=600/1000 seconds=2.4\n2026-12-07 22:53:46,327Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=700/1000 seconds=2.8\n2026-12-07 22:53:46,729Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=800/1000 seconds=3.2\n2026-12-07 22:53:47,133Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=900/1000 seconds=3.6\n2026-12-07 22:53:47,536Z INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing analysis=primary draw=1000/1000 seconds=4.0\n2026-12-07 22:53:47,584Z INFO BOOTSTRAP_START cohort=georgia analysis=primary records=8486 groups=8486 runs=4 repetitions=1000 seed=10044\n2026-12-07 22:53:47,976Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=100/1000 seconds=0.4\n2026-12-07 22:53:48,368Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=200/1000 seconds=0.8\n2026-12-07 22:53:48,760Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=300/1000 seconds=1.2\n2026-12-07 22:53:49,153Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=400/1000 seconds=1.6\n2026-12-07 22:53:49,545Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=500/1000 seconds=2.0\n2026-12-07 22:53:49,937Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=600/1000 seconds=2.4\n2026-12-07 22:53:50,327Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=700/1000 seconds=2.7\n2026-12-07 22:53:50,716Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=800/1000 seconds=3.1\n2026-12-07 22:53:51,108Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=900/1000 seconds=3.5\n2026-12-07 22:53:51,498Z INFO BOOTSTRAP_PROGRESS cohort=georgia analysis=primary draw=1000/1000 seconds=3.9\n2026-12-07 22:53:51,573Z INFO END exit_status=0 comparison_status=complete rows=918 fingerprint=db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a\nEND_UTC=2026-12-07T22:53:51Z EXIT_STATUS=0\n' STDERR=''
+2026-12-07T16:53:51.675910-06:00 REPORT_COMPLETED manifest_sha256=d705ceedec4a6f3b1a0ac02b91ff42afc92831e14ec2c8ad548494fbd1af9d14 summary_sha256=c81ce0c7676727bfa5045fb3ebb983f474cfd4cbd619abe273cef00d67d8eb2e
+2026-12-07T16:53:51.680914-06:00 END exit_status=0
+
+{"utc": "2026-12-07T22:54:15.944128+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/preflight/main_v2_no_*", "model/reports/preflight/"], "exit_status": 0}
+{"utc": "2026-12-07T22:54:17.183202+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3646472_27_*.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3648681_30_*.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/compute_3649318_8_*.log", "model/logs/"], "exit_status": 0}
+{"utc": "2026-12-07T22:54:41.363673+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1", "baseline_bench/comparisons/"], "exit_status": 0}
+{"utc": "2026-12-07T22:54:42.596410+00:00", "command": ["rsync", "-a", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/logs/main_v2_ablation_2026-12-07.log", "baseline_bench/logs/main_v2_ablation_remote_execution_2026-12-07.log"], "exit_status": 0}
+{"utc": "2026-12-07T22:54:43.853079+00:00", "command": ["ssh", "TACC", "sacct -j 3646472.28 --format=JobID,JobName,State,ExitCode,Start,End,AllocCPUS -P"], "exit_status": 0}
+JobID|JobName|State|ExitCode|Start|End|AllocCPUS
+3646472.28|env|COMPLETED|0:0|2026-12-07T16:53:38|2026-12-07T16:53:51|1
+{"utc": "2026-12-07T22:58:08.686410+00:00", "action": "final_documentation_update", "files": ["README.md", "model/README.md", "baseline_bench/README.md"], "validation": "All added local links exist; independent completion and primary CI audits passed. Source/config/reference/report files unchanged. Initial apply_patch matching error made no changes; corrected atomic patch succeeded.", "exit_status": 0}
+{"utc": "2026-12-07T22:58:38.962878+00:00", "command": ["ssh", "TACC", "python3 -c 'import sys,json,hashlib,datetime as dt\nfrom pathlib import Path\nroot=Path('\"'\"'/work/11260/jiafeng24/ML.course/transformer.EEG'\"'\"')\npayload=json.load(sys.stdin)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef write(name,text):\n p=root/name;old=p.read_bytes() if p.exists() else b'\"'\"''\"'\"';new=text.encode()\n if old!=new:p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(new)\n print(json.dumps({'\"'\"'path'\"'\"':name,'\"'\"'old_sha256'\"'\"':sha(old),'\"'\"'sha256'\"'\"':sha(p.read_bytes()),'\"'\"'bytes'\"'\"':len(new),'\"'\"'verified'\"'\"':p.read_bytes()==new}))\ns='\"'\"'<!-- BEGIN_MAIN_V2_ABLATION_V1 -->'\"'\"';e='\"'\"'<!-- END_MAIN_V2_ABLATION_V1 -->'\"'\"'\np=root/'\"'\"'model/README.md'\"'\"';t=p.read_text()\nif s in t:\n before,tail=t.split(s,1);_,after=tail.split(e,1);t=before+payload['\"'\"'model_block'\"'\"']+after\nelse:\n title,rest=t.split('\"'\"'\\n'\"'\"',1);t=title+'\"'\"'\\n\\n'\"'\"'+payload['\"'\"'model_block'\"'\"']+'\"'\"'\\n'\"'\"'+rest\nwrite('\"'\"'model/README.md'\"'\"',t)\nh='\"'\"'## 2026-12-07: current-best V2 module ablations'\"'\"';p=root/'\"'\"'baseline_bench/README.md'\"'\"';t=p.read_text()\nif h in t:\n before,tail=t.split(h,1);n=tail.find('\"'\"'\\n## '\"'\"');after=tail[n:] if n>=0 else '\"'\"''\"'\"';t=before+payload['\"'\"'baseline_block'\"'\"'].rstrip()+'\"'\"'\\n'\"'\"'+after\nelse:t=t.rstrip()+'\"'\"'\\n\\n'\"'\"'+payload['\"'\"'baseline_block'\"'\"']\nwrite('\"'\"'baseline_bench/README.md'\"'\"',t)\np=root/'\"'\"'README.md'\"'\"';t=p.read_text();lines=t.splitlines();prefix='\"'\"'> **Latest completed work (2026-12-07):**'\"'\"'\nif any(x.startswith(prefix) for x in lines):lines=[payload['\"'\"'root_note'\"'\"'] if x.startswith(prefix) else x for x in lines];t='\"'\"'\\n'\"'\"'.join(lines)+'\"'\"'\\n'\"'\"'\nelse:title,rest=t.split('\"'\"'\\n'\"'\"',1);t=title+'\"'\"'\\n\\n'\"'\"'+payload['\"'\"'root_note'\"'\"']+'\"'\"'\\n'\"'\"'+rest\nt=t.replace('\"'\"'## Current execution status\\n'\"'\"','\"'\"'## Historical execution status: initial V2 search and older baseline protocol\\n'\"'\"',1)\nwrite('\"'\"'README.md'\"'\"',t)\nfor n,t in payload['\"'\"'files'\"'\"'].items():\n assert n.startswith(('\"'\"'baseline_bench/protocols/'\"'\"','\"'\"'baseline_bench/logs/'\"'\"')) and '\"'\"'..'\"'\"' not in Path(n).parts\n p=root/n\n if p.exists() and p.read_text()!=t:raise RuntimeError('\"'\"'Refuse differing existing audit: '\"'\"'+n)\n write(n,t)\nprint('\"'\"'SCOPED_DOC_MERGE_AND_AUDIT_SYNC_PASS'\"'\"')\n'"], "payload_sha256": "2234a7c3a18e973b42352ceb19bbecdfa341047f3b02fe5e050da0b5484eb69e", "action": "merge only task README sections; sync immutable audit outputs/logs"}
+{"utc": "2026-12-07T22:58:40.291947+00:00", "exit_status": 0, "stdout": "{\"path\": \"model/README.md\", \"old_sha256\": \"f5499738dca7b604b8f121afde81dfb6f9cfd2d17ad3625345623029d9341a90\", \"sha256\": \"274651f0f9efb25d52f126bfc308df4b4e7c0c1cb832c4fd16f96fb98b3e2de9\", \"bytes\": 87571, \"verified\": true}\n{\"path\": \"baseline_bench/README.md\", \"old_sha256\": \"8c26ab7e022b23108c1d99fe4745e62fd611dd181c13b80b6050dd6670bdbe83\", \"sha256\": \"d23d10883e25d39dbac682260cf126c7dec868b172881067400b5ffda0112426\", \"bytes\": 76403, \"verified\": true}\n{\"path\": \"README.md\", \"old_sha256\": \"f59f60b8dff58c9e804b9c0bd334782d01737d323f8eccafb814d9860114ce35\", \"sha256\": \"0753c2f53e5b7cdced08f6ee7852fd5358acbe8b8c1e691c04a6f5c12bda3896\", \"bytes\": 13955, \"verified\": true}\n{\"path\": \"baseline_bench/protocols/main_v2_ablation_v1.completion_audit.json\", \"old_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sha256\": \"8b60b2ce84db655b7c89221b841cd6cf262b8f8b1e26f9f23d86d963c5a02826\", \"bytes\": 64612, \"verified\": true}\n{\"path\": \"baseline_bench/protocols/main_v2_ablation_v1.statistics_audit.json\", \"old_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sha256\": \"152dc82c688d902af7c4f55804e4cfcbb60ef9cca8c48ff5f5c12bce3fd78970\", \"bytes\": 31702, \"verified\": true}\n{\"path\": \"baseline_bench/logs/main_v2_ablation_independent_audit_2026-12-07.log\", \"old_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sha256\": \"5704e9aaea16f793298661e2e3c99a2fc7d56ce74ee0684177104ff639e06166\", \"bytes\": 27040, \"verified\": true}\n{\"path\": \"baseline_bench/logs/main_v2_ablation_statistics_audit_2026-12-07.log\", \"old_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sha256\": \"7ff2c1ca29a5f2cd60d00549b9f9176a05b7f0a91107b6241d6bb22a945220cd\", \"bytes\": 12501, \"verified\": true}\n{\"path\": \"baseline_bench/logs/main_v2_ablation_local_preparation_2026-12-07.log\", \"old_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sha256\": \"a7a72b979e7e76115f1d36028abc433e37812f98c3442d9b79f9c47e45ed44b2\", \"bytes\": 897, \"verified\": true}\nSCOPED_DOC_MERGE_AND_AUDIT_SYNC_PASS\n", "stderr": ""}
+{"utc": "2026-12-07T22:58:40.292574+00:00", "command": ["rsync", "-a", "/Users/s441944/Documents/ChatGPT/ML_code/model/logs/main_v2_ablation_2026-12-07.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/model/logs/"], "action": "mirror complete controller log"}
+{"utc": "2026-12-07T23:13:44.567941+00:00", "task": "User requested Exp4: directly remove Patch embedding", "status": "awaiting architectural boundary clarification", "observed": "Original Conv1d(12,256,kernel_size=25,stride=25) + LayerNorm256 + GELU maps input B12x2500 to B100x256. Removing this module cannot be a direct identity because raw per-patch dimension is300 and downstream fixedwidth256. No new run submitted.", "question": "Keep100 raw patches as300D with downstream width300, or remove patching and use2500 timepoint tokens?", "input_sha256": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/configs/best_hyperpara.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c", "baseline_bench/protocols/main_v2_ablation_v1.request.json": "401d3ce58f095ca732ece89d6358679eb4489221644ee37df6389fcf32e7c716"}}
+{"utc": "2026-12-07T23:14:01.739161+00:00", "task": "Exp4 architectural feasibility review", "independent_review": "Confirmed direct Identity incompatible. Retain100patches and flatten300 raw features requires downstream width300, head input600, four heads of75; changes parameter count. Removing patching requires2500 timepoint tokens and changes physical W2/CNN support. No lossless identity of300 raw coordinates into256; fixed projection/truncation would introduce another design.", "decision": "Await requested user clarification before implementing/submitting any architecture-dependent work. Existing best pointer, source files and results preserved."}
+{"utc": "2026-12-07T23:27:22.165899+00:00", "task": "Exp4: remove Patch embedding", "status": "cancelled_by_user", "user_instruction": "cancel这个bench", "training_submitted": false, "architecture_or_config_created": false, "effect": "No Exp4 compute job exists to cancel. Existing three completed ablations, reference model and results remain unchanged. Do not resume Exp4 without a new user instruction."}

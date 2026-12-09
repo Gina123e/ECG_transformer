@@ -1,0 +1,8 @@
+2026-12-06T07:57:47Z
+3646472.batch|batch|7:36:06|v330-001
+2026-12-06 07:57:45,325Z INFO LOSS_DIAGNOSTIC {'ffn': 2048, 'dropout': 0.3, 'logits': [[0.1513671875, 0.125, -0.04345703125, -0.19140625], [-0.05322265625, 0.283203125, -0.1767578125, -0.0283203125]], 'weights': [1.0, 6.68763542175293, 5.6742329597473145, 4.76261568069458], 'target': [0, 3], 'autocast_ce': 1.4063184261322021, 'autocast_manual': 1.4043632745742798, 'autocast_nll': [1.2546913623809814, 1.435789704322815], 'autocast_target_weights': [1.0, 4.76261568069458], 'autocast_manual_numerator': 8.092805862426758, 'autocast_manual_denominator': 5.76261568069458, 'dtype_logits': 'torch.bfloat16', 'dtype_weights': 'torch.float32', 'dtype_target': 'torch.int64', 'dtype_autocast_ce': 'torch.float32', 'dtype_autocast_manual': 'torch.float32', 'dtype_autocast_nll': 'torch.float32', 'disabled_fp32_ce': 1.4043632745742798, 'disabled_fp32_manual': 1.4043632745742798, 'disabled_fp32_nll': [1.2546913623809814, 1.435789704322815], 'disabled_fp32_numerator': 8.092805862426758, 'disabled_fp32_denominator': 5.76261568069458, 'cpu_fp64_ce': 1.4043632897484946, 'cpu_fp64_manual': 1.4043632897484946}
+    raise ValueError(message)
+ValueError: Weighted CE differs from manual formula
+ERROR_UTC=2026-12-06T07:57:46Z LINE=106 COMMAND="${ECG_COMMAND[@]}" "${ECG_ARGUMENTS[@]}"
+END_UTC=2026-12-06T07:57:46Z EXIT_STATUS=1 JOB_ID=3646472 STEP_ID=5
+3646472.5|ecg_v10_w2_search|FAILED|1:0|2026-12-06T01:57:26|2026-12-06T01:57:46|00:00:20

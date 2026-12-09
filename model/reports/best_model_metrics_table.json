@@ -1,0 +1,1143 @@
+{
+  "source": "Authenticated frozen current-best metric selection; formatting only.",
+  "input": "baseline_bench/comparisons/matched_best_hyperpara_valf1/best_model_metrics.csv",
+  "input_sha256": "6b921c7ecfd8d2b4726b1b0cd47449dc5b00c17252302444c8d1409fdc3a24b4",
+  "provenance_sha256": "7338e104a4f7b5b6a8bf532da207458bbe258ea0d30e80b3225a2d4f66ebcc5d",
+  "program_sha256": "e4729793ad4c2521d02a5feb7ca8c875614bd9cecd41a08e16b98dfe5ae47f88",
+  "runner_sha256": "9cb521084c02fd063fafcd9b458104b0c3b3ff0544a0f0799a752ba691625795",
+  "font_sha256": {
+    "/System/Library/Fonts/Supplemental/Times New Roman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+    "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "pillow": "13.0.0",
+  "image_size": [
+    3751,
+    1344
+  ],
+  "dpi": 600,
+  "layout": "best-metrics",
+  "title": "Best-model performance across three ECG cohorts",
+  "caption": "Performance of the validation-selected V2 model (seed 44, epoch 11). Entries are estimates [95% bootstrap CI] on a 0\u20131 scale. P, C, and G denote PTB-XL, Chapman\u2013Shaoxing, and Georgia, respectively. Intervals use 1,000 resamples of patients for P/C and records for G. AUROC is one-vs-rest; ECE uses 15 equal-width confidence bins (lower is better). Dashes indicate metrics not applicable to that row.",
+  "headers": [
+    "Model",
+    "Class",
+    "Macro-F1",
+    "Balanced\naccuracy",
+    "Precision",
+    "Recall",
+    "AUROC",
+    "ECE \u2193"
+  ],
+  "row_classes": [
+    "all",
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "table_count": 1,
+  "entry_count": 45,
+  "vertical_rules": 0,
+  "bounds_check": "pass",
+  "rendered_entries": [
+    {
+      "dataset": "test",
+      "class": "all",
+      "metric": "macro_f1",
+      "text": "P: 0.4532 [0.4265, 0.4764]",
+      "estimate": "0.4532037303552705",
+      "ci_low": "0.4264636448563374",
+      "ci_high": "0.47639839263140143"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "all",
+      "metric": "macro_f1",
+      "text": "C: 0.4122 [0.4012, 0.4231]",
+      "estimate": "0.41220697976027865",
+      "ci_low": "0.4011882196607025",
+      "ci_high": "0.4231242479362062"
+    },
+    {
+      "dataset": "georgia",
+      "class": "all",
+      "metric": "macro_f1",
+      "text": "G: 0.4629 [0.4524, 0.4733]",
+      "estimate": "0.462912241350902",
+      "ci_low": "0.4524377467364272",
+      "ci_high": "0.4733152704493183"
+    },
+    {
+      "dataset": "test",
+      "class": "all",
+      "metric": "balanced_accuracy",
+      "text": "P: 0.4906 [0.4615, 0.5181]",
+      "estimate": "0.4906122260303618",
+      "ci_low": "0.46149434759930985",
+      "ci_high": "0.5180886144855059"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "all",
+      "metric": "balanced_accuracy",
+      "text": "C: 0.4431 [0.4322, 0.4546]",
+      "estimate": "0.4430571825372428",
+      "ci_low": "0.43217455952526534",
+      "ci_high": "0.45463417146881535"
+    },
+    {
+      "dataset": "georgia",
+      "class": "all",
+      "metric": "balanced_accuracy",
+      "text": "G: 0.4855 [0.4746, 0.4960]",
+      "estimate": "0.4855205170187413",
+      "ci_low": "0.47456911872024404",
+      "ci_high": "0.4960489843986747"
+    },
+    {
+      "dataset": "test",
+      "class": "all",
+      "metric": "ece",
+      "text": "P: 0.1300 [0.1107, 0.1515]",
+      "estimate": "0.13001431246289158",
+      "ci_low": "0.11071326258062528",
+      "ci_high": "0.15151670546420315"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "all",
+      "metric": "ece",
+      "text": "C: 0.1442 [0.1346, 0.1543]",
+      "estimate": "0.14416902134403578",
+      "ci_low": "0.13458239345429565",
+      "ci_high": "0.1542775226324678"
+    },
+    {
+      "dataset": "georgia",
+      "class": "all",
+      "metric": "ece",
+      "text": "G: 0.1556 [0.1462, 0.1657]",
+      "estimate": "0.15561817561838387",
+      "ci_low": "0.14618391585164253",
+      "ci_high": "0.1656957875495597"
+    },
+    {
+      "dataset": "test",
+      "class": "Normal",
+      "metric": "precision",
+      "text": "P: 0.8521 [0.8304, 0.8752]",
+      "estimate": "0.8521358159912377",
+      "ci_low": "0.8303662584143605",
+      "ci_high": "0.8751561000907558"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "Normal",
+      "metric": "precision",
+      "text": "C: 0.8610 [0.8496, 0.8707]",
+      "estimate": "0.8610184567489437",
+      "ci_low": "0.8496359660627806",
+      "ci_high": "0.8706726162736119"
+    },
+    {
+      "dataset": "georgia",
+      "class": "Normal",
+      "metric": "precision",
+      "text": "G: 0.7175 [0.7014, 0.7344]",
+      "estimate": "0.7175141242937854",
+      "ci_low": "0.7014378427328067",
+      "ci_high": "0.7343589403681157"
+    },
+    {
+      "dataset": "test",
+      "class": "Normal",
+      "metric": "recall",
+      "text": "P: 0.6831 [0.6540, 0.7112]",
+      "estimate": "0.6830553116769096",
+      "ci_low": "0.6539994908289734",
+      "ci_high": "0.7112467131242038"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "Normal",
+      "metric": "recall",
+      "text": "C: 0.6895 [0.6780, 0.7017]",
+      "estimate": "0.6894586894586895",
+      "ci_low": "0.677995614527609",
+      "ci_high": "0.7016763268701937"
+    },
+    {
+      "dataset": "georgia",
+      "class": "Normal",
+      "metric": "recall",
+      "text": "G: 0.5581 [0.5425, 0.5744]",
+      "estimate": "0.5580884372425158",
+      "ci_low": "0.5424519026923893",
+      "ci_high": "0.5743628187961388"
+    },
+    {
+      "dataset": "test",
+      "class": "Normal",
+      "metric": "auroc",
+      "text": "P: 0.8080 [0.7875, 0.8276]",
+      "estimate": "0.8079905302550889",
+      "ci_low": "0.7874963092445203",
+      "ci_high": "0.8276031077620589"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "Normal",
+      "metric": "auroc",
+      "text": "C: 0.8236 [0.8143, 0.8328]",
+      "estimate": "0.8235549813188221",
+      "ci_low": "0.8142739910889556",
+      "ci_high": "0.8327793959864513"
+    },
+    {
+      "dataset": "georgia",
+      "class": "Normal",
+      "metric": "auroc",
+      "text": "G: 0.7619 [0.7521, 0.7721]",
+      "estimate": "0.7619141476969805",
+      "ci_low": "0.7521440419202043",
+      "ci_high": "0.7721138465699896"
+    },
+    {
+      "dataset": "test",
+      "class": "CD",
+      "metric": "precision",
+      "text": "P: 0.2995 [0.2387, 0.3571]",
+      "estimate": "0.2995391705069124",
+      "ci_low": "0.2387282141955039",
+      "ci_high": "0.35714285714285715"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "CD",
+      "metric": "precision",
+      "text": "C: 0.3164 [0.2884, 0.3449]",
+      "estimate": "0.31639501438159157",
+      "ci_low": "0.2883666509245879",
+      "ci_high": "0.34486926232195136"
+    },
+    {
+      "dataset": "georgia",
+      "class": "CD",
+      "metric": "precision",
+      "text": "G: 0.3546 [0.3318, 0.3758]",
+      "estimate": "0.3546291283161884",
+      "ci_low": "0.33176338394014404",
+      "ci_high": "0.3757549920868099"
+    },
+    {
+      "dataset": "test",
+      "class": "CD",
+      "metric": "recall",
+      "text": "P: 0.3693 [0.3016, 0.4439]",
+      "estimate": "0.3693181818181818",
+      "ci_low": "0.30156206991467105",
+      "ci_high": "0.4438527678816113"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "CD",
+      "metric": "recall",
+      "text": "C: 0.2882 [0.2607, 0.3140]",
+      "estimate": "0.28820960698689957",
+      "ci_low": "0.2607437107723018",
+      "ci_high": "0.3139884747235019"
+    },
+    {
+      "dataset": "georgia",
+      "class": "CD",
+      "metric": "recall",
+      "text": "G: 0.5761 [0.5475, 0.6053]",
+      "estimate": "0.5760773966578716",
+      "ci_low": "0.547461666293446",
+      "ci_high": "0.6053175169890643"
+    },
+    {
+      "dataset": "test",
+      "class": "CD",
+      "metric": "auroc",
+      "text": "P: 0.8065 [0.7736, 0.8374]",
+      "estimate": "0.8064608788252438",
+      "ci_low": "0.773637950606195",
+      "ci_high": "0.8373512081676783"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "CD",
+      "metric": "auroc",
+      "text": "C: 0.7164 [0.7015, 0.7314]",
+      "estimate": "0.7163790278848075",
+      "ci_low": "0.7015210810540982",
+      "ci_high": "0.731449028365369"
+    },
+    {
+      "dataset": "georgia",
+      "class": "CD",
+      "metric": "auroc",
+      "text": "G: 0.8060 [0.7929, 0.8185]",
+      "estimate": "0.8059988297966937",
+      "ci_low": "0.7928641632893438",
+      "ci_high": "0.8184713319875242"
+    },
+    {
+      "dataset": "test",
+      "class": "STTC",
+      "metric": "precision",
+      "text": "P: 0.3528 [0.3056, 0.3995]",
+      "estimate": "0.35279805352798055",
+      "ci_low": "0.3056019327046222",
+      "ci_high": "0.3994790412878297"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "STTC",
+      "metric": "precision",
+      "text": "C: 0.3232 [0.3064, 0.3420]",
+      "estimate": "0.3232200647249191",
+      "ci_low": "0.30640934605046594",
+      "ci_high": "0.34199956497750617"
+    },
+    {
+      "dataset": "georgia",
+      "class": "STTC",
+      "metric": "precision",
+      "text": "G: 0.4651 [0.4455, 0.4828]",
+      "estimate": "0.46508279337652986",
+      "ci_low": "0.4455103910323193",
+      "ci_high": "0.4827664662390319"
+    },
+    {
+      "dataset": "test",
+      "class": "STTC",
+      "metric": "recall",
+      "text": "P: 0.6416 [0.5726, 0.7017]",
+      "estimate": "0.6415929203539823",
+      "ci_low": "0.5726190476190476",
+      "ci_high": "0.7016825151113076"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "STTC",
+      "metric": "recall",
+      "text": "C: 0.6449 [0.6187, 0.6722]",
+      "estimate": "0.6448748991121872",
+      "ci_low": "0.6187368091171125",
+      "ci_high": "0.6722494747576985"
+    },
+    {
+      "dataset": "georgia",
+      "class": "STTC",
+      "metric": "recall",
+      "text": "G: 0.5807 [0.5597, 0.6011]",
+      "estimate": "0.5806741573033708",
+      "ci_low": "0.559688216429516",
+      "ci_high": "0.6010812165023328"
+    },
+    {
+      "dataset": "test",
+      "class": "STTC",
+      "metric": "auroc",
+      "text": "P: 0.8453 [0.8208, 0.8678]",
+      "estimate": "0.8453016280483686",
+      "ci_low": "0.8208200507874756",
+      "ci_high": "0.8677916421673141"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "STTC",
+      "metric": "auroc",
+      "text": "C: 0.7635 [0.7485, 0.7786]",
+      "estimate": "0.7634985116243697",
+      "ci_low": "0.7485395410459912",
+      "ci_high": "0.7785626512800495"
+    },
+    {
+      "dataset": "georgia",
+      "class": "STTC",
+      "metric": "auroc",
+      "text": "G: 0.7300 [0.7184, 0.7416]",
+      "estimate": "0.7299720222745048",
+      "ci_low": "0.7184400651377087",
+      "ci_high": "0.7416075536892948"
+    },
+    {
+      "dataset": "test",
+      "class": "HYP",
+      "metric": "precision",
+      "text": "P: 0.2685 [0.2146, 0.3259]",
+      "estimate": "0.26848249027237353",
+      "ci_low": "0.21458461066830167",
+      "ci_high": "0.32585778623827655"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "HYP",
+      "metric": "precision",
+      "text": "C: 0.1520 [0.1269, 0.1772]",
+      "estimate": "0.15197956577266922",
+      "ci_low": "0.12692040951122852",
+      "ci_high": "0.17720030586187163"
+    },
+    {
+      "dataset": "georgia",
+      "class": "HYP",
+      "metric": "precision",
+      "text": "G: 0.3275 [0.3004, 0.3553]",
+      "estimate": "0.3275024295432459",
+      "ci_low": "0.3003814298966752",
+      "ci_high": "0.3553061708085023"
+    },
+    {
+      "dataset": "test",
+      "class": "HYP",
+      "metric": "recall",
+      "text": "P: 0.2685 [0.2165, 0.3219]",
+      "estimate": "0.26848249027237353",
+      "ci_low": "0.2165274526494999",
+      "ci_high": "0.321900412243054"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "HYP",
+      "metric": "recall",
+      "text": "C: 0.1497 [0.1267, 0.1750]",
+      "estimate": "0.14968553459119496",
+      "ci_low": "0.12672759052050217",
+      "ci_high": "0.17500243190661477"
+    },
+    {
+      "dataset": "georgia",
+      "class": "HYP",
+      "metric": "recall",
+      "text": "G: 0.2272 [0.2059, 0.2484]",
+      "estimate": "0.227242076871207",
+      "ci_low": "0.20589921840723635",
+      "ci_high": "0.24835954655248133"
+    },
+    {
+      "dataset": "test",
+      "class": "HYP",
+      "metric": "auroc",
+      "text": "P: 0.7124 [0.6817, 0.7413]",
+      "estimate": "0.7123728338513826",
+      "ci_low": "0.6816561195449958",
+      "ci_high": "0.7413484443810534"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "HYP",
+      "metric": "auroc",
+      "text": "C: 0.6216 [0.6027, 0.6415]",
+      "estimate": "0.6215860849056604",
+      "ci_low": "0.6027496037405388",
+      "ci_high": "0.6415058251327318"
+    },
+    {
+      "dataset": "georgia",
+      "class": "HYP",
+      "metric": "auroc",
+      "text": "G: 0.6525 [0.6374, 0.6662]",
+      "estimate": "0.6525086204746661",
+      "ci_low": "0.6374355857901787",
+      "ci_high": "0.6662309997617321"
+    }
+  ],
+  "text_bounds": [
+    {
+      "text": "Model",
+      "bounds": [
+        76.0,
+        95.0,
+        196.0,
+        126.0
+      ]
+    },
+    {
+      "text": "Class",
+      "bounds": [
+        282.5,
+        94.0,
+        382.5,
+        126.0
+      ]
+    },
+    {
+      "text": "Macro-F1",
+      "bounds": [
+        614.5,
+        95.0,
+        804.5,
+        126.0
+      ]
+    },
+    {
+      "text": "Balanced",
+      "bounds": [
+        1167.5,
+        71.0,
+        1340.5,
+        102.0
+      ]
+    },
+    {
+      "text": "accuracy",
+      "bounds": [
+        1169.5,
+        128.0,
+        1339.5,
+        158.0
+      ]
+    },
+    {
+      "text": "Precision",
+      "bounds": [
+        1712.5,
+        94.0,
+        1886.5,
+        126.0
+      ]
+    },
+    {
+      "text": "Recall",
+      "bounds": [
+        2285.5,
+        95.0,
+        2403.5,
+        126.0
+      ]
+    },
+    {
+      "text": "AUROC",
+      "bounds": [
+        2808.5,
+        93.0,
+        2970.5,
+        126.0
+      ]
+    },
+    {
+      "text": "ECE \u2193",
+      "bounds": [
+        3372.5,
+        94.0,
+        3495.5,
+        135.0
+      ]
+    },
+    {
+      "text": "V2",
+      "bounds": [
+        109.0,
+        696.0,
+        163.0,
+        727.0
+      ]
+    },
+    {
+      "text": "Overall",
+      "bounds": [
+        260,
+        266.0,
+        402,
+        299.0
+      ]
+    },
+    {
+      "text": "P: 0.4532 [0.4265, 0.4764]",
+      "bounds": [
+        469,
+        211,
+        942,
+        250
+      ]
+    },
+    {
+      "text": "C: 0.4122 [0.4012, 0.4231]",
+      "bounds": [
+        469,
+        267,
+        947,
+        307
+      ]
+    },
+    {
+      "text": "G: 0.4629 [0.4524, 0.4733]",
+      "bounds": [
+        469,
+        324,
+        950,
+        364
+      ]
+    },
+    {
+      "text": "P: 0.4906 [0.4615, 0.5181]",
+      "bounds": [
+        1014,
+        211,
+        1487,
+        250
+      ]
+    },
+    {
+      "text": "C: 0.4431 [0.4322, 0.4546]",
+      "bounds": [
+        1014,
+        267,
+        1492,
+        307
+      ]
+    },
+    {
+      "text": "G: 0.4855 [0.4746, 0.4960]",
+      "bounds": [
+        1014,
+        324,
+        1495,
+        364
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        1776.5,
+        286.0,
+        1822.5,
+        298.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        2321.5,
+        286.0,
+        2367.5,
+        298.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        2866.5,
+        286.0,
+        2912.5,
+        298.0
+      ]
+    },
+    {
+      "text": "P: 0.1300 [0.1107, 0.1515]",
+      "bounds": [
+        3194,
+        211,
+        3667,
+        250
+      ]
+    },
+    {
+      "text": "C: 0.1442 [0.1346, 0.1543]",
+      "bounds": [
+        3194,
+        267,
+        3672,
+        307
+      ]
+    },
+    {
+      "text": "G: 0.1556 [0.1462, 0.1657]",
+      "bounds": [
+        3194,
+        324,
+        3675,
+        364
+      ]
+    },
+    {
+      "text": "Normal",
+      "bounds": [
+        260,
+        482.0,
+        405,
+        513.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        686.5,
+        500.0,
+        732.5,
+        512.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        1231.5,
+        500.0,
+        1277.5,
+        512.0
+      ]
+    },
+    {
+      "text": "P: 0.8521 [0.8304, 0.8752]",
+      "bounds": [
+        1559,
+        425,
+        2032,
+        464
+      ]
+    },
+    {
+      "text": "C: 0.8610 [0.8496, 0.8707]",
+      "bounds": [
+        1559,
+        481,
+        2037,
+        521
+      ]
+    },
+    {
+      "text": "G: 0.7175 [0.7014, 0.7344]",
+      "bounds": [
+        1559,
+        538,
+        2040,
+        578
+      ]
+    },
+    {
+      "text": "P: 0.6831 [0.6540, 0.7112]",
+      "bounds": [
+        2104,
+        425,
+        2577,
+        464
+      ]
+    },
+    {
+      "text": "C: 0.6895 [0.6780, 0.7017]",
+      "bounds": [
+        2104,
+        481,
+        2582,
+        521
+      ]
+    },
+    {
+      "text": "G: 0.5581 [0.5425, 0.5744]",
+      "bounds": [
+        2104,
+        538,
+        2585,
+        578
+      ]
+    },
+    {
+      "text": "P: 0.8080 [0.7875, 0.8276]",
+      "bounds": [
+        2649,
+        425,
+        3122,
+        464
+      ]
+    },
+    {
+      "text": "C: 0.8236 [0.8143, 0.8328]",
+      "bounds": [
+        2649,
+        481,
+        3127,
+        521
+      ]
+    },
+    {
+      "text": "G: 0.7619 [0.7521, 0.7721]",
+      "bounds": [
+        2649,
+        538,
+        3130,
+        578
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        3411.5,
+        500.0,
+        3457.5,
+        512.0
+      ]
+    },
+    {
+      "text": "CD",
+      "bounds": [
+        260,
+        695.0,
+        324,
+        727.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        686.5,
+        714.0,
+        732.5,
+        726.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        1231.5,
+        714.0,
+        1277.5,
+        726.0
+      ]
+    },
+    {
+      "text": "P: 0.2995 [0.2387, 0.3571]",
+      "bounds": [
+        1559,
+        639,
+        2032,
+        678
+      ]
+    },
+    {
+      "text": "C: 0.3164 [0.2884, 0.3449]",
+      "bounds": [
+        1559,
+        695,
+        2037,
+        735
+      ]
+    },
+    {
+      "text": "G: 0.3546 [0.3318, 0.3758]",
+      "bounds": [
+        1559,
+        752,
+        2040,
+        792
+      ]
+    },
+    {
+      "text": "P: 0.3693 [0.3016, 0.4439]",
+      "bounds": [
+        2104,
+        639,
+        2577,
+        678
+      ]
+    },
+    {
+      "text": "C: 0.2882 [0.2607, 0.3140]",
+      "bounds": [
+        2104,
+        695,
+        2582,
+        735
+      ]
+    },
+    {
+      "text": "G: 0.5761 [0.5475, 0.6053]",
+      "bounds": [
+        2104,
+        752,
+        2585,
+        792
+      ]
+    },
+    {
+      "text": "P: 0.8065 [0.7736, 0.8374]",
+      "bounds": [
+        2649,
+        639,
+        3122,
+        678
+      ]
+    },
+    {
+      "text": "C: 0.7164 [0.7015, 0.7314]",
+      "bounds": [
+        2649,
+        695,
+        3127,
+        735
+      ]
+    },
+    {
+      "text": "G: 0.8060 [0.7929, 0.8185]",
+      "bounds": [
+        2649,
+        752,
+        3130,
+        792
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        3411.5,
+        714.0,
+        3457.5,
+        726.0
+      ]
+    },
+    {
+      "text": "STTC",
+      "bounds": [
+        260,
+        909.0,
+        374,
+        941.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        686.5,
+        928.0,
+        732.5,
+        940.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        1231.5,
+        928.0,
+        1277.5,
+        940.0
+      ]
+    },
+    {
+      "text": "P: 0.3528 [0.3056, 0.3995]",
+      "bounds": [
+        1559,
+        853,
+        2032,
+        892
+      ]
+    },
+    {
+      "text": "C: 0.3232 [0.3064, 0.3420]",
+      "bounds": [
+        1559,
+        909,
+        2037,
+        949
+      ]
+    },
+    {
+      "text": "G: 0.4651 [0.4455, 0.4828]",
+      "bounds": [
+        1559,
+        966,
+        2040,
+        1006
+      ]
+    },
+    {
+      "text": "P: 0.6416 [0.5726, 0.7017]",
+      "bounds": [
+        2104,
+        853,
+        2577,
+        892
+      ]
+    },
+    {
+      "text": "C: 0.6449 [0.6187, 0.6722]",
+      "bounds": [
+        2104,
+        909,
+        2582,
+        949
+      ]
+    },
+    {
+      "text": "G: 0.5807 [0.5597, 0.6011]",
+      "bounds": [
+        2104,
+        966,
+        2585,
+        1006
+      ]
+    },
+    {
+      "text": "P: 0.8453 [0.8208, 0.8678]",
+      "bounds": [
+        2649,
+        853,
+        3122,
+        892
+      ]
+    },
+    {
+      "text": "C: 0.7635 [0.7485, 0.7786]",
+      "bounds": [
+        2649,
+        909,
+        3127,
+        949
+      ]
+    },
+    {
+      "text": "G: 0.7300 [0.7184, 0.7416]",
+      "bounds": [
+        2649,
+        966,
+        3130,
+        1006
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        3411.5,
+        928.0,
+        3457.5,
+        940.0
+      ]
+    },
+    {
+      "text": "HYP",
+      "bounds": [
+        260,
+        1124.0,
+        353,
+        1154.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        686.5,
+        1142.0,
+        732.5,
+        1154.0
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        1231.5,
+        1142.0,
+        1277.5,
+        1154.0
+      ]
+    },
+    {
+      "text": "P: 0.2685 [0.2146, 0.3259]",
+      "bounds": [
+        1559,
+        1067,
+        2032,
+        1106
+      ]
+    },
+    {
+      "text": "C: 0.1520 [0.1269, 0.1772]",
+      "bounds": [
+        1559,
+        1123,
+        2037,
+        1163
+      ]
+    },
+    {
+      "text": "G: 0.3275 [0.3004, 0.3553]",
+      "bounds": [
+        1559,
+        1180,
+        2040,
+        1220
+      ]
+    },
+    {
+      "text": "P: 0.2685 [0.2165, 0.3219]",
+      "bounds": [
+        2104,
+        1067,
+        2577,
+        1106
+      ]
+    },
+    {
+      "text": "C: 0.1497 [0.1267, 0.1750]",
+      "bounds": [
+        2104,
+        1123,
+        2582,
+        1163
+      ]
+    },
+    {
+      "text": "G: 0.2272 [0.2059, 0.2484]",
+      "bounds": [
+        2104,
+        1180,
+        2585,
+        1220
+      ]
+    },
+    {
+      "text": "P: 0.7124 [0.6817, 0.7413]",
+      "bounds": [
+        2649,
+        1067,
+        3122,
+        1106
+      ]
+    },
+    {
+      "text": "C: 0.6216 [0.6027, 0.6415]",
+      "bounds": [
+        2649,
+        1123,
+        3127,
+        1163
+      ]
+    },
+    {
+      "text": "G: 0.6525 [0.6374, 0.6662]",
+      "bounds": [
+        2649,
+        1180,
+        3130,
+        1220
+      ]
+    },
+    {
+      "text": "\u2014",
+      "bounds": [
+        3411.5,
+        1142.0,
+        3457.5,
+        1154.0
+      ]
+    },
+    {
+      "text": "P: PTB-XL    C: Chapman\u2013Shaoxing    G: Georgia",
+      "bounds": [
+        44,
+        1284,
+        777,
+        1317
+      ]
+    }
+  ],
+  "outputs": {
+    "best_model_metrics_table.png": "e208fb0b27ce4c65d9bfcea224da6cfe6c062d17af90700a613a432bd0fc83a9",
+    "best_model_metrics_table.svg": "2c6079a436fe821d5fdaf1db4fe398b5c4898117ccfdb6554dbd42ff26e56abc",
+    "best_model_metrics_table.txt": "28e348dc7e21f17c11bb61717f671ab8e6838c3497b3f1374c9c3ba1cd952068"
+  },
+  "scope": "No model, prediction, estimate or confidence interval changed."
+}

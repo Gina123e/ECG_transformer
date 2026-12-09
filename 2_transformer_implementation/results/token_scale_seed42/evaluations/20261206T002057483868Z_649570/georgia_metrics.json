@@ -1,0 +1,126 @@
+{
+  "accuracy": 0.4864482677350931,
+  "balanced_accuracy": 0.38225097273981723,
+  "bootstrap_95ci": {
+    "all_records_of_sampled_group_retained": true,
+    "confidence": 0.95,
+    "groups": 8486,
+    "interval": [
+      0.3719439115861903,
+      0.39458828794123424
+    ],
+    "method": "cluster percentile bootstrap",
+    "metric": "macro_f1",
+    "repetitions": 1000,
+    "seed": 10044,
+    "unit": "record; patient identities unavailable, NOT a patient-level confidence interval"
+  },
+  "cohort": {
+    "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+    "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+    "class_counts": {
+      "0": 3657,
+      "1": 1154,
+      "2": 2235,
+      "3": 1498
+    },
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "crop": "first_2500_samples",
+    "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+    "excluded_records": 1794,
+    "exclusion_counts": {
+      "source_label_outside_0_1_3_6": 1794
+    },
+    "frozen_label_sensitivity_records": 8544,
+    "matched_reference_records": 10338,
+    "patient_basis_url": null,
+    "primary_class_counts": {
+      "CD": 1137,
+      "HYP": 1483,
+      "Normal": 3641,
+      "STTC": 2225
+    },
+    "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+    "primary_records": 8486,
+    "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+    "reference_partition": "all",
+    "reference_without_usable_record": 6,
+    "selected_all_indicators_zero": 58,
+    "selected_length_counts": {
+      "2500": 49,
+      "5000": 8495
+    },
+    "selected_multilabel": 4249,
+    "selected_multiple_target_indicators": 3501,
+    "selected_records": 8544,
+    "selected_target_and_outside_indicators": 1885,
+    "split": "external2_georgia",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "usable_records": 10338
+  },
+  "confusion_matrix": [
+    [
+      2910,
+      161,
+      349,
+      221
+    ],
+    [
+      524,
+      275,
+      143,
+      195
+    ],
+    [
+      1183,
+      150,
+      658,
+      234
+    ],
+    [
+      790,
+      178,
+      230,
+      285
+    ]
+  ],
+  "macro_auroc_ovr": 0.7084288101041534,
+  "macro_f1": 0.38333450941743996,
+  "micro_f1": 0.4864482677350931,
+  "n_records": 8486,
+  "per_class": {
+    "CD": {
+      "auroc_ovr": 0.7307652169812799,
+      "f1": 0.289321409784324,
+      "precision": 0.3599476439790576,
+      "recall": 0.2418645558487247,
+      "support": 1137
+    },
+    "HYP": {
+      "auroc_ovr": 0.6631461961827554,
+      "f1": 0.23573200992555832,
+      "precision": 0.3048128342245989,
+      "recall": 0.19217801753202968,
+      "support": 1483
+    },
+    "Normal": {
+      "auroc_ovr": 0.7277430048617837,
+      "f1": 0.6432360742705571,
+      "precision": 0.5381912335860921,
+      "recall": 0.7992309804998626,
+      "support": 3641
+    },
+    "STTC": {
+      "auroc_ovr": 0.7120608223907945,
+      "f1": 0.3650485436893204,
+      "precision": 0.47681159420289854,
+      "recall": 0.2957303370786517,
+      "support": 2225
+    }
+  }
+}

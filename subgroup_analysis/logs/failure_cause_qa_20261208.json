@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-12-09T02:11:19.967011+00:00",
+  "reviewers": [
+    "cross_dataset_labels",
+    "distribution_failure_audit"
+  ],
+  "checks": [
+    "73 record IDs, target/predicted classes and Dx sets match original label audit",
+    "Georgia comparison denominators and E07455 mapping verified",
+    "SVT subtype counts and frozen-CD denominators match original audit",
+    "No causal effect or clinical label correctness asserted",
+    "Clarified 18 total SVTAC training records, 8 target CD",
+    "Clarified 73 cases cover all verified mapping disagreements",
+    "30 frozen outputs unchanged; 3 working sources unchanged; historical submission wrapper verified from original source archive",
+    "Portable PTB metadata resolution preserves the identical input checksum; local final run passed"
+  ],
+  "concurrent_change": {
+    "path": "subgroup_analysis/run_analysis.slurm",
+    "description": "Concurrent working edit only changes project-root discovery for Slurm. Preserved; reassessment does not invoke it. Original wrapper verified in logs/source_snapshot_20261208T085731Z.tar.gz.",
+    "failed_run_preserved": "logs/failure_cause_reassessment_20261209T020842Z_44254.log",
+    "successful_retry": "logs/failure_cause_reassessment_20261209T020916Z_44424.log"
+  },
+  "report_sha256": "f1b234baccb9737c7823db11ff0a0833a8c8cb619a8911c709da212cceaac679",
+  "exit_status": 0,
+  "final_success_log": "logs/failure_cause_reassessment_20261209T021026Z_44796.log"
+}

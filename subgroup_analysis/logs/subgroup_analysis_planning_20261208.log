@@ -1,0 +1,14 @@
+TIME_UTC=2026-12-08T08:37:57.910556+00:00
+TASK=Plan only: demographics (age+sex), signal quality, site/device
+COMMANDS=read existing metadata audit/README/selection/benchmark definitions; apply_patch plan and README cross-links; Python standard-library file/hash verification
+ENVIRONMENT=3.9.6 macOS-26.7.3-arm64-arm-64bit
+JOB_ID=not_submitted; no training, inference or subgroup performance computations
+FILE data/manifests/subgroup_metadata_audit_20261208.json SHA256 2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93
+FILE model/configs/best_hyperpara.selection.json SHA256 11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653
+FILE baseline_bench/benchmark.py SHA256 453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2
+FILE baseline_bench/protocols/subgroup_error_analysis_plan.md SHA256 04c44cb8ffeb8bbd5d54482113195db2ad58bad7552599bddd6ae0329f1ae4d1
+FILE baseline_bench/README.md SHA256 22576558ac9b585ae5fc7dd9430bc460ce9f83841ce3ed8bca78656f2e812edb
+FILE data/README.md SHA256 99de25732862a14166c8473486af649e2a880b6672f79cf157b9ac1d91c66298
+INDEPENDENT_REVIEW=Protocol/statistics reviewed against audited data; incorporated absent-class NA, sparse groups, cohort-wide patient bootstrap, record-level external limitations, full-record annotation versus first5s input, no causal attribution.
+VALIDATION=plan, audit, model selection and metric source exist; README cross-link targets exist
+EXIT_STATUS=0

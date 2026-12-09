@@ -1,0 +1,196 @@
+START_UTC=2026-12-08T08:59:30.558143+00:00
+JOB_ID=local; RESOURCES=1_CPU_NO_GPU; SCOPE=final artifact QA
+CODE_SHA256=098516847e90c9e158fe5bb8e117c383002b2a3935025a992646a370e2241025
+REPRODUCE_COMMAND_BEGIN
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /private/tmp/ecg-attention-venv/bin/python - <<'FINAL_RESULT_REVIEW'
+import collections,csv,datetime,hashlib,json,math,sys
+from pathlib import Path
+import numpy as np
+root=Path('subgroup_analysis');out=root/'results'
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def csvrows(name):
+ with (out/name).open(newline='') as f:return list(csv.DictReader(f))
+def truth(s):return s=='True'
+def number(s):return float(s) if s!='' else None
+support=csvrows('subgroup_support.csv');metrics=csvrows('subgroup_metrics.csv');rates=csvrows('confusion_rates.csv');diffs=csvrows('subgroup_differences.csv');labels=csvrows('label_difference_summary.csv');joined=csvrows('joined_records.csv');coverage=csvrows('training_metadata_coverage.csv')
+cms=json.loads((out/'confusion_matrices.json').read_text())
+independent={}
+for line in (root/'logs/independent_label_error_check_20261208.log').read_text().splitlines():
+ if line.startswith('ERROR_ANALYSIS '):
+  r=json.loads(line.split(' ',1)[1]);analysis='primary' if r['analysis']=='primary' else 'secondary_all';independent[(r['cohort'],analysis)]=r
+classes=['Normal','CD','STTC','HYP'];missing={'','nan','none','unknown','na','n/a'}
+def marked(s):return s.strip().lower() not in missing
+def select(key):
+ cohort,analysis,dimension,group=key
+ rows=[r for r in joined if r['dataset']==cohort and (analysis!='primary' or truth(r['primary']))]
+ if dimension=='overall':return rows
+ if dimension.startswith('quality_'):
+  field=dimension[len('quality_'):]
+  return [r for r in rows if marked(r[field])==(group=='annotated')]
+ return [r for r in rows if r[dimension]==group]
+def key(r):return tuple(r[k] for k in ['dataset','analysis','dimension','group'])
+supportmap={key(r):r for r in support};assert len(supportmap)==len(support)
+cmmap={key(r):r for r in cms};assert len(cmmap)==len(cms)
+assert set(supportmap)==set(cmmap)
+for k,s in supportmap.items():
+ rows=select(k);n=len(rows)
+ cm=np.zeros((4,4),dtype=int)
+ for r in rows:cm[int(r['y_true']),int(r['y_pred'])]+=1
+ assert n==int(s['n_records'])==int(cm.sum())
+ assert int(s['n_errors'])==sum(int(r['error']) for r in rows)==int(n-np.trace(cm))
+ assert int(s['n_bootstrap_units'])==len(set(r['group_id'] for r in rows))
+ assert [int(s['n_'+c]) for c in classes]==cm.sum(1).tolist()
+ assert truth(s['all_four_classes_present'])==bool((cm.sum(1)>0).all())
+ assert truth(s['sparse'])==(n<50)
+ assert np.array_equal(np.array(cmmap[k]['counts']),cm)
+ for i in range(4):
+  for j in range(4):
+   actual=cmmap[k]['row_normalized'][i][j]
+   if cm[i].sum()==0:assert actual is None
+   else:assert np.isclose(actual,cm[i,j]/cm[i].sum(),rtol=0,atol=1e-12)
+for cohort in ['test','chapman_shaoxing','georgia']:
+ allrow=supportmap[(cohort,'primary','overall','All')];n=int(allrow['n_records'])
+ dims=set(r['dimension'] for r in support if r['dataset']==cohort and r['analysis']=='primary')-{'overall'}
+ for d in dims:
+  subset=[r for r in support if r['dataset']==cohort and r['analysis']=='primary' and r['dimension']==d]
+  assert sum(int(r['n_records']) for r in subset)==n
+  assert sum(int(r['n_errors']) for r in subset)==int(allrow['n_errors'])
+for (cohort,analysis),ind in independent.items():
+ actual=cmmap[(cohort,analysis,'overall','All')]
+ assert actual['counts']==ind['confusion_rows_true_columns_pred']
+ sr=supportmap[(cohort,analysis,'overall','All')];assert int(sr['n_errors'])==ind['errors']
+ lr=next(r for r in labels if r['dataset']==cohort and r['analysis']==analysis and r['metric']=='alternate_positive_among_errors')
+ assert int(lr['numerator'])==ind['another_positive_target_among_errors']['n'] and int(lr['denominator'])==ind['errors']
+ assert np.isclose(float(lr['estimate']),ind['another_positive_target_among_errors']['fraction_of_errors'],rtol=0,atol=1e-12)
+metricmap={}
+absent_recall=0;empty_estimates=0
+for r in metrics:
+ k=key(r);cm=np.asarray(cmmap[k]['counts']);n=cm.sum();cs=cm.sum(1);ps=cm.sum(0);tp=np.diag(cm)
+ v=number(r['estimate']);metricmap[(*k,r['class'],r['metric'])]=v
+ expected=None
+ if n:
+  if r['class']=='all':
+   if r['metric']=='accuracy':expected=tp.sum()/n
+   elif r['metric']=='error_rate':expected=1-tp.sum()/n
+   elif r['metric']=='balanced_accuracy':expected=(tp/cs).mean() if (cs>0).all() else None
+   elif r['metric']=='macro_f1':expected=np.divide(2*tp,cs+ps,out=np.zeros(4),where=(cs+ps)>0).mean()
+  else:
+   i=classes.index(r['class'])
+   if r['metric']=='precision':expected=tp[i]/ps[i] if ps[i] else 0
+   elif r['metric']=='f1':expected=2*tp[i]/(cs[i]+ps[i]) if cs[i]+ps[i] else 0
+   elif r['metric']=='recall':expected=tp[i]/cs[i] if cs[i] else None
+   elif r['metric']=='fnr':expected=1-tp[i]/cs[i] if cs[i] else None
+   assert int(r['class_support'])==cs[i] and int(r['class_predicted'])==ps[i]
+   if not cs[i] and r['metric']=='recall':absent_recall+=1;assert v is None
+ if not n:empty_estimates+=1;assert v is None
+ assert (v is None and expected is None) or (v is not None and expected is not None and np.isclose(v,expected,rtol=0,atol=1e-12)),r
+for r in diffs:
+ a=metricmap[(*key(r),r['class'],r['metric'])]
+ b=metricmap[(r['dataset'],r['analysis'],r['reference_dimension'],r['reference_group'],r['class'],r['metric'])]
+ actual=number(r['estimate'])
+ assert (a is None or b is None) and actual is None or a is not None and b is not None and np.isclose(actual,a-b,rtol=0,atol=1e-12)
+for r in rates:
+ cm=np.asarray(cmmap[key(r)]['counts']);i=classes.index(r['true_class']);j=classes.index(r['predicted_class'])
+ assert int(r['count'])==cm[i,j] and int(r['class_support'])==cm[i].sum()
+ if cm[i].sum()==0:assert r['rate']==''
+ else:assert np.isclose(float(r['rate']),cm[i,j]/cm[i].sum(),rtol=0,atol=1e-12)
+for r in metrics+rates+diffs+labels:
+ valid=int(r['n_valid_bootstrap']);lo=number(r['ci_low']);hi=number(r['ci_high'])
+ if valid<950:assert lo is None and hi is None and r['ci_status']=='unstable_or_undefined'
+ else:assert lo is not None and hi is not None and lo<=hi and r['ci_status']=='stable'
+unseen=[r for r in coverage if r['dimension'] in ('site','device') and r['group']!='Unknown' and truth(r['unseen_in_training'])]
+assert not unseen
+unknown_primary=[r for r in joined if r['dataset']=='georgia' and truth(r['primary']) and r['age_group']=='Unknown']
+excluded=[r for r in joined if r['dataset']=='georgia' and not truth(r['primary'])]
+assert len(unknown_primary)==len(excluded)==58 and {r['record_id'] for r in unknown_primary}.isdisjoint(r['record_id'] for r in excluded)
+pair_counts={}
+for cohort in ['test','chapman_shaoxing','georgia']:
+ pair_counts[cohort]={}
+ for true in ['Normal','HYP']:
+  sample=[r for r in joined if r['dataset']==cohort and truth(r['primary']) and r['true_class']==true and r['predicted_class']=='STTC']
+  pair_counts[cohort][true+'->STTC']={'errors':len(sample),'alternate_positive':sum(int(r['alternate_positive_error']) for r in sample)}
+assert pair_counts=={'test':{'Normal->STTC':{'errors':158,'alternate_positive':90},'HYP->STTC':{'errors':69,'alternate_positive':50}},'chapman_shaoxing':{'Normal->STTC':{'errors':885,'alternate_positive':404},'HYP->STTC':{'errors':288,'alternate_positive':175}},'georgia':{'Normal->STTC':{'errors':823,'alternate_positive':314},'HYP->STTC':{'errors':451,'alternate_positive':250}}}
+report=root/'REPORT.md';text=report.read_text()
+for term in ['不等同于临床正常ECG被判异常','不将这些病例自动改判正确','不是新盲测','58条标签排除记录不是同一组','未对多组探索比较作多重性校正']:assert term in text
+summary={'created_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'PASS','review_scope':'Final output consistency and narrative QA; no new production bootstrap, training, inference or waveform reads','counts':{'groups':len(support),'scalar_metric_rows':len(metrics),'confusion_rate_rows':len(rates),'difference_rows':len(diffs),'label_summary_rows':len(labels),'absent_class_recall_NA_rows':absent_recall,'empty_group_metric_NA_rows':empty_estimates},'checks':['independent overall confusion/errors/label ratio agreement','every subgroup confusion/support reconstructed from saved joined table','partition totals and class support','all metric point estimates independently recomputed','all reference difference point estimates','absent/empty NA behavior','CI valid-count masks','reported directional-error alternate-positive counts','no unseen nonmissing site/device claim','Georgia age-missing versus label-excluded disjointness','report limitations retained'],'report_review':'No substantive false or misleading statistical claim found. Existing caveats distinguish observational effects, single-label evaluation, sparse support, record-level external CIs and post-hoc testing.','notes':['ci_status=stable means enough finite bootstrap draws, not evidence of adequate sparse-cell precision.','HYP lower training support is relative to Normal; report correctly does not claim class imbalance caused confusion.'],'directional_counts':pair_counts,'source_hashes':{str(p):digest(p) for p in [report,out/'subgroup_support.csv',out/'subgroup_metrics.csv',out/'confusion_matrices.json',out/'confusion_rates.csv',out/'subgroup_differences.csv',out/'label_difference_summary.csv',out/'joined_records.csv']}}
+dest=root/'logs/final_results_review_20261208.json'
+assert not dest.exists();dest.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(summary,ensure_ascii=False,indent=2))
+FINAL_RESULT_REVIEW
+REPRODUCE_COMMAND_END
+EXECUTION_OUTPUT_BEGIN
+{
+  "created_at_utc": "2026-12-08T08:59:30.899473+00:00",
+  "status": "PASS",
+  "review_scope": "Final output consistency and narrative QA; no new production bootstrap, training, inference or waveform reads",
+  "counts": {
+    "groups": 94,
+    "scalar_metric_rows": 1880,
+    "confusion_rate_rows": 1504,
+    "difference_rows": 1320,
+    "label_summary_rows": 8,
+    "absent_class_recall_NA_rows": 75,
+    "empty_group_metric_NA_rows": 160
+  },
+  "checks": [
+    "independent overall confusion/errors/label ratio agreement",
+    "every subgroup confusion/support reconstructed from saved joined table",
+    "partition totals and class support",
+    "all metric point estimates independently recomputed",
+    "all reference difference point estimates",
+    "absent/empty NA behavior",
+    "CI valid-count masks",
+    "reported directional-error alternate-positive counts",
+    "no unseen nonmissing site/device claim",
+    "Georgia age-missing versus label-excluded disjointness",
+    "report limitations retained"
+  ],
+  "report_review": "No substantive false or misleading statistical claim found. Existing caveats distinguish observational effects, single-label evaluation, sparse support, record-level external CIs and post-hoc testing.",
+  "notes": [
+    "ci_status=stable means enough finite bootstrap draws, not evidence of adequate sparse-cell precision.",
+    "HYP lower training support is relative to Normal; report correctly does not claim class imbalance caused confusion."
+  ],
+  "directional_counts": {
+    "test": {
+      "Normal->STTC": {
+        "errors": 158,
+        "alternate_positive": 90
+      },
+      "HYP->STTC": {
+        "errors": 69,
+        "alternate_positive": 50
+      }
+    },
+    "chapman_shaoxing": {
+      "Normal->STTC": {
+        "errors": 885,
+        "alternate_positive": 404
+      },
+      "HYP->STTC": {
+        "errors": 288,
+        "alternate_positive": 175
+      }
+    },
+    "georgia": {
+      "Normal->STTC": {
+        "errors": 823,
+        "alternate_positive": 314
+      },
+      "HYP->STTC": {
+        "errors": 451,
+        "alternate_positive": 250
+      }
+    }
+  },
+  "source_hashes": {
+    "subgroup_analysis/REPORT.md": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+    "subgroup_analysis/results/subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "subgroup_analysis/results/subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "subgroup_analysis/results/confusion_matrices.json": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+    "subgroup_analysis/results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "subgroup_analysis/results/subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "subgroup_analysis/results/label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774"
+  }
+}
+END_UTC=2026-12-08T08:59:30.915266+00:00 EXIT_STATUS=0

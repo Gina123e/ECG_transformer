@@ -1,0 +1,204 @@
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 83.39% allocated...OK
+START_UTC=2026-12-09T02:27:10Z JOB=3649318 STEP=28 RESOURCES=1CPU_0GPU
++ git add --all -- .
++ git diff --cached --shortstat
+ 9877 files changed, 32399440 insertions(+)
++ git write-tree
++ git ls-files --stage -z
++ git count-objects -v
+count: 6342
+size: 157142
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
++ git diff --cached --check -- .gitignore .gitattributes requirements.txt pyproject.toml provenance/audit_repository.py provenance/audit_repository.sh
+.gitignore:67: new blank line at EOF.
+pyproject.toml:17: new blank line at EOF.
++ rc=2
+++ date -u +%FT%TZ
+END_UTC=2026-12-09T02:29:04Z EXIT_STATUS=2 JOB=3649318 STEP=28
++ printf 'END_UTC=%s EXIT_STATUS=%s JOB=%s STEP=%s\n' 2026-12-09T02:29:04Z 2 3649318 28
+srun: error: v330-008: task 0: Exited with exit code 2
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 83.41% allocated...OK
+START_UTC=2026-12-09T02:29:48Z JOB=3649318 STEP=29 RESOURCES=1CPU_0GPU
++ git add --all -- .
++ git diff --cached --shortstat
+ 9878 files changed, 32399450 insertions(+)
++ git write-tree
++ git ls-files --stage -z
++ git count-objects -v
+count: 6348
+size: 162673
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
++ git diff --cached --check -- .gitignore .gitattributes requirements.txt pyproject.toml provenance/audit_repository.py provenance/audit_repository.sh
++ snapshot=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout
++ mkdir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout
++ git checkout-index --all --prefix=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/
++ git -C /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout init -q
++ export ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout
++ ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout
++ bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/audit_repository.sh --checks --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check
+START_UTC=2026-12-09T02:31:24Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=29
+RESOURCES=1_CPU_0_GPU MEMORY=4GB TIME_LIMIT=30min PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/logs/repository_audit_20261209T023124Z_2687515.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/audit_repository.sh --checks --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check 
+ENVIRONMENT python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28
+SOURCE_SHA256 56a7676017446ac9601f898c3935b21f80463995aace7ea8d2d19bb7bdf503c7 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/audit_repository.sh
+SOURCE_SHA256 c51a75422099988254a655872fa33f814d996624b72f3447e9d8ee50b5ef8cc7 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/audit_repository.py
+git version 2.43.7
+GIT_REVISION=unborn; source SHA256 is authoritative
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/provenance/audit_repository.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout --checks --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check 
+INVENTORY_START CANDIDATES=9879 OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537
+INVENTORY_PROGRESS PROCESSED=500 TOTAL=9879 FILES=500 FINDINGS=0 UTC=2026-12-09T02:31:42.909063+00:00
+INVENTORY_PROGRESS PROCESSED=1000 TOTAL=9879 FILES=1000 FINDINGS=0 UTC=2026-12-09T02:31:45.520373+00:00
+INVENTORY_PROGRESS PROCESSED=1500 TOTAL=9879 FILES=1500 FINDINGS=0 UTC=2026-12-09T02:31:47.982846+00:00
+INVENTORY_PROGRESS PROCESSED=2000 TOTAL=9879 FILES=2000 FINDINGS=0 UTC=2026-12-09T02:31:50.620465+00:00
+INVENTORY_PROGRESS PROCESSED=2500 TOTAL=9879 FILES=2500 FINDINGS=0 UTC=2026-12-09T02:31:53.696630+00:00
+INVENTORY_PROGRESS PROCESSED=3000 TOTAL=9879 FILES=3000 FINDINGS=0 UTC=2026-12-09T02:31:56.039802+00:00
+INVENTORY_PROGRESS PROCESSED=3500 TOTAL=9879 FILES=3500 FINDINGS=0 UTC=2026-12-09T02:31:59.580464+00:00
+INVENTORY_PROGRESS PROCESSED=4000 TOTAL=9879 FILES=4000 FINDINGS=0 UTC=2026-12-09T02:32:02.273103+00:00
+INVENTORY_PROGRESS PROCESSED=4500 TOTAL=9879 FILES=4500 FINDINGS=0 UTC=2026-12-09T02:32:06.000054+00:00
+INVENTORY_PROGRESS PROCESSED=5000 TOTAL=9879 FILES=5000 FINDINGS=0 UTC=2026-12-09T02:32:10.012788+00:00
+INVENTORY_PROGRESS PROCESSED=5500 TOTAL=9879 FILES=5500 FINDINGS=21 UTC=2026-12-09T02:32:13.255465+00:00
+INVENTORY_PROGRESS PROCESSED=6000 TOTAL=9879 FILES=6000 FINDINGS=49 UTC=2026-12-09T02:32:15.991121+00:00
+INVENTORY_PROGRESS PROCESSED=6500 TOTAL=9879 FILES=6500 FINDINGS=49 UTC=2026-12-09T02:32:18.941471+00:00
+INVENTORY_PROGRESS PROCESSED=7000 TOTAL=9879 FILES=7000 FINDINGS=49 UTC=2026-12-09T02:32:21.947378+00:00
+INVENTORY_PROGRESS PROCESSED=7500 TOTAL=9879 FILES=7500 FINDINGS=49 UTC=2026-12-09T02:32:25.012203+00:00
+INVENTORY_PROGRESS PROCESSED=8000 TOTAL=9879 FILES=8000 FINDINGS=49 UTC=2026-12-09T02:32:28.007877+00:00
+INVENTORY_PROGRESS PROCESSED=8500 TOTAL=9879 FILES=8500 FINDINGS=49 UTC=2026-12-09T02:32:31.715412+00:00
+INVENTORY_PROGRESS PROCESSED=9000 TOTAL=9879 FILES=9000 FINDINGS=49 UTC=2026-12-09T02:32:34.808137+00:00
+INVENTORY_PROGRESS PROCESSED=9500 TOTAL=9879 FILES=9500 FINDINGS=49 UTC=2026-12-09T02:32:37.953938+00:00
+CHECK_START unittest_metadata /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -v
+CHECK_END unittest_metadata EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/unittest_metadata.log
+CHECK_START hypersearch_report /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/hypersearch_report
+CHECK_END hypersearch_report EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/hypersearch_report.log
+{"exit_status": 0, "files": 9878, "findings": 49, "report": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/report.json", "status": "passed"}
+END_UTC=2026-12-09T02:32:50Z EXIT_STATUS=0 JOB_ID=3649318 STEP_ID=29
++ PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python
++ bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout verify --checkpoints none
+START_UTC=2026-12-09T02:32:50Z START_CHICAGO=2026-12-08T20:32:50-0600 MODE=verify HOST=v330-008.ls6.tacc.utexas.edu JOB=3649318 STEP=29
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout verify --checkpoints none 
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout ARCHIVE=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/logs/v2_43_verify_3649318_0_20261209T023250Z_2691151.log
+Python 3.11.18
+ENVIRONMENT python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28
+SOURCE_SHA256 1a31e4ac48db9174938abe2e99b6cd3d47d973668d4e84f2f56a4f7eb73437d3 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm
+SOURCE_SHA256 515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout --archive /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs verify --checkpoints none 
+ARCHIVE_OPERATION {"mode": "verify", "started_at_chicago": "2026-12-08T20:32:50.612844-06:00", "argv": ["/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", "--project-dir", "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout", "--archive", "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "verify", "--checkpoints", "none"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "archive": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", line 593, in <module>
+    main()
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", line 582, in main
+    verify(archive, args.checkpoints)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", line 415, in verify
+    require(path.is_file() and sha(path) == item["sha256"], "Artifact SHA mismatch: " + relative)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", line 40, in require
+    raise ValueError(message)
+ValueError: Artifact SHA mismatch: environment/requirements.lock
+ERROR_UTC=2026-12-09T02:32:51Z LINE=92 COMMAND="${ECG_COMMAND[@]}"
+END_UTC=2026-12-09T02:32:51Z END_CHICAGO=2026-12-08T20:32:51-0600 EXIT_STATUS=1
++ rc=1
+++ date -u +%FT%TZ
+END_UTC=2026-12-09T02:32:51Z EXIT_STATUS=1 JOB=3649318 STEP=29
++ printf 'END_UTC=%s EXIT_STATUS=%s JOB=%s STEP=%s\n' 2026-12-09T02:32:51Z 1 3649318 29
+srun: error: v330-008: task 0: Exited with exit code 1
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 83.53% allocated...OK
+START_UTC=2026-12-09T02:36:05Z JOB=3649318 STEP=30 RESOURCES=1CPU_0GPU
++ sha256sum provenance/reproducibility_audit/git_checkout_retry_command.sh requirements.txt requirements.lock provenance/audit_repository.py provenance/audit_repository.sh
+93f2e5fa7161f31d3a460da1dd2a8c3120fc07a7de6f5848003200c32440b559  provenance/reproducibility_audit/git_checkout_retry_command.sh
+a8812338245477fae473cd1eeaba16c02a35a287702f2952aed298face12b3b2  requirements.txt
+ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae  requirements.lock
+c51a75422099988254a655872fa33f814d996624b72f3447e9d8ee50b5ef8cc7  provenance/audit_repository.py
+56a7676017446ac9601f898c3935b21f80463995aace7ea8d2d19bb7bdf503c7  provenance/audit_repository.sh
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python --version
+Python 3.11.18
++ git --version
+git version 2.43.7
++ lock=hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ git add -f -- hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ git write-tree
+++ cat /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/staged_tree.txt
+++ cat /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_lock_retry_20261209T023605Z/staged_tree.txt
++ git diff-tree --no-commit-id --name-only -r 64e2414feedbc9429f457493bf97731304806493 79fa93206c549003633d0c77da741f1ea6dbb759
+++ cat /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_lock_retry_20261209T023605Z/delta.txt
++ test hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock = hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ git checkout-index --prefix=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/ -- hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ git -C /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout add -f -- hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ sha256sum hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
+ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae  hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
+ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae  /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
++ PYTHON_BIN=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python
++ bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout verify --checkpoints none
+START_UTC=2026-12-09T02:36:05Z START_CHICAGO=2026-12-08T20:36:05-0600 MODE=verify HOST=v330-008.ls6.tacc.utexas.edu JOB=3649318 STEP=30
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout verify --checkpoints none 
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout ARCHIVE=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/logs/v2_43_verify_3649318_0_20261209T023605Z_2691313.log
+Python 3.11.18
+ENVIRONMENT python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28
+SOURCE_SHA256 1a31e4ac48db9174938abe2e99b6cd3d47d973668d4e84f2f56a4f7eb73437d3 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/reproduce_v2_43.slurm
+SOURCE_SHA256 515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout --archive /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs verify --checkpoints none 
+ARCHIVE_OPERATION {"mode": "verify", "started_at_chicago": "2026-12-08T20:36:06.049080-06:00", "argv": ["/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/v2_training_archive.py", "--project-dir", "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout", "--archive", "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs", "verify", "--checkpoints", "none"], "program_sha256": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "archive": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs"}
+{"artifact_manifest_sha256": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b", "checkpoint_payloads_verified": 0, "checkpoint_policy": "none", "counts": {"origins": {"fresh_hpo": 42, "prior_compatible_retraining": 1}, "parameter_weight_configurations": 37, "recorded_epochs": 890, "runs": 43, "seed_counts": {"42": 36, "43": 3, "44": 4}}, "history_audits_passed": 43, "metadata_artifacts_verified": 1153, "missing_checkpoint_payloads": [], "status": "passed", "unique_training_checkpoints_verified": 0}
+END_CHICAGO=2026-12-08T20:36:25.238382-06:00 EXIT_STATUS=0
+END_UTC=2026-12-09T02:36:25Z END_CHICAGO=2026-12-08T20:36:25-0600 EXIT_STATUS=0
++ set +x
+{
+  "status": "passed",
+  "job": "3649318",
+  "step": "30",
+  "staged_files": 9879,
+  "staged_bytes": 1308037918,
+  "tree": "79fa93206c549003633d0c77da741f1ea6dbb759",
+  "baseline_tree": "64e2414feedbc9429f457493bf97731304806493",
+  "snapshot": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout",
+  "metadata_only_checkout": true,
+  "ignored_payloads_absent": true,
+  "archive_metadata_verification": "passed",
+  "baseline_audit": "provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/report.json",
+  "only_delta": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock",
+  "lock_sha256": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae"
+}
+END_UTC=2026-12-09T02:36:28Z EXIT_STATUS=0 JOB=3649318 STEP=30

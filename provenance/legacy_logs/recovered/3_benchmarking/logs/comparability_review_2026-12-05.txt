@@ -1,0 +1,131 @@
+Read-only benchmark comparability review — 2026-12-05 America/Chicago
+Reviewer: /root/review_benchmark_comparability
+Remote root: /work/11260/jiafeng24/ML.course/transformer.EEG
+Access: authenticated SSH alias TACC. No remote files, jobs, or datasets modified.
+
+Sources inspected
+- 3_benchmarking/README.md and performance_table.csv
+- 3_benchmarking/{resnet,bistm}/results/seed42/{config,selection,metrics}.json
+- Both models' chapman_shaoxing_cohort.json and georgia_cohort.json
+- Both models' {test,chapman_shaoxing,georgia}_predictions.npz
+- 3_benchmarking/run_ptbxl_baselines.py: metric definitions, cohort construction,
+  prediction-cache layout, training configuration, validation selection.
+- 3_benchmarking/finalize_benchmark.py: completed result provenance checks,
+  primary masks, group alignment, bootstrap/report conventions.
+- Local 2_transformer_implementation/token_scale_transformer.py: frozen model
+  test requirements, external-primary filtering, prediction layout, Macro-F1,
+  bootstrap groups and seeds.
+
+Commands / method
+- ssh TACC 'cd /work/11260/jiafeng24/ML.course/transformer.EEG && ls 3_benchmarking'
+- Remote cat/sed/grep read existing README, configuration, selection, and source.
+- Remote /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python - was used with
+  stdlib json/csv/pathlib to extract only saved report and provenance fields.
+- The same Python with numpy.load(..., allow_pickle=False) read existing six
+  prediction NPZ files, inspected keys/shapes/dtypes, and compared record_id,
+  y, groups, primary with numpy.array_equal across ResNet and BiLSTM.
+- Local rg/sed read the Transformer test implementation. No model inference,
+  training, whole waveform scans, or data normalization was performed.
+
+Exact existing primary Macro-F1 (fixed four classes)
+Dataset             N       ResNet                BiLSTM
+PTB-XL test         1798    0.43884818268956965    0.41793770871623614
+Chapman-Shaoxing    8795    0.4134926339207317     0.4188111619748921
+Georgia             8486    0.40869389214614754    0.40702206394496543
+
+Exact existing primary 95% CI (1000 bootstrap draws)
+PTB-XL ResNet: [0.410748731839398, 0.46624901903211186]
+PTB-XL BiLSTM: [0.3903107784096748, 0.44464017434802755]
+Chapman ResNet: [0.4009291272062841, 0.42506768996049477]
+Chapman BiLSTM: [0.40749686289450676, 0.43146582363233366]
+Georgia ResNet: [0.39762557331257514, 0.4201331137698024]
+Georgia BiLSTM: [0.39534001589327894, 0.41879177347374974]
+
+Data and metric identity
+- Class order Normal, CD, STTC, HYP; single-label argmax; four-class Macro-F1
+  is mean(2 TP / (true support + predicted support)); denominator zero -> 0.
+- Inputs are existing normalized float32 [N,12,2500], 500 Hz, first five seconds.
+- PTB-XL folds 1-8 train (14204), fold 9 validation (1787), fold 10 test (1798).
+- Both baseline configurations use the same normalization statistics ID:
+  3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5
+- Both configs' internal normalization manifest SHA256:
+  63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9
+- Both configs' recorded test split SHA256 (not re-scanned):
+  0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3
+- ResNet and BiLSTM prediction IDs, y, groups, primary masks compare exactly
+  equal in every dataset. Prediction sizes are 1798, 8795, 8544 respectively.
+- Georgia baseline file contains 58 excluded all-zero seven-indicator records;
+  apply primary mask to compare 8486 rows with Transformer, which only predicts
+  these primary records. Chapman and PTB primary masks are all true.
+- Georgia separate frozen-CSV sensitivity analysis N8544: ResNet Macro-F1
+  0.40715425654528997; BiLSTM 0.4052697709105894. Do not mix into primary table.
+- Prediction fields: y, probabilities, record_id, groups, primary, scalar
+  checkpoint_sha256, scalar run_fingerprint. Transformer fields include
+  class_names and prediction, no primary field (all primary). Its checkpoint
+  provenance is supplied by evaluation.json and frozen selection.json.
+
+Model identity and selection
+- LSTM benchmark is BiLSTM: two recurrent layers, hidden 256 per direction,
+  2330500 parameters. Directory retains original spelling bistm.
+- ResNet is resnet1d_wang, 473220 parameters.
+- Both trained 50 epochs, no early stopping, seed42, unweighted CE. Maximum
+  fold9 validation Macro-F1 chooses best, earlier epoch wins ties.
+- ResNet best epoch32, validation Macro-F1 0.4436788699889871,
+  checkpoint SHA256 5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674,
+  run fingerprint 9014778956590c90840d073bf02936fe29bfc7faf69285a11fda5a29ceed62b5.
+- BiLSTM best epoch28, validation Macro-F1 0.4415834089599827,
+  checkpoint SHA256 9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2,
+  run fingerprint 53d09a0986f6681ded9039fa5029341b2e971ad1f5e362a1c4065b7d5b35be02.
+- Baselines: batch128, drop_last true, AdamW cosine OneCycle, max LR ResNet
+  0.01 / BiLSTM0.001, weight decay0.01; BiLSTM clip0.25, ResNet no clip.
+- Transformer: batch64, drop_last false, AdamW constant LR0.0003, weight
+  decay0.01, clip1, early stop after47 epochs, best35. Training protocols differ.
+  This compares frozen trained systems, not a controlled architecture-only
+  experiment; do not attribute a score difference solely to architecture.
+
+Comparison requirements
+- Validate each selected checkpoint, frozen evaluation provenance, class order,
+  and source/config identities. Filter baseline primary first, then verify
+  Transformer exact record-ID, y and group equality (reindex only by unique IDs
+  if necessary; never silently intersect or discard records).
+- Use shared bootstrap draws for all three models and paired score differences.
+  Primary seeds are10042/10043/10044; only Georgia sensitivity seed is20044.
+- PTB bootstrap unit is official patient cluster (1604 unique patients).
+  Chapman one-record-per-patient groups8795. Georgia patient linkage unavailable:
+  use record-level bootstrap only and label this limitation explicitly.
+- Single-seed uncertainty reflects test sample resampling, not training variance.
+- No recommendation to retrain models or change frozen test decisions.
+
+Review status: baseline/source inspection complete.
+
+Independent comparison implementation review — 2026-12-05 America/Chicago
+Files reviewed read-only:
+compare_token_scale.py SHA256
+9521d3a64c77329cca9370b249bc2e6d6f1150db8b8ce9eea3bba5c849bd1c06
+compare_token_scale.sh SHA256
+182076415ec560729331c3098bbc807f4a919f80d1ddeb62639d91187dc4842c
+reused finalize_benchmark.py SHA256
+ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690
+
+Method: local sed/rg source inspection; compare actual frozen Transformer config
+and inspected remote baseline schema against assertions; bash -n wrapper passed.
+No inference/statistical run performed by this reviewer.
+
+Outcome: no critical alignment, bootstrap, provenance or schema compatibility
+issue found. Source validates Transformer config/data/source/checkpoint hashes,
+completed metrics and per-cohort copies, class order, probability/prediction
+consistency. Reused baseline loader validates completed baseline artifacts and
+checkpoint/cache fingerprints and exact baseline ID/label/group/mask equality.
+Exact record-ID sets are required before Transformer reindexing; post-alignment
+labels/groups must equal. Georgia primary mask applied before matching N8486.
+Macro-F1 recomputations must match frozen saved metrics to absolute1e-12.
+Shared group multiplicities across three models reproduce cluster resampling;
+baseline group dtype/order retained, seeds10042-10044, four fixed classes, and
+Transformer-minus-baseline difference direction correct. Output provenance and
+checksums retained; original baseline reports not overwritten. Bash wrapper logs
+command, environment, resource/job IDs, code hashes, errors and exit status and
+rejects execution outside the allocated compute nodes.
+
+Interpretation requirement communicated to parent: document differing training
+protocols in comparison README and avoid architecture-only causal superiority.
+This does not block running the comparison of existing frozen systems.

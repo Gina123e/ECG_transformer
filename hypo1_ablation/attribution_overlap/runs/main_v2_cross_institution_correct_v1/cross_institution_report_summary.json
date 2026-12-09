@@ -1,0 +1,90 @@
+{
+  "bootstrap_replicates": 1000,
+  "bootstrap_shared": "same group multiplicities across stages and references; same PTB replicate for both external comparisons",
+  "bootstrap_unit": "patient/group within each cohort and true class; multinomial G draws from G unique groups",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/analyze.py cross-institution-ig --cohorts test chapman_shaoxing georgia --steps 128 --max-steps 2048 --record-batch 4 --internal-batch 64 --bootstrap 1000 --seed 20261208 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/runs/main_v2_cross_institution_correct_v1 --device cuda --threads 8",
+  "comparisons_primary": 16,
+  "comparisons_sensitivity": 16,
+  "confidence_intervals": "nominal 95% percentile, finite draws only with valid counts reported; not simultaneous or multiplicity-adjusted",
+  "constant_profiles": "Spearman and top10 overlap undefined; mass overlap remains defined",
+  "correct_records": 10493,
+  "correct_records_by_cohort": {
+    "chapman_shaoxing": 5120,
+    "georgia": 4316,
+    "test": 1057
+  },
+  "figures": [
+    "figures/cross_institution_profiles_mean.png",
+    "figures/cross_institution_profiles_mean.pdf",
+    "figures/cross_institution_spearman_mean.png",
+    "figures/cross_institution_spearman_mean.pdf",
+    "figures/cross_institution_profiles_zero.png",
+    "figures/cross_institution_profiles_zero.pdf",
+    "figures/cross_institution_spearman_zero.png",
+    "figures/cross_institution_spearman_zero.pdf"
+  ],
+  "figures_png": 4,
+  "finished_at_utc": "2026-12-09T01:05:42.225587+00:00",
+  "fp32_correctness_disagreements": 12,
+  "input_files": {
+    "cohorts/chapman_shaoxing/metadata.npz": {
+      "bytes": 59028,
+      "sha256": "737930cf565f31b685a6e6becc58fbe04a06c6a2d74a6e28f390b4e7e35b8c1a"
+    },
+    "cohorts/chapman_shaoxing/patch_embedding_numerical.npz": {
+      "bytes": 15186258,
+      "sha256": "0f285653252dc0216b837261c9d76e5f9832620a45ac3ec79d64d8edd20ec1d6"
+    },
+    "cohorts/chapman_shaoxing/predictions.npz": {
+      "bytes": 213802,
+      "sha256": "2d93b837957efa36c78c3e699ecfd80581494ea7993ebdc2568041b0eae0ca24"
+    },
+    "cohorts/chapman_shaoxing/transformer_input_numerical.npz": {
+      "bytes": 15346117,
+      "sha256": "b8bbe28ff595519ee851e9f3dac5187cdb6c620fe75fab4353134f49f60b13da"
+    },
+    "cohorts/georgia/metadata.npz": {
+      "bytes": 48485,
+      "sha256": "c84711c606089e766d85ae29d92583147d2ae0c66d72fd18b44c4fffaa2a7ec2"
+    },
+    "cohorts/georgia/patch_embedding_numerical.npz": {
+      "bytes": 12739792,
+      "sha256": "352a44ab959af3322c473e3816cc978420219431489f8798e1afd13e1e76c69a"
+    },
+    "cohorts/georgia/predictions.npz": {
+      "bytes": 179229,
+      "sha256": "c41686b6895a2a556bf6d68f4eaf024dd9d01ad4d87b8aa71f1eff95c073b6ca"
+    },
+    "cohorts/georgia/transformer_input_numerical.npz": {
+      "bytes": 12861900,
+      "sha256": "f1dc3f2d850e829b276cd1cd0b22a6b8cf5263be5d1ceba10540f25611ecfad0"
+    },
+    "cohorts/test/metadata.npz": {
+      "bytes": 15011,
+      "sha256": "c5ce000781d7b1fdd0777a000a3ed18645815e20e1225db0fac8cfcf1b719939"
+    },
+    "cohorts/test/patch_embedding_numerical.npz": {
+      "bytes": 3145599,
+      "sha256": "23f8eb198924acb87364761216bc30ee7e9aa808db5fd7383c2b1efc185b6d4c"
+    },
+    "cohorts/test/predictions.npz": {
+      "bytes": 47738,
+      "sha256": "f76f896f16e8ebbf93e693742efab90e7641c479eac631d045c91a4e6ef99d00"
+    },
+    "cohorts/test/transformer_input_numerical.npz": {
+      "bytes": 3176130,
+      "sha256": "1eb0d27bdbff7e6895b11ab4a3a23031ed65b719a0d9fcb01d565ccf477de3ce"
+    },
+    "coverage.csv": {
+      "bytes": 706,
+      "sha256": "3dc16c2d3af82a587c47cc509f4f4d94f6154007a1e5fe36b49c80f5fe816a44"
+    }
+  },
+  "normalization": "per record sum_feature(abs(IG)), then divide by sum_patch; record-weighted mean within class and cohort",
+  "numpy": "2.2.5",
+  "pilot_only": false,
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "reference_cohort": "PTB-XL fold10 test",
+  "seed": 20261208,
+  "started_at_utc": "2026-12-09T01:05:21.700044+00:00"
+}

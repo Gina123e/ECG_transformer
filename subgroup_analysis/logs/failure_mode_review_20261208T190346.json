@@ -1,0 +1,388 @@
+{
+  "status": "PASS",
+  "scope": "Read-only review and exact count cross-check of existing results; no retraining, inference, bootstrap, waveform inspection or label changes.",
+  "frozen_output_hashes_verified": 30,
+  "frozen_source_hashes_verified": 4,
+  "record_rows_checked": 19137,
+  "groups": 94,
+  "metric_rows": 1880,
+  "confusion_rate_rows": 1504,
+  "difference_rows": 1320,
+  "model": {
+    "seed": 44,
+    "epoch": 11,
+    "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ]
+  },
+  "cohorts": {
+    "test": {
+      "n": 1798,
+      "errors": 741,
+      "alternate_positive_errors": 507,
+      "alternate_fraction": 0.6842105263157895,
+      "modes": [
+        {
+          "direction": "Normal -> STTC",
+          "numerator": 158,
+          "denominator": 1139,
+          "rate": 0.13871817383669885,
+          "ci_low": 0.11804221525892314,
+          "ci_high": 0.15918201140918128,
+          "predicted_class_originally_positive": 90
+        },
+        {
+          "direction": "HYP -> STTC",
+          "numerator": 69,
+          "denominator": 257,
+          "rate": 0.26848249027237353,
+          "ci_low": 0.2136991033160388,
+          "ci_high": 0.3228407026044821,
+          "predicted_class_originally_positive": 50
+        },
+        {
+          "direction": "CD -> STTC",
+          "numerator": 39,
+          "denominator": 176,
+          "rate": 0.2215909090909091,
+          "ci_low": 0.15696294010653503,
+          "ci_high": 0.28948536281532233,
+          "predicted_class_originally_positive": 19
+        }
+      ],
+      "label_groups": [
+        {
+          "group": "single_target",
+          "n": 827,
+          "error_rate": 0.15840386940749698
+        },
+        {
+          "group": "multiple_targets",
+          "n": 971,
+          "error_rate": 0.6282183316168898
+        }
+      ],
+      "ages": [
+        {
+          "group": "<40",
+          "n": 268,
+          "normal_fraction": 0.8432835820895522,
+          "error_rate": 0.20895522388059706,
+          "normal_recall": 0.9026548672566371
+        },
+        {
+          "group": ">=80",
+          "n": 233,
+          "normal_fraction": 0.36909871244635195,
+          "error_rate": 0.6051502145922747,
+          "normal_recall": 0.23255813953488372
+        }
+      ]
+    },
+    "chapman_shaoxing": {
+      "n": 8795,
+      "errors": 3675,
+      "alternate_positive_errors": 1513,
+      "alternate_fraction": 0.4117006802721088,
+      "modes": [
+        {
+          "direction": "Normal -> STTC",
+          "numerator": 885,
+          "denominator": 5616,
+          "rate": 0.15758547008547008,
+          "ci_low": 0.14803000096430924,
+          "ci_high": 0.16696496094950625,
+          "predicted_class_originally_positive": 404
+        },
+        {
+          "direction": "HYP -> STTC",
+          "numerator": 288,
+          "denominator": 795,
+          "rate": 0.3622641509433962,
+          "ci_low": 0.3304537497798133,
+          "ci_high": 0.39676919391369997,
+          "predicted_class_originally_positive": 175
+        },
+        {
+          "direction": "CD -> STTC",
+          "numerator": 500,
+          "denominator": 1145,
+          "rate": 0.4366812227074236,
+          "ci_low": 0.4085418476686939,
+          "ci_high": 0.46533467288911934,
+          "predicted_class_originally_positive": 159
+        }
+      ],
+      "label_groups": [
+        {
+          "group": "single_target",
+          "n": 5454,
+          "error_rate": 0.28657865786578657
+        },
+        {
+          "group": "multiple_targets",
+          "n": 3341,
+          "error_rate": 0.6321460640526788
+        }
+      ],
+      "ages": [
+        {
+          "group": "<40",
+          "n": 1246,
+          "normal_fraction": 0.7897271268057785,
+          "error_rate": 0.304975922953451,
+          "normal_recall": 0.801829268292683
+        },
+        {
+          "group": ">=80",
+          "n": 910,
+          "normal_fraction": 0.2846153846153846,
+          "error_rate": 0.5648351648351648,
+          "normal_recall": 0.3745173745173745
+        }
+      ]
+    },
+    "georgia": {
+      "n": 8486,
+      "errors": 4170,
+      "alternate_positive_errors": 1585,
+      "alternate_fraction": 0.3800959232613909,
+      "modes": [
+        {
+          "direction": "Normal -> STTC",
+          "numerator": 823,
+          "denominator": 3641,
+          "rate": 0.226036803076078,
+          "ci_low": 0.21326944216114477,
+          "ci_high": 0.23955203496312483,
+          "predicted_class_originally_positive": 314
+        },
+        {
+          "direction": "HYP -> STTC",
+          "numerator": 451,
+          "denominator": 1483,
+          "rate": 0.30411328388401887,
+          "ci_low": 0.2809907809091408,
+          "ci_high": 0.3276735472486245,
+          "predicted_class_originally_positive": 250
+        },
+        {
+          "direction": "CD -> STTC",
+          "numerator": 212,
+          "denominator": 1137,
+          "rate": 0.1864555848724714,
+          "ci_low": 0.16266558849955076,
+          "ci_high": 0.20903917670190778,
+          "predicted_class_originally_positive": 125
+        }
+      ],
+      "label_groups": [
+        {
+          "group": "single_target",
+          "n": 4985,
+          "error_rate": 0.38495486459378137
+        },
+        {
+          "group": "multiple_targets",
+          "n": 3501,
+          "error_rate": 0.6429591545272779
+        }
+      ],
+      "ages": [
+        {
+          "group": "<40",
+          "n": 961,
+          "normal_fraction": 0.6014568158168574,
+          "error_rate": 0.44016649323621226,
+          "normal_recall": 0.6747404844290658
+        },
+        {
+          "group": ">=80",
+          "n": 804,
+          "normal_fraction": 0.27611940298507465,
+          "error_rate": 0.5360696517412935,
+          "normal_recall": 0.3783783783783784
+        }
+      ]
+    }
+  },
+  "class_distribution": [
+    {
+      "dataset": "ptbxl_train",
+      "class": "Normal",
+      "n": "9249",
+      "fraction": "0.6511546043368065"
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "CD",
+      "n": "1383",
+      "fraction": "0.09736693889045339"
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "STTC",
+      "n": "1630",
+      "fraction": "0.1147564066460152"
+    },
+    {
+      "dataset": "ptbxl_train",
+      "class": "HYP",
+      "n": "1942",
+      "fraction": "0.13672205012672486"
+    },
+    {
+      "dataset": "ptbxl_validation",
+      "class": "Normal",
+      "n": "1130",
+      "fraction": "0.6323447118074986"
+    },
+    {
+      "dataset": "ptbxl_validation",
+      "class": "CD",
+      "n": "173",
+      "fraction": "0.09681029658645775"
+    },
+    {
+      "dataset": "ptbxl_validation",
+      "class": "STTC",
+      "n": "224",
+      "fraction": "0.12534974818130945"
+    },
+    {
+      "dataset": "ptbxl_validation",
+      "class": "HYP",
+      "n": "260",
+      "fraction": "0.1454952434247342"
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "Normal",
+      "n": "1139",
+      "fraction": "0.6334816462736373"
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "CD",
+      "n": "176",
+      "fraction": "0.09788654060066741"
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "STTC",
+      "n": "226",
+      "fraction": "0.12569521690767518"
+    },
+    {
+      "dataset": "ptbxl_test",
+      "class": "HYP",
+      "n": "257",
+      "fraction": "0.14293659621802002"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "Normal",
+      "n": "5616",
+      "fraction": "0.6385446276293348"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "CD",
+      "n": "1145",
+      "fraction": "0.13018760659465606"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "STTC",
+      "n": "1239",
+      "fraction": "0.14087549744172825"
+    },
+    {
+      "dataset": "chapman_shaoxing",
+      "class": "HYP",
+      "n": "795",
+      "fraction": "0.09039226833428084"
+    },
+    {
+      "dataset": "georgia",
+      "class": "Normal",
+      "n": "3641",
+      "fraction": "0.4290596276219656"
+    },
+    {
+      "dataset": "georgia",
+      "class": "CD",
+      "n": "1137",
+      "fraction": "0.13398538769738394"
+    },
+    {
+      "dataset": "georgia",
+      "class": "STTC",
+      "n": "2225",
+      "fraction": "0.2621965590384162"
+    },
+    {
+      "dataset": "georgia",
+      "class": "HYP",
+      "n": "1483",
+      "fraction": "0.17475842564223426"
+    }
+  ],
+  "quality_error_difference": {
+    "dataset": "test",
+    "analysis": "primary",
+    "dimension": "quality",
+    "group": "artifact_annotated",
+    "n_records": "405",
+    "n_bootstrap_units": "381",
+    "bootstrap_unit": "patient",
+    "all_four_classes_present": "True",
+    "sparse": "False",
+    "reference_dimension": "quality",
+    "reference_group": "no_artifact_annotation",
+    "reference_n_records": "1393",
+    "class": "all",
+    "metric": "error_rate",
+    "estimate": "-0.031584731417227285",
+    "difference_definition": "group minus reference",
+    "ci_low": "-0.08363977216794319",
+    "ci_high": "0.025607735177976754",
+    "n_valid_bootstrap": "1000",
+    "ci_status": "stable"
+  },
+  "unseen_test_sites_devices": [],
+  "interpretation": {
+    "strongest_evidence": "Some single-label errors predict another positive original target label; this is an evaluation-definition mismatch, not proof of incorrect clinical annotation.",
+    "distribution_shift": "Observed class-prevalence differences and class-conditional error changes; no isolation of waveform, site, device, or annotation causes.",
+    "imbalance": "Normal is the majority training class. HYP is not the rarest abnormal class; weighted training CE already used [1,2,5,2]. No controlled retraining establishes an imbalance effect.",
+    "unsupported": [
+      "Noise annotations cause increased errors",
+      "Unseen PTB devices explain errors",
+      "Sex has a consistent disadvantage across cohorts",
+      "Age or device causally determines errors",
+      "Every alternate-positive prediction should be relabelled correct"
+    ]
+  },
+  "source_manifest_sha256": "0a4e1de57f8c040370231cd59a31f057c4769af211bfca6479ca2d5a0fcfb804",
+  "input_hashes": {
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+    "subgroup_analysis/results/subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "subgroup_analysis/results/subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "subgroup_analysis/results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "subgroup_analysis/results/label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+    "subgroup_analysis/results/class_distribution.csv": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+    "subgroup_analysis/results/training_metadata_coverage.csv": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab",
+    "subgroup_analysis/results/subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "model/configs/best_hyperpara.selection.json": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653"
+  }
+}

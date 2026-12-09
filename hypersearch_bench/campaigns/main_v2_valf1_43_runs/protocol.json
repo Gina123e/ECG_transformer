@@ -1,0 +1,56 @@
+{
+  "collection_id": "main_v2_valf1_43_runs",
+  "counts": {
+    "origins": {
+      "fresh_hpo": 42,
+      "prior_compatible_retraining": 1
+    },
+    "parameter_weight_configurations": 37,
+    "recorded_epochs": 890,
+    "runs": 43,
+    "seed_counts": {
+      "42": 36,
+      "43": 3,
+      "44": 4
+    }
+  },
+  "early_stopping": {
+    "delta_threshold": null,
+    "initial_best": -1.0,
+    "max_epochs": 100,
+    "mode": "max",
+    "monitor": "validation_macro_f1",
+    "patience": 12,
+    "restore_best": true,
+    "strict_improvement": true
+  },
+  "fixed_candidate_replay_not_adaptive_search": true,
+  "loss_columns": [
+    "train_loss",
+    "train_eval_loss",
+    "validation_loss",
+    "test_loss"
+  ],
+  "observed_reference_environment": {
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "numpy": "2.2.5",
+    "python": "3.11.18",
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "ranking": "single-run full-precision fold9 validation_macro_f1 descending; original task/run ID ascending on ties",
+  "scope": "42 new HPO trials plus 1 earlier compatible strict-F1 retraining; original experiments unchanged",
+  "seed_is_candidate_parameter": true,
+  "shared_training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "test_used_for_selection": false
+}

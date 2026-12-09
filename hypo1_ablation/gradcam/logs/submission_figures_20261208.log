@@ -1,0 +1,27 @@
+START_UTC=2026-12-08T05:30:30Z
++ rsync -a hypo1_ablation/gradcam/gradcam.py hypo1_ablation/gradcam/plotting.py TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/
++ ssh -o BatchMode=yes TACC 'export HYPO1_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation; export HYPO1_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python; srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --nodes=1 --ntasks=1 --cpus-per-task=8 --gres=none --exact --exclusive --time=00:10:00 --job-name=gradcam_figures --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation env CUDA_VISIBLE_DEVICES= bash gradcam/run.slurm figures --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic --figure-output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam'
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.45% allocated...OK
+START_UTC=2026-12-08T05:30:33Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=15
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/gradcam.py figures --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic --figure-output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam 
+{"status": "completed", "figures": ["figures/mean_location_by_target_class.png", "figures/mean_location_by_target_class.pdf", "figures/examples_test.png", "figures/examples_test.pdf", "figures/examples_chapman_shaoxing.png", "figures/examples_chapman_shaoxing.pdf", "figures/examples_georgia.png", "figures/examples_georgia.pdf"]}
+END_UTC=2026-12-08T05:31:02Z EXIT_STATUS=0
++ rsync -a TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/figures/ hypo1_ablation/gradcam/figures/
++ rsync -a TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/logs/ hypo1_ablation/gradcam/logs/
++ rc=0
+++ date -u +%FT%TZ
++ printf 'END_UTC=%s EXIT_STATUS=%s\n' 2026-12-08T05:31:08Z 0
+END_UTC=2026-12-08T05:31:08Z EXIT_STATUS=0
++ exit 0

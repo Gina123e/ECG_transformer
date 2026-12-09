@@ -1,0 +1,76 @@
+TASK_START_UTC=2026-12-06T07:49:59.113556+00:00
+USER_AUTHORIZATION=Submit the agreed staged search; all hyperparameters judged by validation Macro-F1.
+INSPECTION=Read AGENTS, models README, frozen V10 model/trainer/launcher/config/selection/history and prior logs; no existing search/hparam implementation/result found.
+INITIAL_RESOURCE_CHECK=2026-12-06T07:48:55Z; allocation3646472 RUNNING gpu-a100-small v330-001; remaining1d16h32m; only .batch seen; no new allocation requested.
+INSPECTION_WARNING=squeue --steps format %R is invalid for steps; output retained: squeue: error: Invalid job step format specification: R. Read-only inventory otherwise succeeded; retry using %N.
+SEARCH_PLAN=R1 nine lr/wd pairs [1e-4,3e-4,1e-3]x[.001,.01,.05]; R2 top2 each dropout [.1,.2,.3,.4] adds6; R3 top2 FFN [512,1024,2048] adds4; global seed42 top2 addseeds43/44=23 total trainings; baseline rerun, no old test-based scoring.
+FIXED=D256 W2 2encoder 4heads CNN+SE+PE+onewayCLS+max; class weights train-only [1,6.68763557483731,5.674233128834356,4.762615859938208]; batch64 BF16 AdamW100epoch patience12 min_delta1e-4 ordinaryshuffle.
+OBJECTIVE=ordinary fold9 Macro-F1 for checkpoint, early stopping, stage promotion and final3seed mean; test/external accesses forbidden throughout search; fresh init for newtrial; --resume only for exact interruptedtrial.
+TIME_ESTIMATE=Prior D25635epochs~2minutes train;23trials expected45-90min after launch; up to~2hours if most reach100; provision4h step on existingA100. Setup/review separate.
+IMPLEMENTATION=one new main plus reproducible Bash/Slurm launcher; old files/read-only results remain unchanged; delegates implement and independently review data/protocol/code.
+LAUNCHER_SHA256=a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef
+RESOURCE_CHECK_RETRY=Exit0; corrected squeue step field %N; originalallocation idleonly.batch confirmed2026-12-06T07:50:02Z; raw log v10_w2_weighted_search_resource_check_2026-12-06.log.
+TIMING_EVIDENCE=35epoch old weighted history; median core train+val3.326763881s; median epoch completion interval3.5746375s.
+README_PREPARATION=Documented authorized23training staged search, validation-only policy, proposed command/resources/ETA, fixed settings, stage/seeds/selection, outputs/logs. Not yet submitted.
+LAUNCHER_SYNTAX_CHECK=bash -n models/search_patch25_v10_w2_weighted.slurm;exit0.
+LAUNCHER_INDEPENDENT_REVIEW=PASS resource/environment/paths/newlocks/durabletmux/no-testflags; final CLI match pending main creation.
+DATA_HELPER_INDEPENDENT_REVIEW=Avoid inspect_data (opens testmetadata) and weighted establish_experiment (externallabels/baseline metrics). Reuse restricted train/val audit + load_split only; 14204train/1787val, patient12685/1632; fold1-8/9.
+PREFLIGHT_SOURCE_SHA256={"models/cnn_transformer_nope.py": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29", "models/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "models/search_patch25_v10_w2_weighted.slurm": "a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef", "models/train_cnn_transformer_nope.py": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441", "models/train_patch25_transformer_v10_w2_weighted.py": "0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a"}
+PARTIAL_MAIN_REVIEW=First298lines independent read-only review: baseline constructor order matches frozenV10; FFN parameter formula valid; train/val-only NPZ access + fold/patient/record checks; planned GPU synthetic init/logit equivalence and BF16 loss/mask/pooling checks. Complete train/stage/resume review pending; no compute yet.
+REMOTE_SOURCE_CHECK=Exit0; four frozen source hashes and normalized manifest SHA match expected/local; details v10_w2_weighted_search_source_check_2026-12-06.log.
+TRAIN_AND_STAGE_REVIEW=Independent read-only review through623lines PASS; weighted epoch AST identical to frozen weighted trainer; init/optimizer/shuffle and strict best/independent patience preserved; exact trial resume optimizer/RNG/history/best; immutable stage plans/selections deterministic;19 global seed42 configurations then4additional seeds=23; final3seed sampleSD/mean ranking, no bestseed. CLI/main final review pending.
+PRELAUNCH_REVIEW_UTC=2026-12-06T07:54:22.839176+00:00
+FINAL_MAIN_REVIEW=Independent692line review PASS; no blocking defect. AST/bash-n PASS, weighted epoch AST exact original; restricted train/val label identity, baseline init/logit equivalence check, newFFN/dropout validations, recovery/stage fingerprint and all-history/top2/3seed mean rules verified; CLI matcheslauncher. GPU synthetic checks deferred to formal run.
+FROZEN_SOURCE_SHA256 f00ed3c627282880dff8a7e024ab5e388d9f8c27b6920f9ce4f3796ee57ee613 models/search_patch25_v10_w2_weighted.py
+FROZEN_SOURCE_SHA256 a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef models/search_patch25_v10_w2_weighted.slurm
+DEPLOY_COMMAND=scp newmain,newlauncher,updatedREADME TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/; verifyremoteSHA/resources then bash search_patch25_v10_w2_weighted.slurm --on-allocation 3646472.
+DEPLOY_EXIT=0; remote SHA256 matches main/launcher/README before launch.
+FORMAL_LAUNCH=2026-12-06T07:54:44Z /01:54:44 America/Chicago; bash search_patch25_v10_w2_weighted.slurm --on-allocation 3646472; tmux=eeg_v10_w2_weighted_search_3646472; node=v330-001; launcherexit0; actualstepcheckpending.
+SUBMISSION_LOG=v10_w2_weighted_search_submission_2026-12-06.log.
+ACTUAL_STEP_CONFIRMED=2026-12-06T07:54:57Z; step3646472.4 ecg_v10_w2_search RUNNING onv330-001; actualcomputecommand/environment/sourceSHA logged; imports/start complete.
+COMPLETION_TRACKER=Codex heartbeat automation id=d256 ACTIVE every10minutes in current chat; inspect job/progress/results, remainquietunlessactionable/failure/complete, verify and syncfinalvalidation-only results; pauseafterdelivery. Created successfully.
+FIRST_START_FAILURE=step3646472.4 FAILED exit1:0 start01:54:44/end01:55:05CT elapsed21s; synthetic_check weightedCE versus manual mismatch; no trial/search_plan/check.json created, no training performed. train/validation loaded only, no tests.
+FAILURE_PRESERVED=fullcompute/launchlogs synchronized; original f00ed3 source+launcher in logs/v10_w2_weighted_search_failed_start_3646472_4/; sacct+trace v10_w2_weighted_search_failure_3646472_4.log.
+DIAGNOSTIC_SOURCE=bbfdc244f0d27ad7dca88eeb9ee07ea4095c0e06baec947ee530090715b462e2; only synthetic logging added, original1e-5 assertion and training algorithm unchanged. Independent diagnostic reviewPASS; compare originalautocast withdisabledCUDAFP32 andCPUFP64 using same tensors.
+DIAGNOSTIC_COMMAND=bash search_patch25_v10_w2_weighted.slurm --on-allocation 3646472 --check-only; no ECG waveforms, no train/test; priorstepterminated.
+MONITOR_PAUSED=2026-12-06T07:57:26.508683+00:00; d256 temporarilyPAUSED while root diagnoses/retries, preventing concurrent recovery.
+
+REPAIR_REVIEW_UTC=2026-12-06T08:00:12.983153+00:00
+DIAGNOSTIC_STEP=3646472.5 start07:57:26/end07:57:46UTC FAILED1:0 expected retainedassert; check-only no waveform/training/test. Exact log v10_w2_weighted_search_loss_diagnostic_3646472_5.log.
+ROOT_CAUSE=PyTorch2.8 integer-target CE explicitly computes log_softmax in input BF16, then weighted NLL FP32; old synthetic reference pre-cast logits FP32. CE1.4063184261322021 versus oldmanual1.4043632745742798; FP64 oracle1.4043632897484946. BF16-rounded NLL [1.2578125,1.4375] yields exact CE when using FP32 weighted reduction.
+SOURCE_EVIDENCE=https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/native/LossNLL.cpp#L604-L610 ; https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/autocast_mode.h#L791-L867
+MINIMAL_REPAIR=Only synthetic manual reference native BF16 log_softmax thenFP32 weightedmean; tolerance1e-5 retained, FP32/F64 diagnostics retained. Formal weighted_training_epoch AST identical to frozen original. No model/training/selection changes. Independent reviewerPASS.
+REPAIRED_MAIN_SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185
+RETRY_POLICY=Fresh formal launch without --resume because no search_plan/check/trials existed after first2checkfailures. Prior failed sources/compute logs retained.
+
+RETRY_SUBMISSION=2026-12-06T08:00:29Z/02:00:29CT; sameauthorizedcommand noresume/check-only; remoteSHA verified; launcherexit0; step3646472.6 actualrunning v330-001.
+LOCAL_OBSERVER_ERRORS=First retry observer used zsh readonly variable status after SSH already returned, so local wrapperexit1; savedremote log confirms launchsuccess; corrected observer variable search_check_rc. squeue --steps %T unsupported warning retained; corrected inventory uses only%i,%M,%N. Neither changed/duplicated actual Slurm job.
+GPU_CHECK_PASS=2026-12-06T08:00:50.315639Z; baselineinitialtensors equal/logitserror0/params2868773; FFN2048/512/1024 nativeweightedlossmanualerror0; finiteBF16backward/nonzeroCNNCLSattentiongrads; fixedwindowisolationerror0; CLSresponds; patch[2,100,256],encoder[2,101,256]. Fullcheck.json synchronizedlocal.
+SEARCH_FINGERPRINT=cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4
+ACTUAL_TRAINING_CONFIRMED=2026-12-06T08:01:16Z; firstR1cfg_e090e0f2fa1d0874_seed42 completedepoch4; bestfold9macroF1=.4629817043514163; epochtrain+val3.3-3.7sec; SlurmRUNNING. Evidence v10_w2_weighted_search_first_training_2026-12-06.log.
+RETRY_ETA=45-90minutesfrom08:00:29UTC successfulstart; approx02:45-03:30America/Chicago; near2hoursifmost100epochs;4hourbudget.
+LOCAL_SYNC=All failedcompute/launch logs retained; current check,weights,plan,round1plan,sources,trialconfig/init/history synced excluding .pt; finalcheckpoint sync deferred tocompletedmonitor.
+README_UPDATED=2026-12-06T08:01:52.047297+00:00; actualstep/start/GPUproof/firstepoch/failurehistory/minimalrepair/hash/env/23runprotocol/ETA documented.
+
+ACTUAL_GPU_ARTIFACT_INDEPENDENT_REVIEW=PASS check/source/planfingerprint/9R1/19configs/23runs/train-onlyweights/validation-only/firsttrialfinite; checkSHA0ecfd3748387523c3aad046f09b44e7ff4e246199d0f2cc7c016aa712c882fec.
+COMPLETION_TRACKER_RESUMED=2026-12-06T08:02:08.575553+00:00; existingd256 ACTIVE every10min; updatedsuccessfulstep3646472.6/start/frozenSHA/searchfingerprint/failedcheckhistory; quietunlessfailure/actionable/completion; finalreports/checkpoints/README audit sync and notifythenpause.
+
+HEARTBEAT_CHECK_20261206T081233Z=step3646472.6 RUNNING elapsed00:12:04;6/23trialscomplete;round1 seventhtrialcfg_0001889c5faff33d_seed42 epoch25;progressfresh08:12:31Z/fingerprintunchanged;leaderfold9macroF1=.4913184113554533 lr.0003 wd.01 dropout.3 FFN2048 seed42. Baseline rerun matches previousvalscore exactly. Recentepochs finite3.3s;noerrors/nointervention/noresubmission/notestaccess. Detailedread-onlysnapshot v10_w2_weighted_search_monitor_20261206T081213Z.log; usernotification suppressed becausehealthy.
+
+HEARTBEAT_CHECK_20261206T082226Z=step3646472.6 RUNNING elapsed00:21:57;13/23trialscomplete;round2 currentcfg_ded915165ac8c627_seed42 epoch5;progressfresh08:22:24Z/fingerprintunchanged. All9R1complete plus4newR2complete; leaderboardbestfold9macroF1=.4913184113554533 unchanged. Recentloss/metricsfinite3.3s/epoch; noerrors/nointervention/noresubmission/notestaccess. Snapshot v10_w2_weighted_search_monitor_20261206T082213Z.log; usernotification suppressed becausehealthy.
+
+HEARTBEAT_CHECK_20261206T083228Z=step3646472.6 RUNNING elapsed00:32:00;19/23trialscomplete;all19seed42configscomplete;final_seeds currentcfg_afff05395cea14c7_seed43 epoch23;progressfresh08:32:26Z/fingerprintunchanged. Seed42leader lr.0003 wd.05 dropout.4 FFN512 validationmacroF1=.4918216596027322;baselinecfg_8297a439ab5f4435 second=.4913184113554533. Final3seedmeanselectionstillpending. Recentepochs finite3.2-3.3s;noerrors/nointervention/noresubmission/notestaccess. Snapshot v10_w2_weighted_search_monitor_20261206T083213Z.log; usernotification suppressed becausehealthyandunfinished.
+
+SEARCH_COMPLETION_DETECTED=2026-12-06T08:42:25Z; step3646472.6 COMPLETED0:0 start08:00:29/end08:36:20UTC elapsed00:35:51;23/23trials,19uniqueconfigs,593epochs; parentallocationretained.
+FINAL_SELECTED=cfg_8297a439ab5f4435 sameoriginalbaseline; lr.0003 wd.01 dropout.3 FFN2048; seeds42/43/44=.4913184113554533/.4757783691146984/.4728899130180107; bestepochs23/6/12;mean=.47999556449605413 sampleSD=.009911656794233604.
+OTHER_FINALIST=cfg_afff05395cea14c7 lr.0003 wd.05 dropout.4 FFN512;mean=.4790474611133475 sampleSD=.011200802706566787. Meanwinnerdifference=.0009481033827066 onlydescriptive; no claimofstatisticalsignificance. No bestseedchosen/noensembletested/no testevaluation.
+FINAL_ROOT_VERIFICATION=PASS six frozenlocal/remote-snapshot sourcehashes,searchidentity/trialidentities/finalartifacthashes,all23remotebestSHA and3localwinnerbestSHA,counts,seeds,mean/sampleSD; savedcompletion_validation.json.
+FINAL_INDEPENDENT_VERIFICATION=PASS R1/R2/R3candidateconstruction/top2promotions/global19finalists; all23history593epochs strict-best andpatience12/min_delta1e-4 replay; baseline35epochmetrics exactlysameoldfrozenhistory excepttiming; log v10_w2_weighted_search_independent_final_review_20261206.log.
+FINAL_SYNC=rsync completedmetadata/source/logs/selectedthreebest;35,716,255bytestotalresulttreesnapshot;last.ptandotherbestremainremote. Exactsynclog v10_w2_weighted_search_final_sync_20261206.log;fullfinalcompute/launcherlogs downloaded.
+FINAL_README_UPDATED=2026-12-06T08:45:18.068308+00:00;actualduration/exit/winner/seedtable/alternativemean/difference/protocol/checkpoints/validation/no-new-test recorded.
+
+MONITOR_COMPLETED_AND_PAUSED=2026-12-06T08:45:52.389674+00:00; existingheartbeatd256 updatedPAUSED afterverifiedcompletion, preservedotherfields, preventsduplicatecompletionnotifications. Userdeliverypreparedwithfinalhyperparameters/threevalMacroF1/meanSD/no-new-test; parentGPUallocationuncancelled.
+
+LOSS_SEARCH_REQUEST_REVIEW=2026-12-06T09:10:00.048657+00:00; user correctly notes previoussearch heldclassweightsfixed; requests candidates2/5 but per-classvsuniformcap unclear. Existingclasses Normal/CD/STTC/HYP weights1/6.68763557483731/5.674233128834356/4.762615859938208; TWOabove5(CD,STTC). Asyncclarificationpending: A independentCD/STTC{2,5,original},HYP{2,original},Normal1=18vectors(17new); B cap2/cap5=2newvectors. No newtraining/code mutation/submission; oldfrozenresults preserved. Independentread-onlyaudit of all-one D256W2baseline/protocolreuse requested; no testmetricsaccess.
+LOSS_SEARCH_REFERENCE_REVIEW=Independentread-onlyPASS: D256W2unweightedseed42 [1,1,1,1] samearchitecture/data/optimizer/trainingbudget/seed/precision;fold9best.4447664398479596 epoch14/26complete;historypatiencevalid/checkpointSHAvalid. Existingoriginalweightsseeds42/43/44 reusablewithfixedwinnerhyperparams. D128cap5notcomparableasD256cap5;otherhyperparamconfigsnotloss-onlycontrols. No testmetrics opened.
+LOSS_SEARCH_IMPLEMENTATION_SCOPE_PENDING=Keep oldsearch/source/23trials frozen; ifnewlosssearchconfirmed, reusefrozenmodules inone newloss-specific main+Bashlauncher. Fullfourweightvector inconfig/runfingerprint; train-count/rawratioaudits keptseparatefromcandidateweights; referencesread-only/source+config+checkpointSHA checked; no newcomputeuntilcandidateinterpretationclarified.

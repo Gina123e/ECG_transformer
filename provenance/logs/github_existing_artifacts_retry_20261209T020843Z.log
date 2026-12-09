@@ -1,0 +1,150 @@
+START_UTC 2026-12-09T02:08:43.058953+00:00 CPU_THREADS=1 GPU=none JOB_ID=local
+ENVIRONMENT 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)] macOS-26.7.3-arm64-arm-64bit
+REASON=Retry outside sandbox after process-substitution permission failure; preserve first attempt.
+COMMAND ['/Library/Developer/CommandLineTools/usr/bin/python3', '-m', 'unittest', 'discover', '-s', 'tests', '-v'] ECG_TORCH_TESTS=0 ECG_ARTIFACT_TESTS=1
+SOURCE_SHA256 tests/test_v2_training_archive.py 33edfe900f1173c3a00e2a30c2be9f02e07e706e0e8a1078bb42f54a782c0d81
+test_audit_rejects_changed_configuration_source_selection_or_checkpoint (test_hypersearch.HypersearchContracts) ... ok
+test_selection_rechecks_current_source_and_frozen_candidate_hashes (test_hypersearch.HypersearchContracts) ... ok
+test_selection_refuses_any_incomplete_candidate (test_hypersearch.HypersearchContracts) ... ok
+test_selection_uses_only_full_precision_validation_and_declared_tiebreaks (test_hypersearch.HypersearchContracts) ... ok
+test_valid_audit_uses_earliest_maximum_validation_epoch (test_hypersearch.HypersearchContracts) ... ok
+test_encoding_equals_shared_projection_of_explicit_disjoint_patches (test_main_model_v2.MainModelV2Contracts)
+All 100 positions, including both endpoints, use exactly 12 x 25 inputs. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_fixed_two_patch_attention_cannot_broadcast_cls_context (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_full_model_supports_finite_training_gradients (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_input_contract_rejects_silent_crop_padding_or_dimension_changes (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_patch_and_sample_independence_before_and_after_positions (test_main_model_v2.MainModelV2Contracts)
+Training normalization must not leak another patch or another sample. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_patch_gradient_support_covers_only_its_25_raw_timepoints (test_main_model_v2.MainModelV2Contracts)
+Detect overlap, padding, skipped endpoints, and batch-coupled normalization. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_positions_are_applied_once_before_neighbor_convolution (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_positions_distinguish_identical_patches_and_start_at_zero (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_readout_concatenates_cls_and_patch_only_maximum (test_main_model_v2.MainModelV2Contracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_adapter_inherits_frozen_model_and_only_overrides_required_methods (test_main_v2_ablation.AblationStructure) ... ok
+test_all_retained_parameters_have_finite_gradients (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_each_ablation_preserves_retained_initialization_and_rng (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_factory_passes_search_settings_and_rejects_invalid_ablation_without_rng (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_module_bypass_matches_manual_reference_and_preserves_shapes (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_no_transformer_cls_is_trainable_but_sample_independent (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_none_is_exact_complete_model_in_train_and_eval (test_main_v2_ablation.MainModelV2AblationContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_25_points_preserve_reference_initialization_and_train_eval_outputs (test_main_v2_patch_size.MainModelV2PatchSizeContracts)
+CPU exact parity includes RNG consumption and BatchNorm running state. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_5_point_encoder_equals_500_explicit_disjoint_projections (test_main_v2_patch_size.MainModelV2PatchSizeContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_5_point_encoding_and_positions_preserve_patch_and_sample_independence (test_main_v2_patch_size.MainModelV2PatchSizeContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_dynamic_mask_positions_and_two_layer_window_locality (test_main_v2_patch_size.MainModelV2PatchSizeContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_full_500_token_model_applies_pe_once_and_has_finite_training_gradients (test_main_v2_patch_size.MainModelV2PatchSizeContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_invalid_patch_size_and_fixed_input_contract_fail_explicitly (test_main_v2_patch_size.MainModelV2PatchSizeContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_defaults_preserve_initial_tensors_rng_and_eval_train_logits (test_main_v2_search.MainModelV2SearchContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_invalid_parameters_fail_before_consuming_rng (test_main_v2_search.MainModelV2SearchContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_varied_ffn_dropout_shapes_and_finite_gradients (test_main_v2_search.MainModelV2SearchContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_w2_mask_and_one_way_encoder_locality_survive_parameterization (test_main_v2_search.MainModelV2SearchContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_computation_methods_are_inherited (test_main_v2_search.SearchAdapterStructure) ... ok
+test_01_sources_and_actual_official_constructors (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_02_seeded_initialization_and_bidirectional_state_mapping (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_03_eval_outputs_at_short_odd_and_full_input_lengths (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_04_train_rng_loss_gradients_buffers_and_adamw_update (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_05_mapping_rejects_missing_extra_shape_and_dtype (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_06_official_unidirectional_lstm_is_separate_supported_model (test_ptbxl_official.OfficialPTBXLContracts) ... skipped 'use tests/validate.slurm in the CPU verification environment'
+test_data_manifest_is_original_frozen_input (test_repository.RepositoryContracts) ... ok
+test_matched_settings_are_original_main_settings (test_repository.RepositoryContracts) ... ok
+test_registry_factories_and_architecture_sources_exist (test_repository.RepositoryContracts) ... ok
+test_selected_history_and_checkpoint_selection (test_repository.RepositoryContracts) ... ok
+test_native_completion_waits_for_all_attempts_and_matches_full_identity (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_full_search42_and_all_run_winner (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_full_search44_and_all_run_winner (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_hp_seed_expansion_selects_single_run_not_group_average (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_placement_limits_two_workers_per_unique_node (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_prepare_fresh_source_bound_roundtrip_and_six_slots (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_ranking_ties_use_task_key_and_ignores_test_diagnostics (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_reserve_dispatch_exact_slots_and_duplicate_rejection (test_sequential_search.NativeSixSearchTests) ... ok
+test_native_six_processes_claim_any_task_without_duplicates (test_sequential_search.NativeSixSearchTests) ... ok
+test_strict_f1_audit_rejects_premature_stop_accepts_tiny_increase_and_max100 (test_sequential_search.NativeSixSearchTests) ... ok
+test_strict_f1_audit_replays_global_best_and_three_observational_losses (test_sequential_search.NativeSixSearchTests) ... ok
+test_strict_f1_audit_requires_loss_columns_and_declared_observations (test_sequential_search.NativeSixSearchTests) ... ok
+test_audit_history_checkpoint_and_config_hash_rejection (test_sequential_search.SequentialSearchTests) ... ok
+test_canonical_frozen_roundtrip_and_historical_ties (test_sequential_search.SequentialSearchTests) ... ok
+test_fresh_ratio_inside_top2_finalizes42_new_results (test_sequential_search.SequentialSearchTests) ... ok
+test_fresh_ratio_outside_top2_finalizes44_new_results (test_sequential_search.SequentialSearchTests) ... ok
+test_frozen_and_helper_processes_claim_concurrently_without_duplicates (test_sequential_search.SequentialSearchTests) ... ok
+test_frozen_and_helper_stage_transitions_are_identical (test_sequential_search.SequentialSearchTests) ... ok
+test_frozen_finalizer_accepts_helper_compatible_fresh_results (test_sequential_search.SequentialSearchTests) ... ok
+test_frozen_original_reference_evidence_is_enforced (test_sequential_search.SequentialSearchTests) ... ok
+test_helper_and_frozen_workers_share_claims_without_changing_tasks (test_sequential_search.SequentialSearchTests) ... ok
+test_helper_result_is_identical_to_frozen_audit_and_commit (test_sequential_search.SequentialSearchTests) ... ok
+test_helper_skips_current_execution_even_without_claim (test_sequential_search.SequentialSearchTests) ... ok
+test_hp_confirmation_pool_includes_all19_not_only_r3 (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_releases_when_body_fails (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_serializes_two_processes_without_lost_updates (test_sequential_search.SequentialSearchTests) ... ok
+test_metadata_lock_timeout_preserves_current_owner (test_sequential_search.SequentialSearchTests) ... ok
+test_new_campaign_namespace_and_immutable_trial_config (test_sequential_search.SequentialSearchTests) ... ok
+test_peer_failure_stops_active_child_and_preserves_attempt (test_sequential_search.SequentialSearchTests) ... ok
+test_prepare_fresh_r1_uses_explicit_base_and_no_external_dependency (test_sequential_search.SequentialSearchTests) ... ok
+test_prepare_then_load_real_json_roundtrip (test_sequential_search.SequentialSearchTests) ... ok
+test_ratio_inside_top2_produces42_results (test_sequential_search.SequentialSearchTests) ... ok
+test_ratio_outside_top2_produces44_results_and_retains_ratio (test_sequential_search.SequentialSearchTests) ... ok
+test_resume_lease_and_failure_reset_keep_other_worker_waiting (test_sequential_search.SequentialSearchTests) ... ok
+test_runtime_extension_pins_manifest_snapshots_canonical_and_owners (test_sequential_search.SequentialSearchTests) ... ok
+test_runtime_revision_preserves_training_sources_and_both_snapshots (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_affinity_observation_keeps_site_full32_core_mask (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_extension_pins_prior_helper_and_unique_placements (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_placement_allows_only_designated_existing_and_current_steps (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_placement_rejects_duplicate_helper_and_third_worker (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_registration_rechecks_slot_under_metadata_lock (test_sequential_search.SequentialSearchTests) ... ok
+test_shared_wrapper_overlap_slot_lock_and_unrelated_step_rejection (test_sequential_search.SequentialSearchTests) ... ok
+test_six_mixed_version_processes_claim_without_duplicate_or_task_change (test_sequential_search.SequentialSearchTests) ... ok
+test_stage_barriers_replay_and_no_r1_dispatch (test_sequential_search.SequentialSearchTests) ... ok
+test_stale_heartbeat_fails_even_when_slurm_step_still_alive (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_audit_checkpoint_tie_keeps_earlier_epoch (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_audit_f1_and_validation_loss_cannot_reset_patience (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_audit_maximum100_epochs_is_valid (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_audit_rejects_premature_stop (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_audit_tiny_decrease_resets_no_delta_threshold (test_sequential_search.SequentialSearchTests) ... ok
+test_training_loss_policy_rejects_delta_and_validation_loss_stopping (test_sequential_search.SequentialSearchTests) ... ok
+test_all_implemented_config_factories_forward (test_training.SyntheticTrainingContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_diagnostics_verify_test_bytes_only_when_explicitly_enabled (test_training.SyntheticTrainingContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_fit_diagnostics_preserve_updates_and_monitors_and_record_truthful_metadata (test_training.SyntheticTrainingContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_gaussian_noise_has_replayable_dedicated_rng (test_training.SyntheticTrainingContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_interrupted_checkpoint_resume_matches_uninterrupted_training (test_training.SyntheticTrainingContracts)
+Exercise the real fit loop on five synthetic ECG-shaped records. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_loss_diagnostics_preserve_complete_rng_modes_bn_gradients_and_next_update (test_training.SyntheticTrainingContracts) ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_main_initial_tensors_equal_frozen_search_constructor (test_training.SyntheticTrainingContracts)
+Execute only the original factory AST, never its search/main script. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_validation_f1_fit_restores_full_best_state_and_resumes_true_last_state (test_training.SyntheticTrainingContracts)
+F1 alone stops; diagnostics and later loss decreases cannot select weights. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_weighted_epoch_preserves_frozen_native_precision_path (test_training.SyntheticTrainingContracts)
+An added logits.float() would change historical BF16 CE semantics. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_weighted_objective_and_updates_against_logsumexp_oracle (test_training.SyntheticTrainingContracts)
+Check unequal class weights and an incomplete final batch independently. ... skipped 'set ECG_TORCH_TESTS=1 in an allocated compute environment'
+test_checkpoint_uses_validation_f1_and_keeps_earlier_tie (test_training.TrainingLossStoppingContracts) ... ok
+test_current_training_rejects_legacy_or_delta_based_configuration (test_training.TrainingLossStoppingContracts) ... ok
+test_diagnostic_policy_is_explicit_and_default_data_metadata_unchanged (test_training.TrainingLossStoppingContracts) ... ok
+test_flat_training_loss_stops_after_twelve_epochs_despite_validation_improvement (test_training.TrainingLossStoppingContracts) ... ok
+test_maximum_epoch_limit_stops_continuously_decreasing_training_loss (test_training.TrainingLossStoppingContracts) ... ok
+test_nonfinite_losses_or_f1_are_rejected_before_state_changes (test_training.TrainingLossStoppingContracts) ... ok
+test_serialized_resume_preserves_training_minimum_and_checkpoint_decision (test_training.TrainingLossStoppingContracts) ... ok
+test_smallest_representable_strict_decrease_resets_patience (test_training.TrainingLossStoppingContracts) ... ok
+test_training_loss_decrease_continues_when_validation_worsens (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_f1_best_epoch_eleven_stops_at_twenty_three_and_resumes (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_f1_epoch_limit_can_stop_before_patience (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_f1_tiny_global_improvement_resets_eleven_bad_epochs (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_f1_zero_first_epoch_ties_declines_and_global_best (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_loss_monitor_keeps_f1_checkpoint_and_distinct_losses_on_resume (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_monitor_initial_100_and_equality_stop_at_twelve (test_training.TrainingLossStoppingContracts) ... ok
+test_validation_monitor_uses_global_best_and_accepts_tiny_improvement (test_training.TrainingLossStoppingContracts) ... ok
+test_01_real_counts_and_single_run_maximum (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_02_relocated_cli_without_original_model_runs (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_03_report_rebuild_is_byte_identical (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_04_history_byte_tampering_rejected (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_05_manifest_path_escape_rejected (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_06_external_symlink_rejected_even_for_identical_bytes (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_07_all_checkpoint_policy_refuses_missing_weights (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_08_available_checkpoint_policy_hashes_two_unique_runs (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_09_plan_has_exactly_43_commands_and_creates_no_output (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+test_10_replay_worker_refuses_non_slurm_before_subprocess (test_v2_training_archive.PortableV2TrainingArchiveTests) ... ok
+
+----------------------------------------------------------------------
+Ran 129 tests in 6.000s
+
+OK (skipped=41)
+END_UTC 2026-12-09T02:08:49.219312+00:00 EXIT_STATUS 0

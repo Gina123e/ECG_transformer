@@ -1,0 +1,7 @@
+START_UTC=2026-12-08T08:44:12.198439+00:00
+COMMAND=Python stdlib mkdir, archive original audit source, rename existing plan/code/results/logs, verify SHA256 before/after
+RESOURCES=filesystem-only JOB_ID=not_submitted
+MOVES_VERIFIED=7
+EXIT_STATUS=0
+VALIDATION=["moved historical results/logs byte-identical", "original script snapshot hash verified", "embedded Python audit logic unchanged", "bash -n passed", "current navigation links resolve", "old active paths removed"]
+END_UTC=2026-12-08T08:45:38.213843+00:00 EXIT_STATUS=0

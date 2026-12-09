@@ -1,0 +1,16 @@
+START_UTC=2026-12-07T17:58:19Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=1 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_1_job_3648681_step_nostep_20261207T175819Z_1362333.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_valf1_earlystop_search --worker-index 1 
+RESOURCES=8_CPU_threads_per_worker_GPU_shared_when_native6_or_extension_shared_mode_MAX12hours NATIVE_SIX_WORKERS=1 PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+7f492f86abd39bf73ea4b54ee1bf3ea7414235cbe59180bfa8795d3a5a7fe150  hypersearch_bench/sequential_search.py
+806e9a23b7de908b9e544ae1280f0d2dc5c1477852abcd428adb076a0885517a  hypersearch_bench/sequential_search.slurm
+454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+2026-12-07 17:58:19,297Z INFO [node_login1_worker_1_job_local_step_none] START mode=launch-check command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py launch-check --campaign hypersearch_bench/campaigns/main_v2_valf1_earlystop_search --worker-index 1 --allocation-id 3648681 --node v330-004 --active-steps '' --launch-token eb71d9bb91634dbda6a81667dbcf3799 --reserve-launch python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=7f492f86abd39bf73ea4b54ee1bf3ea7414235cbe59180bfa8795d3a5a7fe150 job=None step=None hostname=login1.ls6.tacc.utexas.edu log=hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/logs/login1/orchestrator_launch-check_node_login1_worker_1_job_local_step_none_20261207T175819.295387Z_1362403.log
+2026-12-07 17:58:19,373Z INFO [node_login1_worker_1_job_local_step_none] SHARED_PLACEMENT_CHECK_PASSED worker=1 allocation=3648681 node=v330-004
+2026-12-07 17:58:19,373Z INFO [node_login1_worker_1_job_local_step_none] END mode=launch-check exit_status=0
+QUEUED_UTC=2026-12-07T17:58:19Z TMUX=ecg_v2_dab0d617af_worker_1 ALLOCATION=3648681 NODE=v330-004
+END_UTC=2026-12-07T17:58:19Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+LAUNCH_PHASE_OUTCOME=hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/launches/outcomes/worker_1/eb71d9bb91634dbda6a81667dbcf3799/on-allocation_login1_1362333.json

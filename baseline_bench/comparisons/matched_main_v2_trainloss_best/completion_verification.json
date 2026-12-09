@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "created_at_chicago": "2026-12-07T05:13:18.840598-06:00",
+  "reports": {
+    "matched_main_v2_trainloss_best": {
+      "status": "passed",
+      "manifest_sha256": "527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d",
+      "report_fingerprint": "7746d046c6bfbff20edf7414eaa4aefe24aa80c7d66141daa1fa85e96bf154d7",
+      "input_hashes_verified": 32,
+      "output_hashes_verified": 5,
+      "cohort_model_groups": 9,
+      "bootstrap_repetitions": 1000,
+      "expected_training_seed": 44,
+      "cohort_counts": [
+        1798,
+        8795,
+        8486
+      ],
+      "finished_at_utc": "2026-12-07T11:06:22.393332+00:00"
+    },
+    "main_v2_patch_size_benchmark": {
+      "status": "passed",
+      "manifest_sha256": "2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81",
+      "report_fingerprint": "aae873da63c81bd28fa47ca885116009fa517cde9ced63cfd19a39dc91af64c5",
+      "input_hashes_verified": 22,
+      "output_hashes_verified": 5,
+      "cohort_model_groups": 6,
+      "bootstrap_repetitions": 1000,
+      "expected_training_seed": 44,
+      "cohort_counts": [
+        1798,
+        8795,
+        8486
+      ],
+      "finished_at_utc": "2026-12-07T11:04:47.981722+00:00"
+    }
+  },
+  "steps": {
+    "3646472.23": "COMPLETED 0:0",
+    "3648681.19": "COMPLETED 0:0",
+    "3649318.4": "COMPLETED 0:0",
+    "3648681.22": "COMPLETED 0:0"
+  },
+  "slurm_evidence": "Final read-only sacct/attempt gates in existing followup and patch-size logs; no repeated submission",
+  "statistics_source_sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+  "summary_sha256": {
+    "baseline_bench/comparisons/matched_main_v2_trainloss_best/SUMMARY.md": "bbd9d373b5ee13be611b82ab698eb937189d01fa28d9ac7b613e3b19ea03e79c",
+    "baseline_bench/comparisons/main_v2_patch_size_benchmark/SUMMARY.md": "0258537f2da1310a0fa5d69bb16063d441f256ca2d70a10265b9b4782cfcc15c"
+  },
+  "audit_sha256": {
+    "baseline_bench/comparisons/matched_main_v2_trainloss_best/bilstm_independent_audit.json": "8bb3122790c388baf7e5657ee4cb7cd2b82a9a5c5e39c95026d67649789e1cac",
+    "baseline_bench/comparisons/matched_main_v2_trainloss_best/report_independent_audit.json": "f87643e64f99c7829909d97f6bd6358edbdcb1e4551074efa907a1682a25f37e",
+    "baseline_bench/comparisons/main_v2_patch_size_benchmark/independent_audit.json": "a2175ff2899d54662e879791e1ac2557716202c94be7cbda8b409f784d5d56c1"
+  },
+  "summary_review_correction": "Removed three-model baseline dropout wording copied into patch-only methods; both patch variants use dropout0.3. No frozen statistical output changed."
+}

@@ -1,0 +1,263 @@
+REPRODUCIBLE_PHASE1_COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 (run from project root; inline code below)
+from pathlib import Path
+import ast, hashlib, json, platform, sys
+from datetime import datetime, timezone
+import numpy as np
+R=Path.cwd(); E=R/'models/results/patch25_v10_w2_selected_test'; S=R/'models/results/patch25_v10_w2_loss_weight_search'
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def fingerprint(v): return hashlib.sha256(json.dumps(v,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+print('PHASE=initial_plan_and_completed_cache_review START_UTC='+datetime.now(timezone.utc).isoformat())
+print('REVIEW_ENVIRONMENT',sys.version.replace('\n',' '),'numpy='+np.__version__,platform.platform())
+P=read(E/'evaluation_plan.json'); I=P['identity']
+assert fingerprint(I)==P['evaluation_fingerprint']
+assert I['experiment']=='frozen_selected_D256_W2_three_seed_test' and I['weight_id']=='weights_5a508720514921fd'
+assert I['seeds']==[42,43,44] and I['class_names']==['Normal','CD','STTC','HYP']
+assert I['fixed_hyperparameters']=={'lr':.0003,'weight_decay':.01,'dropout':.3,'feedforward':2048}
+assert I['training_loss_weights']==[1,5,2,9249/1942]
+F=read(S/'selection.json')
+assert sha(S/'selection.json')==I['final_selection_sha256']=='5452d31451ea88e86c26f25dfc323e572571639fdd12489dbd7f8f0bca4fbeb2'
+assert F['selected_weight_id']==I['weight_id'] and F['selected_seed_set']==I['seeds'] and F['selected_seed'] is None
+assert F['complete'] and F['validation_only'] and not F['test_access']
+assert len(I['references'])==3
+refs={}
+for ref in I['references']:
+ seed=ref['seed']; assert seed in [42,43,44] and seed not in refs; refs[seed]=ref
+ T=S/'trials'/f"weights_5a508720514921fd_seed{seed}"
+ C=read(T/'config.json'); Q=read(T/'selection.json')
+ assert ref['selection']==Q and ref['config_sha256']==sha(T/'config.json') and ref['selection_sha256']==sha(T/'selection.json')
+ assert Q['seed']==C['identity']['seed']==seed
+ assert fingerprint(C['identity'])==Q['run_fingerprint']==C['run_fingerprint']
+ assert Q['loss_weights']==I['training_loss_weights'] and C['identity']['fixed_hyperparameters']==I['fixed_hyperparameters']
+ assert Q['best_epoch']=={42:19,43:9,44:3}[seed]
+ assert sha(T/'best.pt')==Q['best_checkpoint_sha256']
+ row=next(x for x in F['selected_checkpoints'] if x['seed']==seed)
+ assert row['sha256']==Q['best_checkpoint_sha256'] and row['selection_sha256']==ref['selection_sha256']
+ assert Path(ref['checkpoint']).parts[-3:]==('trials',T.name,'best.pt')
+ assert C['identity']['data']['manifest_sha256']==I['data']['manifest_sha256']
+ assert C['identity']['data']['stats_id']==I['data']['stats_id']
+ for split in ['train','validation']: assert C['identity']['data']['recorded_split_sha256'][split]==I['data']['split_hashes'][split]
+ if (E/f'seed{seed}'/'checkpoint_reference.json').exists(): assert read(E/f'seed{seed}'/'checkpoint_reference.json')==ref
+for name,source in I['sources'].items():
+ assert source['sha256']==sha(E/'source_snapshot'/name)==sha(R/'models'/name),name
+assert len(I['sources'])==5
+source=(E/'source_snapshot/evaluate_patch25_v10_w2_selected.py').read_text()
+ast.parse(source)
+assert 'value = json.loads(h.canonical(value))' in source and 'identity = json.loads(h.canonical(identity))' in source
+assert source.index("h.write_json(output/'summary.json',result)")>source.index("h.atomic_write(output/'final_report.md'")
+print('PASS: canonical plan fingerprint, both resume fixes, five source snapshots/current files, frozen final selection and all three seed references/checkpoint SHA verified.')
+print('PLAN_FINGERPRINT',P['evaluation_fingerprint'],'PLAN_SHA256',sha(E/'evaluation_plan.json'))
+print('ORIGINAL_EVALUATION_ENVIRONMENT',json.dumps(P['environment'],sort_keys=True))
+D=I['data'];assert D['counts']=={'train':14204,'validation':1787,'test':1798}
+assert D['patient_counts']=={'train':12685,'validation':1632,'test':1604} and D['patient_splits_disjoint']
+assert D['manifest_sha256']=='63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9'
+assert D['stats_id']=='3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5'
+assert I['evaluation']['batch_size']==64 and I['evaluation']['precision']=='bf16' and I['evaluation']['workers']==0 and I['evaluation']['threads']==8
+external={}
+for name,n,raw,counts in [('chapman_shaoxing',8795,8795,[5616,1145,1239,795]),('georgia',8486,8544,[3641,1137,2225,1483])]:
+ C=read(E/(name+'_cohort.json')); A=C['audit']; entry=I['external_cohorts'][name]
+ assert A==entry['audit']; assert A['reference_partition']=='all' and A['crop']=='first_2500_samples'
+ assert len(C['selected'])==raw and A['selected_records']==raw
+ ids=np.asarray([r['record_id'] for r in C['selected']]);y=np.asarray([r['y'] for r in C['selected']],dtype=np.int64)
+ mask=np.asarray([not r['all_indicators_zero'] for r in C['selected']],dtype=bool)
+ assert len(set(ids.tolist()))==raw and mask.sum()==n and A['primary_records']==n and A['selected_all_indicators_zero']==raw-n
+ assert np.bincount(y[mask],minlength=4).tolist()==counts
+ assert A['primary_class_counts']==dict(zip(I['class_names'],counts))
+ assert A['class_names']==I['class_names'] and A['stats_id']==D['stats_id']
+ # Metadata-only original protocol audit; no historical test scores or predictions read.
+ prior=read(R/'models/results/patch25_v10_w2_weighted_seed42/w2_seed42'/(name+'_cohort.json'))
+ assert C==prior
+ external[name]=(ids,y,mask)
+print('PASS: cohort audits unchanged from committed protocol; Chapman 8795/all primary, Georgia 8544 selected minus 58 all-zero = 8486 primary; exact class counts verified.')
+complete=[]
+for seed in [42,43,44]:
+ seed_dir=E/f'seed{seed}';auditpath=seed_dir/'evaluation.json'
+ if not auditpath.exists(): continue
+ audit=read(auditpath)
+ for name,a in audit.items():
+  cache=seed_dir/(name+'_predictions.npz')
+  if a.get('status')!='completed' or not cache.exists():
+   print('PENDING_ALLOWED',seed,name,a.get('status'));continue
+  with np.load(cache,allow_pickle=False) as z:
+   assert z['checkpoint_sha256'].item()==a['checkpoint_sha256']==refs[seed]['selection']['best_checkpoint_sha256']
+   assert z['run_fingerprint'].item()==refs[seed]['selection']['run_fingerprint']
+   y=z['y'];prob=z['probabilities'];ids=z['record_id'];groups=z['groups'];mask=z['primary']
+   assert y.ndim==1 and y.dtype==np.int64 and np.isin(y,range(4)).all()
+   assert prob.shape==(len(y),4) and np.isfinite(prob).all() and ((prob>=0)&(prob<=1)).all() and np.allclose(prob.sum(1),1,atol=1e-5)
+   assert ids.shape==groups.shape==mask.shape==y.shape and mask.dtype==np.bool_
+   assert len(np.unique(ids))==len(ids) and all(str(g).strip().lower() not in ('','nan','none','null') for g in groups)
+   if name=='test': assert len(y)==1798 and mask.all() and len(np.unique(groups))==1604
+   else:
+    exids,exy,exmask=external[name]
+    assert np.array_equal(ids,exids) and np.array_equal(y,exy) and np.array_equal(mask,exmask) and np.array_equal(groups,ids)
+   truth=y[mask];pred=prob[mask].argmax(1)
+   cm=np.bincount(4*truth+pred,minlength=16).reshape(4,4);den=cm.sum(1)+cm.sum(0)
+   f1=np.divide(2*cm.diagonal(),den,out=np.zeros(4),where=den>0)
+   complete.append((seed,name,float(f1.mean())))
+   print('COMPLETED_CACHE_PASS',seed,name,'n_primary='+str(mask.sum()),'macro_f1='+str(float(f1.mean())),'sha256='+sha(cache))
+assert complete
+print('PHASE_STATUS=PASS completed_caches_verified='+str(len(complete))+'; missing or in-progress caches intentionally not required.')
+print('END_UTC='+datetime.now(timezone.utc).isoformat())
+PHASE=initial_plan_and_completed_cache_review START_UTC=2026-12-07T03:16:19.419888+00:00
+REVIEW_ENVIRONMENT 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] numpy=2.3.5 macOS-26.7.3-arm64-arm-64bit
+PASS: canonical plan fingerprint, both resume fixes, five source snapshots/current files, frozen final selection and all three seed references/checkpoint SHA verified.
+PLAN_FINGERPRINT 1aa8407742f290bf4e201eb813812c3c3a476d1c3726fc2fc30155bf86071125 PLAN_SHA256 ea7d6ec968dbcf87f09370a0e12d3c2e72e43dbdd175b133afb00049214f8e47
+ORIGINAL_EVALUATION_ENVIRONMENT {"cpu_count": 32, "cuda_runtime": "12.6", "cudnn": 91002, "device": "cuda", "gpu": "NVIDIA A100-PCIE-40GB", "gpu_bytes": 42406903808, "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18", "resources": {"OMP_NUM_THREADS": "8", "SLURM_COMMAND": "srun", "SLURM_CONF": "/etc/slurm/slurm.conf", "SLURM_CPUS_ON_NODE": "8", "SLURM_CPUS_PER_TASK": "8", "SLURM_DISTRIBUTION": "cyclic", "SLURM_GTIDS": "0", "SLURM_JOBID": "3646472", "SLURM_JOB_CPUS_PER_NODE": "32", "SLURM_JOB_END_TIME": "1796689301", "SLURM_JOB_GID": "828562", "SLURM_JOB_ID": "3646472", "SLURM_JOB_NAME": "ecg_v10_w2_test", "SLURM_JOB_NODELIST": "v330-001", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_JOB_START_TIME": "1796516501", "SLURM_JOB_UID": "906882", "SLURM_JOB_USER": "jiafeng24", "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81", "SLURM_LOCALID": "0", "SLURM_NNODES": "1", "SLURM_NODEID": "0", "SLURM_NODELIST": "v330-001", "SLURM_NPROCS": "1", "SLURM_NTASKS": "1", "SLURM_PRIO_PROCESS": "19", "SLURM_PROCID": "0", "SLURM_QUEUE": "gpu-a100-small", "SLURM_SRUN_COMM_HOST": "129.114.40.81", "SLURM_SRUN_COMM_PORT": "35243", "SLURM_STEPID": "8", "SLURM_STEP_ID": "8", "SLURM_STEP_LAUNCHER_PORT": "35243", "SLURM_STEP_NODELIST": "v330-001", "SLURM_STEP_NUM_NODES": "1", "SLURM_STEP_NUM_TASKS": "1", "SLURM_STEP_TASKS_PER_NODE": "1", "SLURM_TACC_ACCOUNT": "MCB25081", "SLURM_TACC_CORES": "1", "SLURM_TACC_JOBNAME": "ecg_v10_w2_test", "SLURM_TACC_NCORES_SET": "1", "SLURM_TACC_NNODES_SET": "1", "SLURM_TACC_NODES": "1", "SLURM_TACC_RUNLIMIT_MINS": "30", "SLURM_TASKS_PER_NODE": "1", "SLURM_TASK_PID": "681480", "SLURM_TOPOLOGY_ADDR": "v330-001", "SLURM_TOPOLOGY_ADDR_PATTERN": "node", "SLURM_TRES_PER_TASK": "cpu:8", "SLURM_UMASK": "0077"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126", "torch_threads": 8}
+PASS: cohort audits unchanged from committed protocol; Chapman 8795/all primary, Georgia 8544 selected minus 58 all-zero = 8486 primary; exact class counts verified.
+PENDING_ALLOWED 42 chapman_shaoxing started
+COMPLETED_CACHE_PASS 42 test n_primary=1798 macro_f1=0.47541548454112675 sha256=368080db4b310f57f2f1faeec22e68215f16539e750f3353346f7414b9ed7a2e
+PHASE_STATUS=PASS completed_caches_verified=1; missing or in-progress caches intentionally not required.
+END_UTC=2026-12-07T03:16:19.521796+00:00
+REPRODUCIBLE_PHASE2_COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 (run from project root; inline code below)
+from pathlib import Path
+from datetime import datetime, timezone
+import csv, hashlib, json, math, sys
+import numpy as np
+R=Path.cwd(); E=R/'models/results/patch25_v10_w2_selected_test'; S=R/'models/results/patch25_v10_w2_loss_weight_search'
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def fingerprint(v): return hashlib.sha256(json.dumps(v,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+def close(a,b): assert abs(float(a)-float(b))<1e-14,(a,b)
+print('PHASE=final_nine_cache_independent_recalculation START_UTC='+datetime.now(timezone.utc).isoformat())
+print('REVIEW_ENVIRONMENT',sys.version.replace('\n',' '),'numpy='+np.__version__)
+P=read(E/'evaluation_plan.json'); I=P['identity']; U=read(E/'summary.json'); final=read(S/'selection.json')
+assert fingerprint(I)==P['evaluation_fingerprint']==U['evaluation_fingerprint']=='1aa8407742f290bf4e201eb813812c3c3a476d1c3726fc2fc30155bf86071125'
+assert sha(E/'evaluation_plan.json')=='ea7d6ec968dbcf87f09370a0e12d3c2e72e43dbdd175b133afb00049214f8e47'
+assert sha(S/'selection.json')==I['final_selection_sha256']=='5452d31451ea88e86c26f25dfc323e572571639fdd12489dbd7f8f0bca4fbeb2'
+assert U['complete'] and U['n_evaluations']==9 and U['seeds']==[42,43,44]
+assert U['selected_weight_id']==I['weight_id']==final['selected_weight_id']=='weights_5a508720514921fd'
+assert U['training_loss_weights']==I['training_loss_weights']==[1,5,2,9249/1942]
+assert U['fixed_hyperparameters']==I['fixed_hyperparameters']=={'lr':.0003,'weight_decay':.01,'dropout':.3,'feedforward':2048}
+assert U['class_names']==I['class_names']==['Normal','CD','STTC','HYP']
+assert not any(U[k] for k in ['test_used_for_selection','retraining_performed','ensemble_performed'])
+assert U['historical_test_exposure']==I['evaluation']['test_history']
+progress=read(E/'progress.json')
+assert progress['status']=='complete' and progress['completed_evaluations']==progress['planned_evaluations']==9
+assert not (E/'failure.json').exists()
+for name,source in I['sources'].items():
+ assert source['sha256']==sha(E/'source_snapshot'/name)==sha(R/'models'/name),name
+refs={r['seed']:r for r in I['references']}
+assert set(refs)=={42,43,44}
+for seed,ref in refs.items():
+ T=S/'trials'/f"weights_5a508720514921fd_seed{seed}"
+ C=read(T/'config.json'); Q=read(T/'selection.json')
+ assert Q==ref['selection'] and C['identity']['seed']==Q['seed']==seed
+ assert sha(T/'config.json')==ref['config_sha256'] and sha(T/'selection.json')==ref['selection_sha256']
+ assert fingerprint(C['identity'])==C['run_fingerprint']==Q['run_fingerprint']
+ assert sha(T/'best.pt')==Q['best_checkpoint_sha256']
+ f=next(r for r in final['selected_checkpoints'] if r['seed']==seed)
+ assert f['sha256']==Q['best_checkpoint_sha256'] and f['selection_sha256']==ref['selection_sha256']
+ assert read(E/f'seed{seed}'/'checkpoint_reference.json')==ref
+ assert Q['best_epoch']=={42:19,43:9,44:3}[seed]
+print('PASS: final plan/source snapshots/current source hashes and all frozen winner config/selection/checkpoint identities unchanged.')
+cohorts=['test','chapman_shaoxing','georgia']; counts={'test':1798,'chapman_shaoxing':8795,'georgia':8486}; rawcounts={'test':1798,'chapman_shaoxing':8795,'georgia':8544}
+external={}
+for name in cohorts[1:]:
+ C=read(E/(name+'_cohort.json')); A=C['audit']
+ assert A==I['external_cohorts'][name]['audit'] and A['reference_partition']=='all' and A['crop']=='first_2500_samples'
+ ids=np.asarray([r['record_id'] for r in C['selected']]); y=np.asarray([r['y'] for r in C['selected']],dtype=np.int64)
+ mask=np.asarray([not r['all_indicators_zero'] for r in C['selected']],dtype=bool)
+ assert len(ids)==rawcounts[name] and int(mask.sum())==counts[name]
+ assert A['selected_all_indicators_zero']==(58 if name=='georgia' else 0)
+ external[name]=(ids,y,mask)
+base={};scores={}; rows=U['per_seed']
+assert len(rows)==9 and len({(r['seed'],r['cohort']) for r in rows})==9
+for seed in [42,43,44]:
+ D=E/f'seed{seed}'; M=read(D/'metrics.json'); audit=read(D/'evaluation.json'); Q=refs[seed]['selection']
+ assert M['complete'] and M['seed']==seed and M['selection']==Q and set(M['cohorts'])==set(audit)==set(cohorts)
+ for name in cohorts:
+  f=D/(name+'_predictions.npz'); a=audit[name]; m=M['cohorts'][name]
+  assert a['status']=='completed' and a['checkpoint_sha256']==Q['best_checkpoint_sha256']
+  assert len(a['attempts'])==1 and a['attempts'][0]['status']=='completed'
+  assert P['started_at_utc']<=a['attempts'][0]['started_at_utc']<=a['attempts'][0]['ended_at_utc']<=U['completed_at_utc']
+  with np.load(f,allow_pickle=False) as z:
+   assert z['checkpoint_sha256'].item()==Q['best_checkpoint_sha256'] and z['run_fingerprint'].item()==Q['run_fingerprint']
+   d={k:z[k].copy() for k in ['y','probabilities','record_id','groups','primary']}
+   assert np.isfinite(float(z['loss'].item()))
+  y,prob,ids,groups,mask=(d[k] for k in ['y','probabilities','record_id','groups','primary'])
+  assert y.shape==(rawcounts[name],) and y.dtype==np.int64 and np.isin(y,range(4)).all()
+  assert prob.shape==(len(y),4) and np.isfinite(prob).all() and ((prob>=0)&(prob<=1)).all() and np.allclose(prob.sum(1),1,atol=1e-5)
+  assert ids.shape==groups.shape==mask.shape==y.shape and mask.dtype==np.bool_
+  assert len(np.unique(ids))==len(ids) and all(str(g).strip().lower() not in ('','nan','none','null') for g in groups)
+  assert int(mask.sum())==counts[name] and int((~mask).sum())==(58 if name=='georgia' else 0)
+  if name=='test': assert mask.all() and len(np.unique(groups))==1604
+  else:
+   exids,exy,exmask=external[name]
+   assert np.array_equal(ids,exids) and np.array_equal(y,exy) and np.array_equal(mask,exmask) and np.array_equal(groups,ids)
+  if name not in base: base[name]=d
+  else:
+   for k in ['y','record_id','groups','primary']: assert np.array_equal(d[k],base[name][k]),(seed,name,k)
+  # Independent confusion matrix accumulation and class-wise F1 in Python.
+  truth=y[mask].tolist(); prediction=prob[mask].argmax(1).tolist()
+  cm=[[0]*4 for _ in range(4)]
+  for t,p in zip(truth,prediction): cm[t][p]+=1
+  support=[sum(row) for row in cm]; predicted=[sum(cm[i][j] for i in range(4)) for j in range(4)]
+  f1=[2*cm[k][k]/(support[k]+predicted[k]) if support[k]+predicted[k] else 0.0 for k in range(4)]
+  macro=math.fsum(f1)/4;accuracy=sum(cm[k][k] for k in range(4))/len(truth)
+  recall=[cm[k][k]/support[k] for k in range(4) if support[k]>0]
+  balanced=math.fsum(recall)/len(recall)
+  assert m['confusion_matrix']==cm and m['class_counts']==support and sum(support)==counts[name]
+  assert m['n_records']==counts[name] and m['n_cached']==rawcounts[name] and m['excluded_nonprimary']==rawcounts[name]-counts[name]
+  for label,value in zip(I['class_names'],f1): close(m['per_class_f1'][label],value)
+  close(m['macro_f1'],macro);close(m['accuracy'],accuracy);close(m['balanced_accuracy'],balanced)
+  row=next(r for r in rows if r['cohort']==name and r['seed']==seed)
+  assert row['n_records']==counts[name] and row['best_epoch']==Q['best_epoch']
+  assert row['checkpoint_sha256']==m['checkpoint_sha256']==Q['best_checkpoint_sha256']
+  assert row['prediction_sha256']==m['prediction_sha256']==sha(f)
+  close(row['macro_f1'],macro);close(row['accuracy'],accuracy)
+  scores[(name,seed)]=macro
+  print('CACHE_PASS seed='+str(seed)+' cohort='+name+' primary='+str(counts[name])+' macro_f1='+str(macro)+' support='+str(support)+' per_class_F1='+str(f1)+' prediction_SHA256='+sha(f))
+assert len(base)==3 and len(scores)==9
+assert np.bincount(base['chapman_shaoxing']['y'][base['chapman_shaoxing']['primary']],minlength=4).tolist()==[5616,1145,1239,795]
+assert np.bincount(base['georgia']['y'][base['georgia']['primary']],minlength=4).tolist()==[3641,1137,2225,1483]
+print('PASS: all nine committed caches, record/group/label/primary equality across seeds, exact external stored labels/masks, Georgia 8544 minus58=8486, confusion matrices/support/per-class F1 and accuracies.')
+assert len(U['summary'])==3
+md=(E/'final_report.md').read_text()
+for name in cohorts:
+ values=[scores[(name,seed)] for seed in [42,43,44]]
+ mean=math.fsum(values)/3
+ std=math.sqrt(math.fsum((v-mean)**2 for v in values)/2)
+ row=next(r for r in U['summary'] if r['cohort']==name)
+ assert row['n_records']==counts[name] and row['n_seeds']==3
+ close(row['mean_macro_f1'],mean);close(row['sample_std_macro_f1'],std)
+ for seed,v in zip([42,43,44],values): close(row['seed'+str(seed)+'_macro_f1'],v)
+ assert (format(mean,'.6f')+' ± '+format(std,'.6f')) in md
+ for v in values: assert format(v,'.6f') in md
+ print('SUMMARY_PASS cohort='+name+' seeds='+str(values)+' mean='+str(mean)+' sample_SD_ddof1='+str(std))
+for filename,key in [('per_seed_metrics.csv','per_seed'),('macro_f1_summary.csv','summary')]:
+ with (E/filename).open(newline='',encoding='utf-8') as f: actual=list(csv.DictReader(f))
+ expected=[{k:str(v) for k,v in row.items()} for row in U[key]]
+ assert actual==expected,filename
+print('PASS: nine per-seed CSV rows and three summary CSV rows exactly match JSON; means/sample SD independently recomputed and Markdown rounding checked.')
+assert '不是置信区间' in md and '未进行模型集成' in md and '不将它们描述为从未查看过' in md
+for path in [E/'evaluation_plan.json',E/'summary.json',E/'per_seed_metrics.csv',E/'macro_f1_summary.csv',E/'final_report.md',E/'progress.json']:
+ print('ARTIFACT_SHA256',sha(path),str(path.relative_to(R)))
+print('LIMITATION: Local original PTB-XL test NPZ is not mirrored. Original test fold/source metadata was checked by the frozen evaluator; this independent local review verifies cached PTB labels/IDs are identical across all seeds and 1798 records/1604 groups. External cache labels/IDs/masks were independently matched exactly to frozen cohort manifests.')
+print('STATUS=PASS final review; no discrepancy, no retraining, no source/result modifications; only this review log appended. No old training history or historical model test scores were read.')
+print('END_UTC='+datetime.now(timezone.utc).isoformat())
+PHASE=final_nine_cache_independent_recalculation START_UTC=2026-12-07T03:18:31.219395+00:00
+REVIEW_ENVIRONMENT 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] numpy=2.3.5
+PASS: final plan/source snapshots/current source hashes and all frozen winner config/selection/checkpoint identities unchanged.
+CACHE_PASS seed=42 cohort=test primary=1798 macro_f1=0.47541548454112675 support=[1139, 176, 226, 257] per_class_F1=[0.7438180019782393, 0.36199095022624433, 0.43817787418655096, 0.35767511177347244] prediction_SHA256=368080db4b310f57f2f1faeec22e68215f16539e750f3353346f7414b9ed7a2e
+CACHE_PASS seed=42 cohort=chapman_shaoxing primary=8795 macro_f1=0.4455433499707648 support=[5616, 1145, 1239, 795] per_class_F1=[0.7574442313515696, 0.33259619637328613, 0.3637630662020906, 0.3283699059561129] prediction_SHA256=cf003b3849b64da9f2d2c79fc14b1613bdad6d131fd1dce615a825ec3963cf0a
+CACHE_PASS seed=42 cohort=georgia primary=8486 macro_f1=0.4693344102048895 support=[3641, 1137, 2225, 1483] per_class_F1=[0.6223255813953489, 0.42916006339144214, 0.46237894214055125, 0.36347305389221557] prediction_SHA256=21d6b7f7df4e2e362ec6b556624d6f09ca75c65c569a15040f8c86b2235f002d
+CACHE_PASS seed=43 cohort=test primary=1798 macro_f1=0.4477977828977888 support=[1139, 176, 226, 257] per_class_F1=[0.709508881922675, 0.35873015873015873, 0.38072289156626504, 0.34222919937205654] prediction_SHA256=cd2fa9fd8e8f7696de4bfaf76772c68b756113a3f5783650ff9693405a4d2c1a
+CACHE_PASS seed=43 cohort=chapman_shaoxing primary=8795 macro_f1=0.4361958697840182 support=[5616, 1145, 1239, 795] per_class_F1=[0.7460186142709411, 0.37628865979381443, 0.35992438563327034, 0.262551819438047] prediction_SHA256=24293976ca9e2c12e5f87714226ce889cb7f994c5c599ffa6aca9cc60de9d272
+CACHE_PASS seed=43 cohort=georgia primary=8486 macro_f1=0.45455835642831255 support=[3641, 1137, 2225, 1483] per_class_F1=[0.6057236304170074, 0.4358910272431892, 0.4416688812117991, 0.33494988684125443] prediction_SHA256=4ea03c3737eece9e2be786840d5d3357bd9127e4feba8842d658ac2020a09e4f
+CACHE_PASS seed=44 cohort=test primary=1798 macro_f1=0.46690201365990724 support=[1139, 176, 226, 257] per_class_F1=[0.7844748858447489, 0.35233160621761656, 0.37566137566137564, 0.35514018691588783] prediction_SHA256=75e807de18e357e8eb2d5e38edc50c7f9e80640008af87a475a988e1a7016bed
+CACHE_PASS seed=44 cohort=chapman_shaoxing primary=8795 macro_f1=0.44407758286108023 support=[5616, 1145, 1239, 795] per_class_F1=[0.8071448506837845, 0.32264241263762566, 0.38047655649500384, 0.266046511627907] prediction_SHA256=7d5bd6563fb50845c526573eae313e0c627dde8b44719c3485122503de484664
+CACHE_PASS seed=44 cohort=georgia primary=8486 macro_f1=0.48677972699946204 support=[3641, 1137, 2225, 1483] per_class_F1=[0.6809930592632141, 0.46850672328379334, 0.42480359147025815, 0.37281553398058254] prediction_SHA256=d3dbdac6231d46a84604d3a5b62c8d89e1311a3b61b0af76cb899d1ec2baae39
+PASS: all nine committed caches, record/group/label/primary equality across seeds, exact external stored labels/masks, Georgia 8544 minus58=8486, confusion matrices/support/per-class F1 and accuracies.
+SUMMARY_PASS cohort=test seeds=[0.47541548454112675, 0.4477977828977888, 0.46690201365990724] mean=0.4633717603662743 sample_SD_ddof1=0.014143244933642793
+SUMMARY_PASS cohort=chapman_shaoxing seeds=[0.4455433499707648, 0.4361958697840182, 0.44407758286108023] mean=0.44193893420528774 sample_SD_ddof1=0.005027346219935252
+SUMMARY_PASS cohort=georgia seeds=[0.4693344102048895, 0.45455835642831255, 0.48677972699946204] mean=0.47022416454422133 sample_SD_ddof1=0.01612910188011423
+PASS: nine per-seed CSV rows and three summary CSV rows exactly match JSON; means/sample SD independently recomputed and Markdown rounding checked.
+ARTIFACT_SHA256 ea7d6ec968dbcf87f09370a0e12d3c2e72e43dbdd175b133afb00049214f8e47 models/results/patch25_v10_w2_selected_test/evaluation_plan.json
+ARTIFACT_SHA256 62d87beb831dbdb660254a1cd7e07ab3a01a1df15f42656a62758e86d63def28 models/results/patch25_v10_w2_selected_test/summary.json
+ARTIFACT_SHA256 ce472ba0df47b76eef77d8203983eb3777fed208135c62a782d64459f04b0b47 models/results/patch25_v10_w2_selected_test/per_seed_metrics.csv
+ARTIFACT_SHA256 471a9e770137750916091eb40194b50b59dda0aaacb5ef3cb56e05c99beaa9ab models/results/patch25_v10_w2_selected_test/macro_f1_summary.csv
+ARTIFACT_SHA256 fbbc37885dd6d62d4a536b0bd6fcf8371259f7d6b3ea20bf7b2f0afd54a95bf4 models/results/patch25_v10_w2_selected_test/final_report.md
+ARTIFACT_SHA256 289ccb467970c1756b2ac1f76be7d0a1c9dcff50e0d905ceeb80324955d9cfad models/results/patch25_v10_w2_selected_test/progress.json
+LIMITATION: Local original PTB-XL test NPZ is not mirrored. Original test fold/source metadata was checked by the frozen evaluator; this independent local review verifies cached PTB labels/IDs are identical across all seeds and 1798 records/1604 groups. External cache labels/IDs/masks were independently matched exactly to frozen cohort manifests.
+STATUS=PASS final review; no discrepancy, no retraining, no source/result modifications; only this review log appended. No old training history or historical model test scores were read.
+END_UTC=2026-12-07T03:18:31.297923+00:00

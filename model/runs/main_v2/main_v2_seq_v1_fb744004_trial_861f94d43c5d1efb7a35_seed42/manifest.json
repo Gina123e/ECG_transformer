@@ -1,0 +1,50 @@
+{
+  "checkpoint_sha256": "d3f8dd5e02316e6aa54dcdab82ed015b05f9b644a8d165bca0e29b34a7aa1382",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_861f94d43c5d1efb7a35.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_seq_v1_fb744004_trial_861f94d43c5d1efb7a35_seed42",
+  "config_sha256": "71012bea38f1f406491bb1b521c4dc9d7d38b0d88213d17e1d9b29081b1100cd",
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "exit_code": 0,
+  "job_id": "3646472",
+  "model_id": "main_v2",
+  "protocol_id": "main_v2_sequential_search_v1",
+  "protocol_sha256": "8caf09baba3d5b9b19763267848b6aa54022fc656d3f6ef68e08931e333557b7",
+  "run_fingerprint": "cd915bcc934204bb4f0ff2f3737794d8727f5d0db2ea673c0ba502b51cd6ff71",
+  "run_id": "main_v2_seq_v1_fb744004_trial_861f94d43c5d1efb7a35_seed42",
+  "schema_version": 1,
+  "seed": 42,
+  "selection": "selection.json",
+  "source_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "started_at_utc": "2026-12-07T07:01:02.317793+00:00",
+  "status": "training_completed",
+  "step_id": "17",
+  "training_ended_at_utc": "2026-12-07T07:02:59.729522+00:00"
+}

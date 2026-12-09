@@ -1,0 +1,132 @@
+{
+  "architecture_policy": "Preserve baseline architecture, width, layers, and architecture-specific dropout. Copy all common training/data fields from selected V2.",
+  "bootstrap": {
+    "aggregation": "One selected-seed fitted checkpoint per model; paired sample/cluster bootstrap CI; no training-seed SD or ensemble.",
+    "ci_level": 0.95,
+    "method": "paired cluster percentile",
+    "repetitions": 1000,
+    "seed": 42,
+    "shared_draws_across_models_and_seeds": true,
+    "unit": {
+      "chapman_shaoxing": "patient",
+      "georgia": "record",
+      "test": "patient"
+    }
+  },
+  "comparison_type": "matched_training_conditions",
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+  },
+  "expected_seeds": [
+    44
+  ],
+  "limits": [
+    "HP, class weights and seed selected by single-run validation Macro-F1, not three-seed mean.",
+    "Shared HP were tuned on V2, not independently optimized for baselines.",
+    "CI conditions on fitted checkpoints; it does not measure training-seed uncertainty.",
+    "Georgia CI uses records because patient identities are unavailable.",
+    "Previously examined test sets are not fresh blind holdouts."
+  ],
+  "models": [
+    "main_v2",
+    "bilstm",
+    "resnet"
+  ],
+  "optimizer_eps": {
+    "evidence": "Explicit selected V2 training.eps, copied identically to baselines.",
+    "value": 1e-08
+  },
+  "primary_metrics": [
+    "macro_f1",
+    "macro_auroc",
+    "CD_recall",
+    "STTC_recall",
+    "HYP_recall"
+  ],
+  "protocol_id": "matched_main_v2_trainloss_best",
+  "schema_version": 1,
+  "seeds": [
+    44
+  ],
+  "source_selected_config": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_640073218b9217635774.yaml",
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. Checkpoint selection does not control training termination.",
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": {
+      "mode": "min",
+      "monitor": "train_loss"
+    },
+    "epochs": 100,
+    "eps": 1e-08,
+    "grad_clip": null,
+    "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "Reset only when epoch training loss is strictly lower than the lowest previous epoch training loss; stop after 12 consecutive non-decreasing epochs or 100 total epochs. No delta threshold.",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 44,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.001,
+    "workers": 0
+  }
+}

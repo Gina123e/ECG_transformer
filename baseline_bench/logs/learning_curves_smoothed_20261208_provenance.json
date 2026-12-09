@@ -1,0 +1,48 @@
+{
+  "started_at_utc": "2026-12-09T00:53:54.694706+00:00",
+  "task": "Improve readability with separate loss panels, model colors for validation macro-F1, and explicitly labeled three-epoch smoothing",
+  "pre_edit_sha256": {
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "a2ba7a500eba37bd99404a0a262a05665f7132492c65bb0703d74bc6da371bee",
+    "baseline_bench/README.md": "27be8280b76d58c1026f2ef06d910aaf3cb6ca6724284856a66a7a9a119802ae"
+  },
+  "resources": "1 local CPU; plot recorded history only; no model computation or scheduler job",
+  "render_command": "PYTHON_BIN=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 ECG_PDFTOPPM=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm bash hypersearch_bench/plot_best_ptbxl_loss.sh --paper --compare-baselines --smooth",
+  "render_exit_status": 0,
+  "visual_review": "Root inspected actual PDF-rendered PNG. Separate loss panels and colored F1 clearly distinguish models; pale raw traces and Raw best markers present; no clipped/overlapping labels.",
+  "remote_readme_before_sha256": "ac865ef71a15b2baf249f88058e4fc98814ad8e2f5fcc6139084b110b2bad362",
+  "remote_readme_payload": "baseline_bench/logs/learning_curves_smoothed_20261208_remote_README_after_sync.md",
+  "readme_sync_policy": "Append task section to previously verified remote README, guarded by hash; preserve unrelated local-only text.",
+  "updated_at_utc": "2026-12-09T01:35:17.910739+00:00",
+  "status": "completed_locally",
+  "completed_at_utc": "2026-12-09T00:59:00.142585+00:00",
+  "qa_sha256": "70f180435f1d29ce08092a18ba9688f2100d765b8b2fde29b9d4c57a26290a7f",
+  "qa_checks_passed": 24,
+  "metadata": "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed.json",
+  "render_log": "hypersearch_bench/logs/best_ptbxl_loss_20261209T005354Z_33163.log",
+  "prior_figures_verified_unchanged": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.png": "94a053923d537279ca3ac3ef5cc2250aec154d6787b091d19163ec50b1c99922",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.pdf": "5b5d75be85a37f5896da212ad90bc324581ffd19a2cdcf779fb2295e898e9857",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.svg": "87aae8948d43b8a39a5fc4c615c244e2d03101c34d9a2f7df5fd63b721944fe0",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_caption.md": "b8248fbbdf1289de34e298bb2d37011fd60899c85a2f02a3a6e093259fca0e40",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.png": "2a7b6541e81413781f432c7c07835e4cae7ea619908cb22f7db970007b9d80d3",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.pdf": "e0bb8a35abfbae1f85566c85927d0a7884237a65ae82a578823ba2ce3a873f70",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.svg": "b6ce174e4a9cfc4e2e800fb25239e9b499a943cf2f54b264df184d07938d9d65",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked_caption.md": "950faeb8533a441b1ec3a2b2eafb15b1492cd6a58f76cc2d5334335577a4c4ba"
+  },
+  "exit_status": 0,
+  "remote_sync": {
+    "authorization": "User explicitly requested \u540c\u6b65\u5230tacc after reviewing the figures and prior transfer explanation.",
+    "authorized_at_recorded_utc": "2026-12-09T01:35:17.910739+00:00",
+    "destination": "jiafeng24@login1.ls6.tacc.utexas.edu:/work/11260/jiafeng24/ML.course/transformer.EEG",
+    "status": "see_sync_receipt_for_delivery_result",
+    "receipt": "baseline_bench/logs/learning_curves_smoothed_20261208_sync_receipt.json",
+    "log": "baseline_bench/logs/learning_curves_smoothed_20261208_sync.log"
+  },
+  "remote_sync_history": [
+    {
+      "status": "not_executed_auto_review_rejected",
+      "reason": "Automatic approval rejected transfer of generated figures, script, README, logs and provenance to TACC because explicit authorization for this remote transfer was not established. Permission requested; no retry or alternate transfer attempted."
+    }
+  ],
+  "remote_readme_after_sha256": "cd2ad58603a5a4f671900a8208873ebf45e2d3fdb9041f907fe1c84288038f40"
+}

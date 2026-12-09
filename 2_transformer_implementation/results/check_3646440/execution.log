@@ -1,0 +1,9 @@
+2026-12-05 17:51:17,032 INFO START utc=2026-12-05T23:51:17.032529+00:00 mode=check command=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py check --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/check_3646440 --device cpu --threads 8 --check-data
+2026-12-05 17:51:17,035 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3 job_id=3646440 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 17:51:17,035 INFO ARGUMENTS {'mode': 'check', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/check_3646440'), 'device': 'cpu', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': True}
+2026-12-05 17:51:48,593 INFO PROGRESS check synthetic weighted training batches=1/1 seconds=0.6
+2026-12-05 17:51:48,635 INFO PROGRESS check synthetic weighted validation batches=1/1 seconds=0.0
+2026-12-05 17:51:49,525 INFO Loading existing normalized train.npz; no normalization or waveform prescan
+2026-12-05 17:51:57,769 INFO Loaded split=train records=14204 class_counts=[9249, 1383, 1630, 1942]
+2026-12-05 17:51:57,804 INFO CHECK PASSED parameters=418951 gate_shape=(4, 3, 500)
+2026-12-05 17:51:57,808 INFO END utc=2026-12-05T23:51:57.808542+00:00 exit_status=0 elapsed_seconds=40.78

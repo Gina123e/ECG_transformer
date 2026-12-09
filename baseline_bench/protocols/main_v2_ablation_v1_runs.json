@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "checkpoint": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test",
+      "model": "main_v2",
+      "seed": 44,
+      "selection": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+      "training_config": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/evaluations/frozen_test",
+      "model": "main_v2_no_positional",
+      "seed": 44,
+      "selection": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/selection.json",
+      "training_config": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test",
+      "model": "main_v2_no_cnn_fusion",
+      "seed": 44,
+      "selection": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json",
+      "training_config": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/evaluations/frozen_test",
+      "model": "main_v2_no_transformer_fusion",
+      "seed": 44,
+      "selection": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json",
+      "training_config": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml"
+    }
+  ]
+}

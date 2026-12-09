@@ -1,0 +1,114 @@
+{
+  "schema": "ecg.historical-run.v1",
+  "record_type": "historical_training_run",
+  "model_id": "v6_patch_fusion",
+  "run_id": "patch25_v6_seed42",
+  "seed": 42,
+  "original_directory": "models/results/patch25_v6_seed42",
+  "legacy_directory": "model/runs/v6_patch_fusion/patch25_v6_seed42/legacy",
+  "run_fingerprint": "efec21f702cd10bc3e28effdcc055d5c6f6afd2cc07686e88ac12b1c25913c3a",
+  "config_sha256": "3a0f9416732b78ee93d8360280d6508fe500839730aaf23c316a9f3fa14f8b0f",
+  "selection_sha256": "ab8003a2a907900bd7813a0e2f86d07c7c08339385cd9cbbb466e18a8ec3ffd1",
+  "status": "historical_selected_checkpoint_recorded",
+  "status_basis": "frozen selection.json; local availability recorded separately",
+  "job_id": "3642365",
+  "step_id": "5",
+  "started_at": "2026-12-04T21:46:34.821230+00:00",
+  "ended_at": null,
+  "exit_code": null,
+  "exit_code_note": "Consult linked execution logs; unknown is not silently converted to zero.",
+  "checkpoint_sha256": "cc37de2b2a019f705d271d76e3ba0330097d8cd390600a3fde799b06d1d444c3",
+  "checkpoint_local": false,
+  "checkpoint": null,
+  "best_epoch": 22,
+  "best_validation_macro_f1": 0.4734120286972223,
+  "epochs_completed": null,
+  "evaluation_predictions": [
+    "model/runs/v6_patch_fusion/patch25_v6_seed42/legacy/test_predictions.npz",
+    "model/runs/v6_patch_fusion/patch25_v6_seed42/legacy/chapman_shaoxing_predictions.npz",
+    "model/runs/v6_patch_fusion/patch25_v6_seed42/legacy/georgia_predictions.npz"
+  ],
+  "missing_local": [
+    "best_checkpoint_not_local",
+    "per_run_source_snapshot_not_local_see_legacy_sources_and_recorded_hashes"
+  ],
+  "log_refs": "model/runs/v6_patch_fusion/patch25_v6_seed42/logs/legacy_log_refs.json",
+  "preservation": "Original artifact bytes unchanged. Canonical legacy files are hardlinks when supported; do not modify frozen files in either location.",
+  "verified_source_hash_matches": [
+    {
+      "original_config_field": "code_sha256",
+      "sha256": "e32de86c8c0dd2b15fc36d90a1836195ac09d42000fccf1947036bdceeaa5e4a",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/train_patch25_transformer_v6.py"
+      ]
+    },
+    {
+      "original_config_field": "helper_model_dependency_sha256",
+      "sha256": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29",
+      "preserved_sources": [
+        "model/reports/selected_test/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_seed42/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_loss_weight_search/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_search/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_seed42/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v11_w2_cap5_seed42/source_snapshot/cnn_transformer_nope.py",
+        "provenance/legacy_sources/models/cnn_transformer_nope.py",
+        "provenance/legacy_sources/recovered/models/cnn_transformer_nope.py"
+      ]
+    },
+    {
+      "original_config_field": "helper_sha256",
+      "sha256": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441",
+      "preserved_sources": [
+        "model/reports/selected_test/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_seed42/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_loss_weight_search/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_search/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_seed42/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_experiments/patch25_v11_w2_cap5_seed42/source_snapshot/train_cnn_transformer_nope.py",
+        "provenance/legacy_sources/models/train_cnn_transformer_nope.py",
+        "provenance/legacy_sources/recovered/models/train_cnn_transformer_nope.py"
+      ]
+    },
+    {
+      "original_config_field": "launcher_sha256",
+      "sha256": "c57fd3d4c21f8f4dba8f37bc63a27472e47412b32b693828f74cec73ff9a23a9",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/train_patch25_transformer_v6.slurm"
+      ]
+    },
+    {
+      "original_config_field": "model_code_sha256",
+      "sha256": "694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/patch25_transformer_v6.py"
+      ]
+    },
+    {
+      "original_config_field": "reference_v1.model_sha256",
+      "sha256": "f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540",
+      "preserved_sources": [
+        "provenance/legacy_sources/models/patch25_transformer.py",
+        "provenance/legacy_sources/recovered/models/patch25_transformer.py"
+      ]
+    },
+    {
+      "original_config_field": "reference_v1.trainer_sha256",
+      "sha256": "1831819fbd8fdc724c0177607241d5b2d1ff7721125987e36746ab0965bc5f78",
+      "preserved_sources": [
+        "provenance/legacy_sources/recovered/models/train_patch25_transformer.py"
+      ]
+    },
+    {
+      "original_config_field": "statistical_source_sha256",
+      "sha256": "ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690",
+      "preserved_sources": [
+        "baseline_bench/comparisons/historical_reports/source_snapshot/finalize_benchmark.py",
+        "provenance/legacy_experiments/patch25_v10_seed42/source_snapshot/finalize_benchmark.py",
+        "provenance/legacy_experiments/patch25_v10_w2_weighted_seed42/source_snapshot/finalize_benchmark.py",
+        "provenance/legacy_experiments/patch25_v11_w2_cap5_seed42/source_snapshot/finalize_benchmark.py",
+        "provenance/legacy_sources/3_benchmarking/finalize_benchmark.py"
+      ]
+    }
+  ]
+}

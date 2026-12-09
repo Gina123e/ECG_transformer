@@ -1,0 +1,84 @@
+{
+  "definition": "Signed activation times spatial-mean gradient; before channel sum or ReLU",
+  "figures": [
+    "figures/test_row000624.png",
+    "figures/test_row000917.png",
+    "figures/test_row001096.png",
+    "figures/test_row001153.png",
+    "figures/test_row001242.png",
+    "figures/test_row001342.png",
+    "figures/test_row001382.png",
+    "figures/test_row001670.png",
+    "figures/test_channel_contributions.pdf",
+    "figures/chapman_shaoxing_row001357.png",
+    "figures/chapman_shaoxing_row001998.png",
+    "figures/chapman_shaoxing_row003358.png",
+    "figures/chapman_shaoxing_row004188.png",
+    "figures/chapman_shaoxing_row004394.png",
+    "figures/chapman_shaoxing_row004385.png",
+    "figures/chapman_shaoxing_row005988.png",
+    "figures/chapman_shaoxing_row008627.png",
+    "figures/chapman_shaoxing_channel_contributions.pdf",
+    "figures/georgia_row000616.png",
+    "figures/georgia_row001852.png",
+    "figures/georgia_row003436.png",
+    "figures/georgia_row003902.png",
+    "figures/georgia_row003959.png",
+    "figures/georgia_row004392.png",
+    "figures/georgia_row004847.png",
+    "figures/georgia_row005289.png",
+    "figures/georgia_channel_contributions.pdf"
+  ],
+  "index": "index.csv",
+  "matrix_shape_per_example": [
+    256,
+    100
+  ],
+  "n_examples": 24,
+  "normalization": "Each complete matrix divided by its own max absolute term for plotting only",
+  "result_files": [
+    "results/test.npz",
+    "results/chapman_shaoxing.npz",
+    "results/georgia.npz"
+  ],
+  "source_validation_after": {
+    "files_checked": 33,
+    "status": "passed"
+  },
+  "validation": {
+    "chapman_shaoxing": {
+      "cnn_alpha_max_abs_error": 2.3283064365386963e-09,
+      "cnn_cam_max_abs_error": 8.381903171539307e-09,
+      "cnn_signed_max_abs_error": 8.381903171539307e-09,
+      "n_examples": 8,
+      "status": "pass",
+      "transformer_alpha_max_abs_error": 7.275957614183426e-12,
+      "transformer_cam_max_abs_error": 1.1641532182693481e-09,
+      "transformer_signed_max_abs_error": 1.862645149230957e-09
+    },
+    "georgia": {
+      "cnn_alpha_max_abs_error": 1.862645149230957e-09,
+      "cnn_cam_max_abs_error": 8.381903171539307e-09,
+      "cnn_signed_max_abs_error": 8.381903171539307e-09,
+      "n_examples": 8,
+      "status": "pass",
+      "transformer_alpha_max_abs_error": 7.275957614183426e-12,
+      "transformer_cam_max_abs_error": 1.862645149230957e-09,
+      "transformer_signed_max_abs_error": 1.862645149230957e-09
+    },
+    "test": {
+      "cnn_alpha_max_abs_error": 1.862645149230957e-09,
+      "cnn_cam_max_abs_error": 9.313225746154785e-09,
+      "cnn_signed_max_abs_error": 9.313225746154785e-09,
+      "n_examples": 8,
+      "status": "pass",
+      "transformer_alpha_max_abs_error": 7.275957614183426e-12,
+      "transformer_cam_max_abs_error": 9.313225746154785e-10,
+      "transformer_signed_max_abs_error": 2.7939677238464355e-09
+    }
+  },
+  "validation_tolerance": {
+    "atol": 1e-06,
+    "rtol": 0.0001
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "mail_command_succeeded",
+  "phase": "submission_returned",
+  "idempotency_key": {
+    "campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+    "single_run_selection_sha256": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+    "baseline_report_manifest_sha256": "527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d",
+    "patch_size_report_manifest_sha256": "2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81",
+    "recipient": "Jiafeng.Liao@UTSouthwestern.edu"
+  },
+  "idempotency_sha256": "1a3703acaa8b6cc83d83dba8a2dde66c3610c927430ec990c1062b302b9af38f",
+  "started_at_chicago": "2026-12-07T05:17:37.534319-06:00",
+  "body_sha256": "e9b99040c55c14e6bea59e6a216fd8e15c4d6ac31f4e8f66eb0c894f07e995c3",
+  "body_file": "baseline_bench/comparisons/matched_main_v2_trainloss_best/notifications/completion_email.txt",
+  "subject": "ECG V2 and baseline comparison completed (single selected seed)",
+  "recipient": "Jiafeng.Liao@UTSouthwestern.edu",
+  "command": [
+    "/usr/bin/mail",
+    "-v",
+    "-s",
+    "ECG V2 and baseline comparison completed (single selected seed)",
+    "Jiafeng.Liao@UTSouthwestern.edu"
+  ],
+  "ssh_command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "TACC",
+    "python3 -"
+  ],
+  "mail_timeout_seconds": 45,
+  "ssh_total_timeout_seconds": 90,
+  "policy_sha256": "7f82c9439099aeec6b7571d982448d0fbae9cf1ebe6aaa9d0d9301a262a9612a",
+  "remote_sync_verification_sha256": "16bb584bc1559518b08e4d6ba3263b6af981f86125064d4e561dc64b06ceed58",
+  "delivery_confirmed_in_inbox": false,
+  "authorization": "Explicit user authorization; both complete reports synchronized and verified; send exactly once",
+  "prior_dispatch_attempts": [
+    {
+      "schema_version": 1,
+      "status": "unknown",
+      "phase": "ssh_nonzero_investigate_before_retry",
+      "idempotency_key": {
+        "campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+        "single_run_selection_sha256": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+        "baseline_report_manifest_sha256": "527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d",
+        "patch_size_report_manifest_sha256": "2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81",
+        "recipient": "Jiafeng.Liao@UTSouthwestern.edu"
+      },
+      "idempotency_sha256": "1a3703acaa8b6cc83d83dba8a2dde66c3610c927430ec990c1062b302b9af38f",
+      "started_at_chicago": "2026-12-07T05:16:31.920020-06:00",
+      "body_sha256": "e9b99040c55c14e6bea59e6a216fd8e15c4d6ac31f4e8f66eb0c894f07e995c3",
+      "body_file": "baseline_bench/comparisons/matched_main_v2_trainloss_best/notifications/completion_email.txt",
+      "subject": "ECG V2 and baseline comparison completed (single selected seed)",
+      "recipient": "Jiafeng.Liao@UTSouthwestern.edu",
+      "command": [
+        "/usr/bin/mail",
+        "-v",
+        "-s",
+        "ECG V2 and baseline comparison completed (single selected seed)",
+        "Jiafeng.Liao@UTSouthwestern.edu"
+      ],
+      "ssh_command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=15",
+        "-o",
+        "ServerAliveInterval=10",
+        "-o",
+        "ServerAliveCountMax=2",
+        "TACC",
+        "python3 -"
+      ],
+      "mail_timeout_seconds": 45,
+      "ssh_total_timeout_seconds": 90,
+      "policy_sha256": "7f82c9439099aeec6b7571d982448d0fbae9cf1ebe6aaa9d0d9301a262a9612a",
+      "remote_sync_verification_sha256": "16bb584bc1559518b08e4d6ba3263b6af981f86125064d4e561dc64b06ceed58",
+      "delivery_confirmed_in_inbox": false,
+      "authorization": "Explicit user authorization; both complete reports synchronized and verified; send exactly once",
+      "ssh_exit_status": 1,
+      "ssh_stdout": "",
+      "ssh_stderr": "SyntaxError: Non-UTF-8 code starting with '\\xe6' in file <stdin> on line 5, but no encoding declared; see https://python.org/dev/peps/pep-0263/ for details\n",
+      "ended_at_chicago": "2026-12-07T05:16:33.218512-06:00"
+    }
+  ],
+  "retry_basis": "Proven pre-execution Python syntax failure; read-only remote inspection found no directory/body/delivery receipt. No mail command executed. Corrected transport to ASCII JSON; same idempotency key, remote exclusive-create remains required.",
+  "remote_started_at_chicago": "2026-12-07T05:17:39.080469-06:00",
+  "exit_status": 0,
+  "stdout": "Mail Delivery Status Report will be mailed to <jiafeng24>.\n",
+  "stderr": "",
+  "ended_at_chicago": "2026-12-07T05:17:39.258807-06:00",
+  "accepted_by_mail_command": true
+}

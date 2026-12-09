@@ -1,0 +1,239 @@
+{
+  "all_261_paired_estimates_equal_first_model_minus_second": true,
+  "all_paired_intervals_have_1000_valid_draws": true,
+  "bilstm_independent_rank_sum_auroc_and_other_metrics_match": true,
+  "code_review": {
+    "interval_percentiles": [
+      2.5,
+      97.5
+    ],
+    "paired_samples_subtract_same_draw": true,
+    "shared_cluster_multiplicities_across_models": true,
+    "single_seed_sd_not_estimated": true
+  },
+  "completed_at_utc": "2026-12-07T11:10:49.425733+00:00",
+  "confusion_matrix_derived_metrics_match": true,
+  "environment": {
+    "python": "3.9.6",
+    "stdlib_only": true
+  },
+  "exit_status": 0,
+  "input_hashes_verified": {
+    "baseline_bench/protocols/matched_main_v2_trainloss_best.yaml": "21647a09e4fc4466866b8ff60a47dea8439332a5eb676c8c77abcf5847391db8",
+    "baseline_bench/protocols/matched_main_v2_trainloss_best_runs.json": "f639b5179081d17aeb4859548eb824a6864f8132acd69404b9ec0e5942321e12",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/checkpoints/best.pt": "8489e54dbe2c5ee24b5554797289dd8a8047ef5110cfd720e2887de2f0ecaf56",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/config.resolved.yaml": "11646f1464db7315a9879768a90a3d0e6776401dc98908530518c25d4848d3ce",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/evaluation_plan.json": "a1290b6757ff4ed12b33a5687e6672e262c4ad0ed3e96dbda932aaac57795471",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/manifest.json": "9759eea7f16d82a60e3a76a5354ea36b568cbb47c37d492ccb40cab58e3ad708",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/metrics.json": "8e1840aa589ee4a9c7526822c6cddd50b8c42638d59df872949c8eb8513198dc",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "97f54773a35e63d7ba91b5ce005700bb06c9066e9fe2168143d6fe49ad203720",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/evaluation.json": "1fbf4b444584adef2a73954b6dfbf72595e9807a526af52afa6698fd5b56ac19",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "dc52665e83a8bf4dd6be2e148fffe73447f2c5182e3a782cd00ffc14a80ea8e4",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "ca8d27f36c08137c5a0dd03551b1dc9ada3f63977e3b087c455af7114bd2ffc6",
+    "model/runs/bilstm/matched_main_v2_trainloss_best_seed44/selection.json": "553fa9fa3d527d03dcde25b62e201ece950d442341493b9ed8c05d81bfde36cb",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/evaluation_plan.json": "c00256f756bcc9744138e9e3426d443cfabe9b4115d9f397ac311454343d91cf",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/manifest.json": "5ff9e636ad70cf36304eb9ecc3096f02e9aeebe9d450ba8e74dca95ca18c046a",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/metrics.json": "a82236b6c99d320588bd5be4fb21c1957469e2ab226d7cdd4ae0ca8f75a9c19a",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "a429510a767bd6a8d091b0f58baf6810c83e8a6a47f0f95083cc1e269904754b",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/evaluation.json": "ffbacab810f40e1a8bca61c87eb38287968f3a4d3846e309d47edd716586994e",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "bac7940fdbe66c364f032cf9db20ec561e7c57cb04440ce4fda9d3ab57946335",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "8eaa56cc235624510112e19a072f5d49966f5ce0dd064840495a438bf43b13f6",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/checkpoints/best.pt": "4a3416c30e5b29df26df7a20f163da261245447c3b63ed82a2ab1220d79b73e2",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/config.resolved.yaml": "d714fd318af66e318ae072501580a4f7c410b83ddefce14e4f8adbd6260ac0fa",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/evaluation_plan.json": "386f7b928a6759ca142217c6434c7802608732ce2b455ab093a4ba839348071a",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/manifest.json": "22b7d645cde4d0f9cc49516b7ac288df11263e25e1e053bfa78f9a644a637dcd",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/metrics.json": "bfb982307d8899ec8ff3d7af4efbc17d2868dbb279154437e97063990f4760c7",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "8cb3928f9ea4f5397b9493db930ff541e618a938b25da680d4e84b80f5a9cae4",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/evaluation.json": "7e542fa6c56de9ae16fcb8f6c1cb5e49cf0646e7fdfca8230bebab4124535c20",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "89598d5f6ace9fc51c368f8bd685e559c84b01bbfe330306722bf4dc7c4ac2c5",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "adc232e723c9564b551a4d37a919f5845ff421b7509304ebe24dfd420122cbf6",
+    "model/runs/resnet/matched_main_v2_trainloss_best_seed44/selection.json": "6f0b2151368b5d9d8a2dc211bba6a8caa50294b72fcd6bb6be72d0041b743c14"
+  },
+  "interpretation_limits": [
+    "Intervals condition on seed44 fitted checkpoints; no training-seed SD.",
+    "Georgia uses record resampling, not patient resampling.",
+    "Intervals are unadjusted for multiple comparisons.",
+    "CI including zero does not establish model equivalence.",
+    "Existing CI values reviewed against hashes/code/logs; bootstrap not rerun."
+  ],
+  "key_conclusions": {
+    "resnet_auroc_higher_than_v2_all_three_paired_ci_exclude_zero": [
+      {
+        "ci_high": -0.0027098996731358457,
+        "ci_low": -0.02713225771956895,
+        "dataset": "test",
+        "estimate": -0.01511910391625293,
+        "metric": "macro_auroc",
+        "model": "main_v2_minus_resnet"
+      },
+      {
+        "ci_high": -0.014126339722189615,
+        "ci_low": -0.027410365275709125,
+        "dataset": "chapman_shaoxing",
+        "estimate": -0.020462992239646538,
+        "metric": "macro_auroc",
+        "model": "main_v2_minus_resnet"
+      },
+      {
+        "ci_high": -0.0006257197146589883,
+        "ci_low": -0.011783817254832291,
+        "dataset": "georgia",
+        "estimate": -0.0059948870717465574,
+        "metric": "macro_auroc",
+        "model": "main_v2_minus_resnet"
+      }
+    ],
+    "v2_f1_vs_both_baselines_all_three_ci_contain_zero": [
+      {
+        "ci_high": 0.026992745364296793,
+        "ci_low": -0.03215658383671913,
+        "dataset": "test",
+        "estimate": -0.0029668122355254734,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_bilstm"
+      },
+      {
+        "ci_high": 0.021610778303561312,
+        "ci_low": -0.034768351996885896,
+        "dataset": "test",
+        "estimate": -0.005578020013313423,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_resnet"
+      },
+      {
+        "ci_high": 0.002630657153041135,
+        "ci_low": -0.020431457029021684,
+        "dataset": "chapman_shaoxing",
+        "estimate": -0.009221500837688523,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_bilstm"
+      },
+      {
+        "ci_high": 0.020874635199574918,
+        "ci_low": -0.0011003124989206452,
+        "dataset": "chapman_shaoxing",
+        "estimate": 0.009369502240795358,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_resnet"
+      },
+      {
+        "ci_high": 0.016914847136060552,
+        "ci_low": -0.006058206908464106,
+        "dataset": "georgia",
+        "estimate": 0.0059616870290879476,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_bilstm"
+      },
+      {
+        "ci_high": 0.019056990345282274,
+        "ci_low": -0.002653886360686533,
+        "dataset": "georgia",
+        "estimate": 0.008644372997822114,
+        "metric": "macro_f1",
+        "model": "main_v2_minus_resnet"
+      }
+    ],
+    "v2_georgia_macro_recall_higher_than_both_paired_ci_exclude_zero": [
+      {
+        "ci_high": 0.02637727812232099,
+        "ci_low": 0.002242191821786761,
+        "dataset": "georgia",
+        "estimate": 0.014710343572325535,
+        "metric": "macro_recall",
+        "model": "main_v2_minus_bilstm"
+      },
+      {
+        "ci_high": 0.02731649344015259,
+        "ci_low": 0.005314375027861923,
+        "dataset": "georgia",
+        "estimate": 0.016636518589363325,
+        "metric": "macro_recall",
+        "model": "main_v2_minus_resnet"
+      }
+    ]
+  },
+  "manifest_sha256": "527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d",
+  "metric_rows": 297,
+  "nine_primary_model_cohort_groups": [
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "chapman_shaoxing",
+      "interval_metric_count": 29,
+      "model": "bilstm",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "chapman_shaoxing",
+      "interval_metric_count": 29,
+      "model": "main_v2",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "chapman_shaoxing",
+      "interval_metric_count": 29,
+      "model": "resnet",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "georgia",
+      "interval_metric_count": 29,
+      "model": "bilstm",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "georgia",
+      "interval_metric_count": 29,
+      "model": "main_v2",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "georgia",
+      "interval_metric_count": 29,
+      "model": "resnet",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "test",
+      "interval_metric_count": 29,
+      "model": "bilstm",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "test",
+      "interval_metric_count": 29,
+      "model": "main_v2",
+      "seed_sd_absent": true
+    },
+    {
+      "all_interval_metrics_have_1000_valid_draws": true,
+      "dataset": "test",
+      "interval_metric_count": 29,
+      "model": "resnet",
+      "seed_sd_absent": true
+    }
+  ],
+  "output_hashes_verified": {
+    "reports/README.md": "e56f6eaf9447d45e74c02dc31a58080cea1ef2aa0b4b77d507329264ca6543c2",
+    "reports/confusion_matrices.json": "ddcc6868d69afc7c23f0d8daa79909b7d3a5597c372d297544653e0aa7639c71",
+    "reports/metrics.csv": "631a41a37c2f9e153d4e225dcb180b656e1c010191dc2b27c4a87cf0cb167915",
+    "reports/paired_differences.csv": "0e1681b601fb2dfe3f10ba1267f131c6cb072ae8bb6637de9d865bd8ac91eae0",
+    "reports/primary_metrics.csv": "1638813b02dac71c003d61e48ebd49714df7a8081002220ae1bf7abc7d05f6b6"
+  },
+  "paired_rows": 261,
+  "primary_rows": 45,
+  "report_code_sha256": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+  "report_fingerprint": "7746d046c6bfbff20edf7414eaa4aefe24aa80c7d66141daa1fa85e96bf154d7",
+  "scope": "Read-only final report audit; no training, inference, bootstrap rerun or frozen artifact modification.",
+  "started_at_utc": "2026-12-07T11:10:49.401159+00:00",
+  "status": "passed"
+}

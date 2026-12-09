@@ -1,0 +1,181 @@
+2026-12-07T02:11:42Z
+            STEPID         TIME NODELIST
+     3646472.batch   1-01:50:01 v330-001
+3646472.7|COMPLETED|0:0|2026-12-06T19:28:00|2026-12-06T20:07:22|00:39:22
+{
+  "available_result_records": 22,
+  "completed_at_utc": "2026-12-07T02:07:10.829346+00:00",
+  "completed_new_training_runs": 19,
+  "completed_seed42_records": 18,
+  "current_bad_epochs": 12,
+  "current_best_epoch": 3,
+  "current_best_validation_macro_f1": 0.46775802078035233,
+  "current_epoch": null,
+  "current_stage": "complete",
+  "current_trial": null,
+  "current_validation_macro_f1": 0.44174250908686385,
+  "job_id": "3646472",
+  "maximum_new_training_runs": 21,
+  "mean_validation_macro_f1": 0.482928460473336,
+  "minimum_new_training_runs": 19,
+  "planned_new_training_runs": 19,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "selected_loss_weights": [
+    1.0,
+    5.0,
+    2.0,
+    4.762615859938208
+  ],
+  "selected_weight_id": "weights_5a508720514921fd",
+  "status": "complete",
+  "std_validation_macro_f1": 0.024862869223064875,
+  "step_id": "7",
+  "updated_at_utc": "2026-12-07T02:07:10.831727+00:00"
+}
+weight_id,weight_Normal,weight_CD,weight_STTC,weight_HYP,seed,best_validation_macro_f1,best_epoch,epochs_completed,origin,trained_in_this_search,run_fingerprint,selection_path,selection_sha256,checkpoint_path,best_checkpoint_sha256
+weights_5a508720514921fd,1.0,5.0,2.0,4.762615859938208,42,0.5116218679645401,19,31,this_loss_search,True,e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json,d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt,9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec
+weights_7971bb59f77e3be3,1.0,6.68763557483731,5.674233128834356,4.762615859938208,42,0.4913184113554533,23,35,frozen_reference,False,763965add440d9a739d29d404e59aa972af1e7c295898b9e77c18f5f6d1cecb1,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json,70cc5da03c0411c4be026091d619b7d20a9f670f814cdde9c6d710b17defd9e6,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/best.pt,7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc
+weights_c688691138e03db3,1.0,2.0,2.0,2.0,42,0.49081789513532664,8,20,this_loss_search,True,6e9d4f0cfe02367ce2bf483a6abd3d4ac22b6aa1d1d3144f773fefee91ce5f62,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_c688691138e03db3_seed42/selection.json,f0cc4aa7277ea66cdafaea346bdf34dfe6d18386c9caed57524794eed1c4b369,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_c688691138e03db3_seed42/best.pt,11ccc45a68b11088a57e3daf2581b1b0053419fc85f8f42522e4caf36860078e
+2026-12-07 02:07:10,729Z INFO TRIAL_COMPLETE stage=final_seeds trial=weights_5a508720514921fd_seed44 selection={"best_checkpoint_sha256":"53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004","best_epoch":3,"best_validation_macro_f1":0.46775802078035233,"completed_at_utc":"2026-12-07T02:07:10.700191+00:00","epochs_completed":15,"loss_weights":[1.0,5.0,2.0,4.762615859938208],"run_fingerprint":"cc8a93cb99e536510571d3463d314075334b90b892cf52933ce8d0fe1e410b07","seed":44,"selection_data":"PTB-XL fold9 only","stopping_reason":"patience","test_access":false,"trained_in_this_search":true,"weight_id":"weights_5a508720514921fd"}
+2026-12-07 02:07:10,749Z INFO BASELINE_REUSED weight_id=weights_7971bb59f77e3be3 seed=43 validation_macro_f1=0.475778 no_training=True
+2026-12-07 02:07:10,769Z INFO BASELINE_REUSED weight_id=weights_7971bb59f77e3be3 seed=44 validation_macro_f1=0.472890 no_training=True
+2026-12-07 02:07:10,841Z INFO SEARCH_COMPLETE weights=[1.0, 5.0, 2.0, 4.762615859938208] mean_fold9_macro_f1=0.482928 sample_std=0.024863 new_runs=19 reused_runs=3 tests_evaluated=0
+2026-12-07 02:07:10,841Z INFO END time=2026-12-07T02:07:10Z exit_status=0
+{
+  "all_one_control_included": false,
+  "artifacts_sha256": {
+    "finalist_seed_summary.csv": "6011580a6db4d0aac8deff2440d3b1defbf50f208937f297a63a9890aa089c2e",
+    "finalist_seed_summary.json": "45a0ac2809e1620447dc23f85ecc19b50bc40b271bd0c8fc5377ffd72aa523f5",
+    "leaderboard.csv": "fb088b1352534ab991d228cb2a2a2581b26185efc5501f3e160e0471d75644b9",
+    "leaderboard.json": "b580686a82dd2823d5427b83f47a4db2c3c5af63846a1e618f0958ce613d226d",
+    "seed42_selection.json": "92c1f385ca18baec1e42f3e52f8f25f1ff8663e02dcbb865fc56c4736cd39e8f"
+  },
+  "available_result_records": 22,
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "complete": true,
+  "completed_new_training_runs": 19,
+  "finalist_plan_sha256": "4dc0eff4fe5c81bc60dedb7a454f2f8217d4355d24094d62412fddd202474293",
+  "finalist_summary": [
+    {
+      "mean_difference_vs_original_baseline": 0.0029328959772818575,
+      "mean_validation_macro_f1": 0.482928460473336,
+      "n_seeds": 3,
+      "origin": "this_loss_search",
+      "original_ratio_baseline": false,
+      "seed42_validation_macro_f1": 0.5116218679645401,
+      "seed43_validation_macro_f1": 0.46940549267511544,
+      "seed44_validation_macro_f1": 0.46775802078035233,
+      "std_validation_macro_f1": 0.024862869223064875,
+      "weight_CD": 5.0,
+      "weight_HYP": 4.762615859938208,
+      "weight_Normal": 1.0,
+      "weight_STTC": 2.0,
+      "weight_id": "weights_5a508720514921fd"
+    },
+    {
+      "mean_difference_vs_original_baseline": 0.0,
+      "mean_validation_macro_f1": 0.47999556449605413,
+      "n_seeds": 3,
+      "origin": "frozen_reference",
+      "original_ratio_baseline": true,
+      "seed42_validation_macro_f1": 0.4913184113554533,
+      "seed43_validation_macro_f1": 0.4757783691146984,
+      "seed44_validation_macro_f1": 0.4728899130180107,
+      "std_validation_macro_f1": 0.009911656794233604,
+      "weight_CD": 6.68763557483731,
+      "weight_HYP": 4.762615859938208,
+      "weight_Normal": 1.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_id": "weights_7971bb59f77e3be3"
+    }
+  ],
+  "fixed_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "interpretation": "Freeze one weight vector and all three seed checkpoints; no best-seed selection or test evaluation.",
+  "mean_difference_vs_original_baseline": 0.0029328959772818575,
+  "mean_validation_macro_f1": 0.482928460473336,
+  "new_seed42_training_runs": 17,
+  "original_baseline_always_in_mean_comparison": true,
+  "original_baseline_retained_as_winner": false,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "seed42_leader": {
+    "best_checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+    "best_epoch": 19,
+    "best_validation_macro_f1": 0.5116218679645401,
+    "checkpoint_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt",
+    "epochs_completed": 31,
+    "loss_weights": [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    "origin": "this_loss_search",
+    "run_fingerprint": "e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016",
+    "seed": 42,
+    "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json",
+    "selection_sha256": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+    "trained_in_this_search": true,
+    "weight_id": "weights_5a508720514921fd"
+  },
+  "seed42_result_records": 18,
+  "selected_checkpoints": [
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt",
+      "seed": 42,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json",
+      "selection_sha256": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+      "sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "trained_in_this_search": true
+    },
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/best.pt",
+      "seed": 43,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/selection.json",
+      "selection_sha256": "f00258145524304e52afb0493214bdf709ead8034fe7facfdc2d464ef027c7ca",
+      "sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "trained_in_this_search": true
+    },
+    {
+      "origin": "this_loss_search",
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/best.pt",
+      "seed": 44,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/selection.json",
+      "selection_sha256": "7350073a63f4517a5a4212b5d0109e8732db82f16148413f0840e318012f631b",
+      "sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "trained_in_this_search": true
+    }
+  ],
+  "selected_loss_weights": [
+    1.0,
+    5.0,
+    2.0,
+    4.762615859938208
+  ],
+  "selected_seed": null,
+  "selected_seed_set": [
+    42,
+    43,
+    44
+  ],
+  "selected_weight_id": "weights_5a508720514921fd",
+  "selection_rule": "descending mean fold-9 Macro-F1 over seeds42/43/44, then ascending weight-vector SHA256; never select a best seed",
+  "std_validation_macro_f1": 0.024862869223064875,
+  "test_access": false,
+  "test_evaluation_performed": false,
+  "unique_loss_weight_vectors": 18,
+  "validation_only": true
+}

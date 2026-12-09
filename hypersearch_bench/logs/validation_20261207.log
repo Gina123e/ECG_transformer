@@ -1,0 +1,52 @@
+START_UTC=2026-12-07T05:30:05.572623+00:00 JOB_ID=local CPU_THREADS=1 GPU=none
+PYTHON=3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)] COMMAND=stdlib validation: compile, Bash syntax, scientific report identity, isolated relocation replay, checksum-tampering rejection
+Earlier implementation checks: generated Bash trap quoting caused Python SyntaxError; corrected before execution. Initial shell logging process substitution failed with /dev/fd Operation not permitted; changed report wrapper to logged pipeline. No training launched; failed diagnostics preserved here.
+COMMAND=["/Library/Developer/CommandLineTools/usr/bin/python3", "-m", "py_compile", "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.py"] EXIT_STATUS=1
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 215, in <module>
+    sys.exit(main())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 207, in main
+    compile(filename, doraise=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 157, in compile
+    os.makedirs(dirname)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py", line 215, in makedirs
+    makedirs(head, exist_ok=exist_ok)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py", line 225, in makedirs
+    mkdir(name, mode)
+PermissionError: [Errno 1] Operation not permitted: '/Users/s441944/Library/Caches/com.apple.python/Users/s441944/Documents/ChatGPT/ML_code'
+
+PREVIOUS_ATTEMPT_END EXIT_STATUS=1 REASON=Python py_compile writes to protected macOS cache; retry syntax validation uses compile() in memory.
+START_UTC=2026-12-07T05:30:23.632460+00:00 JOB_ID=local CPU_THREADS=1 GPU=none
+PASS in-memory Python compile
+COMMAND=["bash", "-n", "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.slurm"] EXIT_STATUS=0
+
+COMMAND=["bash", "-n", "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/campaigns/fixed_candidate_replay/run_replay.sh"] EXIT_STATUS=0
+
+PASS original and regenerated scientific contents exactly equal; 42 histories and logs verified by benchmark; selected checkpoint hashes verified in report log.
+COMMAND=["/Library/Developer/CommandLineTools/usr/bin/python3", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", "--project-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated"] CWD=/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d EXIT_STATUS=0
+{"status": "PASS", "counts": {"unique_configurations": 36, "unique_training_runs": 42, "source_result_rows": 45, "reused_records_removed": 3, "three_seed_configurations": 3, "training_epochs": 1195}, "selected": {"config_id": "weights_5a508720514921fd", "hyperparameters": {"lr": 0.0003, "weight_decay": 0.01, "dropout": 0.3, "feedforward": 2048}, "loss_weights": [1.0, 5.0, 2.0, 4.762615859938208], "mean": 0.482928460473336, "std": 0.024862869223064875, "delta_vs_original_baseline": 0.0029328959772818575, "checkpoints": [{"seed": 42, "path": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/best.pt", "sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec", "best_epoch": 19, "locally_verified": false}, {"seed": 43, "path": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/best.pt", "sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb", "best_epoch": 9, "locally_verified": false}, {"seed": 44, "path": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/best.pt", "sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004", "best_epoch": 3, "locally_verified": false}]}, "output_prefix": "/private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/reports/current/d256_w2_hyperparameter_benchmark"}
+
+PASS new directories alone reconstruct metadata report from another cwd without old directories or checkpoint bytes.
+COMMAND=["/Library/Developer/CommandLineTools/usr/bin/python3", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", "--project-dir", "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated"] EXPECTED_FAILURE=tampered frozen config EXIT_STATUS=1
+Traceback (most recent call last):
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", line 315, in <module>
+    main()
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", line 96, in main
+    config = read(selection_path.with_name('config.json'))
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", line 61, in read
+    return json.loads(resolve(path).read_text())
+  File "/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/hypersearch_bench/benchmark.py", line 56, in resolve
+    raise ValueError('Frozen artifact checksum mismatch: ' + str(migrated))
+ValueError: Frozen artifact checksum mismatch: /private/var/folders/5w/vk8w36ms7lg4857_5bhcjncm0000gr/T/ecg_hypersearch_relocation_2amb1r4d/relocated/model/runs/d256_w2/cfg_7d92c6e20a03a038_seed42/legacy/config.json
+
+PASS changed frozen metadata rejected; temporary test data removed.
+SHA256=622e62035c05244ce6f8cecdb9ddff331c5912be92fb49832b140cd2bfe26904 FILE=hypersearch_bench/benchmark.py
+SHA256=a1b598ce423c11eb84e372d4cc5d7bdd62539ac78f16e0823e7897e48e20b9de FILE=hypersearch_bench/benchmark.slurm
+SHA256=92485ed940b060dbbf5f00573cc0dcaf3fc71465c4970f6342069fb277b16d2a FILE=hypersearch_bench/protocol.yaml
+SHA256=7f450424044577c1a2fadb8910b0c982a34971b3ce1857fe142dc2f04ffc4298 FILE=hypersearch_bench/README.md
+END_UTC=2026-12-07T05:30:24.065078+00:00 EXIT_STATUS=0

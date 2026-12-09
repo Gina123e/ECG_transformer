@@ -1,0 +1,20 @@
+START_UTC=2026-12-08T06:10:52Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=17
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/analyze.py test --device cpu 
+test_constants_are_undefined_and_rows_remain_independent (test_attribution_overlap.AttributionSimilarityNumerics.test_constants_are_undefined_and_rows_remain_independent) ... ok
+test_signed_antialignment_differs_from_absolute_location_agreement (test_attribution_overlap.AttributionSimilarityNumerics.test_signed_antialignment_differs_from_absolute_location_agreement) ... ok
+test_topk_overlap_has_known_partial_intersection (test_attribution_overlap.AttributionSimilarityNumerics.test_topk_overlap_has_known_partial_intersection) ... ok
+test_affine_margin_exact_attribution_signed_and_complete (test_attribution_overlap.IntegratedGradientsNumerics.test_affine_margin_exact_attribution_signed_and_complete) ... ok
+test_attribution_invariant_to_input_dependent_common_logit_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_attribution_invariant_to_input_dependent_common_logit_shift) ... ok
+test_internal_batch_partition_and_single_record_agree (test_attribution_overlap.IntegratedGradientsNumerics.test_internal_batch_partition_and_single_record_agree) ... ok
+test_nonlinear_quadrature_converges_to_componentwise_analytic_integral (test_attribution_overlap.IntegratedGradientsNumerics.test_nonlinear_quadrature_converges_to_componentwise_analytic_integral) ... ok
+test_score_is_log_odds_and_invariant_to_large_common_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_score_is_log_odds_and_invariant_to_large_common_shift) ... ok
+test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints (test_attribution_overlap.RegionReplacementNumerics.test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints) ... ok
+test_baseline_replaces_exact_selected_raw_patches_on_all_leads (test_attribution_overlap.RegionReplacementNumerics.test_baseline_replaces_exact_selected_raw_patches_on_all_leads) ... ok
+test_boundary_runs_use_nearest_retained_endpoint_without_wraparound (test_attribution_overlap.RegionReplacementNumerics.test_boundary_runs_use_nearest_retained_endpoint_without_wraparound) ... ok
+test_no_mask_is_identity_and_does_not_mutate_inputs (test_attribution_overlap.RegionReplacementNumerics.test_no_mask_is_identity_and_does_not_mutate_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.694s
+
+OK
+END_UTC=2026-12-08T06:11:11Z EXIT_STATUS=0

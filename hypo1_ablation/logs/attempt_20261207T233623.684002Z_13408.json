@@ -1,0 +1,60 @@
+{
+  "arguments": {
+    "command": "reports",
+    "output": "reproduced/packaging_replay_final"
+  },
+  "bash_log": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/logs/reproduce_20261207T233623Z_13399.log",
+  "command": [
+    "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduce.py",
+    "reports",
+    "--output",
+    "reproduced/packaging_replay_final"
+  ],
+  "ended_at_utc": "2026-12-07T23:36:27.924405+00:00",
+  "exit_status": 0,
+  "packages": {
+    "PyYAML": "not installed",
+    "matplotlib": "not installed",
+    "numpy": "2.3.5",
+    "scikit-learn": "not installed",
+    "scipy": "not installed",
+    "torch": "not installed"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "project_root": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "result": {
+    "absolute_tolerance": 1e-12,
+    "comparison_scope": "All CSV scientific values/metadata and all confusion counts; report fingerprint checked separately for exact equality.",
+    "confusion_matrices_exact_match": true,
+    "csv_rows": {
+      "metrics.csv": 396,
+      "paired_differences.csv": 522,
+      "primary_metrics.csv": 60
+    },
+    "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+    "ignored_columns": [
+      "report_fingerprint"
+    ],
+    "maximum_absolute_difference": 4.440892098500626e-16,
+    "numeric_cells_compared": 9636,
+    "output": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/reproduced/packaging_replay_final",
+    "report_fingerprint_exact_match": true,
+    "status": "passed"
+  },
+  "slurm_job_id": null,
+  "slurm_step_id": null,
+  "source_sha256": {
+    "reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37",
+    "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"
+  },
+  "started_at_utc": "2026-12-07T23:36:23.686952+00:00",
+  "verification": {
+    "bytes_checked": 258121718,
+    "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+    "files_checked": 267,
+    "manifest_sha256": "8e916f2131889432113f2d443420e9aec37ea039a0d262672ac3c1f4fd1b1bf9",
+    "original_request_hash_checks": 55
+  }
+}

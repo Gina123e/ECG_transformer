@@ -1,0 +1,95 @@
+{
+  "artifacts_sha256": {
+    "finalist_seed_summary.csv": "c3a15f93c4d579614be61635c5f8bd595e587b206a537d820bf4d7305186b351",
+    "finalist_seed_summary.json": "a1ae9a1ede8a2fce04718113b2ae246e0a1b9325331ce118172a97ae71e6bc93",
+    "leaderboard.csv": "946997c6120581ba8bc50e986904bb925d1fddc4b09a6012255932d06d8c5e7a",
+    "leaderboard.json": "64de75eaa6833f7bdb20f2a68fdfba3dda1eb6efa6bfe00a40833d2695afc2da"
+  },
+  "complete": true,
+  "completed_training_runs": 23,
+  "finalist_plan_sha256": "1e001e2f316a0a8cc1360c6f0a13ca935af2f1fb50ba70bbdfc9a6a2cb5d124d",
+  "finalist_summary": [
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.47999556449605413,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4913184113554533,
+      "seed43_validation_macro_f1": 0.4757783691146984,
+      "seed44_validation_macro_f1": 0.4728899130180107,
+      "std_validation_macro_f1": 0.009911656794233604,
+      "weight_decay": 0.01
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.4790474611133475,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4918216596027322,
+      "seed43_validation_macro_f1": 0.47090740123396185,
+      "seed44_validation_macro_f1": 0.47441332250334833,
+      "std_validation_macro_f1": 0.011200802706566787,
+      "weight_decay": 0.05
+    }
+  ],
+  "interpretation": "This freezes a configuration and all three seed checkpoints, not a selected best seed or a tested ensemble.",
+  "mean_validation_macro_f1": 0.47999556449605413,
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "seed42_leader": {
+    "best_epoch": 18,
+    "best_validation_macro_f1": 0.4918216596027322,
+    "checkpoint_sha256": "dedb9bb978b30a2d970dd2d9957fba7e4023eab70e5cf72f01830c0cc631e97f",
+    "config_id": "cfg_afff05395cea14c7",
+    "epochs_completed": 30,
+    "hyperparameters": {
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "weight_decay": 0.05
+    },
+    "selection_sha256": "956e6eec9e560f3678cbef62c77fbaee552637b8e9769ea01751bccf22d7db21"
+  },
+  "selected_checkpoints": [
+    {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/best.pt",
+      "seed": 42,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json",
+      "sha256": "7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc"
+    },
+    {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed43/best.pt",
+      "seed": 43,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed43/selection.json",
+      "sha256": "dff64a57bb2e13b7b16fbbaf93a7fe9a53956614caf43dc2acfe95023f42289f"
+    },
+    {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed44/best.pt",
+      "seed": 44,
+      "selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed44/selection.json",
+      "sha256": "a772c4c04556a395e44705535d9f67e752951e04d01de62ef4cfeb9919f44e8e"
+    }
+  ],
+  "selected_config_id": "cfg_8297a439ab5f4435",
+  "selected_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "selected_seed": null,
+  "selected_seed_set": [
+    42,
+    43,
+    44
+  ],
+  "selection_rule": "descending mean of best fold-9 Macro-F1 over seeds 42,43,44; configuration SHA256 breaks exact ties; no seed selected",
+  "std_validation_macro_f1": 0.009911656794233604,
+  "test_access": false,
+  "test_evaluation_performed": false,
+  "unique_seed42_configurations": 19,
+  "validation_only": true
+}

@@ -1,0 +1,289 @@
+
+START 2026-12-09T02:04:37.883161+00:00 task=GitHub structure and reproducibility audit target=/work/11260/jiafeng24/ML.course/transformer.EEG
+Initial commands: pwd; rg --files README/AGENTS/source names; ls -la target; ls -la workspace; cat AGENTS.md; sed README.md; git status --short; sed ~/.ssh/config
+Initial result: remote path absent locally; local mirror present; git files all untracked; SSH alias TACC points to login1.ls6.tacc.utexas.edu user jiafeng24. No credential content read. First inventory output too broad/truncated, narrowed afterward.
+Control socket connect(/Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22): Operation not permitted
+ssh: Could not resolve hostname login1.ls6.tacc.utexas.edu: nodename nor servname provided, or not known
+/work/11260/jiafeng24/ML.course/transformer.EEG
+total 108
+drwx------ 19 jiafeng24 G-828562  4096 Dec  8 02:45 .
+drwx------ 11 jiafeng24 G-828562  4096 Nov 10 00:10 ..
+drwxr-xr-x  3 jiafeng24 G-828562  4096 Dec  6 23:36 .github
+-rw-------  1 jiafeng24 G-828562   282 Dec  6 23:36 .gitignore
+drwx------  6 jiafeng24 G-828562  4096 Dec  5 17:15 1_data_check
+drwx------  4 jiafeng24 G-828562  4096 Dec  5 18:09 2_transformer_implementation
+drwxr-xr-x  7 jiafeng24 G-828562  4096 Dec  6 20:39 3_benchmarking
+-rw-------  1 jiafeng24 G-828562  1055 Dec  3 04:52 AGENTS.md
+-rw-r--r--  1 jiafeng24 G-828562 14312 Dec  7 17:39 README.md
+drwxr-xr-x  6 jiafeng24 G-828562  4096 Dec  8 19:35 baseline_bench
+drwx------  2 jiafeng24 G-828562  4096 Dec  6 23:33 configs
+drwx------  6 jiafeng24 G-828562  4096 Dec  6 23:37 data
+drwx------ 10 jiafeng24 G-828562  4096 Dec  3 13:40 data_normalized_500hz
+drwxr-xr-x  6 jiafeng24 G-828562  4096 Dec  8 19:35 hypersearch_bench
+drwxr-xr-x 13 jiafeng24 G-828562  4096 Dec  8 00:10 hypo1_ablation
+drwxr-xr-x  8 jiafeng24 G-828562  4096 Dec  8 18:47 model
+drwxr-xr-x  5 jiafeng24 G-828562  4096 Dec  6 21:10 models
+drwxr-xr-x  6 jiafeng24 G-828562  4096 Dec  7 00:02 provenance
+-rw-------  1 jiafeng24 G-828562   539 Dec  6 23:36 pyproject.toml
+-rw-------  1 jiafeng24 G-828562   416 Dec  6 23:36 requirements.lock
+drwx------  2 jiafeng24 G-828562  4096 Oct 12 03:07 res
+drwx------  3 jiafeng24 G-828562  4096 Dec  3 04:11 scripts
+drwx------  5 jiafeng24 G-828562  4096 Dec  8 04:13 subgroup_analysis
+drwxr-xr-x  3 jiafeng24 G-828562  4096 Dec  7 16:42 tests
+# 用户长期工作约定
+
+- 每个任务开始前先检查项目已有目录、代码、结果和日志，优先复用对应位置；将本任务代码和结果放入相应目录，避免重复创建平行目录。
+- 每个任务尽量只有一个职责清晰的主程序；不要无必要地拆成五六个脚本。复用已有模块和测试，不为每一步检查另建代码文件。
+- CPU 或 GPU 计算任务提供一个可复现的 Bash 提交脚本（`.sh` 或含 Bash shebang 的 `.slurm`），明确资源、环境、输入、输出和参数；执行已授权的提交并跟踪完成状态。
+- 必须把日志保存为文件，包括执行命令、关键参数、代码版本或校验和、环境版本、作业号、开始/结束时间、进度、错误和退出状态。保留失败与重试日志，不能只在聊天里描述执行过程。
+- 在已有 README 或任务说明中记录方法、数据划分、处理决定、运行命令、结果路径和验证结论，让 PI 或另一位 AI 无需聊天上下文即可复核和复现。
+1_data_check:
+1_extract_ptbxl.py
+1_extract_ptbxl.slurm
+2_normalize_ecg.py
+2_normalize_ecg.slurm
+3_export_training_npz.py
+3_export_training_npz.slurm
+4_plot_signal_distributions.py
+4_plot_signal_distributions.slurm
+README.md
+SIGNAL_DISTRIBUTIONS_README.md
+__pycache__
+normalization_input_audit
+ptbxl_splits_500hz
+render_focus_band.sh
+signal_distributions_500hz
+
+scripts:
+normalization
+             JOBID  PARTITION                 NAME    STATE       TIME  NODES NODELIST(REASON)
+           3649318 gpu-a100-s   ecg_idev_48h_dec07  RUNNING 1-17:52:46      1 v330-008
+To access the system:
+
+1) If not using ssh-keys, please enter your TACC password at the password prompt
+2) At the TACC Token prompt, enter your 6-digit code followed by <return>.
+jiafeng24@login2.ls6.tacc.utexas.edu: Permission denied (publickey,keyboard-interactive).
+3702924       02:22 23.3 python3 -
+3728130       00:01  2.0 bash -c cd /work/11260/jiafeng24/ML.course/transformer.EEG && ps -u jiafeng24 -o pid,etime,pcpu,args | grep "python3 -" && ls -l scripts/normalization && ls -l /work/11260/jiafeng24/ML.course/transformer.EEG/.git; command -v python3
+3728374       00:00  0.0 grep python3 -
+total 196
+-rw------- 1 jiafeng24 G-828562 14223 Dec  3 05:17 README.md
+drwx------ 2 jiafeng24 G-828562  4096 Dec  3 13:39 __pycache__
+-rw------- 1 jiafeng24 G-828562 12397 Dec  3 04:46 audit_waveform_values.py
+-rw------- 1 jiafeng24 G-828562  7109 Dec  3 04:08 load_normalized.py
+-rw------- 1 jiafeng24 G-828562 58663 Dec  3 04:49 normalize_ecg.py
+-rw------- 1 jiafeng24 G-828562 19649 Dec  3 04:09 prepare_sources.py
+-rw------- 1 jiafeng24 G-828562  4455 Dec  3 04:52 run_normalization.slurm
+-rw------- 1 jiafeng24 G-828562  7380 Dec  3 04:50 synthetic_tests.log
+-rw------- 1 jiafeng24 G-828562 54757 Dec  3 13:39 test_normalize_ecg.py
+/opt/apps/intel19/python3/3.9.7/bin/python3
+ls: cannot access '/work/11260/jiafeng24/ML.course/transformer.EEG/.git': No such file or directory
+3649318.batch|batch|%T
+squeue: error: Invalid job step format specification: T
+#!/usr/bin/env bash
+#SBATCH --job-name=ecg-ig-overlap
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --time=04:00:00
+# TACC gpu-a100-small supplies one A100/node; no unsupported GPU GRES or mem flag.
+# Inputs: frozen hypo1 bundle, external normalized ECGs; no training.
+# Outputs: new attribution_overlap/runs/RUN_ID plus command/error logs.
+set -Eeuo pipefail
+IG_ROOT="${HYPO1_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+IG_PYTHON="${HYPO1_PYTHON:-python3}"
+[[ -f "$IG_ROOT/attribution_overlap/analyze.py" ]] || { echo 'Set HYPO1_PROJECT_ROOT to hypo1_ablation'; exit 2; }
+mkdir -p "$IG_ROOT/attribution_overlap/logs"
+IG_LOG="$IG_ROOT/attribution_overlap/logs/command_$(date -u +%Y%m%dT%H%M%SZ)_$$.log"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=8 CUBLAS_WORKSPACE_CONFIG=:4096:8
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/ecg-ig-mpl-${SLURM_JOB_ID:-local}-$$"
+unset PYTHONPATH PYTHONHOME
+set +e
+{
+  printf 'START_UTC=%s HOST=%s JOB_ID=%s STEP_ID=%s\n' "$(date -u +%FT%TZ)" "$(hostname)" "${SLURM_JOB_ID:-local}" "${SLURM_STEP_ID:-none}"
+  printf 'COMMAND='; printf '%q ' "$IG_PYTHON" "$IG_ROOT/attribution_overlap/analyze.py" "$@"; printf '\n'
+  "$IG_PYTHON" -u "$IG_ROOT/attribution_overlap/analyze.py" "$@"
+  IG_RC=$?
+  printf 'END_UTC=%s EXIT_STATUS=%s\n' "$(date -u +%FT%TZ)" "$IG_RC"
+  exit "$IG_RC"
+} 2>&1 | tee "$IG_LOG"
+IG_STATUS=("${PIPESTATUS[@]}")
+set -e
+[[ "${IG_STATUS[0]}" == 0 ]] || exit "${IG_STATUS[0]}"
+exit "${IG_STATUS[1]}"
+#!/bin/bash
+#SBATCH --job-name=ecg_training_npz
+#SBATCH --account=MCB25081
+#SBATCH --partition=development
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=00:30:00
+#SBATCH --propagate=NONE
+#SBATCH --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG
+#SBATCH --output=/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/training_npz_%j.log
+#SBATCH --error=/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/training_npz_%j.err
+
+set -Eeuo pipefail
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+
+NPZ_PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG
+NPZ_AUDIT="$NPZ_PROJECT/1_data_check/normalization_input_audit"
+NPZ_SOURCE="$NPZ_PROJECT/data_normalized_500hz"
+NPZ_OUTPUT="$NPZ_SOURCE"
+NPZ_PROGRAM="$NPZ_PROJECT/1_data_check/3_export_training_npz.py"
+NPZ_LABELS="$NPZ_AUDIT/benchmd_labels/ptbxl_splits.csv"
+NPZ_PYTHON=/opt/apps/intel19/python3/3.9.7/bin/python3
+NPZ_COMPRESSION="${TRAINING_NPZ_COMPRESSION:-stored}"
+NPZ_JOB="${SLURM_JOB_ID:-manual-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
+
+trap 'NPZ_STATUS=$?; printf "END_UTC=%s EXIT_CODE=%s JOB_ID=%s\n" "$(date -u +%FT%TZ)" "$NPZ_STATUS" "$NPZ_JOB"' EXIT
+trap 'printf "ERROR_UTC=%s LINE=%s COMMAND=%s\n" "$(date -u +%FT%TZ)" "$LINENO" "$BASH_COMMAND" >&2' ERR
+
+printf 'START_UTC=%s JOB_ID=%s NODE=%s\n' "$(date -u +%FT%TZ)" "$NPZ_JOB" "$(hostname)"
+printf 'RESOURCE=1_node_1_task_4_requested_CPUs_no_GPU; THREADS=1; TIME_LIMIT=00:30:00\n'
+printf 'INPUT=%s OUTPUT=%s LABELS=%s COMPRESSION=%s\n' "$NPZ_SOURCE" "$NPZ_OUTPUT" "$NPZ_LABELS" "$NPZ_COMPRESSION"
+printf 'POLICY=existing_train_only_zscore; first_2500; 12_leads; saved_BenchMD_0_1_3_6_to_0_1_2_3; official_folds\n'
+uname -a
+ulimit -a
+if type module >/dev/null 2>&1; then module list 2>&1; fi
+"$NPZ_PYTHON" - <<'PY'
+import json, os, platform, sys
+import numpy, scipy
+keys = ('SLURM_JOB_ID', 'SLURM_JOB_NODELIST', 'SLURM_JOB_ACCOUNT', 'SLURM_JOB_PARTITION',
+        'SLURM_CPUS_PER_TASK', 'SLURM_CPUS_ON_NODE', 'SLURM_JOB_CPUS_PER_NODE',
+        'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')
+print('ENVIRONMENT=' + json.dumps({'python': sys.version, 'executable': sys.executable,
+    'platform': platform.platform(), 'numpy': numpy.__version__, 'scipy': scipy.__version__,
+    'resources': {k: os.environ.get(k) for k in keys}}, sort_keys=True), flush=True)
+PY
+
+NPZ_SNAPSHOT="$NPZ_AUDIT/training_npz_code_${NPZ_JOB}.tar.gz"
+test ! -e "$NPZ_SNAPSHOT"
+tar -czf "$NPZ_SNAPSHOT" -C "$NPZ_PROJECT" \
+    1_data_check/3_export_training_npz.py 1_data_check/3_export_training_npz.slurm \
+    scripts/normalization/load_normalized.py scripts/normalization/test_normalize_ecg.py \
+bash: line 0: kill: (3702924) - No such process
+Full raw filesystem inventory manually stopped after prolonged metadata traversal. No project data changed. Will inventory Git publish candidates after ignore rules, excluding raw waveforms. Failed/empty inventory output retained.
+Python 3.11.18
+3649318.batch|batch
+ls: cannot access 'hypo1_ablation/attention/run.sh': No such file or directory
+-rw------- 1 jiafeng24 G-828562 397421 Dec  7 12:59 hypersearch_bench/campaigns/main_v2_valf1_43_runs/artifact_manifest.json
+CORRECTION: full remote inventory completed before stop request reached server; kill reported no such process. Full inventory retained. files=363374 bytes=88979430388
+Dependency pins matched reference environment record. requirements SHA256=a8812338245477fae473cd1eeaba16c02a35a287702f2952aed298face12b3b2; unchanged requirements.lock SHA256=ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae
+Initialized empty Git repository in /work/11260/jiafeng24/ML.course/transformer.EEG/.git/
+ hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+
+ 
+ 
+origin	https://github.com/Gina123e/ECG_transformer.git (fetch)
+origin	https://github.com/Gina123e/ECG_transformer.git (push)
+ 
+DEPLOYMENT_COMPLETE 20261209T021418Z changed_files 16
+?? .gitattributes
+?? .github/
+?? .gitignore
+?? 1_data_check/
+?? 2_transformer_implementation/
+?? 3_benchmarking/
+?? AGENTS.md
+?? README.md
+?? baseline_bench/
+?? configs/
+?? data/
+?? hypersearch_bench/
+?? hypo1_ablation/
+?? model/
+?? models/
+?? provenance/
+?? pyproject.toml
+?? requirements.lock
+?? requirements.txt
+?? scripts/
+?? subgroup_analysis/
+?? tests/
+data/1.data/
+data_normalized_500hz/train.npz
+3_benchmarking/transformer/logs/pip_cache/
+hypo1_ablation/requirements.lock
+requirements.lock
+UPDATED 20261209T021543Z 3
+3649318.27|ecg_repository_audit|1:26
+3649318.batch|batch|1-18:03:25
+3851227       00:02  1.0 bash -c squeue --steps -h -j 3649318 -o "%i|%j|%M"; ps -u jiafeng24 -o pid,etime,pcpu,args | grep "audit_repository.py"
+3851478       00:00  0.0 grep audit_repository.py
+Host key verification failed.
+PROGRESS_LOG model/reports/validation/synthetic_20261209T022021Z_3649318_27_2680971.log
+SHA256=2f9e08d319d7b012b0568990b69b8dde14c21164ea40be63366dfb6e7a834b0b FILE=model/configs/main_v2_validation_earlystop.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+SHA256=c7085c0ec0d8b18a903a41eede14eef6a2bd21c546eb2b4e7b03b4a2edfdf2aa FILE=tests/test_hypersearch.py
+SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+SHA256=67b5b6060bde8c3582aaad28b0fa9c54a8ecac869b35b253865715ca148eb716 FILE=tests/test_main_v2_ablation.py
+SHA256=640590723d359cb0e140839d17dd9bbc47617f228bd6ac8351381cef57aa2940 FILE=tests/test_main_v2_patch_size.py
+SHA256=e41d435ec8369fc8c3b89dd5b18f2569193fae71aecf1ba1dfc97d1250815c4b FILE=tests/test_main_v2_search.py
+SHA256=616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5 FILE=tests/test_ptbxl_official.py
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=5733eb5b6f2ee5f63c5ade7f6614bace4fc068fc95c3b07556bd663396abd634 FILE=tests/test_sequential_search.py
+SHA256=4fd1f2317eb0cd3a3c76191e0cf5a5289330ca980c492b026c516cf3c6fda427 FILE=tests/test_training.py
+SHA256=33edfe900f1173c3a00e2a30c2be9f02e07e706e0e8a1078bb42f54a782c0d81 FILE=tests/test_v2_training_archive.py
+GitHub plugin discovery: status DISABLED_BY_ADMIN, installation_policy NOT_AVAILABLE, installed=false. No connector authentication or publication performed.
+test_checkpoint_uses_validation_f1_and_keeps_earlier_tie (test_training.TrainingLossStoppingContracts.test_checkpoint_uses_validation_f1_and_keeps_earlier_tie) ... ok
+test_current_training_rejects_legacy_or_delta_based_configuration (test_training.TrainingLossStoppingContracts.test_current_training_rejects_legacy_or_delta_based_configuration) ... ok
+test_diagnostic_policy_is_explicit_and_default_data_metadata_unchanged (test_training.TrainingLossStoppingContracts.test_diagnostic_policy_is_explicit_and_default_data_metadata_unchanged) ... ok
+test_flat_training_loss_stops_after_twelve_epochs_despite_validation_improvement (test_training.TrainingLossStoppingContracts.test_flat_training_loss_stops_after_twelve_epochs_despite_validation_improvement) ... ok
+test_maximum_epoch_limit_stops_continuously_decreasing_training_loss (test_training.TrainingLossStoppingContracts.test_maximum_epoch_limit_stops_continuously_decreasing_training_loss) ... ok
+test_nonfinite_losses_or_f1_are_rejected_before_state_changes (test_training.TrainingLossStoppingContracts.test_nonfinite_losses_or_f1_are_rejected_before_state_changes) ... ok
+test_serialized_resume_preserves_training_minimum_and_checkpoint_decision (test_training.TrainingLossStoppingContracts.test_serialized_resume_preserves_training_minimum_and_checkpoint_decision) ... ok
+test_smallest_representable_strict_decrease_resets_patience (test_training.TrainingLossStoppingContracts.test_smallest_representable_strict_decrease_resets_patience) ... ok
+test_training_loss_decrease_continues_when_validation_worsens (test_training.TrainingLossStoppingContracts.test_training_loss_decrease_continues_when_validation_worsens) ... ok
+test_validation_f1_best_epoch_eleven_stops_at_twenty_three_and_resumes (test_training.TrainingLossStoppingContracts.test_validation_f1_best_epoch_eleven_stops_at_twenty_three_and_resumes) ... ok
+test_validation_f1_epoch_limit_can_stop_before_patience (test_training.TrainingLossStoppingContracts.test_validation_f1_epoch_limit_can_stop_before_patience) ... ok
+test_validation_f1_tiny_global_improvement_resets_eleven_bad_epochs (test_training.TrainingLossStoppingContracts.test_validation_f1_tiny_global_improvement_resets_eleven_bad_epochs) ... ok
+test_validation_f1_zero_first_epoch_ties_declines_and_global_best (test_training.TrainingLossStoppingContracts.test_validation_f1_zero_first_epoch_ties_declines_and_global_best) ... ok
+test_validation_loss_monitor_keeps_f1_checkpoint_and_distinct_losses_on_resume (test_training.TrainingLossStoppingContracts.test_validation_loss_monitor_keeps_f1_checkpoint_and_distinct_losses_on_resume) ... ok
+test_validation_monitor_initial_100_and_equality_stop_at_twelve (test_training.TrainingLossStoppingContracts.test_validation_monitor_initial_100_and_equality_stop_at_twelve) ... ok
+test_validation_monitor_uses_global_best_and_accepts_tiny_improvement (test_training.TrainingLossStoppingContracts.test_validation_monitor_uses_global_best_and_accepts_tiny_improvement) ... ok
+3649318.27|ecg_repository_audit|7:53
+3649318.batch|batch|1-18:09:52
+UPDATED 20261209T022604Z 10
+Fixed EOF-only whitespace in .gitignore and pyproject.toml
+hypersearch_bench/campaigns/main_v2_valf1_43_runs/.gitignore:6:*.lock	hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
+-rw------- 1 jiafeng24 G-828562 416 Dec  7 12:59 hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
+ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae  hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock
+ls: cannot access 'provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout/hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock': No such file or directory
+{
+  "status": "passed",
+  "job": "3649318",
+  "step": "30",
+  "staged_files": 9879,
+  "staged_bytes": 1308037918,
+  "tree": "79fa93206c549003633d0c77da741f1ea6dbb759",
+  "baseline_tree": "64e2414feedbc9429f457493bf97731304806493",
+  "snapshot": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/git_stage_20261209T022948Z/checkout",
+  "metadata_only_checkout": true,
+  "ignored_payloads_absent": true,
+  "archive_metadata_verification": "passed",
+  "baseline_audit": "provenance/reproducibility_audit/git_clean_check/20261209T023125Z_2687537/report.json",
+  "only_delta": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/environment/requirements.lock",
+  "lock_sha256": "ab9d60cf0548f7453bd1b946e576cef35cd9ceca0df6caedef377c1c8d7d8fae"
+}
+Ran 119 tests in 7.673s
+
+OK (skipped=42)
+
+END_UTC=2026-12-09T02:32:48.513083+00:00 EXIT_STATUS=0
+origin	https://github.com/Gina123e/ECG_transformer.git (fetch)
+origin	https://github.com/Gina123e/ECG_transformer.git (push)

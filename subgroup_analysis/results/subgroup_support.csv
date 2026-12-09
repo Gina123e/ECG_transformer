@@ -1,0 +1,95 @@
+dataset,analysis,dimension,group,n_records,n_bootstrap_units,bootstrap_unit,all_four_classes_present,sparse,n_errors,n_age_unknown,n_age_censored,n_female,n_male,n_sex_unknown,n_artifact_annotated,main_plot_eligible,n_Normal,n_CD,n_STTC,n_HYP,age_<40,age_40-59,age_60-79,age_>=80,age_Unknown
+test,primary,overall,All,1798,1604,patient,True,False,741,0,22,880,918,0,405,True,1139,176,226,257,268,553,744,233,0
+test,primary,age_group,<40,268,252,patient,True,False,56,0,0,142,126,0,86,True,226,16,10,16,268,0,0,0,0
+test,primary,age_group,40-59,553,487,patient,True,False,187,0,0,198,355,0,129,True,406,31,53,63,0,553,0,0,0
+test,primary,age_group,60-79,744,675,patient,True,False,357,0,0,384,360,0,140,True,421,89,100,134,0,0,744,0,0
+test,primary,age_group,>=80,233,195,patient,True,False,141,0,22,156,77,0,50,True,86,40,63,44,0,0,0,233,0
+test,primary,age_group,Unknown,0,0,patient,False,True,0,0,0,0,0,0,0,True,0,0,0,0,0,0,0,0,0
+test,primary,sex,Male,918,809,patient,True,False,363,0,3,0,918,0,214,True,595,92,93,138,126,355,360,77,0
+test,primary,sex,Female,880,795,patient,True,False,378,0,19,880,0,0,191,True,544,84,133,119,142,198,384,156,0
+test,primary,sex,Unknown,0,0,patient,False,True,0,0,0,0,0,0,0,True,0,0,0,0,0,0,0,0,0
+test,primary,label_multiplicity,single_target,827,772,patient,True,False,131,0,4,387,440,0,195,True,772,17,27,11,191,311,287,38,0
+test,primary,label_multiplicity,multiple_targets,971,872,patient,True,False,610,0,18,493,478,0,210,True,367,159,199,246,77,242,457,195,0
+test,primary,label_multiplicity,zero_targets,0,0,patient,False,True,0,0,0,0,0,0,0,True,0,0,0,0,0,0,0,0,0
+test,primary,quality,no_artifact_annotation,1393,1283,patient,True,False,584,0,20,689,704,0,0,True,881,135,176,201,182,424,604,183,0
+test,primary,quality,artifact_annotated,405,381,patient,True,False,157,0,2,191,214,0,405,True,258,41,50,56,86,129,140,50,0
+test,primary,site,0.0,434,377,patient,True,False,128,0,0,162,272,0,191,True,329,29,22,54,172,191,67,4,0
+test,primary,site,1.0,500,477,patient,True,False,219,0,8,276,224,0,38,True,330,52,67,51,48,132,245,75,0
+test,primary,site,10.0,4,4,patient,False,True,3,0,0,2,2,0,0,False,2,1,0,1,1,0,2,1,0
+test,primary,site,11.0,3,3,patient,False,True,2,0,0,0,3,0,0,False,2,0,0,1,2,0,0,1,0
+test,primary,site,12.0,4,4,patient,False,True,0,0,0,2,2,0,1,False,2,0,2,0,0,1,3,0,0
+test,primary,site,13.0,3,3,patient,False,True,0,0,0,3,0,0,0,False,2,0,1,0,0,2,1,0,0
+test,primary,site,14.0,4,4,patient,False,True,0,0,0,2,2,0,1,False,2,1,0,1,1,1,2,0,0
+test,primary,site,15.0,6,6,patient,True,True,5,0,0,5,1,0,0,False,2,1,2,1,1,1,1,3,0
+test,primary,site,16.0,2,2,patient,False,True,1,0,0,1,1,0,0,False,1,0,0,1,0,0,1,1,0
+test,primary,site,17.0,1,1,patient,False,True,0,0,0,1,0,0,1,False,1,0,0,0,0,0,1,0,0
+test,primary,site,18.0,1,1,patient,False,True,0,0,0,1,0,0,0,False,1,0,0,0,0,1,0,0,0
+test,primary,site,19.0,2,2,patient,False,True,1,0,0,1,1,0,2,False,1,1,0,0,0,0,1,1,0
+test,primary,site,2.0,687,584,patient,True,False,308,0,10,347,340,0,139,True,385,79,93,130,30,188,340,129,0
+test,primary,site,20.0,4,4,patient,False,True,2,0,1,4,0,0,0,False,2,0,2,0,0,0,3,1,0
+test,primary,site,21.0,1,1,patient,False,True,0,0,0,1,0,0,0,False,0,0,1,0,0,0,1,0,0
+test,primary,site,24.0,1,1,patient,False,True,1,0,0,0,1,0,0,False,1,0,0,0,0,0,1,0,0
+test,primary,site,25.0,2,2,patient,False,True,1,0,0,0,2,0,2,False,2,0,0,0,0,0,2,0,0
+test,primary,site,26.0,1,1,patient,False,True,0,0,0,0,1,0,0,False,1,0,0,0,0,1,0,0,0
+test,primary,site,27.0,1,1,patient,False,True,0,0,0,1,0,0,0,False,1,0,0,0,0,1,0,0,0
+test,primary,site,28.0,3,3,patient,False,True,2,0,0,2,1,0,1,False,3,0,0,0,0,1,2,0,0
+test,primary,site,29.0,1,1,patient,False,True,0,0,0,1,0,0,0,False,0,0,1,0,0,0,1,0,0
+test,primary,site,3.0,83,77,patient,True,False,47,0,1,40,43,0,22,False,37,8,24,14,6,20,45,12,0
+test,primary,site,30.0,2,2,patient,False,True,1,0,0,1,1,0,0,False,2,0,0,0,0,1,1,0,0
+test,primary,site,31.0,1,1,patient,False,True,0,0,0,1,0,0,0,False,0,0,1,0,0,0,1,0,0
+test,primary,site,32.0,3,3,patient,False,True,2,0,0,2,1,0,0,False,2,0,1,0,0,0,3,0,0
+test,primary,site,33.0,1,1,patient,False,True,1,0,1,1,0,0,1,False,0,0,0,1,0,0,0,1,0
+test,primary,site,36.0,2,2,patient,False,True,0,0,0,0,2,0,0,False,2,0,0,0,1,1,0,0,0
+test,primary,site,38.0,1,1,patient,False,True,1,0,0,0,1,0,0,False,1,0,0,0,0,0,1,0,0
+test,primary,site,4.0,14,14,patient,True,True,8,0,0,6,8,0,2,False,10,2,1,1,1,3,9,1,0
+test,primary,site,45.0,2,2,patient,False,True,0,0,0,1,1,0,0,False,2,0,0,0,0,2,0,0,0
+test,primary,site,5.0,4,4,patient,False,True,1,0,1,3,1,0,1,False,2,1,1,0,1,0,2,1,0
+test,primary,site,6.0,4,4,patient,False,True,2,0,0,3,1,0,2,False,3,0,1,0,0,1,3,0,0
+test,primary,site,7.0,5,5,patient,False,True,1,0,0,3,2,0,0,False,3,1,1,0,2,0,3,0,0
+test,primary,site,8.0,6,6,patient,False,True,3,0,0,3,3,0,0,False,3,0,3,0,1,2,2,1,0
+test,primary,site,9.0,4,3,patient,False,True,1,0,0,4,0,0,1,False,1,0,2,1,1,2,0,1,0
+test,primary,site,Unknown,1,1,patient,False,True,0,0,0,0,1,0,0,False,1,0,0,0,0,1,0,0,0
+test,primary,device,AT-6     6,205,194,patient,True,False,89,0,3,122,83,0,18,True,128,20,36,21,24,50,102,29,0
+test,primary,device,AT-6 C,76,70,patient,True,False,45,0,1,37,39,0,22,False,32,8,23,13,5,17,42,12,0
+test,primary,device,AT-6 C 5.0,9,9,patient,False,True,5,0,0,5,4,0,2,False,6,1,2,0,1,0,5,3,0
+test,primary,device,AT-6 C 5.3,7,6,patient,True,True,6,0,0,3,4,0,2,False,3,1,1,2,0,2,3,2,0
+test,primary,device,AT-6 C 5.5,312,299,patient,True,False,128,0,5,169,143,0,26,True,211,32,39,30,34,83,148,47,0
+test,primary,device,AT-6 C 5.6,7,7,patient,False,True,3,0,0,4,3,0,0,False,5,1,0,1,1,1,4,1,0
+test,primary,device,AT-6 C 5.8,62,61,patient,True,False,30,0,3,32,30,0,8,False,40,6,10,6,2,18,35,7,0
+test,primary,device,AT-60    3,134,124,patient,True,False,54,0,3,69,65,0,31,True,66,22,24,22,3,42,60,29,0
+test,primary,device,CS-12,545,466,patient,True,False,250,0,7,274,271,0,108,True,312,57,68,108,27,145,274,99,0
+test,primary,device,CS-12   E,397,340,patient,True,False,101,0,0,150,247,0,176,True,315,23,14,45,169,179,47,2,0
+test,primary,device,CS100    3,44,44,patient,True,True,30,0,0,15,29,0,12,False,21,5,9,9,2,16,24,2,0
+test,primary,quality_baseline_drift,not_annotated,1607,1455,patient,True,False,665,0,21,783,824,0,214,True,1006,163,203,235,221,487,690,209,0
+test,primary,quality_baseline_drift,annotated,191,188,patient,True,False,76,0,1,97,94,0,191,True,133,13,23,22,47,66,54,24,0
+test,primary,quality_static_noise,not_annotated,1559,1420,patient,True,False,651,0,21,773,786,0,166,True,996,148,192,223,221,476,655,207,0
+test,primary,quality_static_noise,annotated,239,222,patient,True,False,90,0,1,107,132,0,239,True,143,28,34,34,47,77,89,26,0
+test,primary,quality_burst_noise,not_annotated,1771,1582,patient,True,False,731,0,21,872,899,0,378,True,1123,173,223,252,261,547,732,231,0
+test,primary,quality_burst_noise,annotated,27,27,patient,True,True,10,0,1,8,19,0,27,True,16,3,3,5,7,6,12,2,0
+test,primary,quality_electrodes_problems,not_annotated,1796,1602,patient,True,False,741,0,22,879,917,0,403,True,1139,175,225,257,268,553,743,232,0
+test,primary,quality_electrodes_problems,annotated,2,2,patient,False,True,0,0,0,1,1,0,2,True,0,1,1,0,0,0,1,1,0
+chapman_shaoxing,primary,overall,All,8795,8795,record,True,False,3675,0,0,3943,4852,0,,True,5616,1145,1239,795,1246,3035,3604,910,0
+chapman_shaoxing,primary,age_group,<40,1246,1246,record,True,False,380,0,0,608,638,0,,True,984,138,71,53,1246,0,0,0,0
+chapman_shaoxing,primary,age_group,40-59,3035,3035,record,True,False,1104,0,0,1488,1547,0,,True,2243,318,295,179,0,3035,0,0,0
+chapman_shaoxing,primary,age_group,60-79,3604,3604,record,True,False,1677,0,0,1458,2146,0,,True,2130,469,578,427,0,0,3604,0,0
+chapman_shaoxing,primary,age_group,>=80,910,910,record,True,False,514,0,0,389,521,0,,True,259,220,295,136,0,0,0,910,0
+chapman_shaoxing,primary,age_group,Unknown,0,0,record,False,True,0,0,0,0,0,0,,True,0,0,0,0,0,0,0,0,0
+chapman_shaoxing,primary,sex,Male,4852,4852,record,True,False,2094,0,0,0,4852,0,,True,3041,612,623,576,638,1547,2146,521,0
+chapman_shaoxing,primary,sex,Female,3943,3943,record,True,False,1581,0,0,3943,0,0,,True,2575,533,616,219,608,1488,1458,389,0
+chapman_shaoxing,primary,sex,Unknown,0,0,record,False,True,0,0,0,0,0,0,,True,0,0,0,0,0,0,0,0,0
+chapman_shaoxing,primary,label_multiplicity,single_target,5454,5454,record,True,False,1563,0,0,2621,2833,0,,True,4444,609,289,112,974,2121,2017,342,0
+chapman_shaoxing,primary,label_multiplicity,multiple_targets,3341,3341,record,True,False,2112,0,0,1322,2019,0,,True,1172,536,950,683,272,914,1587,568,0
+chapman_shaoxing,primary,label_multiplicity,zero_targets,0,0,record,False,True,0,0,0,0,0,0,,True,0,0,0,0,0,0,0,0,0
+georgia,primary,overall,All,8486,8486,record,True,False,4170,58,0,3969,4517,0,,True,3641,1137,2225,1483,961,2763,3900,804,58
+georgia,primary,age_group,<40,961,961,record,True,False,423,0,0,532,429,0,,True,578,54,186,143,961,0,0,0,0
+georgia,primary,age_group,40-59,2763,2763,record,True,False,1303,0,0,1244,1519,0,,True,1349,254,699,461,0,2763,0,0,0
+georgia,primary,age_group,60-79,3900,3900,record,True,False,1981,0,0,1733,2167,0,,True,1460,647,1088,705,0,0,3900,0,0
+georgia,primary,age_group,>=80,804,804,record,True,False,431,0,0,428,376,0,,True,222,178,233,171,0,0,0,804,0
+georgia,primary,age_group,Unknown,58,58,record,True,False,32,58,0,32,26,0,,True,32,4,19,3,0,0,0,0,58
+georgia,primary,sex,Male,4517,4517,record,True,False,2310,26,0,0,4517,0,,True,1854,716,1145,802,429,1519,2167,376,26
+georgia,primary,sex,Female,3969,3969,record,True,False,1860,32,0,3969,0,0,,True,1787,421,1080,681,532,1244,1733,428,32
+georgia,primary,sex,Unknown,0,0,record,False,True,0,0,0,0,0,0,,True,0,0,0,0,0,0,0,0,0
+georgia,primary,label_multiplicity,single_target,4985,4985,record,True,False,1919,42,0,2474,2511,0,,True,2718,471,1212,584,625,1737,2198,383,42
+georgia,primary,label_multiplicity,multiple_targets,3501,3501,record,True,False,2251,16,0,1495,2006,0,,True,923,666,1013,899,336,1026,1702,421,16
+georgia,primary,label_multiplicity,zero_targets,0,0,record,False,True,0,0,0,0,0,0,,True,0,0,0,0,0,0,0,0,0
+georgia,secondary_all,overall,All,8544,8544,record,True,False,4211,58,0,3987,4557,0,,True,3657,1154,2235,1498,961,2771,3938,816,58

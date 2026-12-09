@@ -1,0 +1,72 @@
+2026-12-06T00:16:47Z
+3642365.17|COMPLETED|0:0|00:07:31|2026-12-05T18:09:06|2026-12-05T18:16:37|v330-007
+{
+  "best_epoch": 35,
+  "best_validation_macro_f1": 0.42999804407476794,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "46739a875a1f2279044c44c5690c256e40b2121e47c937ce9f64079fe23a6c89",
+  "completed_epochs": 47,
+  "config_fingerprint": "96c7542dafd9decd426d97337e16f65a2dd77333676680170fe34188b8e0c7b1",
+  "data_fingerprint": "58d22acb061a10a0a717ea1b4c6391123265bbbc82e84e26c856e66b52c2e740",
+  "frozen": true,
+  "frozen_at": "2026-12-06T00:16:26.296652+00:00",
+  "reason": "early_stopping",
+  "source_sha256": "6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3",
+  "test_and_external_evaluated": false
+}
+46739a875a1f2279044c44c5690c256e40b2121e47c937ce9f64079fe23a6c89  results/token_scale_seed42/best.pt
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% allocated...OK
+ALLOCATION_STEP_COMPLETED_UTC=2026-12-06T00:16:37Z ALLOCATION=3642365
+END_UTC=2026-12-06T00:16:37Z EXIT_CODE=0 JOB_ID=none STEP_ID=none
+2026-12-05 18:16:26,283 INFO EPOCH 47 train_loss=0.519858 validation_macro_f1=0.392778 best_epoch=35 patience=12/12
+2026-12-05 18:16:26,308 INFO Selection frozen. No test/external waveform was loaded. Invoke test separately.
+2026-12-05 18:16:26,314 INFO END utc=2026-12-06T00:16:26.313922+00:00 exit_status=0 elapsed_seconds=374.37
+END_UTC=2026-12-06T00:16:37Z EXIT_CODE=0 JOB_ID=3642365 STEP_ID=17
+3646472 ecg_idev_extra48h PENDING 2-00:00:00 (Resources)
+3642365 ecg_idev_48h RUNNING 6:22:49 v330-007
+
+FINAL_STATUS_COMMAND=ssh TACC 'date -Is; squeue -j 3642365,3646472; tmux has-session/capture-pane eeg_a100_extra_48h; sacct -j 3642365.17'
+2026-12-05T18:18:33-06:00
+             JOBID               NAME        STATE         TIME   TIME_LIMIT     NODELIST(REASON)
+           3646472  ecg_idev_extra48h      PENDING         0:00   2-00:00:00          (Resources)
+           3642365       ecg_idev_48h      RUNNING   1-17:38:57   2-00:00:00             v330-007
+ -> NO RESERVATIONS  found for jiafeng24.
+ -> Checking on the status of gpu-a100-small queue. OK
+
+ -> Defaults file    : ~/.idevrc
+ -> System           : ls6
+ -> Queue            : gpu-a100-smal  (cmd line: -p        )
+ -> Nodes            : 1              (cmd line: -N        )
+ -> Total tasks      : 1              (cmd line: -n        )
+ -> Time (hh:mm:ss)  : 48:00:00       (cmd line: -t        )
+ -> Project          : MCB25081       (cmd line: -A        )
+ -> SLURM options    : --cpus-per-task=8 --job-name=ecg_idev_extra48h --mail-typ
+e=NONE  (cmd line: --        )
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allo
+cated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.20% a
+llocated...OK
+Submitted batch job 3646472
+
+ -> After your idev job begins to run, a command prompt will appear,
+ -> and you can begin your interactive development session.
+ -> Waiting for idev job to Run (change from PD=pending to R=running).
+
+        Job  Wait
+       State (m:s)
+    -   PD    9:57
+JobID|State|ExitCode|Elapsed|Start|End
+3642365.17|COMPLETED|0:0|00:07:31|2026-12-05T18:09:06|2026-12-05T18:16:37

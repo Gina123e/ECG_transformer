@@ -1,0 +1,261 @@
+{
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --runs baseline_bench/protocols/main_interim_runs.json --output baseline_bench/comparisons/matched_main_v1_interim --allow-incomplete",
+  "comparison_status": "interim",
+  "execution_status": "completed",
+  "exit_status": 0,
+  "finished_at_utc": "2026-12-07T05:30:18.154767+00:00",
+  "inputs": {
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": 42,
+    "cohort_alignment": {
+      "chapman_shaoxing": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 8795,
+        "groups_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e",
+        "labels_sha256": "9eb8e59a84f10bc91b2c69fbdbde6f9f301ba1257462798e514409debddddcd9",
+        "n_bootstrap_units": 8795,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "29fe215585064b319dded035c8841c30e32c14d6efc47828d93c3b5e96bd4662",
+        "primary_records": 8795,
+        "record_id_sha256": "055b85159c004464fe9d0d63e5ab89484671ddcff6bbfdfa296e8d862660e51e"
+      },
+      "georgia": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "record",
+        "excluded_nonprimary": 58,
+        "full_records": 8544,
+        "groups_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed",
+        "labels_sha256": "a49627c89e2fcbdde57aa9fb68dfded8f5044eb9db41ca0835fc079199052ceb",
+        "n_bootstrap_units": 8486,
+        "patient_level_ci_requirement_complete": false,
+        "primary_mask_sha256": "80101a57090bde9d6c617f6fb2764eda01065fbf42a305091ae1bbb2a2d15af1",
+        "primary_records": 8486,
+        "record_id_sha256": "6a35b7dcb220512d68ed92cdc3287c1b0c9073cbaea81a6835d83e96f6898eed"
+      },
+      "test": {
+        "alignment": "exact unique record IDs; labels, bootstrap groups and primary masks identical",
+        "bootstrap_unit": "patient",
+        "excluded_nonprimary": 0,
+        "full_records": 1798,
+        "groups_sha256": "fb3e19e2bc7e095e79bcceb705067189414aaae833c0e5cf3ece613ce5be6aa1",
+        "labels_sha256": "972b90f9418fa9a9307a789bf7f6584d812c019e88cb589e009440f41ee649a7",
+        "n_bootstrap_units": 1604,
+        "patient_level_ci_requirement_complete": true,
+        "primary_mask_sha256": "3957e015230d7ada6c7ad453f13a3ba9e13e068083a4ed776d01296705663b5d",
+        "primary_records": 1798,
+        "record_id_sha256": "5463ca4c2e99d69ce4800ec97f91150ec543d075a5985c6f78652cd03df1abe6"
+      }
+    },
+    "files": {
+      "baseline_bench/protocols/main_interim_runs.json": "23bb2f461b812c9880c49e43e769bc8e0639942918d78d29faa83c935ac90758",
+      "baseline_bench/protocols/matched.yaml": "b84147296b7ce521c48795f4416b276f33f970691aa2363dfcc228f172a51db5",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "cf003b3849b64da9f2d2c79fc14b1613bdad6d131fd1dce615a825ec3963cf0a",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/evaluation.json": "ff685feda83e08f6341606ad336f17ead7ecd014a6ebaba2a5b40b7ff4f87b98",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/georgia_predictions.npz": "21d6b7f7df4e2e362ec6b556624d6f09ca75c65c569a15040f8c86b2235f002d",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/metrics.json": "a4a5506202ac8d377b11144efd606d6e93b3f0b83822861e11eef5ace27e0e7b",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/evaluations/selected_test/legacy/test_predictions.npz": "368080db4b310f57f2f1faeec22e68215f16539e750f3353346f7414b9ed7a2e",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/best.pt": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/config.json": "59f7f6967d0f726d031ac688a2bd568cc053a5365f88a4d0d3ef3adcd414f05a",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "24293976ca9e2c12e5f87714226ce889cb7f994c5c599ffa6aca9cc60de9d272",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/evaluation.json": "c2499d26548f8799b00cd16ffd3b6ed9585ca2833511494ce5b6a7986ca38f6a",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/georgia_predictions.npz": "4ea03c3737eece9e2be786840d5d3357bd9127e4feba8842d658ac2020a09e4f",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/metrics.json": "91015187c5c11835ecd84ae08c852675a3208fe3461b11dd3c963d5e082609b1",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/evaluations/selected_test/legacy/test_predictions.npz": "cd2fa9fd8e8f7696de4bfaf76772c68b756113a3f5783650ff9693405a4d2c1a",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/best.pt": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/config.json": "6a9e185432bf9e60d80851f8a9a483a3f390bca410158c7ecdc6dc06b0918353",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json": "f00258145524304e52afb0493214bdf709ead8034fe7facfdc2d464ef027c7ca",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/chapman_shaoxing_predictions.npz": "7d5bd6563fb50845c526573eae313e0c627dde8b44719c3485122503de484664",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/evaluation.json": "8169f945503fa890891c69a75fec7d7c49a5a7e528fde6ca8114c363c1081432",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/georgia_predictions.npz": "d3dbdac6231d46a84604d3a5b62c8d89e1311a3b61b0af76cb899d1ec2baae39",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/metrics.json": "8eb78b05ea32b30f7f6d766c67553abaf0273040a32bdce18f0d0af344682693",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/evaluations/selected_test/legacy/test_predictions.npz": "75e807de18e357e8eb2d5e38edc50c7f9e80640008af87a475a988e1a7016bed",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/best.pt": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/config.json": "1a331023e3cff2f8fea105810a817784b7fdb7dddd4d433a0d6ea5e2ce2502df",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json": "7350073a63f4517a5a4212b5d0109e8732db82f16148413f0840e318012f631b"
+    },
+    "protocol": {
+      "architecture_policy": "Architecture, width, layer count, and architecture-specific dropout remain model definitions. All common non-architecture training conditions align.",
+      "bootstrap": {
+        "aggregation": "mean metric over fixed three fitted checkpoints; seed SD separate; no probability ensemble",
+        "ci_level": 0.95,
+        "method": "paired cluster percentile",
+        "repetitions": 1000,
+        "seed": 42,
+        "shared_draws_across_models_and_seeds": true,
+        "unit": {
+          "chapman_shaoxing": "patient",
+          "georgia": "record",
+          "test": "patient"
+        }
+      },
+      "comparison_type": "matched_training_conditions",
+      "data": {
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "folds": {
+          "train": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "validation": [
+            9
+          ]
+        },
+        "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+        "patient_counts": {
+          "train": 12685,
+          "validation": 1632
+        },
+        "patient_splits_disjoint": true,
+        "recorded_split_sha256": {
+          "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+          "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+        },
+        "split_counts": {
+          "train": 14204,
+          "validation": 1787
+        },
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+      },
+      "expected_seeds": [
+        42,
+        43,
+        44
+      ],
+      "limits": [
+        "Main hyperparameters were tuned on the main model; this is not equal search-budget model optimization.",
+        "Test sets were examined in earlier development and are not fresh blind holdouts.",
+        "Confidence intervals condition on trained checkpoints and do not cover training variability.",
+        "Georgia patient identities are unavailable; its CI is record-level."
+      ],
+      "models": [
+        "d256_w2",
+        "bilstm",
+        "resnet"
+      ],
+      "optimizer_eps": {
+        "legacy_main_evidence": "PyTorch AdamW default; historical selected config does not explicitly store eps; unchanged selected trainer source audited during migration",
+        "value": 1e-08
+      },
+      "primary_metrics": [
+        "macro_f1",
+        "macro_auroc",
+        "CD_recall",
+        "STTC_recall",
+        "HYP_recall"
+      ],
+      "protocol_id": "matched_main_v1",
+      "schema_version": 1,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "source_selected_config": "weights_5a508720514921fd",
+      "training": {
+        "augmentation": null,
+        "batch_size": 64,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+        "device": "cuda",
+        "drop_last": false,
+        "epochs": 100,
+        "grad_clip": null,
+        "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+        "loss_weights": [
+          1.0,
+          5.0,
+          2.0,
+          4.762615859938208
+        ],
+        "lr": 0.0003,
+        "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+        "min_delta": 0.0001,
+        "optimizer": "AdamW",
+        "patience": 12,
+        "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+        "precision": "bf16",
+        "sampling": "ordinary shuffle",
+        "scheduler": null,
+        "shuffle": true,
+        "threads": 8,
+        "training_loss": "per-trial weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit searched weight vector",
+        "validation_loss": "ordinary unweighted CE",
+        "weight_decay": 0.01,
+        "workers": 0
+      }
+    },
+    "report_code_sha256": "1a626301c0c005e63c29824791b6f4979dc2bad021b75c66d988a8754ead6c4b",
+    "run_keys": [
+      [
+        "d256_w2",
+        42
+      ],
+      [
+        "d256_w2",
+        43
+      ],
+      [
+        "d256_w2",
+        44
+      ]
+    ],
+    "secondary_georgia": true
+  },
+  "job_id": "local",
+  "log": "logs/statistics_20261207T053014.019237Z.log",
+  "missing_runs": [
+    [
+      "bilstm",
+      42
+    ],
+    [
+      "bilstm",
+      43
+    ],
+    [
+      "bilstm",
+      44
+    ],
+    [
+      "resnet",
+      42
+    ],
+    [
+      "resnet",
+      43
+    ],
+    [
+      "resnet",
+      44
+    ]
+  ],
+  "no_training_or_inference": true,
+  "output_sha256": {
+    "reports/README.md": "f71547f1934527da6fe89a9b140788c7929ff647347556a359da94b33ad19ac9",
+    "reports/confusion_matrices.json": "e167040d1e42692e73b4f8c1f9d412b69df45b5a9f331c60dae7f4e60c9b28e7",
+    "reports/metrics.csv": "949d49f94b20c813990603fdba96863eb1d76bb95a6b8fc6ed72be306eb0e9b7",
+    "reports/paired_differences.csv": "ec5369ebf0601e3e35858342fd2f844ff9bb8a052187ae59817a0f7ad6d90226",
+    "reports/primary_metrics.csv": "51c224fa62fa3b00ff6cc6f2db466efcccd8d8f6c35339e75c135b6133bdef1b"
+  },
+  "report_fingerprint": "4543081aab5ddb501f136df1087d4c734f6a6d2101b739b2af21785ad8b97996",
+  "rows": 512,
+  "started_at_utc": "2026-12-07T05:30:14.035033+00:00"
+}

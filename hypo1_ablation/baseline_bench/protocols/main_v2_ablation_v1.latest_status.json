@@ -1,0 +1,123 @@
+{
+  "checked_utc": "2026-12-07T22:53:09.257472+00:00",
+  "experiments": [
+    {
+      "variant": "no_positional",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 16,
+        "selected_validation_macro_f1": 0.49165845819934567,
+        "epochs_completed": 28
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 28,
+      "last_epoch": {
+        "epoch": "28",
+        "validation_macro_f1": "0.4472846374648526",
+        "completed_at_utc": "2026-12-07T22:50:12.004123+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_positional.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.122035+00:00",
+        "exit_code": 0,
+        "job_id": "3646472",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:47:49.449341+00:00",
+        "status": "completed",
+        "step_id": "27"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,902Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,062Z INFO EVALUATION_RESULT model=main_v2_no_positional seed=44 cohort=georgia metrics={\"accuracy\":0.5137874145651662,\"balanced_accuracy\":0.47051883045011506,\"macro_f1\":0.45892009798021977,\"n_records\":8486,\"prediction_sha256\":\"ba2aef61f4a3e8ebe6452669b113936f9e57891032de52f628b1e2f8e4b40231\"}",
+        "2026-12-07 22:51:34,131Z INFO ATTEMPT_END exit_status=0"
+      ]
+    },
+    {
+      "variant": "no_cnn_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 11,
+        "selected_validation_macro_f1": 0.49243458904041754,
+        "epochs_completed": 23
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 23,
+      "last_epoch": {
+        "epoch": "23",
+        "validation_macro_f1": "0.44297964059998557",
+        "completed_at_utc": "2026-12-07T22:50:51.120164+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:52:38.722082+00:00",
+        "exit_code": 0,
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.062048+00:00",
+        "status": "completed",
+        "step_id": "30"
+      },
+      "log_tail": [
+        "2026-12-07 22:52:38,468Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=36.1",
+        "2026-12-07 22:52:38,661Z INFO EVALUATION_RESULT model=main_v2_no_cnn_fusion seed=44 cohort=georgia metrics={\"accuracy\":0.5214470893235919,\"balanced_accuracy\":0.4768460325622683,\"macro_f1\":0.4709782151424206,\"n_records\":8486,\"prediction_sha256\":\"56d26b1675e32026b5ec4862fffe94741f85820f8bdf000934fd79f366d04474\"}",
+        "2026-12-07 22:52:38,731Z INFO ATTEMPT_END exit_status=0"
+      ]
+    },
+    {
+      "variant": "no_transformer_fusion",
+      "run_exists": true,
+      "manifest.json": {
+        "status": "completed"
+      },
+      "selection.json": {
+        "best_epoch": 6,
+        "selected_validation_macro_f1": 0.45939186740794097,
+        "epochs_completed": 18
+      },
+      "evaluations/frozen_test/manifest.json": {
+        "status": "completed"
+      },
+      "evaluations/frozen_test/metrics.json": {
+        "complete": true
+      },
+      "epochs": 18,
+      "last_epoch": {
+        "epoch": "18",
+        "validation_macro_f1": "0.4283360488440155",
+        "completed_at_utc": "2026-12-07T22:49:59.506696+00:00"
+      },
+      "attempt": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/ablations/main_v2_no_transformer_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test",
+        "ended_at_utc": "2026-12-07T22:51:34.111592+00:00",
+        "exit_code": 0,
+        "job_id": "3649318",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T22:49:09.061295+00:00",
+        "status": "completed",
+        "step_id": "8"
+      },
+      "log_tail": [
+        "2026-12-07 22:51:33,908Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=29.8",
+        "2026-12-07 22:51:34,063Z INFO EVALUATION_RESULT model=main_v2_no_transformer_fusion seed=44 cohort=georgia metrics={\"accuracy\":0.5292246052321471,\"balanced_accuracy\":0.4660091646585376,\"macro_f1\":0.46368808795213,\"n_records\":8486,\"prediction_sha256\":\"310af805f3dd75c885767cc9311699c59debfe6da6f8220fcd67896a401cf1a0\"}",
+        "2026-12-07 22:51:34,121Z INFO ATTEMPT_END exit_status=0"
+      ]
+    }
+  ],
+  "queue": "3646472.batch|batch|1-22:31:29|v330-001\n3648681.batch|batch|21:21:32|v330-004\n3649318.batch|batch|14:39:11|v330-008\n"
+}

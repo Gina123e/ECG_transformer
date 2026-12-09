@@ -1,0 +1,33 @@
+{
+  "allocation": "3648681",
+  "command": [
+    "bash",
+    "model/train.slurm",
+    "--on-allocation",
+    "3648681",
+    "train",
+    "--config",
+    "model/configs/main_v2_patch5.yaml",
+    "--seed",
+    "44",
+    "--device",
+    "cuda",
+    "--run-dir",
+    "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44",
+    "--data-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "--label-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels",
+    "--evaluation-id",
+    "frozen_test",
+    "--evaluate-after"
+  ],
+  "ended_at_chicago": "2026-12-07T04:49:32.811721-06:00",
+  "launcher_exit_code": 0,
+  "model_id": "main_v2_patch5",
+  "request_sha256": "1e178df2559167287410810d8c0b8014788cbb6f317d0c04dad02ed5c3cc1884",
+  "started_at_chicago": "2026-12-07T04:49:32.650385-06:00",
+  "status": "launcher_succeeded",
+  "stderr": "",
+  "stdout": "START_UTC=2026-12-07T10:49:32Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2_patch5.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after \nQUEUED_UTC=2026-12-07T10:49:32Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004\nEND_UTC=2026-12-07T10:49:32Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n"
+}

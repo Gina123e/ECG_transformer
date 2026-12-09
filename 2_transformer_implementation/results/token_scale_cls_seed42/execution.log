@@ -1,0 +1,416 @@
+2026-12-05 18:29:14,478 INFO START utc=2026-12-06T00:29:14.478447+00:00 mode=train command=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py train --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42
+2026-12-05 18:29:14,482 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 job_id=3642365 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 18:29:14,483 INFO ARGUMENTS {'mode': 'train', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42'), 'device': 'cuda', 'readout': 'cls', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': False}
+2026-12-05 18:29:14,621 INFO GPU NVIDIA A100-PCIE-40GB
+2026-12-05 18:29:15,724 INFO Loading existing normalized train.npz; no normalization or waveform prescan
+2026-12-05 18:29:17,201 INFO Loaded split=train records=14204 class_counts=[9249, 1383, 1630, 1942]
+2026-12-05 18:29:17,202 INFO Loading existing normalized validation.npz; no normalization or waveform prescan
+2026-12-05 18:29:17,402 INFO Loaded split=validation records=1787 class_counts=[1130, 173, 224, 260]
+2026-12-05 18:29:24,207 INFO PROGRESS train epoch=1 batches=1/222 seconds=0.7
+2026-12-05 18:29:25,004 INFO PROGRESS train epoch=1 batches=25/222 seconds=1.5
+2026-12-05 18:29:25,757 INFO PROGRESS train epoch=1 batches=50/222 seconds=2.2
+2026-12-05 18:29:26,515 INFO PROGRESS train epoch=1 batches=75/222 seconds=3.0
+2026-12-05 18:29:27,272 INFO PROGRESS train epoch=1 batches=100/222 seconds=3.7
+2026-12-05 18:29:28,025 INFO PROGRESS train epoch=1 batches=125/222 seconds=4.5
+2026-12-05 18:29:28,779 INFO PROGRESS train epoch=1 batches=150/222 seconds=5.2
+2026-12-05 18:29:29,534 INFO PROGRESS train epoch=1 batches=175/222 seconds=6.0
+2026-12-05 18:29:30,288 INFO PROGRESS train epoch=1 batches=200/222 seconds=6.7
+2026-12-05 18:29:30,952 INFO PROGRESS train epoch=1 batches=222/222 seconds=7.4
+2026-12-05 18:29:30,964 INFO PROGRESS validation epoch=1 batches=1/28 seconds=0.0
+2026-12-05 18:29:31,188 INFO PROGRESS validation epoch=1 batches=25/28 seconds=0.2
+2026-12-05 18:29:31,217 INFO PROGRESS validation epoch=1 batches=28/28 seconds=0.3
+2026-12-05 18:29:31,339 INFO EPOCH 1 train_loss=0.990903 validation_macro_f1=0.246861 best_epoch=1 patience=0/12
+2026-12-05 18:29:31,373 INFO PROGRESS train epoch=2 batches=1/222 seconds=0.0
+2026-12-05 18:29:32,103 INFO PROGRESS train epoch=2 batches=25/222 seconds=0.8
+2026-12-05 18:29:32,862 INFO PROGRESS train epoch=2 batches=50/222 seconds=1.5
+2026-12-05 18:29:33,619 INFO PROGRESS train epoch=2 batches=75/222 seconds=2.3
+2026-12-05 18:29:34,377 INFO PROGRESS train epoch=2 batches=100/222 seconds=3.0
+2026-12-05 18:29:35,134 INFO PROGRESS train epoch=2 batches=125/222 seconds=3.8
+2026-12-05 18:29:35,893 INFO PROGRESS train epoch=2 batches=150/222 seconds=4.6
+2026-12-05 18:29:36,657 INFO PROGRESS train epoch=2 batches=175/222 seconds=5.3
+2026-12-05 18:29:37,418 INFO PROGRESS train epoch=2 batches=200/222 seconds=6.1
+2026-12-05 18:29:38,093 INFO PROGRESS train epoch=2 batches=222/222 seconds=6.8
+2026-12-05 18:29:38,105 INFO PROGRESS validation epoch=2 batches=1/28 seconds=0.0
+2026-12-05 18:29:38,328 INFO PROGRESS validation epoch=2 batches=25/28 seconds=0.2
+2026-12-05 18:29:38,355 INFO PROGRESS validation epoch=2 batches=28/28 seconds=0.3
+2026-12-05 18:29:38,467 INFO EPOCH 2 train_loss=0.896154 validation_macro_f1=0.281690 best_epoch=2 patience=0/12
+2026-12-05 18:29:38,499 INFO PROGRESS train epoch=3 batches=1/222 seconds=0.0
+2026-12-05 18:29:39,234 INFO PROGRESS train epoch=3 batches=25/222 seconds=0.8
+2026-12-05 18:29:39,999 INFO PROGRESS train epoch=3 batches=50/222 seconds=1.5
+2026-12-05 18:29:40,760 INFO PROGRESS train epoch=3 batches=75/222 seconds=2.3
+2026-12-05 18:29:41,520 INFO PROGRESS train epoch=3 batches=100/222 seconds=3.1
+2026-12-05 18:29:42,279 INFO PROGRESS train epoch=3 batches=125/222 seconds=3.8
+2026-12-05 18:29:43,041 INFO PROGRESS train epoch=3 batches=150/222 seconds=4.6
+2026-12-05 18:29:43,799 INFO PROGRESS train epoch=3 batches=175/222 seconds=5.3
+2026-12-05 18:29:44,560 INFO PROGRESS train epoch=3 batches=200/222 seconds=6.1
+2026-12-05 18:29:45,227 INFO PROGRESS train epoch=3 batches=222/222 seconds=6.8
+2026-12-05 18:29:45,238 INFO PROGRESS validation epoch=3 batches=1/28 seconds=0.0
+2026-12-05 18:29:45,465 INFO PROGRESS validation epoch=3 batches=25/28 seconds=0.2
+2026-12-05 18:29:45,492 INFO PROGRESS validation epoch=3 batches=28/28 seconds=0.3
+2026-12-05 18:29:45,658 INFO EPOCH 3 train_loss=0.852288 validation_macro_f1=0.322045 best_epoch=3 patience=0/12
+2026-12-05 18:29:45,691 INFO PROGRESS train epoch=4 batches=1/222 seconds=0.0
+2026-12-05 18:29:46,427 INFO PROGRESS train epoch=4 batches=25/222 seconds=0.8
+2026-12-05 18:29:47,199 INFO PROGRESS train epoch=4 batches=50/222 seconds=1.5
+2026-12-05 18:29:47,970 INFO PROGRESS train epoch=4 batches=75/222 seconds=2.3
+2026-12-05 18:29:48,749 INFO PROGRESS train epoch=4 batches=100/222 seconds=3.1
+2026-12-05 18:29:49,514 INFO PROGRESS train epoch=4 batches=125/222 seconds=3.9
+2026-12-05 18:29:50,282 INFO PROGRESS train epoch=4 batches=150/222 seconds=4.6
+2026-12-05 18:29:51,050 INFO PROGRESS train epoch=4 batches=175/222 seconds=5.4
+2026-12-05 18:29:51,817 INFO PROGRESS train epoch=4 batches=200/222 seconds=6.2
+2026-12-05 18:29:52,491 INFO PROGRESS train epoch=4 batches=222/222 seconds=6.8
+2026-12-05 18:29:52,504 INFO PROGRESS validation epoch=4 batches=1/28 seconds=0.0
+2026-12-05 18:29:52,732 INFO PROGRESS validation epoch=4 batches=25/28 seconds=0.2
+2026-12-05 18:29:52,759 INFO PROGRESS validation epoch=4 batches=28/28 seconds=0.3
+2026-12-05 18:29:52,863 INFO EPOCH 4 train_loss=0.831012 validation_macro_f1=0.315045 best_epoch=3 patience=1/12
+2026-12-05 18:29:52,895 INFO PROGRESS train epoch=5 batches=1/222 seconds=0.0
+2026-12-05 18:29:53,632 INFO PROGRESS train epoch=5 batches=25/222 seconds=0.8
+2026-12-05 18:29:54,399 INFO PROGRESS train epoch=5 batches=50/222 seconds=1.5
+2026-12-05 18:29:55,165 INFO PROGRESS train epoch=5 batches=75/222 seconds=2.3
+2026-12-05 18:29:55,933 INFO PROGRESS train epoch=5 batches=100/222 seconds=3.1
+2026-12-05 18:29:56,701 INFO PROGRESS train epoch=5 batches=125/222 seconds=3.8
+2026-12-05 18:29:57,468 INFO PROGRESS train epoch=5 batches=150/222 seconds=4.6
+2026-12-05 18:29:58,237 INFO PROGRESS train epoch=5 batches=175/222 seconds=5.4
+2026-12-05 18:29:59,006 INFO PROGRESS train epoch=5 batches=200/222 seconds=6.1
+2026-12-05 18:29:59,685 INFO PROGRESS train epoch=5 batches=222/222 seconds=6.8
+2026-12-05 18:29:59,699 INFO PROGRESS validation epoch=5 batches=1/28 seconds=0.0
+2026-12-05 18:29:59,927 INFO PROGRESS validation epoch=5 batches=25/28 seconds=0.2
+2026-12-05 18:29:59,955 INFO PROGRESS validation epoch=5 batches=28/28 seconds=0.3
+2026-12-05 18:30:00,051 INFO EPOCH 5 train_loss=0.815821 validation_macro_f1=0.372949 best_epoch=5 patience=0/12
+2026-12-05 18:30:00,085 INFO PROGRESS train epoch=6 batches=1/222 seconds=0.0
+2026-12-05 18:30:00,823 INFO PROGRESS train epoch=6 batches=25/222 seconds=0.8
+2026-12-05 18:30:01,586 INFO PROGRESS train epoch=6 batches=50/222 seconds=1.5
+2026-12-05 18:30:02,351 INFO PROGRESS train epoch=6 batches=75/222 seconds=2.3
+2026-12-05 18:30:03,113 INFO PROGRESS train epoch=6 batches=100/222 seconds=3.1
+2026-12-05 18:30:03,882 INFO PROGRESS train epoch=6 batches=125/222 seconds=3.8
+2026-12-05 18:30:04,647 INFO PROGRESS train epoch=6 batches=150/222 seconds=4.6
+2026-12-05 18:30:05,416 INFO PROGRESS train epoch=6 batches=175/222 seconds=5.4
+2026-12-05 18:30:06,187 INFO PROGRESS train epoch=6 batches=200/222 seconds=6.1
+2026-12-05 18:30:06,862 INFO PROGRESS train epoch=6 batches=222/222 seconds=6.8
+2026-12-05 18:30:06,873 INFO PROGRESS validation epoch=6 batches=1/28 seconds=0.0
+2026-12-05 18:30:07,102 INFO PROGRESS validation epoch=6 batches=25/28 seconds=0.2
+2026-12-05 18:30:07,129 INFO PROGRESS validation epoch=6 batches=28/28 seconds=0.3
+2026-12-05 18:30:07,236 INFO EPOCH 6 train_loss=0.804330 validation_macro_f1=0.398606 best_epoch=6 patience=0/12
+2026-12-05 18:30:07,268 INFO PROGRESS train epoch=7 batches=1/222 seconds=0.0
+2026-12-05 18:30:08,006 INFO PROGRESS train epoch=7 batches=25/222 seconds=0.8
+2026-12-05 18:30:08,775 INFO PROGRESS train epoch=7 batches=50/222 seconds=1.5
+2026-12-05 18:30:09,546 INFO PROGRESS train epoch=7 batches=75/222 seconds=2.3
+2026-12-05 18:30:10,314 INFO PROGRESS train epoch=7 batches=100/222 seconds=3.1
+2026-12-05 18:30:11,082 INFO PROGRESS train epoch=7 batches=125/222 seconds=3.8
+2026-12-05 18:30:11,850 INFO PROGRESS train epoch=7 batches=150/222 seconds=4.6
+2026-12-05 18:30:12,617 INFO PROGRESS train epoch=7 batches=175/222 seconds=5.4
+2026-12-05 18:30:13,390 INFO PROGRESS train epoch=7 batches=200/222 seconds=6.2
+2026-12-05 18:30:14,064 INFO PROGRESS train epoch=7 batches=222/222 seconds=6.8
+2026-12-05 18:30:14,075 INFO PROGRESS validation epoch=7 batches=1/28 seconds=0.0
+2026-12-05 18:30:14,301 INFO PROGRESS validation epoch=7 batches=25/28 seconds=0.2
+2026-12-05 18:30:14,328 INFO PROGRESS validation epoch=7 batches=28/28 seconds=0.3
+2026-12-05 18:30:14,449 INFO EPOCH 7 train_loss=0.793723 validation_macro_f1=0.400093 best_epoch=7 patience=0/12
+2026-12-05 18:30:14,481 INFO PROGRESS train epoch=8 batches=1/222 seconds=0.0
+2026-12-05 18:30:15,222 INFO PROGRESS train epoch=8 batches=25/222 seconds=0.8
+2026-12-05 18:30:15,990 INFO PROGRESS train epoch=8 batches=50/222 seconds=1.5
+2026-12-05 18:30:16,757 INFO PROGRESS train epoch=8 batches=75/222 seconds=2.3
+2026-12-05 18:30:17,526 INFO PROGRESS train epoch=8 batches=100/222 seconds=3.1
+2026-12-05 18:30:18,295 INFO PROGRESS train epoch=8 batches=125/222 seconds=3.8
+2026-12-05 18:30:19,064 INFO PROGRESS train epoch=8 batches=150/222 seconds=4.6
+2026-12-05 18:30:19,834 INFO PROGRESS train epoch=8 batches=175/222 seconds=5.4
+2026-12-05 18:30:20,605 INFO PROGRESS train epoch=8 batches=200/222 seconds=6.2
+2026-12-05 18:30:21,280 INFO PROGRESS train epoch=8 batches=222/222 seconds=6.8
+2026-12-05 18:30:21,291 INFO PROGRESS validation epoch=8 batches=1/28 seconds=0.0
+2026-12-05 18:30:21,516 INFO PROGRESS validation epoch=8 batches=25/28 seconds=0.2
+2026-12-05 18:30:21,545 INFO PROGRESS validation epoch=8 batches=28/28 seconds=0.3
+2026-12-05 18:30:21,722 INFO EPOCH 8 train_loss=0.784948 validation_macro_f1=0.384658 best_epoch=7 patience=1/12
+2026-12-05 18:30:21,754 INFO PROGRESS train epoch=9 batches=1/222 seconds=0.0
+2026-12-05 18:30:22,493 INFO PROGRESS train epoch=9 batches=25/222 seconds=0.8
+2026-12-05 18:30:23,262 INFO PROGRESS train epoch=9 batches=50/222 seconds=1.5
+2026-12-05 18:30:24,030 INFO PROGRESS train epoch=9 batches=75/222 seconds=2.3
+2026-12-05 18:30:24,799 INFO PROGRESS train epoch=9 batches=100/222 seconds=3.1
+2026-12-05 18:30:25,567 INFO PROGRESS train epoch=9 batches=125/222 seconds=3.8
+2026-12-05 18:30:26,337 INFO PROGRESS train epoch=9 batches=150/222 seconds=4.6
+2026-12-05 18:30:27,105 INFO PROGRESS train epoch=9 batches=175/222 seconds=5.4
+2026-12-05 18:30:27,872 INFO PROGRESS train epoch=9 batches=200/222 seconds=6.2
+2026-12-05 18:30:28,550 INFO PROGRESS train epoch=9 batches=222/222 seconds=6.8
+2026-12-05 18:30:28,564 INFO PROGRESS validation epoch=9 batches=1/28 seconds=0.0
+2026-12-05 18:30:28,790 INFO PROGRESS validation epoch=9 batches=25/28 seconds=0.2
+2026-12-05 18:30:28,818 INFO PROGRESS validation epoch=9 batches=28/28 seconds=0.3
+2026-12-05 18:30:28,916 INFO EPOCH 9 train_loss=0.776216 validation_macro_f1=0.293139 best_epoch=7 patience=2/12
+2026-12-05 18:30:28,948 INFO PROGRESS train epoch=10 batches=1/222 seconds=0.0
+2026-12-05 18:30:29,688 INFO PROGRESS train epoch=10 batches=25/222 seconds=0.8
+2026-12-05 18:30:30,456 INFO PROGRESS train epoch=10 batches=50/222 seconds=1.5
+2026-12-05 18:30:31,225 INFO PROGRESS train epoch=10 batches=75/222 seconds=2.3
+2026-12-05 18:30:31,996 INFO PROGRESS train epoch=10 batches=100/222 seconds=3.1
+2026-12-05 18:30:32,764 INFO PROGRESS train epoch=10 batches=125/222 seconds=3.8
+2026-12-05 18:30:33,533 INFO PROGRESS train epoch=10 batches=150/222 seconds=4.6
+2026-12-05 18:30:34,300 INFO PROGRESS train epoch=10 batches=175/222 seconds=5.4
+2026-12-05 18:30:35,068 INFO PROGRESS train epoch=10 batches=200/222 seconds=6.2
+2026-12-05 18:30:35,745 INFO PROGRESS train epoch=10 batches=222/222 seconds=6.8
+2026-12-05 18:30:35,758 INFO PROGRESS validation epoch=10 batches=1/28 seconds=0.0
+2026-12-05 18:30:35,990 INFO PROGRESS validation epoch=10 batches=25/28 seconds=0.2
+2026-12-05 18:30:36,018 INFO PROGRESS validation epoch=10 batches=28/28 seconds=0.3
+2026-12-05 18:30:36,118 INFO EPOCH 10 train_loss=0.765446 validation_macro_f1=0.347079 best_epoch=7 patience=3/12
+2026-12-05 18:30:36,150 INFO PROGRESS train epoch=11 batches=1/222 seconds=0.0
+2026-12-05 18:30:36,887 INFO PROGRESS train epoch=11 batches=25/222 seconds=0.8
+2026-12-05 18:30:37,651 INFO PROGRESS train epoch=11 batches=50/222 seconds=1.5
+2026-12-05 18:30:38,415 INFO PROGRESS train epoch=11 batches=75/222 seconds=2.3
+2026-12-05 18:30:39,181 INFO PROGRESS train epoch=11 batches=100/222 seconds=3.1
+2026-12-05 18:30:39,949 INFO PROGRESS train epoch=11 batches=125/222 seconds=3.8
+2026-12-05 18:30:40,715 INFO PROGRESS train epoch=11 batches=150/222 seconds=4.6
+2026-12-05 18:30:41,480 INFO PROGRESS train epoch=11 batches=175/222 seconds=5.4
+2026-12-05 18:30:42,248 INFO PROGRESS train epoch=11 batches=200/222 seconds=6.1
+2026-12-05 18:30:42,920 INFO PROGRESS train epoch=11 batches=222/222 seconds=6.8
+2026-12-05 18:30:42,933 INFO PROGRESS validation epoch=11 batches=1/28 seconds=0.0
+2026-12-05 18:30:43,161 INFO PROGRESS validation epoch=11 batches=25/28 seconds=0.2
+2026-12-05 18:30:43,189 INFO PROGRESS validation epoch=11 batches=28/28 seconds=0.3
+2026-12-05 18:30:43,293 INFO EPOCH 11 train_loss=0.757124 validation_macro_f1=0.417244 best_epoch=11 patience=0/12
+2026-12-05 18:30:43,325 INFO PROGRESS train epoch=12 batches=1/222 seconds=0.0
+2026-12-05 18:30:44,060 INFO PROGRESS train epoch=12 batches=25/222 seconds=0.8
+2026-12-05 18:30:44,823 INFO PROGRESS train epoch=12 batches=50/222 seconds=1.5
+2026-12-05 18:30:45,590 INFO PROGRESS train epoch=12 batches=75/222 seconds=2.3
+2026-12-05 18:30:46,355 INFO PROGRESS train epoch=12 batches=100/222 seconds=3.1
+2026-12-05 18:30:47,120 INFO PROGRESS train epoch=12 batches=125/222 seconds=3.8
+2026-12-05 18:30:47,885 INFO PROGRESS train epoch=12 batches=150/222 seconds=4.6
+2026-12-05 18:30:48,652 INFO PROGRESS train epoch=12 batches=175/222 seconds=5.4
+2026-12-05 18:30:49,418 INFO PROGRESS train epoch=12 batches=200/222 seconds=6.1
+2026-12-05 18:30:50,090 INFO PROGRESS train epoch=12 batches=222/222 seconds=6.8
+2026-12-05 18:30:50,104 INFO PROGRESS validation epoch=12 batches=1/28 seconds=0.0
+2026-12-05 18:30:50,327 INFO PROGRESS validation epoch=12 batches=25/28 seconds=0.2
+2026-12-05 18:30:50,354 INFO PROGRESS validation epoch=12 batches=28/28 seconds=0.3
+2026-12-05 18:30:50,512 INFO EPOCH 12 train_loss=0.748349 validation_macro_f1=0.420650 best_epoch=12 patience=0/12
+2026-12-05 18:30:50,546 INFO PROGRESS train epoch=13 batches=1/222 seconds=0.0
+2026-12-05 18:30:51,279 INFO PROGRESS train epoch=13 batches=25/222 seconds=0.8
+2026-12-05 18:30:52,044 INFO PROGRESS train epoch=13 batches=50/222 seconds=1.5
+2026-12-05 18:30:52,810 INFO PROGRESS train epoch=13 batches=75/222 seconds=2.3
+2026-12-05 18:30:53,575 INFO PROGRESS train epoch=13 batches=100/222 seconds=3.1
+2026-12-05 18:30:54,341 INFO PROGRESS train epoch=13 batches=125/222 seconds=3.8
+2026-12-05 18:30:55,105 INFO PROGRESS train epoch=13 batches=150/222 seconds=4.6
+2026-12-05 18:30:55,868 INFO PROGRESS train epoch=13 batches=175/222 seconds=5.4
+2026-12-05 18:30:56,632 INFO PROGRESS train epoch=13 batches=200/222 seconds=6.1
+2026-12-05 18:30:57,303 INFO PROGRESS train epoch=13 batches=222/222 seconds=6.8
+2026-12-05 18:30:57,314 INFO PROGRESS validation epoch=13 batches=1/28 seconds=0.0
+2026-12-05 18:30:57,535 INFO PROGRESS validation epoch=13 batches=25/28 seconds=0.2
+2026-12-05 18:30:57,562 INFO PROGRESS validation epoch=13 batches=28/28 seconds=0.3
+2026-12-05 18:30:57,726 INFO EPOCH 13 train_loss=0.737363 validation_macro_f1=0.395251 best_epoch=12 patience=1/12
+2026-12-05 18:30:57,758 INFO PROGRESS train epoch=14 batches=1/222 seconds=0.0
+2026-12-05 18:30:58,491 INFO PROGRESS train epoch=14 batches=25/222 seconds=0.8
+2026-12-05 18:30:59,249 INFO PROGRESS train epoch=14 batches=50/222 seconds=1.5
+2026-12-05 18:31:00,016 INFO PROGRESS train epoch=14 batches=75/222 seconds=2.3
+2026-12-05 18:31:00,779 INFO PROGRESS train epoch=14 batches=100/222 seconds=3.1
+2026-12-05 18:31:01,546 INFO PROGRESS train epoch=14 batches=125/222 seconds=3.8
+2026-12-05 18:31:02,314 INFO PROGRESS train epoch=14 batches=150/222 seconds=4.6
+2026-12-05 18:31:03,079 INFO PROGRESS train epoch=14 batches=175/222 seconds=5.4
+2026-12-05 18:31:03,842 INFO PROGRESS train epoch=14 batches=200/222 seconds=6.1
+2026-12-05 18:31:04,513 INFO PROGRESS train epoch=14 batches=222/222 seconds=6.8
+2026-12-05 18:31:04,524 INFO PROGRESS validation epoch=14 batches=1/28 seconds=0.0
+2026-12-05 18:31:04,745 INFO PROGRESS validation epoch=14 batches=25/28 seconds=0.2
+2026-12-05 18:31:04,772 INFO PROGRESS validation epoch=14 batches=28/28 seconds=0.3
+2026-12-05 18:31:04,873 INFO EPOCH 14 train_loss=0.731980 validation_macro_f1=0.423746 best_epoch=14 patience=0/12
+2026-12-05 18:31:04,905 INFO PROGRESS train epoch=15 batches=1/222 seconds=0.0
+2026-12-05 18:31:05,638 INFO PROGRESS train epoch=15 batches=25/222 seconds=0.8
+2026-12-05 18:31:06,402 INFO PROGRESS train epoch=15 batches=50/222 seconds=1.5
+2026-12-05 18:31:07,171 INFO PROGRESS train epoch=15 batches=75/222 seconds=2.3
+2026-12-05 18:31:07,938 INFO PROGRESS train epoch=15 batches=100/222 seconds=3.1
+2026-12-05 18:31:08,705 INFO PROGRESS train epoch=15 batches=125/222 seconds=3.8
+2026-12-05 18:31:09,475 INFO PROGRESS train epoch=15 batches=150/222 seconds=4.6
+2026-12-05 18:31:10,240 INFO PROGRESS train epoch=15 batches=175/222 seconds=5.4
+2026-12-05 18:31:11,007 INFO PROGRESS train epoch=15 batches=200/222 seconds=6.1
+2026-12-05 18:31:11,681 INFO PROGRESS train epoch=15 batches=222/222 seconds=6.8
+2026-12-05 18:31:11,692 INFO PROGRESS validation epoch=15 batches=1/28 seconds=0.0
+2026-12-05 18:31:11,913 INFO PROGRESS validation epoch=15 batches=25/28 seconds=0.2
+2026-12-05 18:31:11,940 INFO PROGRESS validation epoch=15 batches=28/28 seconds=0.3
+2026-12-05 18:31:12,040 INFO EPOCH 15 train_loss=0.716861 validation_macro_f1=0.435084 best_epoch=15 patience=0/12
+2026-12-05 18:31:12,072 INFO PROGRESS train epoch=16 batches=1/222 seconds=0.0
+2026-12-05 18:31:12,806 INFO PROGRESS train epoch=16 batches=25/222 seconds=0.8
+2026-12-05 18:31:13,573 INFO PROGRESS train epoch=16 batches=50/222 seconds=1.5
+2026-12-05 18:31:14,339 INFO PROGRESS train epoch=16 batches=75/222 seconds=2.3
+2026-12-05 18:31:15,108 INFO PROGRESS train epoch=16 batches=100/222 seconds=3.1
+2026-12-05 18:31:15,875 INFO PROGRESS train epoch=16 batches=125/222 seconds=3.8
+2026-12-05 18:31:16,640 INFO PROGRESS train epoch=16 batches=150/222 seconds=4.6
+2026-12-05 18:31:17,410 INFO PROGRESS train epoch=16 batches=175/222 seconds=5.4
+2026-12-05 18:31:18,178 INFO PROGRESS train epoch=16 batches=200/222 seconds=6.1
+2026-12-05 18:31:18,853 INFO PROGRESS train epoch=16 batches=222/222 seconds=6.8
+2026-12-05 18:31:18,864 INFO PROGRESS validation epoch=16 batches=1/28 seconds=0.0
+2026-12-05 18:31:19,089 INFO PROGRESS validation epoch=16 batches=25/28 seconds=0.2
+2026-12-05 18:31:19,117 INFO PROGRESS validation epoch=16 batches=28/28 seconds=0.3
+2026-12-05 18:31:19,217 INFO EPOCH 16 train_loss=0.704690 validation_macro_f1=0.380349 best_epoch=15 patience=1/12
+2026-12-05 18:31:19,250 INFO PROGRESS train epoch=17 batches=1/222 seconds=0.0
+2026-12-05 18:31:19,987 INFO PROGRESS train epoch=17 batches=25/222 seconds=0.8
+2026-12-05 18:31:20,753 INFO PROGRESS train epoch=17 batches=50/222 seconds=1.5
+2026-12-05 18:31:21,512 INFO PROGRESS train epoch=17 batches=75/222 seconds=2.3
+2026-12-05 18:31:22,278 INFO PROGRESS train epoch=17 batches=100/222 seconds=3.1
+2026-12-05 18:31:23,044 INFO PROGRESS train epoch=17 batches=125/222 seconds=3.8
+2026-12-05 18:31:23,810 INFO PROGRESS train epoch=17 batches=150/222 seconds=4.6
+2026-12-05 18:31:24,578 INFO PROGRESS train epoch=17 batches=175/222 seconds=5.4
+2026-12-05 18:31:25,345 INFO PROGRESS train epoch=17 batches=200/222 seconds=6.1
+2026-12-05 18:31:26,018 INFO PROGRESS train epoch=17 batches=222/222 seconds=6.8
+2026-12-05 18:31:26,029 INFO PROGRESS validation epoch=17 batches=1/28 seconds=0.0
+2026-12-05 18:31:26,252 INFO PROGRESS validation epoch=17 batches=25/28 seconds=0.2
+2026-12-05 18:31:26,279 INFO PROGRESS validation epoch=17 batches=28/28 seconds=0.3
+2026-12-05 18:31:26,457 INFO EPOCH 17 train_loss=0.696473 validation_macro_f1=0.414574 best_epoch=15 patience=2/12
+2026-12-05 18:31:26,492 INFO PROGRESS train epoch=18 batches=1/222 seconds=0.0
+2026-12-05 18:31:27,228 INFO PROGRESS train epoch=18 batches=25/222 seconds=0.8
+2026-12-05 18:31:27,997 INFO PROGRESS train epoch=18 batches=50/222 seconds=1.5
+2026-12-05 18:31:28,765 INFO PROGRESS train epoch=18 batches=75/222 seconds=2.3
+2026-12-05 18:31:29,533 INFO PROGRESS train epoch=18 batches=100/222 seconds=3.1
+2026-12-05 18:31:30,298 INFO PROGRESS train epoch=18 batches=125/222 seconds=3.8
+2026-12-05 18:31:31,066 INFO PROGRESS train epoch=18 batches=150/222 seconds=4.6
+2026-12-05 18:31:31,832 INFO PROGRESS train epoch=18 batches=175/222 seconds=5.4
+2026-12-05 18:31:32,600 INFO PROGRESS train epoch=18 batches=200/222 seconds=6.1
+2026-12-05 18:31:33,272 INFO PROGRESS train epoch=18 batches=222/222 seconds=6.8
+2026-12-05 18:31:33,283 INFO PROGRESS validation epoch=18 batches=1/28 seconds=0.0
+2026-12-05 18:31:33,505 INFO PROGRESS validation epoch=18 batches=25/28 seconds=0.2
+2026-12-05 18:31:33,532 INFO PROGRESS validation epoch=18 batches=28/28 seconds=0.3
+2026-12-05 18:31:33,627 INFO EPOCH 18 train_loss=0.677712 validation_macro_f1=0.393003 best_epoch=15 patience=3/12
+2026-12-05 18:31:33,659 INFO PROGRESS train epoch=19 batches=1/222 seconds=0.0
+2026-12-05 18:31:34,398 INFO PROGRESS train epoch=19 batches=25/222 seconds=0.8
+2026-12-05 18:31:35,165 INFO PROGRESS train epoch=19 batches=50/222 seconds=1.5
+2026-12-05 18:31:35,931 INFO PROGRESS train epoch=19 batches=75/222 seconds=2.3
+2026-12-05 18:31:36,697 INFO PROGRESS train epoch=19 batches=100/222 seconds=3.1
+2026-12-05 18:31:37,462 INFO PROGRESS train epoch=19 batches=125/222 seconds=3.8
+2026-12-05 18:31:38,229 INFO PROGRESS train epoch=19 batches=150/222 seconds=4.6
+2026-12-05 18:31:38,995 INFO PROGRESS train epoch=19 batches=175/222 seconds=5.4
+2026-12-05 18:31:39,760 INFO PROGRESS train epoch=19 batches=200/222 seconds=6.1
+2026-12-05 18:31:40,433 INFO PROGRESS train epoch=19 batches=222/222 seconds=6.8
+2026-12-05 18:31:40,444 INFO PROGRESS validation epoch=19 batches=1/28 seconds=0.0
+2026-12-05 18:31:40,669 INFO PROGRESS validation epoch=19 batches=25/28 seconds=0.2
+2026-12-05 18:31:40,697 INFO PROGRESS validation epoch=19 batches=28/28 seconds=0.3
+2026-12-05 18:31:40,860 INFO EPOCH 19 train_loss=0.667589 validation_macro_f1=0.409550 best_epoch=15 patience=4/12
+2026-12-05 18:31:40,893 INFO PROGRESS train epoch=20 batches=1/222 seconds=0.0
+2026-12-05 18:31:41,632 INFO PROGRESS train epoch=20 batches=25/222 seconds=0.8
+2026-12-05 18:31:42,399 INFO PROGRESS train epoch=20 batches=50/222 seconds=1.5
+2026-12-05 18:31:43,164 INFO PROGRESS train epoch=20 batches=75/222 seconds=2.3
+2026-12-05 18:31:43,930 INFO PROGRESS train epoch=20 batches=100/222 seconds=3.1
+2026-12-05 18:31:44,695 INFO PROGRESS train epoch=20 batches=125/222 seconds=3.8
+2026-12-05 18:31:45,462 INFO PROGRESS train epoch=20 batches=150/222 seconds=4.6
+2026-12-05 18:31:46,232 INFO PROGRESS train epoch=20 batches=175/222 seconds=5.4
+2026-12-05 18:31:47,003 INFO PROGRESS train epoch=20 batches=200/222 seconds=6.1
+2026-12-05 18:31:47,683 INFO PROGRESS train epoch=20 batches=222/222 seconds=6.8
+2026-12-05 18:31:47,694 INFO PROGRESS validation epoch=20 batches=1/28 seconds=0.0
+2026-12-05 18:31:47,928 INFO PROGRESS validation epoch=20 batches=25/28 seconds=0.2
+2026-12-05 18:31:47,956 INFO PROGRESS validation epoch=20 batches=28/28 seconds=0.3
+2026-12-05 18:31:48,130 INFO EPOCH 20 train_loss=0.651937 validation_macro_f1=0.407778 best_epoch=15 patience=5/12
+2026-12-05 18:31:48,162 INFO PROGRESS train epoch=21 batches=1/222 seconds=0.0
+2026-12-05 18:31:48,904 INFO PROGRESS train epoch=21 batches=25/222 seconds=0.8
+2026-12-05 18:31:49,676 INFO PROGRESS train epoch=21 batches=50/222 seconds=1.5
+2026-12-05 18:31:50,447 INFO PROGRESS train epoch=21 batches=75/222 seconds=2.3
+2026-12-05 18:31:51,217 INFO PROGRESS train epoch=21 batches=100/222 seconds=3.1
+2026-12-05 18:31:51,986 INFO PROGRESS train epoch=21 batches=125/222 seconds=3.9
+2026-12-05 18:31:52,755 INFO PROGRESS train epoch=21 batches=150/222 seconds=4.6
+2026-12-05 18:31:53,523 INFO PROGRESS train epoch=21 batches=175/222 seconds=5.4
+2026-12-05 18:31:54,291 INFO PROGRESS train epoch=21 batches=200/222 seconds=6.2
+2026-12-05 18:31:54,969 INFO PROGRESS train epoch=21 batches=222/222 seconds=6.8
+2026-12-05 18:31:54,980 INFO PROGRESS validation epoch=21 batches=1/28 seconds=0.0
+2026-12-05 18:31:55,204 INFO PROGRESS validation epoch=21 batches=25/28 seconds=0.2
+2026-12-05 18:31:55,232 INFO PROGRESS validation epoch=21 batches=28/28 seconds=0.3
+2026-12-05 18:31:55,327 INFO EPOCH 21 train_loss=0.638424 validation_macro_f1=0.390923 best_epoch=15 patience=6/12
+2026-12-05 18:31:55,360 INFO PROGRESS train epoch=22 batches=1/222 seconds=0.0
+2026-12-05 18:31:56,099 INFO PROGRESS train epoch=22 batches=25/222 seconds=0.8
+2026-12-05 18:31:56,869 INFO PROGRESS train epoch=22 batches=50/222 seconds=1.5
+2026-12-05 18:31:57,639 INFO PROGRESS train epoch=22 batches=75/222 seconds=2.3
+2026-12-05 18:31:58,413 INFO PROGRESS train epoch=22 batches=100/222 seconds=3.1
+2026-12-05 18:31:59,183 INFO PROGRESS train epoch=22 batches=125/222 seconds=3.9
+2026-12-05 18:31:59,962 INFO PROGRESS train epoch=22 batches=150/222 seconds=4.6
+2026-12-05 18:32:00,737 INFO PROGRESS train epoch=22 batches=175/222 seconds=5.4
+2026-12-05 18:32:01,504 INFO PROGRESS train epoch=22 batches=200/222 seconds=6.2
+2026-12-05 18:32:02,180 INFO PROGRESS train epoch=22 batches=222/222 seconds=6.9
+2026-12-05 18:32:02,194 INFO PROGRESS validation epoch=22 batches=1/28 seconds=0.0
+2026-12-05 18:32:02,422 INFO PROGRESS validation epoch=22 batches=25/28 seconds=0.2
+2026-12-05 18:32:02,449 INFO PROGRESS validation epoch=22 batches=28/28 seconds=0.3
+2026-12-05 18:32:02,549 INFO EPOCH 22 train_loss=0.624111 validation_macro_f1=0.420064 best_epoch=15 patience=7/12
+2026-12-05 18:32:02,581 INFO PROGRESS train epoch=23 batches=1/222 seconds=0.0
+2026-12-05 18:32:03,319 INFO PROGRESS train epoch=23 batches=25/222 seconds=0.8
+2026-12-05 18:32:04,087 INFO PROGRESS train epoch=23 batches=50/222 seconds=1.5
+2026-12-05 18:32:04,854 INFO PROGRESS train epoch=23 batches=75/222 seconds=2.3
+2026-12-05 18:32:05,622 INFO PROGRESS train epoch=23 batches=100/222 seconds=3.1
+2026-12-05 18:32:06,388 INFO PROGRESS train epoch=23 batches=125/222 seconds=3.8
+2026-12-05 18:32:07,156 INFO PROGRESS train epoch=23 batches=150/222 seconds=4.6
+2026-12-05 18:32:07,923 INFO PROGRESS train epoch=23 batches=175/222 seconds=5.4
+2026-12-05 18:32:08,690 INFO PROGRESS train epoch=23 batches=200/222 seconds=6.1
+2026-12-05 18:32:09,365 INFO PROGRESS train epoch=23 batches=222/222 seconds=6.8
+2026-12-05 18:32:09,376 INFO PROGRESS validation epoch=23 batches=1/28 seconds=0.0
+2026-12-05 18:32:09,598 INFO PROGRESS validation epoch=23 batches=25/28 seconds=0.2
+2026-12-05 18:32:09,625 INFO PROGRESS validation epoch=23 batches=28/28 seconds=0.3
+2026-12-05 18:32:09,806 INFO EPOCH 23 train_loss=0.601248 validation_macro_f1=0.409078 best_epoch=15 patience=8/12
+2026-12-05 18:32:09,838 INFO PROGRESS train epoch=24 batches=1/222 seconds=0.0
+2026-12-05 18:32:10,576 INFO PROGRESS train epoch=24 batches=25/222 seconds=0.8
+2026-12-05 18:32:11,344 INFO PROGRESS train epoch=24 batches=50/222 seconds=1.5
+2026-12-05 18:32:12,110 INFO PROGRESS train epoch=24 batches=75/222 seconds=2.3
+2026-12-05 18:32:12,878 INFO PROGRESS train epoch=24 batches=100/222 seconds=3.1
+2026-12-05 18:32:13,643 INFO PROGRESS train epoch=24 batches=125/222 seconds=3.8
+2026-12-05 18:32:14,410 INFO PROGRESS train epoch=24 batches=150/222 seconds=4.6
+2026-12-05 18:32:15,178 INFO PROGRESS train epoch=24 batches=175/222 seconds=5.4
+2026-12-05 18:32:15,947 INFO PROGRESS train epoch=24 batches=200/222 seconds=6.1
+2026-12-05 18:32:16,621 INFO PROGRESS train epoch=24 batches=222/222 seconds=6.8
+2026-12-05 18:32:16,632 INFO PROGRESS validation epoch=24 batches=1/28 seconds=0.0
+2026-12-05 18:32:16,861 INFO PROGRESS validation epoch=24 batches=25/28 seconds=0.2
+2026-12-05 18:32:16,891 INFO PROGRESS validation epoch=24 batches=28/28 seconds=0.3
+2026-12-05 18:32:17,002 INFO EPOCH 24 train_loss=0.591501 validation_macro_f1=0.413243 best_epoch=15 patience=9/12
+2026-12-05 18:32:17,034 INFO PROGRESS train epoch=25 batches=1/222 seconds=0.0
+2026-12-05 18:32:17,772 INFO PROGRESS train epoch=25 batches=25/222 seconds=0.8
+2026-12-05 18:32:18,539 INFO PROGRESS train epoch=25 batches=50/222 seconds=1.5
+2026-12-05 18:32:19,309 INFO PROGRESS train epoch=25 batches=75/222 seconds=2.3
+2026-12-05 18:32:20,077 INFO PROGRESS train epoch=25 batches=100/222 seconds=3.1
+2026-12-05 18:32:20,844 INFO PROGRESS train epoch=25 batches=125/222 seconds=3.8
+2026-12-05 18:32:21,600 INFO PROGRESS train epoch=25 batches=150/222 seconds=4.6
+2026-12-05 18:32:22,354 INFO PROGRESS train epoch=25 batches=175/222 seconds=5.4
+2026-12-05 18:32:23,111 INFO PROGRESS train epoch=25 batches=200/222 seconds=6.1
+2026-12-05 18:32:23,777 INFO PROGRESS train epoch=25 batches=222/222 seconds=6.8
+2026-12-05 18:32:23,789 INFO PROGRESS validation epoch=25 batches=1/28 seconds=0.0
+2026-12-05 18:32:24,014 INFO PROGRESS validation epoch=25 batches=25/28 seconds=0.2
+2026-12-05 18:32:24,041 INFO PROGRESS validation epoch=25 batches=28/28 seconds=0.3
+2026-12-05 18:32:24,143 INFO EPOCH 25 train_loss=0.580015 validation_macro_f1=0.408277 best_epoch=15 patience=10/12
+2026-12-05 18:32:24,177 INFO PROGRESS train epoch=26 batches=1/222 seconds=0.0
+2026-12-05 18:32:24,917 INFO PROGRESS train epoch=26 batches=25/222 seconds=0.8
+2026-12-05 18:32:25,685 INFO PROGRESS train epoch=26 batches=50/222 seconds=1.5
+2026-12-05 18:32:26,453 INFO PROGRESS train epoch=26 batches=75/222 seconds=2.3
+2026-12-05 18:32:27,220 INFO PROGRESS train epoch=26 batches=100/222 seconds=3.1
+2026-12-05 18:32:27,987 INFO PROGRESS train epoch=26 batches=125/222 seconds=3.8
+2026-12-05 18:32:28,755 INFO PROGRESS train epoch=26 batches=150/222 seconds=4.6
+2026-12-05 18:32:29,522 INFO PROGRESS train epoch=26 batches=175/222 seconds=5.4
+2026-12-05 18:32:30,289 INFO PROGRESS train epoch=26 batches=200/222 seconds=6.1
+2026-12-05 18:32:30,963 INFO PROGRESS train epoch=26 batches=222/222 seconds=6.8
+2026-12-05 18:32:30,976 INFO PROGRESS validation epoch=26 batches=1/28 seconds=0.0
+2026-12-05 18:32:31,199 INFO PROGRESS validation epoch=26 batches=25/28 seconds=0.2
+2026-12-05 18:32:31,226 INFO PROGRESS validation epoch=26 batches=28/28 seconds=0.3
+2026-12-05 18:32:31,402 INFO EPOCH 26 train_loss=0.564980 validation_macro_f1=0.428526 best_epoch=15 patience=11/12
+2026-12-05 18:32:31,434 INFO PROGRESS train epoch=27 batches=1/222 seconds=0.0
+2026-12-05 18:32:32,169 INFO PROGRESS train epoch=27 batches=25/222 seconds=0.8
+2026-12-05 18:32:32,936 INFO PROGRESS train epoch=27 batches=50/222 seconds=1.5
+2026-12-05 18:32:33,705 INFO PROGRESS train epoch=27 batches=75/222 seconds=2.3
+2026-12-05 18:32:34,473 INFO PROGRESS train epoch=27 batches=100/222 seconds=3.1
+2026-12-05 18:32:35,240 INFO PROGRESS train epoch=27 batches=125/222 seconds=3.8
+2026-12-05 18:32:36,006 INFO PROGRESS train epoch=27 batches=150/222 seconds=4.6
+2026-12-05 18:32:36,770 INFO PROGRESS train epoch=27 batches=175/222 seconds=5.4
+2026-12-05 18:32:37,537 INFO PROGRESS train epoch=27 batches=200/222 seconds=6.1
+2026-12-05 18:32:38,212 INFO PROGRESS train epoch=27 batches=222/222 seconds=6.8
+2026-12-05 18:32:38,225 INFO PROGRESS validation epoch=27 batches=1/28 seconds=0.0
+2026-12-05 18:32:38,450 INFO PROGRESS validation epoch=27 batches=25/28 seconds=0.2
+2026-12-05 18:32:38,478 INFO PROGRESS validation epoch=27 batches=28/28 seconds=0.3
+2026-12-05 18:32:38,574 INFO EPOCH 27 train_loss=0.543622 validation_macro_f1=0.369732 best_epoch=15 patience=12/12
+2026-12-05 18:32:38,597 INFO Selection frozen. No test/external waveform was loaded. Invoke test separately.
+2026-12-05 18:32:38,602 INFO END utc=2026-12-06T00:32:38.601974+00:00 exit_status=0 elapsed_seconds=204.12
+2026-12-05 18:33:25,340 INFO START utc=2026-12-06T00:33:25.340063+00:00 mode=test command=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py test --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+2026-12-05 18:33:25,345 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 job_id=3642365 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 18:33:25,345 INFO ARGUMENTS {'mode': 'test', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42'), 'device': 'cuda', 'readout': 'cls', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': False}
+2026-12-05 18:33:25,495 INFO GPU NVIDIA A100-PCIE-40GB
+2026-12-05 18:33:27,135 INFO Loading existing normalized test.npz; no normalization or waveform prescan
+2026-12-05 18:33:27,340 INFO Loaded split=test records=1798 class_counts=[1139, 176, 226, 257]
+2026-12-05 18:33:27,819 INFO PROGRESS test test batches=1/29 seconds=0.5
+2026-12-05 18:33:28,110 INFO PROGRESS test test batches=25/29 seconds=0.8
+2026-12-05 18:33:28,153 INFO PROGRESS test test batches=29/29 seconds=0.8
+2026-12-05 18:33:28,415 INFO TEST test n=1798 macro_f1=0.432629 accuracy=0.627364
+2026-12-05 18:33:29,833 INFO PROGRESS test chapman_shaoxing batches=1/138 seconds=0.5
+2026-12-05 18:33:37,890 INFO PROGRESS test chapman_shaoxing batches=25/138 seconds=8.6
+2026-12-05 18:33:46,132 INFO PROGRESS test chapman_shaoxing batches=50/138 seconds=16.8
+2026-12-05 18:33:50,283 INFO PROGRESS test chapman_shaoxing batches=75/138 seconds=21.0
+2026-12-05 18:33:51,850 INFO PROGRESS test chapman_shaoxing batches=100/138 seconds=22.6
+2026-12-05 18:33:53,418 INFO PROGRESS test chapman_shaoxing batches=125/138 seconds=24.1
+2026-12-05 18:33:54,197 INFO PROGRESS test chapman_shaoxing batches=138/138 seconds=24.9
+2026-12-05 18:33:54,617 INFO TEST chapman_shaoxing n=8795 macro_f1=0.411792 accuracy=0.620239
+2026-12-05 18:33:54,887 INFO PROGRESS test georgia batches=1/133 seconds=0.1
+2026-12-05 18:33:56,388 INFO PROGRESS test georgia batches=25/133 seconds=1.6
+2026-12-05 18:33:57,961 INFO PROGRESS test georgia batches=50/133 seconds=3.1
+2026-12-05 18:33:59,572 INFO PROGRESS test georgia batches=75/133 seconds=4.8
+2026-12-05 18:34:01,198 INFO PROGRESS test georgia batches=100/133 seconds=6.4
+2026-12-05 18:34:02,764 INFO PROGRESS test georgia batches=125/133 seconds=7.9
+2026-12-05 18:34:03,243 INFO PROGRESS test georgia batches=133/133 seconds=8.4
+2026-12-05 18:34:03,660 INFO TEST georgia n=8486 macro_f1=0.402281 accuracy=0.496229
+2026-12-05 18:34:03,749 INFO Evaluation complete: /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42/evaluations/20261206T003327122084Z_649875
+2026-12-05 18:34:03,751 INFO END utc=2026-12-06T00:34:03.751061+00:00 exit_status=0 elapsed_seconds=38.41

@@ -1,0 +1,847 @@
+{
+  "target": "true-class pre-softmax logit",
+  "n_bootstrap": 1000,
+  "interval": "Percentile cluster bootstrap of record-mean similarity; PTB patient, Chapman patient, Georgia record; conditional fixed checkpoint; unadjusted.",
+  "rows": [
+    {
+      "dataset": "PTB-XL",
+      "target_class": "All",
+      "attention_layer": 1,
+      "n_records": 1798,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1798,
+        "n_groups": 1604,
+        "mean": 0.7294181386992984,
+        "median": 0.7372937293729374,
+        "ci95": [
+          0.7255639462504062,
+          0.7334321679208649
+        ]
+      },
+      "cosine": {
+        "n_valid": 1798,
+        "n_groups": 1604,
+        "mean": 0.7327506356707921,
+        "median": 0.7501341325472197,
+        "ci95": [
+          0.7268397080581872,
+          0.7386748324453377
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "All",
+      "attention_layer": 2,
+      "n_records": 1798,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1798,
+        "n_groups": 1604,
+        "mean": 0.6579432030988398,
+        "median": 0.6653424863285914,
+        "ci95": [
+          0.6539662057735252,
+          0.6617787740270008
+        ]
+      },
+      "cosine": {
+        "n_valid": 1798,
+        "n_groups": 1604,
+        "mean": 0.6785993288945774,
+        "median": 0.6910850352828333,
+        "ci95": [
+          0.6742193956224078,
+          0.6832530948136505
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "Normal",
+      "attention_layer": 1,
+      "n_records": 1139,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1139,
+        "n_groups": 1054,
+        "mean": 0.7381048587738493,
+        "median": 0.7426582658265828,
+        "ci95": [
+          0.7333352988188206,
+          0.7429106088339352
+        ]
+      },
+      "cosine": {
+        "n_valid": 1139,
+        "n_groups": 1054,
+        "mean": 0.7481723950792746,
+        "median": 0.7660185986507356,
+        "ci95": [
+          0.7417159407238291,
+          0.7547357765947997
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "Normal",
+      "attention_layer": 2,
+      "n_records": 1139,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1139,
+        "n_groups": 1054,
+        "mean": 0.6691562371443722,
+        "median": 0.6743542172604533,
+        "ci95": [
+          0.664709840567014,
+          0.6738224599472967
+        ]
+      },
+      "cosine": {
+        "n_valid": 1139,
+        "n_groups": 1054,
+        "mean": 0.6936123207361873,
+        "median": 0.7058887096362384,
+        "ci95": [
+          0.688190156221529,
+          0.6990931970804595
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "CD",
+      "attention_layer": 1,
+      "n_records": 176,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 176,
+        "n_groups": 167,
+        "mean": 0.6751685623107767,
+        "median": 0.6891269126912692,
+        "ci95": [
+          0.6593021379842404,
+          0.6907331402522596
+        ]
+      },
+      "cosine": {
+        "n_valid": 176,
+        "n_groups": 167,
+        "mean": 0.6762833581969757,
+        "median": 0.6741812840200335,
+        "ci95": [
+          0.6586267073805392,
+          0.695694698233068
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "CD",
+      "attention_layer": 2,
+      "n_records": 176,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 176,
+        "n_groups": 167,
+        "mean": 0.6052562345674162,
+        "median": 0.6223005613366919,
+        "ci95": [
+          0.5904961634172579,
+          0.618701463378999
+        ]
+      },
+      "cosine": {
+        "n_valid": 176,
+        "n_groups": 167,
+        "mean": 0.6252934579384014,
+        "median": 0.6352001894958517,
+        "ci95": [
+          0.6107819200028068,
+          0.6394065927146286
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "STTC",
+      "attention_layer": 1,
+      "n_records": 226,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 226,
+        "n_groups": 213,
+        "mean": 0.7134616824514309,
+        "median": 0.7252805280528054,
+        "ci95": [
+          0.7007975284729331,
+          0.7260346993363884
+        ]
+      },
+      "cosine": {
+        "n_valid": 226,
+        "n_groups": 213,
+        "mean": 0.6863912311144179,
+        "median": 0.6932971359007725,
+        "ci95": [
+          0.6691739531606932,
+          0.7034221228717484
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "STTC",
+      "attention_layer": 2,
+      "n_records": 226,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 226,
+        "n_groups": 213,
+        "mean": 0.6425931708253696,
+        "median": 0.651388180687805,
+        "ci95": [
+          0.6308415484958823,
+          0.6539740707516845
+        ]
+      },
+      "cosine": {
+        "n_valid": 226,
+        "n_groups": 213,
+        "mean": 0.6520041461817527,
+        "median": 0.6530397411089978,
+        "ci95": [
+          0.6384963907763639,
+          0.6662775722591907
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "HYP",
+      "attention_layer": 1,
+      "n_records": 257,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 257,
+        "n_groups": 247,
+        "mean": 0.7421026149307539,
+        "median": 0.7457785778577859,
+        "ci95": [
+          0.7327185489142188,
+          0.7513904059461254
+        ]
+      },
+      "cosine": {
+        "n_valid": 257,
+        "n_groups": 247,
+        "mean": 0.7438404500632848,
+        "median": 0.7496194776875363,
+        "ci95": [
+          0.7305389411416362,
+          0.7574542613283972
+        ]
+      }
+    },
+    {
+      "dataset": "PTB-XL",
+      "target_class": "HYP",
+      "attention_layer": 2,
+      "n_records": 257,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 257,
+        "n_groups": 247,
+        "mean": 0.6578279034002923,
+        "median": 0.6630262603775542,
+        "ci95": [
+          0.6495146788189029,
+          0.6663530687370891
+        ]
+      },
+      "cosine": {
+        "n_valid": 257,
+        "n_groups": 247,
+        "mean": 0.6719555424112768,
+        "median": 0.6788665339962295,
+        "ci95": [
+          0.66119019811745,
+          0.6824696804085658
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "All",
+      "attention_layer": 1,
+      "n_records": 8795,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 8795,
+        "n_groups": 8795,
+        "mean": 0.7155480232169833,
+        "median": 0.7265046504650466,
+        "ci95": [
+          0.713616194980844,
+          0.7174112942278991
+        ]
+      },
+      "cosine": {
+        "n_valid": 8795,
+        "n_groups": 8795,
+        "mean": 0.7173816132944898,
+        "median": 0.7366786882547066,
+        "ci95": [
+          0.7148506938620659,
+          0.719855139061461
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "All",
+      "attention_layer": 2,
+      "n_records": 8795,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 8795,
+        "n_groups": 8795,
+        "mean": 0.6402386955380348,
+        "median": 0.6489904509124071,
+        "ci95": [
+          0.6384753238763466,
+          0.6423958663850299
+        ]
+      },
+      "cosine": {
+        "n_valid": 8795,
+        "n_groups": 8795,
+        "mean": 0.6680425906128827,
+        "median": 0.6811027382725878,
+        "ci95": [
+          0.6659805734417978,
+          0.6703745520210368
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "Normal",
+      "attention_layer": 1,
+      "n_records": 5616,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 5616,
+        "n_groups": 5616,
+        "mean": 0.7331452230336629,
+        "median": 0.7407380738073809,
+        "ci95": [
+          0.7307900946237071,
+          0.7354031527796288
+        ]
+      },
+      "cosine": {
+        "n_valid": 5616,
+        "n_groups": 5616,
+        "mean": 0.7349779454068387,
+        "median": 0.7570616204340671,
+        "ci95": [
+          0.7317218682523643,
+          0.738324843217808
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "Normal",
+      "attention_layer": 2,
+      "n_records": 5616,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 5616,
+        "n_groups": 5616,
+        "mean": 0.660478934011778,
+        "median": 0.6666593959461792,
+        "ci95": [
+          0.6583773343265813,
+          0.6628031699503605
+        ]
+      },
+      "cosine": {
+        "n_valid": 5616,
+        "n_groups": 5616,
+        "mean": 0.6835165174770681,
+        "median": 0.6992991753181566,
+        "ci95": [
+          0.6809559224048388,
+          0.6861142578191833
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "CD",
+      "attention_layer": 1,
+      "n_records": 1145,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1145,
+        "n_groups": 1145,
+        "mean": 0.6418576809646032,
+        "median": 0.6495409540954097,
+        "ci95": [
+          0.6357174744548691,
+          0.6474746301704408
+        ]
+      },
+      "cosine": {
+        "n_valid": 1145,
+        "n_groups": 1145,
+        "mean": 0.6551647958341815,
+        "median": 0.6636212240749618,
+        "ci95": [
+          0.6474591374270917,
+          0.6634183343609938
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "CD",
+      "attention_layer": 2,
+      "n_records": 1145,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1145,
+        "n_groups": 1145,
+        "mean": 0.5683297909260516,
+        "median": 0.5732967602190565,
+        "ci95": [
+          0.5626290569409066,
+          0.5742566734494624
+        ]
+      },
+      "cosine": {
+        "n_valid": 1145,
+        "n_groups": 1145,
+        "mean": 0.6197214310261073,
+        "median": 0.6294481769561306,
+        "ci95": [
+          0.6139572372738907,
+          0.6261135472059759
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "STTC",
+      "attention_layer": 1,
+      "n_records": 1239,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1239,
+        "n_groups": 1239,
+        "mean": 0.6953684048850031,
+        "median": 0.706930693069307,
+        "ci95": [
+          0.6903358226371059,
+          0.7006780416598186
+        ]
+      },
+      "cosine": {
+        "n_valid": 1239,
+        "n_groups": 1239,
+        "mean": 0.6776002733984735,
+        "median": 0.6947188071013797,
+        "ci95": [
+          0.669839396022461,
+          0.6847205211185611
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "STTC",
+      "attention_layer": 2,
+      "n_records": 1239,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1239,
+        "n_groups": 1239,
+        "mean": 0.6157779658214736,
+        "median": 0.6261893605185446,
+        "ci95": [
+          0.6106760816705933,
+          0.621019769288024
+        ]
+      },
+      "cosine": {
+        "n_valid": 1239,
+        "n_groups": 1239,
+        "mean": 0.644461890795956,
+        "median": 0.6540170053265849,
+        "ci95": [
+          0.638123607588354,
+          0.6503561654349289
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "HYP",
+      "attention_layer": 1,
+      "n_records": 795,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 795,
+        "n_groups": 795,
+        "mean": 0.7288211236217963,
+        "median": 0.7395619561956197,
+        "ci95": [
+          0.7232152071810957,
+          0.7342167178982051
+        ]
+      },
+      "cosine": {
+        "n_valid": 795,
+        "n_groups": 795,
+        "mean": 0.7446851793074014,
+        "median": 0.7614667810193086,
+        "ci95": [
+          0.7374574577158552,
+          0.7525847146391484
+        ]
+      }
+    },
+    {
+      "dataset": "Chapman",
+      "target_class": "HYP",
+      "attention_layer": 2,
+      "n_records": 795,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 795,
+        "n_groups": 795,
+        "mean": 0.6389473252625596,
+        "median": 0.6445238868682859,
+        "ci95": [
+          0.6334334905048346,
+          0.6444257913213155
+        ]
+      },
+      "cosine": {
+        "n_valid": 795,
+        "n_groups": 795,
+        "mean": 0.6650773598339703,
+        "median": 0.673780066979427,
+        "ci95": [
+          0.6589282036793502,
+          0.6704296631833175
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "All",
+      "attention_layer": 1,
+      "n_records": 8486,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 8486,
+        "n_groups": 8486,
+        "mean": 0.7112225132336465,
+        "median": 0.7202640264026404,
+        "ci95": [
+          0.7093830291580774,
+          0.7130986433966386
+        ]
+      },
+      "cosine": {
+        "n_valid": 8486,
+        "n_groups": 8486,
+        "mean": 0.7029837944958696,
+        "median": 0.7190847503693214,
+        "ci95": [
+          0.7000462494143422,
+          0.7056899105365642
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "All",
+      "attention_layer": 2,
+      "n_records": 8486,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 8486,
+        "n_groups": 8486,
+        "mean": 0.636512359047046,
+        "median": 0.6437760225788378,
+        "ci95": [
+          0.6346757690261486,
+          0.6383940927929181
+        ]
+      },
+      "cosine": {
+        "n_valid": 8486,
+        "n_groups": 8486,
+        "mean": 0.6585438105317302,
+        "median": 0.6713606657734252,
+        "ci95": [
+          0.6563468658275972,
+          0.6608602255951417
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "Normal",
+      "attention_layer": 1,
+      "n_records": 3641,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 3641,
+        "n_groups": 3641,
+        "mean": 0.7221834899776713,
+        "median": 0.7290249024902492,
+        "ci95": [
+          0.7194300986539194,
+          0.724829245022827
+        ]
+      },
+      "cosine": {
+        "n_valid": 3641,
+        "n_groups": 3641,
+        "mean": 0.7218097219901396,
+        "median": 0.7391951247386674,
+        "ci95": [
+          0.7177972112578295,
+          0.7256568152307186
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "Normal",
+      "attention_layer": 2,
+      "n_records": 3641,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 3641,
+        "n_groups": 3641,
+        "mean": 0.6520594013465479,
+        "median": 0.6569478279385942,
+        "ci95": [
+          0.6495639763263389,
+          0.6544516920524028
+        ]
+      },
+      "cosine": {
+        "n_valid": 3641,
+        "n_groups": 3641,
+        "mean": 0.6771739930782533,
+        "median": 0.6929262133632823,
+        "ci95": [
+          0.6739204048679663,
+          0.6801328941298656
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "CD",
+      "attention_layer": 1,
+      "n_records": 1137,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1137,
+        "n_groups": 1137,
+        "mean": 0.6799322534504938,
+        "median": 0.6881728172817283,
+        "ci95": [
+          0.6743074684777186,
+          0.6852629313063233
+        ]
+      },
+      "cosine": {
+        "n_valid": 1137,
+        "n_groups": 1137,
+        "mean": 0.6772409560289921,
+        "median": 0.6831037032342512,
+        "ci95": [
+          0.6694462331261776,
+          0.6847863859484727
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "CD",
+      "attention_layer": 2,
+      "n_records": 1137,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1137,
+        "n_groups": 1137,
+        "mean": 0.608011884452769,
+        "median": 0.6126552613509628,
+        "ci95": [
+          0.6021393120673304,
+          0.6134562816322913
+        ]
+      },
+      "cosine": {
+        "n_valid": 1137,
+        "n_groups": 1137,
+        "mean": 0.6311307755442167,
+        "median": 0.6410960734295208,
+        "ci95": [
+          0.6253605624560845,
+          0.6369137342956279
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "STTC",
+      "attention_layer": 1,
+      "n_records": 2225,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 2225,
+        "n_groups": 2225,
+        "mean": 0.6984582934697966,
+        "median": 0.7094749474947496,
+        "ci95": [
+          0.6943351732926103,
+          0.7024675695884197
+        ]
+      },
+      "cosine": {
+        "n_valid": 2225,
+        "n_groups": 2225,
+        "mean": 0.6662293085403507,
+        "median": 0.6744921623063098,
+        "ci95": [
+          0.6603281074175471,
+          0.6719631726222505
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "STTC",
+      "attention_layer": 2,
+      "n_records": 2225,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 2225,
+        "n_groups": 2225,
+        "mean": 0.6230115368991793,
+        "median": 0.6314400070330275,
+        "ci95": [
+          0.619195188512663,
+          0.6266422064402325
+        ]
+      },
+      "cosine": {
+        "n_valid": 2225,
+        "n_groups": 2225,
+        "mean": 0.6357207311272814,
+        "median": 0.6414496358429621,
+        "ci95": [
+          0.6307074989762362,
+          0.6406828117992548
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "HYP",
+      "attention_layer": 1,
+      "n_records": 1483,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1483,
+        "n_groups": 1483,
+        "mean": 0.7274521140583378,
+        "median": 0.734833483348335,
+        "ci95": [
+          0.7232993629774307,
+          0.7315117641905796
+        ]
+      },
+      "cosine": {
+        "n_valid": 1483,
+        "n_groups": 1483,
+        "mean": 0.7316440349417439,
+        "median": 0.7463672839837191,
+        "ci95": [
+          0.7256364607251713,
+          0.7371778220030307
+        ]
+      }
+    },
+    {
+      "dataset": "Georgia",
+      "target_class": "HYP",
+      "attention_layer": 2,
+      "n_records": 1483,
+      "zero_cnn_maps": 0,
+      "zero_attention_maps": 0,
+      "spearman": {
+        "n_valid": 1483,
+        "n_groups": 1483,
+        "mean": 0.6404486961206871,
+        "median": 0.6473369370925248,
+        "ci95": [
+          0.6362425195547072,
+          0.6444025499365624
+        ]
+      },
+      "cosine": {
+        "n_valid": 1483,
+        "n_groups": 1483,
+        "mean": 0.6680633505208124,
+        "median": 0.6784232656355577,
+        "ci95": [
+          0.6631964917182516,
+          0.6727418353922555
+        ]
+      }
+    }
+  ]
+}

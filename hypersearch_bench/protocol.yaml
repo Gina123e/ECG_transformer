@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "protocol_id": "d256_w2_sequential_search_historical_v1",
+  "purpose": "Validation-only reconstruction and fixed-candidate replay export of completed sequential searches",
+  "class_order": ["Normal", "CD", "STTC", "HYP"],
+  "data": {
+    "training": "PTB-XL folds 1-8",
+    "validation": "PTB-XL fold 9",
+    "test_access": false,
+    "input": [12, 2500],
+    "sampling_rate_hz": 500,
+    "normalization": "Use frozen training-derived statistics and manifests; do not refit"
+  },
+  "architecture": {
+    "model_id": "d256_w2",
+    "patch_tokens": 100,
+    "d_model": 256,
+    "heads": 4,
+    "encoder_layers": 2,
+    "window_patches": 2,
+    "grouping": "50 fixed nonoverlapping patch pairs; no shifted windows",
+    "pooling": "CLS plus temporal max concatenation"
+  },
+  "fixed_training": {
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "betas": [0.9, 0.999],
+    "eps": 1e-8,
+    "epochs": 100,
+    "patience": 12,
+    "min_delta": 0.0001,
+    "precision": "bf16",
+    "shuffle": true,
+    "drop_last": false,
+    "workers": 0,
+    "threads": 8,
+    "augmentation": null,
+    "scheduler": null,
+    "grad_clip": null,
+    "training_loss": "Weighted cross entropy: sum(w[y] * NLL) / sum(w[y]); preserve native PyTorch 2.8 BF16-autocast loss semantics",
+    "validation_loss": "ordinary unweighted CE",
+    "checkpoint_rule": "strictly highest fold-9 four-class Macro-F1, earliest epoch on a tie",
+    "patience_rule": "reset only when fold-9 Macro-F1 > patience reference + min_delta, otherwise increment",
+    "initialization": "reset all RNGs; fresh initialization for every config and seed"
+  },
+  "stages": [
+    {"id":"R1","lr":[0.0001,0.0003,0.001],"weight_decay":[0.001,0.01,0.05],"dropout":0.3,"feedforward":2048,"seed":42,"new_configs":9,"new_fits":9},
+    {"id":"R2","parents":"R1 top two by validation Macro-F1","dropout":[0.1,0.2,0.3,0.4],"seed":42,"new_configs":6,"new_fits":6,"reuse":"two already-trained parent configs"},
+    {"id":"R3","parents":"R2 top two by validation Macro-F1","feedforward":[512,1024,2048],"seed":42,"new_configs":4,"new_fits":4,"reuse":"two already-trained parent configs"},
+    {"id":"HP seed confirmation","parents":"seed42 top two of all 19 HP configs","additional_seeds":[43,44],"new_configs":0,"new_fits":4,"selection":"highest mean validation Macro-F1 over seeds42/43/44"},
+    {"id":"Loss weights","fixed_hp":"selected HP configuration","weights":{"Normal":[1.0],"CD":[2.0,5.0,6.68763557483731],"STTC":[2.0,5.0,5.674233128834356],"HYP":[2.0,4.762615859938208]},"seed":42,"candidate_configs":18,"new_configs":17,"new_fits":17,"reuse":"original frequency-ratio baseline"},
+    {"id":"Weight seed confirmation","parents":"union of weight seed42 top two and original baseline","additional_seeds":[43,44],"new_configs":0,"new_fits":2,"reuse":"original baseline seeds43/44 already trained","selection":"highest mean validation Macro-F1 over seeds42/43/44"}
+  ],
+  "counts": {"unique_configurations":36,"independent_training_runs":42,"source_rows":45,"reused_references":3,"training_epochs":1195},
+  "selected": {"config_id":"weights_5a508720514921fd","seeds":[42,43,44],"lr":0.0003,"weight_decay":0.01,"dropout":0.3,"feedforward":2048,"loss_weights":[1.0,5.0,2.0,4.762615859938208]},
+  "reporting": {"screening":"all 36 seed42 scores separately","final_ranking":"three-seed mean, retain all three checkpoints","dispersion":"sample SD ddof=1; not a confidence interval","checkpoint_hash_check":"optional --verify-checkpoints; metadata-only report works without weight files"},
+  "limitations": ["Sequential search is not a full joint grid or a global optimum guarantee","Historical test exploration is outside this validation-only selection","Fixed-candidate replay exports the original 42 fits; it does not rerun adaptive candidate selection from new scores"]
+}

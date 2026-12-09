@@ -1,0 +1,31 @@
+START_UTC=2026-12-07T05:33:40Z JOB_ID=local STEP_ID=none CPU_THREADS=1 GPU=none
+INPUTS=hypersearch_bench/campaigns + model/runs/d256_w2 OUTPUTS=hypersearch_bench/reports/current + run_index.csv
+PROJECT_DIR=/Users/s441944/Documents/ChatGPT/ML_code PYTHON=python3 LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/logs/report_20261207T053340Z_93220.log
+Python 3.9.6
+ENVIRONMENT=macOS-26.7.3-arm64-arm-64bit
+SHA256=9a6cbc4e4b065fd40448ab446a90c2928c3c79c36fe45d92210e99d0aa7e563e FILE=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.py
+SHA256=159d656631f17ddb5f9d7bf5c70be3ebf3998b1fc75fb4f86043e10e4046d41c FILE=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.slurm
+SHA256=92485ed940b060dbbf5f00573cc0dcaf3fc71465c4970f6342069fb277b16d2a FILE=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/protocol.yaml
++ python3 /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --help
+usage: benchmark.py [-h] [--project-dir PROJECT_DIR]
+                    [--output-prefix OUTPUT_PREFIX] [--output-dir OUTPUT_DIR]
+                    [--export-replay EXPORT_REPLAY] [--verify-checkpoints]
+
+Rebuild frozen D256/W2 search reports using relocated, verified artifacts.
+Report mode uses only the Python standard library and no waveforms or test
+outputs. Historical source snapshots are preserved under
+campaigns/report_original_source.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project-dir PROJECT_DIR
+  --output-prefix OUTPUT_PREFIX
+  --output-dir OUTPUT_DIR
+                        Default: <project>/hypersearch_bench/reports/current
+  --export-replay EXPORT_REPLAY
+                        Write 42 fixed-candidate replay configs/commands; does
+                        not launch training or rerun adaptive selection.
+  --verify-checkpoints  Require the selected 3 checkpoint files and verify
+                        their SHA256; otherwise metadata suffices.
++ set +x
+END_UTC=2026-12-07T05:33:40Z EXIT_STATUS=0

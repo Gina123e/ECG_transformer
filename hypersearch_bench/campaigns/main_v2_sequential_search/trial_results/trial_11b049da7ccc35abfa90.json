@@ -1,0 +1,41 @@
+{
+  "best_epoch": 2,
+  "checkpoint_path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_11b049da7ccc35abfa90_seed44/checkpoints/best.pt",
+  "checkpoint_sha256": "3f019e26a0e5aa5d0f44e164b2c806e07d112a5002a2e92ffd229a4c9dea469d",
+  "config_path": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_11b049da7ccc35abfa90.yaml",
+  "config_sha256": "dd654db55ccf31cdeb57dec727ba982a8294c3aadfd6b6650b564ebab26737ba",
+  "epochs_completed": 14,
+  "history_sha256": "f7cb144edae1c89404cc9e895a289510b9ea77ed64c33ade1486e3caaa1bc179",
+  "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    6.68763557483731,
+    5.674233128834356,
+    4.762615859938208
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_11b049da7ccc35abfa90_seed44",
+  "run_fingerprint": "938f68771d25e8f3fe81fb50181287ef9a6cd45f1ed7d3c4dae67eaa7480e6c1",
+  "seed": 44,
+  "selection_sha256": "2768bd66a3a8b6c47f91ba4df1c2906829f8ee4c2fd58bd62da8d01fdaf966fc",
+  "task_key": "trial_11b049da7ccc35abfa90",
+  "test_access_for_selection": false,
+  "training_index": 13,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.48143753342921436,
+  "weight_list_sha256": "f684b348854354fab8b11da69813be61472746430010cf0a15fee8bf84cc5beb",
+  "worker_index": 1
+}

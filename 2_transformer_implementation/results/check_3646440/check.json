@@ -1,0 +1,111 @@
+{
+  "architecture": {
+    "blocks_per_branch": 1,
+    "branch_final_norm": true,
+    "classes": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "dropout": 0.1,
+    "embedding": 128,
+    "feedforward": 256,
+    "gate": [
+      384,
+      32,
+      3
+    ],
+    "heads": 4,
+    "input": [
+      12,
+      2500
+    ],
+    "patch_samples": 5,
+    "pooling": "time_mean_after_scale_fusion",
+    "position": "fixed_sinusoidal",
+    "pre_norm": true,
+    "sampling_rate": 500,
+    "tokens": 500,
+    "windows": [
+      5,
+      10,
+      20
+    ]
+  },
+  "balanced_loss_path": true,
+  "batch_isolation": true,
+  "checkpoint_roundtrip": true,
+  "gate_shape": [
+    4,
+    3,
+    500
+  ],
+  "gradient_groups": [
+    "patch",
+    "gate",
+    "branch_0",
+    "branch_1",
+    "branch_2"
+  ],
+  "local_window_isolation": true,
+  "logits_shape": [
+    4,
+    4
+  ],
+  "manual_scale_fusion": true,
+  "parameters": 418951,
+  "passed": true,
+  "perfect_prediction_metrics": true,
+  "real_training_sample": {
+    "fit_real_data": false,
+    "provenance": {
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "splits": {
+        "train": {
+          "bytes": 1713178123,
+          "manifest_npz_sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+          "metadata_sha256": "94220ccf120953a5f9d01cfa9c8aa2dd8e40ac1d6c0b5477d115c57a76ff4f51",
+          "mtime_ns": 1796326848000000000
+        },
+        "validation": {
+          "bytes": 215546087,
+          "manifest_npz_sha256": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a",
+          "metadata_sha256": "206725da156327668ad8ad8db75256f96af8765d58f2d277b40e9d04a8493c21",
+          "mtime_ns": 1796326852000000000
+        }
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "test_access_before_selection": "identifiers/folds/provenance only",
+      "waveform_verification": "existing manifest SHA256 plus file size/mtime; no repeated full waveform hash scan"
+    },
+    "record_id": "ptbxl/1",
+    "sample_gate_shape": [
+      1,
+      3,
+      500
+    ],
+    "sample_logits_shape": [
+      1,
+      4
+    ],
+    "test_or_external_access": false
+  },
+  "seeded_initialization": true,
+  "synthetic_train": {
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.5,
+    "loss": 1.3930190404256184,
+    "macro_f1": 0.4375,
+    "micro_f1": 0.6666666666666666,
+    "seconds": 0.62846265360713
+  },
+  "synthetic_validation": {
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.5,
+    "loss": 1.4188510576883953,
+    "macro_f1": 0.4375,
+    "micro_f1": 0.6666666666666666,
+    "seconds": 0.011503872461616993
+  }
+}

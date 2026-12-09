@@ -1,0 +1,196 @@
+{
+  "completed_at_chicago": "2026-12-07T11:17:47.587185-06:00",
+  "status": "passed",
+  "run": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+  "run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+  "evaluation_fingerprint": "f743827b6c13380978319133c9fa3fa88be199ffa2248526344e6da622df76fa",
+  "actual_slurm_step": "3648681.26",
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_evidence": "model/logs/main_v2_valf1_earlystop_2026-12-07.log; remote final monitor sacct",
+  "attempt_exit_code": 0,
+  "epochs": 23,
+  "best_epoch": 11,
+  "best_validation_macro_f1": 0.4954673944381526,
+  "patience_counter_sequence": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "first_patience_stop_epoch": 23,
+  "restored_best_verified": true,
+  "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+  "config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+  "selection_sha256": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+  "history_sha256": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+  "request_sha256": "ef45bca31fc72adfe36c2e328337a69ed8abdea03a3f8444bfab7bb04d00b43a",
+  "request_pinned_files_verified": 15,
+  "snapshot_sources_verified": 6,
+  "losses": {
+    "11": {
+      "train_loss": 0.8455157825528343,
+      "train_eval_loss": 0.7673256609413664,
+      "validation_loss": 0.9577554755192198,
+      "test_loss": 0.9546170006604561
+    },
+    "23": {
+      "train_loss": 0.5906749079976341,
+      "train_eval_loss": 0.5784788327598465,
+      "validation_loss": 1.2939359718150911,
+      "test_loss": 1.299855882519477
+    }
+  },
+  "cohorts": {
+    "test": {
+      "n_records": 1798,
+      "full_records": 1798,
+      "excluded_records": 0,
+      "prediction_sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+      "record_y_group_primary_alignment": true,
+      "independent_metrics": {
+        "macro_f1": 0.4532037303552705,
+        "accuracy": 0.5878754171301446,
+        "balanced_accuracy": 0.4906122260303618
+      },
+      "confusion_matrix": [
+        [
+          778,
+          75,
+          158,
+          128
+        ],
+        [
+          32,
+          65,
+          39,
+          40
+        ],
+        [
+          38,
+          23,
+          145,
+          20
+        ],
+        [
+          65,
+          54,
+          69,
+          69
+        ]
+      ],
+      "cache_loss_full_cohort_logit_CE": 0.9546170006604561
+    },
+    "chapman_shaoxing": {
+      "n_records": 8795,
+      "full_records": 8795,
+      "excluded_records": 0,
+      "prediction_sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+      "record_y_group_primary_alignment": true,
+      "independent_metrics": {
+        "macro_f1": 0.41220697976027865,
+        "accuracy": 0.5821489482660602,
+        "balanced_accuracy": 0.4430571825372428
+      },
+      "confusion_matrix": [
+        [
+          3872,
+          388,
+          885,
+          471
+        ],
+        [
+          201,
+          330,
+          500,
+          114
+        ],
+        [
+          167,
+          194,
+          799,
+          79
+        ],
+        [
+          257,
+          131,
+          288,
+          119
+        ]
+      ],
+      "cache_loss_full_cohort_logit_CE": 1.1123572075414414
+    },
+    "georgia": {
+      "n_records": 8486,
+      "full_records": 8544,
+      "excluded_records": 58,
+      "prediction_sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+      "record_y_group_primary_alignment": true,
+      "independent_metrics": {
+        "macro_f1": 0.462912241350902,
+        "accuracy": 0.5086024039594627,
+        "balanced_accuracy": 0.4855205170187413
+      },
+      "confusion_matrix": [
+        [
+          2032,
+          412,
+          823,
+          374
+        ],
+        [
+          140,
+          655,
+          212,
+          130
+        ],
+        [
+          361,
+          384,
+          1292,
+          188
+        ],
+        [
+          299,
+          396,
+          451,
+          337
+        ]
+      ],
+      "cache_loss_full_cohort_logit_CE": 1.2954760347859244
+    }
+  },
+  "figure_sha256": {
+    "png": "0718c1684cf2d61cbd96f3c6aea393cadf2673c9047993c7d27db915c51fe44e",
+    "svg": "e809e6aa9da43516fdb483d54cf4ba8c5b5d40b8bdf7aa7e59f9c75da808f780",
+    "json": "d9855562c3a8c5a82f1ce2010fc30dcd00e68fa4a12f27e38d7990d516558baa"
+  },
+  "visual_qa": "Independent agent inspected PNG: all labels/legends/axes/11-best/23-stop markers legible, no clipping; passed",
+  "test_usage": "observational epoch-by-epoch, not stopping/selection; disclosed test access, not a new blind evaluation",
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "CPU_THREADS": 1,
+    "model_inference": false
+  }
+}

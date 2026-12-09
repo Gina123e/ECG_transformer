@@ -1,0 +1,63 @@
+START_UTC=2026-12-06T00:23:55Z HOST=v330-007.ls6.tacc.utexas.edu JOB_ID=3642365 STEP_ID=19
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.sh --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --transformer-evaluation /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42/evaluations/20261206T002057483868Z_649570 --bootstrap 1000 --seed 42 
+ENVIRONMENT_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python THREADS=8 RESOURCES=1_node_1_task_8_CPUs
+Python 3.11.18
+9521d3a64c77329cca9370b249bc2e6d6f1150db8b8ce9eea3bba5c849bd1c06  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.py
+182076415ec560729331c3098bbc807f4a919f80d1ddeb62639d91187dc4842c  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.sh
+ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py
+2026-12-06 00:23:55,778 INFO START_UTC=2026-12-06T00:23:55.778575+00:00 COMMAND=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --transformer-evaluation /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42/evaluations/20261206T002057483868Z_649570 --bootstrap 1000 --seed 42
+2026-12-06 00:23:56,222 INFO INPUT_SHA256 5c58cb8e4ab401680a4a976b301a698e6e4ef46a120a4386bc07bf3e5bbbce5d resnet/results/seed42/metrics.json
+2026-12-06 00:23:56,222 INFO INPUT_SHA256 210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae resnet/results/seed42/selection.json
+2026-12-06 00:23:56,222 INFO INPUT_SHA256 874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18 resnet/results/seed42/config.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 47a8491b3306098d4fc257dac1a1829f9c1babb955dd057757eecb67a1038a80 resnet/results/seed42/evaluation.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674 resnet/results/seed42/best.pt
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 397147124b6d24582ce5e48588173b43f55b261b3b2032d792444689e7c6c9e0 resnet/results/seed42/test_predictions.npz
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 39769d031a804edda31be82b2e8631e77a1906fc9699fb177d6e52272b7d3af1 resnet/results/seed42/chapman_shaoxing_predictions.npz
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 588c23d8c08d22244fe36b3f0ff61598632fdf22cf85827b3931f217d1f1ae86 resnet/results/seed42/georgia_predictions.npz
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 9e1b50b761a9295213e7a85b70dbe6bc3f53032063d8283869bea1bd03d5db6f bistm/results/seed42/metrics.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c bistm/results/seed42/selection.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e bistm/results/seed42/config.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 fd8eecc1346487088eb7dbc1812b59715bb1a265d23dc369baa5ae7b3e64f3c4 bistm/results/seed42/evaluation.json
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2 bistm/results/seed42/best.pt
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 1e9977a5425e897668c58b4024b7fa404c1d18cb4cf1230e65ffe80e19dea6e0 bistm/results/seed42/test_predictions.npz
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 4b04b41b759354a183b530689a68e7784359abd0df854edc3992e12d7af8cdbd bistm/results/seed42/chapman_shaoxing_predictions.npz
+2026-12-06 00:23:56,223 INFO INPUT_SHA256 fb205f41f64c73e8c71f3b75acfc50cbbe2b3c9c38c2d02df82c617d399dd57c bistm/results/seed42/georgia_predictions.npz
+2026-12-06 00:23:56,384 INFO BOOTSTRAP_START cohort=test records=1798 groups=1604 seed=10042 repetitions=1000
+2026-12-06 00:23:56,393 INFO BOOTSTRAP_PROGRESS cohort=test draw=100/1000
+2026-12-06 00:23:56,401 INFO BOOTSTRAP_PROGRESS cohort=test draw=200/1000
+2026-12-06 00:23:56,409 INFO BOOTSTRAP_PROGRESS cohort=test draw=300/1000
+2026-12-06 00:23:56,418 INFO BOOTSTRAP_PROGRESS cohort=test draw=400/1000
+2026-12-06 00:23:56,425 INFO BOOTSTRAP_PROGRESS cohort=test draw=500/1000
+2026-12-06 00:23:56,433 INFO BOOTSTRAP_PROGRESS cohort=test draw=600/1000
+2026-12-06 00:23:56,440 INFO BOOTSTRAP_PROGRESS cohort=test draw=700/1000
+2026-12-06 00:23:56,448 INFO BOOTSTRAP_PROGRESS cohort=test draw=800/1000
+2026-12-06 00:23:56,456 INFO BOOTSTRAP_PROGRESS cohort=test draw=900/1000
+2026-12-06 00:23:56,463 INFO BOOTSTRAP_PROGRESS cohort=test draw=1000/1000
+2026-12-06 00:23:56,483 INFO BOOTSTRAP_START cohort=chapman_shaoxing records=8795 groups=8795 seed=10043 repetitions=1000
+2026-12-06 00:23:56,502 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=100/1000
+2026-12-06 00:23:56,520 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=200/1000
+2026-12-06 00:23:56,539 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=300/1000
+2026-12-06 00:23:56,557 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=400/1000
+2026-12-06 00:23:56,576 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=500/1000
+2026-12-06 00:23:56,596 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=600/1000
+2026-12-06 00:23:56,615 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=700/1000
+2026-12-06 00:23:56,633 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=800/1000
+2026-12-06 00:23:56,652 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=900/1000
+2026-12-06 00:23:56,670 INFO BOOTSTRAP_PROGRESS cohort=chapman_shaoxing draw=1000/1000
+2026-12-06 00:23:56,688 INFO BOOTSTRAP_START cohort=georgia records=8486 groups=8486 seed=10044 repetitions=1000
+2026-12-06 00:23:56,704 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=100/1000
+2026-12-06 00:23:56,720 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=200/1000
+2026-12-06 00:23:56,736 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=300/1000
+2026-12-06 00:23:56,752 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=400/1000
+2026-12-06 00:23:56,768 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=500/1000
+2026-12-06 00:23:56,784 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=600/1000
+2026-12-06 00:23:56,800 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=700/1000
+2026-12-06 00:23:56,816 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=800/1000
+2026-12-06 00:23:56,832 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=900/1000
+2026-12-06 00:23:56,848 INFO BOOTSTRAP_PROGRESS cohort=georgia draw=1000/1000
+2026-12-06 00:24:00,374 INFO OUTPUT path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/token_scale_macro_f1.csv sha256=e479d0d8f94d146a3f86d26d8aea4490ad46176881dbf27baa0caad2460ad618
+2026-12-06 00:24:00,375 INFO OUTPUT path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/token_scale_macro_f1.json sha256=b8b685b3234d5039fbc4bcd7693f315366c02f2fe50b81a0abcf3eb16daecd24
+2026-12-06 00:24:00,376 INFO OUTPUT path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/token_scale_macro_f1.png sha256=5cc4ffbee73c918e8661746b164722e65e0aa733eec4779020e8c619083ee263
+2026-12-06 00:24:00,377 INFO OUTPUT path=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/token_scale_macro_f1.pdf sha256=705ab30df6c86bff19ce86292bc72caa85da50a5cabd07d394bb35389881ce29
+2026-12-06 00:24:00,377 INFO COMPLETE rows=15 END_UTC=2026-12-06T00:24:00.360202+00:00
+END_UTC=2026-12-06T00:24:00Z EXIT_STATUS=0

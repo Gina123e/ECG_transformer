@@ -1,0 +1,226 @@
+{
+  "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+  "cohorts": {
+    "chapman_shaoxing": {
+      "cached_fp32_argmax_changes": 4,
+      "endpoint_max_logit_error": 0.0,
+      "records": 5120,
+      "seconds": 618.5039807204157,
+      "stages": {
+        "patch_embedding": {
+          "max_completeness_error": 0.0432124137878418,
+          "max_doubled_node_relative_l1": 0.007229166571050882,
+          "max_nodes": 512,
+          "median_doubled_node_relative_l1": 0.0034654010087251663,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 10240
+        },
+        "transformer_input": {
+          "max_completeness_error": 0.027545928955078125,
+          "max_doubled_node_relative_l1": 0.007255444768816233,
+          "max_nodes": 256,
+          "median_doubled_node_relative_l1": 0.004402185557410121,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 10240
+        }
+      },
+      "strata": [
+        {
+          "cached_correct": true,
+          "n": 3872,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": true,
+          "n": 330,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": true,
+          "n": 799,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": true,
+          "n": 119,
+          "true_class": "HYP"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "HYP"
+        }
+      ]
+    },
+    "georgia": {
+      "cached_fp32_argmax_changes": 7,
+      "endpoint_max_logit_error": 0.0,
+      "records": 4316,
+      "seconds": 525.5322709530592,
+      "stages": {
+        "patch_embedding": {
+          "max_completeness_error": 0.04752540588378906,
+          "max_doubled_node_relative_l1": 0.005324746016412973,
+          "max_nodes": 512,
+          "median_doubled_node_relative_l1": 0.003939623478800058,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 8632
+        },
+        "transformer_input": {
+          "max_completeness_error": 0.030571937561035156,
+          "max_doubled_node_relative_l1": 0.007533145137131214,
+          "max_nodes": 512,
+          "median_doubled_node_relative_l1": 0.00425333552993834,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 8632
+        }
+      },
+      "strata": [
+        {
+          "cached_correct": true,
+          "n": 2032,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": true,
+          "n": 655,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": true,
+          "n": 1292,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": true,
+          "n": 337,
+          "true_class": "HYP"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "HYP"
+        }
+      ]
+    },
+    "test": {
+      "cached_fp32_argmax_changes": 1,
+      "endpoint_max_logit_error": 0.0,
+      "records": 1057,
+      "seconds": 134.20547571405768,
+      "stages": {
+        "patch_embedding": {
+          "max_completeness_error": 0.030764102935791016,
+          "max_doubled_node_relative_l1": 0.006118245422840118,
+          "max_nodes": 256,
+          "median_doubled_node_relative_l1": 0.002841175184585154,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 2114
+        },
+        "transformer_input": {
+          "max_completeness_error": 0.02315652370452881,
+          "max_doubled_node_relative_l1": 0.006833511870354414,
+          "max_nodes": 256,
+          "median_doubled_node_relative_l1": 0.0034188529243692756,
+          "n_completeness_failed": 0,
+          "n_doubled_node_audits": 16,
+          "n_fine_completeness_failed": 0,
+          "n_maps": 2114
+        }
+      },
+      "strata": [
+        {
+          "cached_correct": true,
+          "n": 778,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "Normal"
+        },
+        {
+          "cached_correct": true,
+          "n": 65,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "CD"
+        },
+        {
+          "cached_correct": true,
+          "n": 145,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "STTC"
+        },
+        {
+          "cached_correct": true,
+          "n": 69,
+          "true_class": "HYP"
+        },
+        {
+          "cached_correct": false,
+          "n": 0,
+          "true_class": "HYP"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "finished_at_utc": "2026-12-09T01:05:42.703815+00:00",
+  "mode": "all_correct_cross_institution_internal_ig",
+  "n_completeness_failed": 0,
+  "n_doubled_node_audits": 96,
+  "n_fine_completeness_failed": 0,
+  "n_maps": 41972,
+  "n_records": 10493,
+  "pilot_only": false,
+  "source_run": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/runs/main_v2_cross_institution_correct_v1/correct_inputs",
+  "status": "completed"
+}

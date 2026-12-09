@@ -1,0 +1,29 @@
+{
+  "status": "submitted",
+  "protocol": "matched_main_v1",
+  "models": {
+    "bilstm": {
+      "allocation": "3646472",
+      "step": "11",
+      "node": "v330-001",
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "resnet": {
+      "allocation": "3648681",
+      "step": "0",
+      "node": "v330-004",
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    }
+  },
+  "outputs": "model/runs/{bilstm,resnet}/matched_main_v1_seed{42,43,44}/",
+  "main": "reuse selected3checkpoints; no new main fits",
+  "actual_completion": "not yet verified"
+}

@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "start_utc": "2026-12-05T23:01:08.989330+00:00",
+  "end_utc": "2026-12-05T23:05:11.765689+00:00",
+  "exit_code": 0,
+  "job_id": "3646375",
+  "command": [
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/4_plot_signal_distributions.py",
+    "--project-root",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG",
+    "--output-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/signal_distributions_500hz/run_3646354",
+    "--bin-width",
+    "0.05",
+    "--time-bands"
+  ],
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "numpy": "2.2.5",
+  "matplotlib": "3.11.2",
+  "code_sha256": "a9a3b1fcfa1a3cc9df9fb9b86d43a3644b3dfba4f93e7c1097569e9e001a5980",
+  "cohort_sha256": "a428487407499d35b65af294b0a782796829d3011139db962aeec45ca3878a4a",
+  "records": 35070,
+  "alignment": "record start; no beat alignment",
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "missing_policy": "Short recordings contribute only available samples; no zero-padding or interpolation",
+  "counts": [
+    {
+      "dataset": "PTB-XL (all splits)",
+      "class_name": "Normal",
+      "n_records": 11518,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 11518
+    },
+    {
+      "dataset": "PTB-XL (all splits)",
+      "class_name": "CD",
+      "n_records": 1732,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 1732
+    },
+    {
+      "dataset": "PTB-XL (all splits)",
+      "class_name": "STTC",
+      "n_records": 2080,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 2080
+    },
+    {
+      "dataset": "PTB-XL (all splits)",
+      "class_name": "HYP",
+      "n_records": 2459,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 2459
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "class_name": "Normal",
+      "n_records": 5616,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 5616
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "class_name": "CD",
+      "n_records": 1145,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 1145
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "class_name": "STTC",
+      "n_records": 1239,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 1239
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "class_name": "HYP",
+      "n_records": 795,
+      "shorter_than_10s": 0,
+      "n_at_last_sample": 795
+    },
+    {
+      "dataset": "Georgia",
+      "class_name": "Normal",
+      "n_records": 3641,
+      "shorter_than_10s": 24,
+      "n_at_last_sample": 3617
+    },
+    {
+      "dataset": "Georgia",
+      "class_name": "CD",
+      "n_records": 1137,
+      "shorter_than_10s": 2,
+      "n_at_last_sample": 1135
+    },
+    {
+      "dataset": "Georgia",
+      "class_name": "STTC",
+      "n_records": 2225,
+      "shorter_than_10s": 12,
+      "n_at_last_sample": 2213
+    },
+    {
+      "dataset": "Georgia",
+      "class_name": "HYP",
+      "n_records": 1483,
+      "shorter_than_10s": 11,
+      "n_at_last_sample": 1472
+    }
+  ],
+  "outputs_sha256": {
+    "time_bands_10s.npz": "1516f1c335c3badbe9ac691ad151b35a81fa6f719155607c18ed15fbb0ddf2b9",
+    "time_bands_10s_counts.csv": "9ee22512b0415b5d74bf5ae8e4a3e6bedfcd2595b684fe1f16246cc0aefb2f10",
+    "time_bands_10s_Normal.png": "4e6f63988f946cbe90d14423a97427f9fb146c8df6a204d912590186858248bf",
+    "time_bands_10s_CD.png": "f041e4ca6a0474ca40b9fd10f613f4a3539aba27bee26ba5a3c1c354d7fa2fb7",
+    "time_bands_10s_STTC.png": "c8bb07fd2d6fe90e0b546050c3b92268dd5e073fd1e7d7000089df796ce24131",
+    "time_bands_10s_HYP.png": "f4971efc8f60b7d8c790b1e9534885e031a9a20e60b185cfeed6358aeccc852a",
+    "ecg_time_bands_10s.pdf": "8e2651f5da80afda42208f371219448ac50de2e12d2608feb322c1c30c336cef"
+  }
+}

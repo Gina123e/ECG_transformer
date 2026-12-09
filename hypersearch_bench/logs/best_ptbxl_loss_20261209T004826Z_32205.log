@@ -1,0 +1,12 @@
+2026-12-08T18:48:26.775501-06:00 START command=bash /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/plot_best_ptbxl_loss.sh --paper --compare-baselines --stacked resources=1CPU/no_GPU/no_inference
+2026-12-08T18:48:26.788231-06:00 SCRIPT_SHA256=a2ba7a500eba37bd99404a0a262a05665f7132492c65bb0703d74bc6da371bee python='3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]' platform=macOS-26.7.3-arm64-arm-64bit
+2026-12-08T18:48:26.852257-06:00 DEPENDENCY reportlab=4.4.9
+2026-12-08T18:48:26.862171-06:00 MODE=paper metrics=False job_id=local/no_scheduler source=run_043 epochs=1..23 smoothing=none
+2026-12-08T18:48:26.869280-06:00 COMPARISON_INPUT model=main_v2 epochs=23 best=11 stop=23
+2026-12-08T18:48:26.872074-06:00 COMPARISON_INPUT model=resnet epochs=40 best=28 stop=40
+2026-12-08T18:48:26.874860-06:00 COMPARISON_INPUT model=bilstm epochs=52 best=40 stop=52
+2026-12-08T18:48:26.941434-06:00 RENDERER_VERSION='pdftoppm version 26.11.0\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC\n'
+2026-12-08T18:48:26.941593-06:00 RENDER_COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm -singlefile -r 600 -png /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.pdf /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked
+2026-12-08T18:48:27.651018-06:00 RENDER_EXIT=0 stdout='' stderr=''
+2026-12-08T18:48:27.658649-06:00 OUTPUT=/Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked observations=345 best_epoch=11 early_stop_epoch=23 outputs={"baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.png": "2a7b6541e81413781f432c7c07835e4cae7ea619908cb22f7db970007b9d80d3", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.pdf": "e0bb8a35abfbae1f85566c85927d0a7884237a65ae82a578823ba2ce3a873f70", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.svg": "b6ce174e4a9cfc4e2e800fb25239e9b499a943cf2f54b264df184d07938d9d65", "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked_caption.md": "950faeb8533a441b1ec3a2b2eafb15b1492cd6a58f76cc2d5334335577a4c4ba"}
+2026-12-08T18:48:27.658739-06:00 END EXIT_STATUS=0

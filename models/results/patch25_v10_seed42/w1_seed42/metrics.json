@@ -1,0 +1,277 @@
+{
+  "best_checkpoint_sha256": "3a171b720ce2ade21d82af742891142cd9cfde7a05cd8dfcd20f0362139efa38",
+  "best_epoch": 14,
+  "best_validation_macro_f1": 0.4468738385845883,
+  "chapman_shaoxing": {
+    "accuracy": 0.6499147242751563,
+    "balanced_accuracy": 0.42501118288548395,
+    "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+    "confusion_matrix": [
+      [
+        4783,
+        192,
+        383,
+        258
+      ],
+      [
+        365,
+        160,
+        422,
+        198
+      ],
+      [
+        379,
+        100,
+        585,
+        175
+      ],
+      [
+        378,
+        42,
+        187,
+        188
+      ]
+    ],
+    "macro_f1": 0.41849885255300207,
+    "n_records": 8795
+  },
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "complete": true,
+  "completed_at_utc": "2026-12-06T05:41:04.194392+00:00",
+  "epochs_completed": 26,
+  "georgia": {
+    "accuracy": 0.5121376384633514,
+    "balanced_accuracy": 0.4327148113325646,
+    "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+    "confusion_matrix": [
+      [
+        2782,
+        210,
+        380,
+        269
+      ],
+      [
+        318,
+        407,
+        142,
+        270
+      ],
+      [
+        1014,
+        174,
+        762,
+        275
+      ],
+      [
+        679,
+        174,
+        235,
+        395
+      ]
+    ],
+    "macro_f1": 0.4368685811705341,
+    "n_records": 8486
+  },
+  "macro_f1_report": [
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.46188608175741686,
+      "ci_level": 0.95,
+      "ci_low": 0.40615122506096074,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "test",
+      "estimate": 0.43502161940144907,
+      "metric": "macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.011167380586837297,
+      "ci_level": 0.95,
+      "ci_low": -0.039413164699307404,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "test",
+      "estimate": -0.01415733160220295,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "v7",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10042,
+      "bootstrap_unit": "patient (official PTB-XL patient_id)",
+      "ci_high": 0.029209372052829006,
+      "ci_level": 0.95,
+      "ci_low": -0.02492313038152835,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "test",
+      "estimate": 0.00047085276847597113,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 1604,
+      "n_records": 1798,
+      "reference": "global",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": 0.42992014184195626,
+      "ci_level": 0.95,
+      "ci_low": 0.4064736616704589,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": 0.41849885255300207,
+      "metric": "macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": -0.014001300109602488,
+      "ci_level": 0.95,
+      "ci_low": -0.03645603455017852,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.024909997922335225,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "v7",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10043,
+      "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+      "ci_high": -0.02915618084212519,
+      "ci_level": 0.95,
+      "ci_low": -0.054348431127999225,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "chapman_shaoxing",
+      "estimate": -0.04215012298677345,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8795,
+      "n_records": 8795,
+      "reference": "global",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.448095686635309,
+      "ci_level": 0.95,
+      "ci_low": 0.4255786432623474,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "georgia",
+      "estimate": 0.4368685811705341,
+      "metric": "macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": -0.0066377793544818734,
+      "ci_level": 0.95,
+      "ci_low": -0.030685365338493288,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "georgia",
+      "estimate": -0.018935400040441086,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "v7",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    },
+    {
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 10044,
+      "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+      "ci_high": 0.006186218687757649,
+      "ci_level": 0.95,
+      "ci_low": -0.016593601550786242,
+      "ci_method": "cluster percentile; shared draws across all models; fixed trained models",
+      "dataset": "georgia",
+      "estimate": -0.005341252394620022,
+      "metric": "delta_macro_f1",
+      "model": "w1",
+      "n_bootstrap_units": 8486,
+      "n_records": 8486,
+      "reference": "global",
+      "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c"
+    }
+  ],
+  "model": "patch25_v10_w1",
+  "model_stage_complete": true,
+  "model_stage_completed_at_utc": "2026-12-06T05:39:54.342775+00:00",
+  "parameter_count": 2868773,
+  "report_fingerprint": "0accf5f87e7508ab201953983cae2604e4afeaa974d171f4769bfe75355d0e0c",
+  "report_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42/summary.json",
+  "run_fingerprint": "b472e9af3b6db1fa053d0dc5a19f2288d97de5d986f1dec8c2b48751f1c44c5e",
+  "stopping_reason": "patience",
+  "test": {
+    "accuracy": 0.639599555061179,
+    "balanced_accuracy": 0.4223448845673664,
+    "bootstrap_unit": "patient (official PTB-XL patient_id)",
+    "confusion_matrix": [
+      [
+        962,
+        42,
+        64,
+        71
+      ],
+      [
+        64,
+        40,
+        21,
+        51
+      ],
+      [
+        113,
+        7,
+        78,
+        28
+      ],
+      [
+        132,
+        24,
+        31,
+        70
+      ]
+    ],
+    "macro_f1": 0.43502161940144907,
+    "n_records": 1798
+  },
+  "window": 1
+}

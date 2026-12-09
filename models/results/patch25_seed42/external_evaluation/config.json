@@ -1,0 +1,336 @@
+{
+  "architecture": {
+    "cls": "learned parameter, truncated normal std=0.02",
+    "convolutions": [
+      {
+        "bias": false,
+        "in_channels": 12,
+        "kernel": 25,
+        "out_channels": 64,
+        "padding": 0,
+        "stride": 25
+      },
+      {
+        "bias": false,
+        "in_channels": 64,
+        "kernel": 1,
+        "out_channels": 128,
+        "padding": 0,
+        "stride": 1
+      }
+    ],
+    "d_model": 128,
+    "dropout": 0.3,
+    "embedding_type": "user-requested nonlinear two-convolution + SE extension",
+    "encoder_initialization": "independent cloned layers with identical initial values",
+    "feedforward": 2048,
+    "feedforward_expansion": 16,
+    "heads": 4,
+    "layers": 2,
+    "padding_or_truncation": null,
+    "patch": 25,
+    "patch_duration_ms": 50,
+    "patches": 100,
+    "pooling": "CLS plus mean",
+    "positional_encoding": "sinusoidal plus learnable global scale",
+    "raw_patch_overlap": false,
+    "se_reduction": 8,
+    "se_scope": "per-sample channel weights from global mean across 100 patches",
+    "stem_normalization_activation": "BatchNorm1d then GELU after each convolution",
+    "stride": 25,
+    "tokens_including_cls": 101,
+    "use_se": true,
+    "variant": "patch25"
+  },
+  "code_sha256": "5e001e9e8e13bac290885651fd5d35e01a63fd2b0ec6b70ece776cc765793b7f",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/evaluate_patch25_transformer.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42 --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/external_evaluation --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --batch-size 64 --workers 0 --threads 8 --bootstrap 1000",
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "environment": {
+    "cpu_count": 32,
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_bytes": 42406903808,
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18",
+    "resources": {
+      "OMP_NUM_THREADS": "8",
+      "SLURM_COMMAND": "srun",
+      "SLURM_CONF": "/etc/slurm/slurm.conf",
+      "SLURM_CPUS_ON_NODE": "8",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURM_DISTRIBUTION": "cyclic",
+      "SLURM_GTIDS": "0",
+      "SLURM_JOBID": "3642365",
+      "SLURM_JOB_CPUS_PER_NODE": "32",
+      "SLURM_JOB_END_TIME": "1796539176",
+      "SLURM_JOB_GID": "828562",
+      "SLURM_JOB_ID": "3642365",
+      "SLURM_JOB_NAME": "ecg_patch25_eval",
+      "SLURM_JOB_NODELIST": "v330-007",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_JOB_START_TIME": "1796366376",
+      "SLURM_JOB_UID": "906882",
+      "SLURM_JOB_USER": "jiafeng24",
+      "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.82",
+      "SLURM_LOCALID": "0",
+      "SLURM_NNODES": "1",
+      "SLURM_NODEID": "0",
+      "SLURM_NODELIST": "v330-007",
+      "SLURM_NPROCS": "1",
+      "SLURM_NTASKS": "1",
+      "SLURM_PRIO_PROCESS": "0",
+      "SLURM_PROCID": "0",
+      "SLURM_QUEUE": "gpu-a100-small",
+      "SLURM_SRUN_COMM_HOST": "129.114.40.82",
+      "SLURM_SRUN_COMM_PORT": "40827",
+      "SLURM_STEPID": "4",
+      "SLURM_STEP_ID": "4",
+      "SLURM_STEP_LAUNCHER_PORT": "40827",
+      "SLURM_STEP_NODELIST": "v330-007",
+      "SLURM_STEP_NUM_NODES": "1",
+      "SLURM_STEP_NUM_TASKS": "1",
+      "SLURM_STEP_TASKS_PER_NODE": "1",
+      "SLURM_TACC_ACCOUNT": "MCB25081",
+      "SLURM_TACC_CORES": "1",
+      "SLURM_TACC_JOBNAME": "ecg_patch25_eval",
+      "SLURM_TACC_NCORES_SET": "1",
+      "SLURM_TACC_NNODES_SET": "1",
+      "SLURM_TACC_NODES": "1",
+      "SLURM_TACC_RUNLIMIT_MINS": "240",
+      "SLURM_TASKS_PER_NODE": "1",
+      "SLURM_TASK_PID": "622154",
+      "SLURM_TOPOLOGY_ADDR": "v330-007",
+      "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+      "SLURM_TRES_PER_TASK": "cpu:8",
+      "SLURM_UMASK": "0077"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "evaluation": {
+    "batch_size": 64,
+    "bootstrap": 1000,
+    "device": "cuda",
+    "precision": "bf16",
+    "seed": 42,
+    "threads": 8,
+    "workers": 0
+  },
+  "evaluation_only": true,
+  "external": {
+    "chapman_shaoxing": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+        "class_counts": {
+          "0": 5616,
+          "1": 1145,
+          "2": 1239,
+          "3": 795
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+        "excluded_records": 36260,
+        "exclusion_counts": {
+          "no_frozen_benchmd_reference": 34808,
+          "source_label_outside_0_1_3_6": 1452
+        },
+        "frozen_label_sensitivity_records": 8795,
+        "matched_reference_records": 10247,
+        "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+        "primary_class_counts": {
+          "CD": 1145,
+          "HYP": 795,
+          "Normal": 5616,
+          "STTC": 1239
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8795,
+        "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+        "reference_partition": "all",
+        "reference_without_usable_record": 0,
+        "selected_all_indicators_zero": 0,
+        "selected_length_counts": {
+          "5000": 8795
+        },
+        "selected_multilabel": 3917,
+        "selected_multiple_target_indicators": 3341,
+        "selected_records": 8795,
+        "selected_target_and_outside_indicators": 1247,
+        "split": "external1_ecg_arrhythmia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 45055,
+        "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+      },
+      "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+      "metadata": {
+        "manifest.json": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a",
+        "records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116"
+      }
+    },
+    "georgia": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+        "class_counts": {
+          "0": 3657,
+          "1": 1154,
+          "2": 2235,
+          "3": 1498
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+        "excluded_records": 1794,
+        "exclusion_counts": {
+          "source_label_outside_0_1_3_6": 1794
+        },
+        "frozen_label_sensitivity_records": 8544,
+        "matched_reference_records": 10338,
+        "patient_basis_url": null,
+        "primary_class_counts": {
+          "CD": 1137,
+          "HYP": 1483,
+          "Normal": 3641,
+          "STTC": 2225
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8486,
+        "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+        "reference_partition": "all",
+        "reference_without_usable_record": 6,
+        "selected_all_indicators_zero": 58,
+        "selected_length_counts": {
+          "2500": 49,
+          "5000": 8495
+        },
+        "selected_multilabel": 4249,
+        "selected_multiple_target_indicators": 3501,
+        "selected_records": 8544,
+        "selected_target_and_outside_indicators": 1885,
+        "split": "external2_georgia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 10338,
+        "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+      },
+      "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+      "metadata": {
+        "manifest.json": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1",
+        "records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+      }
+    }
+  },
+  "external_policy": "one committed prediction pass per external cohort; completed caches reused",
+  "frozen_external_helper_sha256": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441",
+  "frozen_helper_model_dependency_sha256": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29",
+  "georgia_patient_map_sha256": null,
+  "internal_test_policy": "reuse saved V1 predictions; zero new PTB-XL model forward passes",
+  "launcher_sha256": "75076c6c3346402970333012c5061d8bd1e9815730c56b767be6e8e50fbf25db",
+  "model": "patch25_v1_with_pe",
+  "model_label": "V1 CNN Transformer: non-overlapping patches + PE",
+  "model_source_sha256": "f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540",
+  "original_files_read_only": true,
+  "report_scope": "single frozen V1 model across three test datasets; no paired-model, IG or subgroup analysis",
+  "run_fingerprint": "e3e7a825c0bdad7a5c280ae1c8f70c3a43d450af6d02473100020799068bca86",
+  "source_artifacts": {
+    "best.pt": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/best.pt",
+      "sha256": "f801fa7a02a18e205527a94ab73e046f514f53e76c8fc4f9df93de2559c1f3fe"
+    },
+    "config.json": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/config.json",
+      "sha256": "4d4977a7095dd6eb955212b2ffed0c14c39126ad3f7166c2888c7f6b6e7c853c"
+    },
+    "heldout_evaluation.npz": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/heldout_evaluation.npz",
+      "sha256": "cb3851e1a056158ef5e01a31299a3c89caf9d1d12d9945cfd1b30ee09fbee15b"
+    },
+    "history.csv": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/history.csv",
+      "sha256": "70aecc8ecf3f564d32890fbbca3ee28c7f65e8d29adf0e6154f0358f4656fa60"
+    },
+    "metrics.json": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/metrics.json",
+      "sha256": "de29512bb172c8743cda88c6f2a012728596cbebc4f03211ec95ba95aeb22391"
+    },
+    "model_source": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/patch25_transformer.py",
+      "sha256": "f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540"
+    },
+    "selection.json": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/selection.json",
+      "sha256": "ceff26a5947a2db095d8dde5133d2ad850e61b42119033c2f81a54e4cea2cbb4"
+    },
+    "test_predictions.csv": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/test_predictions.csv",
+      "sha256": "a932a7f44762feda6ae39870e78e2d2c6d57829c65cd250536c679934fd1cde6"
+    },
+    "training_curves.png": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/training_curves.png",
+      "sha256": "f71d62797044187573c2ab8b01bbb3c7ae71521510c3f8de08075b7d6be152b5"
+    },
+    "training_source": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer.py",
+      "sha256": "1831819fbd8fdc724c0177607241d5b2d1ff7721125987e36746ab0965bc5f78"
+    }
+  },
+  "source_checkpoint_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_seed42/best.pt",
+  "source_checkpoint_sha256": "f801fa7a02a18e205527a94ab73e046f514f53e76c8fc4f9df93de2559c1f3fe",
+  "source_training_run_fingerprint": "dbdb92c3f1d4d99d1617be1e132d4817636199b21f96d70e2567e04d6d3a3060",
+  "source_training_sha256": "1831819fbd8fdc724c0177607241d5b2d1ff7721125987e36746ab0965bc5f78",
+  "started_at_utc": "2026-12-04T09:36:32.223616+00:00",
+  "statistical_source_sha256": "ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690",
+  "training": {
+    "batch_size": 64,
+    "bootstrap": 1000,
+    "device": "cuda",
+    "epochs": 100,
+    "lr": 0.0003,
+    "min_delta": 0.0001,
+    "patience": 12,
+    "precision": "bf16",
+    "seed": 42,
+    "selection": "highest PTB-XL validation Macro-F1; frozen epoch 30",
+    "threads": 8,
+    "weight_decay": 0.01,
+    "workers": 0
+  },
+  "training_evidence_policy": "reference existing history.csv and training_curves.png without duplicating or modifying them"
+}

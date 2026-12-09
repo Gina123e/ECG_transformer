@@ -1,0 +1,24 @@
+{
+  "allowed_worker_indices": [
+    2
+  ],
+  "canonical_sources": {
+    "hypersearch_bench/sequential_search.py": "ab58953cfe3633ad17f40c80d0c6611e5e0a93be0cadcbd5a3ba39c551b3ccf7",
+    "hypersearch_bench/sequential_search.slurm": "74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17"
+  },
+  "created_at_utc": "2026-12-07T08:20:58.465225+00:00",
+  "execution_policy": "claim_pending_unclaimed_preserve_frozen_task_identity",
+  "extension_sources": {
+    "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.py": "40929f9da8aacbf68b8cc6ccd5bf9189a230f5fc9c911c150583115084742a04",
+    "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.slurm": "22074a3a3e9ad5e225ffaa8debfb64268aef6870aef7f428f52f9d16ad64d544"
+  },
+  "original_worker_attempt_ids": {
+    "0": "node_v330-001_worker_0_job_3646472_step_19_20261207T075800.361177Z_686172",
+    "1": "node_v330-004_worker_1_job_3648681_step_14_20261207T075745.976549Z_2605893"
+  },
+  "plan_sha256": "087b9d6e811d4f0cd5c9661f3f87be79b2d1106ef685eb1c088ac6e9a0797bed",
+  "reason": "User authorized one additional A100 node; retain running workers0/1 and all frozen training/search identities.",
+  "scheduler_source": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.py",
+  "scheduler_wrapper": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/runtime_extensions/worker2_v1/sequential_search.slurm",
+  "schema_version": 1
+}

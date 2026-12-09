@@ -1,0 +1,35 @@
+START 2026-12-08T18:47:10.395489-06:00
+COMMAND ssh -S /Users/s441944/.ssh/tacc-jiafeng24@login1.ls6.tacc.utexas.edu-22 -o BatchMode=yes -o ConnectTimeout=10 tacc 'python3 -c '"'"'from pathlib import Path
+from zoneinfo import ZoneInfo
+import datetime,hashlib,json,subprocess,sys,tarfile
+root=Path('"'"'"'"'"'"'"'"'/work/11260/jiafeng24/ML.course/transformer.EEG'"'"'"'"'"'"'"'"')
+with tarfile.open(fileobj=sys.stdin.buffer,mode='"'"'"'"'"'"'"'"'r|gz'"'"'"'"'"'"'"'"') as tar:payload={m.name:tar.extractfile(m).read() for m in tar if m.isfile()}
+meta=json.loads(payload.pop('"'"'"'"'"'"'"'"'_metadata.json'"'"'"'"'"'"'"'"'));index=json.loads(payload.pop('"'"'"'"'"'"'"'"'_index.json'"'"'"'"'"'"'"'"'))
+assert set(index)==set(payload)
+for rel,want in meta['"'"'"'"'"'"'"'"'expected_before'"'"'"'"'"'"'"'"'].items():
+ if (root/rel).exists():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,'"'"'"'"'"'"'"'"'Concurrent source change: '"'"'"'"'"'"'"'"'+rel
+base='"'"'"'"'"'"'"'"'baseline_bench/comparisons/matched_best_hyperpara_valf1/'"'"'"'"'"'"'"'"'
+provenance=json.loads(payload[base+'"'"'"'"'"'"'"'"'best_model_metrics.provenance.json'"'"'"'"'"'"'"'"'])
+for rel,want in provenance['"'"'"'"'"'"'"'"'input_sha256'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/rel).read_bytes()).hexdigest()==want,rel
+readme=root/'"'"'"'"'"'"'"'"'model/README.md'"'"'"'"'"'"'"'"';text=readme.read_text();assert text.count(meta['"'"'"'"'"'"'"'"'old_section'"'"'"'"'"'"'"'"'])==1,'"'"'"'"'"'"'"'"'README section changed'"'"'"'"'"'"'"'"'
+for rel,data in payload.items():
+ assert not Path(rel).is_absolute() and '"'"'"'"'"'"'"'"'..'"'"'"'"'"'"'"'"' not in Path(rel).parts
+ assert hashlib.sha256(data).hexdigest()==index[rel],rel
+for rel,data in payload.items():
+ p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+ assert hashlib.sha256(p.read_bytes()).hexdigest()==index[rel],rel
+readme.write_text(text.replace(meta['"'"'"'"'"'"'"'"'old_section'"'"'"'"'"'"'"'"'],meta['"'"'"'"'"'"'"'"'new_section'"'"'"'"'"'"'"'"'],1))
+for rel,want in provenance['"'"'"'"'"'"'"'"'output_sha256'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/base/rel).read_bytes()).hexdigest()==want,rel
+image=json.loads((root/'"'"'"'"'"'"'"'"'model/reports/best_model_metrics_table.json'"'"'"'"'"'"'"'"').read_text())
+for rel,want in image['"'"'"'"'"'"'"'"'outputs'"'"'"'"'"'"'"'"'].items():assert hashlib.sha256((root/'"'"'"'"'"'"'"'"'model/reports'"'"'"'"'"'"'"'"'/rel).read_bytes()).hexdigest()==want,rel
+for name in ['"'"'"'"'"'"'"'"'model/render_model_comparison_table.sh'"'"'"'"'"'"'"'"',base+'"'"'"'"'"'"'"'"'format_metrics_by_model.sh'"'"'"'"'"'"'"'"']:subprocess.run(['"'"'"'"'"'"'"'"'bash'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'-n'"'"'"'"'"'"'"'"',str(root/name)],check=True)
+event={'"'"'"'"'"'"'"'"'status'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'COMPLETE'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'time_chicago'"'"'"'"'"'"'"'"':datetime.datetime.now(ZoneInfo('"'"'"'"'"'"'"'"'America/Chicago'"'"'"'"'"'"'"'"')).isoformat(),'"'"'"'"'"'"'"'"'destination'"'"'"'"'"'"'"'"':str(root),'"'"'"'"'"'"'"'"'transferred_files_checked'"'"'"'"'"'"'"'"':len(index),'"'"'"'"'"'"'"'"'tables'"'"'"'"'"'"'"'"':1,'"'"'"'"'"'"'"'"'rows'"'"'"'"'"'"'"'"':5,'"'"'"'"'"'"'"'"'estimates'"'"'"'"'"'"'"'"':45,'"'"'"'"'"'"'"'"'CI_endpoints'"'"'"'"'"'"'"'"':90,'"'"'"'"'"'"'"'"'png_dpi'"'"'"'"'"'"'"'"':600,'"'"'"'"'"'"'"'"'vector_svg'"'"'"'"'"'"'"'"':True,'"'"'"'"'"'"'"'"'original_statistics_unchanged'"'"'"'"'"'"'"'"':True,'"'"'"'"'"'"'"'"'readme_update'"'"'"'"'"'"'"'"':'"'"'"'"'"'"'"'"'Only best-model metric section replaced; other server text preserved.'"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"'exit_status'"'"'"'"'"'"'"'"':0}
+log=root/'"'"'"'"'"'"'"'"'model/logs/best_model_single_table_sync_20261208.log'"'"'"'"'"'"'"'"'
+with log.open('"'"'"'"'"'"'"'"'a'"'"'"'"'"'"'"'"') as f:f.write('"'"'"'"'"'"'"'"'\nREMOTE_COMPLETE '"'"'"'"'"'"'"'"'+json.dumps(event,sort_keys=True)+'"'"'"'"'"'"'"'"'\nEXIT_STATUS=0\n'"'"'"'"'"'"'"'"')
+(root/'"'"'"'"'"'"'"'"'model/logs/best_model_single_table_remote_receipt_20261208.json'"'"'"'"'"'"'"'"').write_text(json.dumps(event,indent=2)+'"'"'"'"'"'"'"'"'\n'"'"'"'"'"'"'"'"')
+print(json.dumps({'"'"'"'"'"'"'"'"'event'"'"'"'"'"'"'"'"':event,'"'"'"'"'"'"'"'"'log_sha256'"'"'"'"'"'"'"'"':hashlib.sha256(log.read_bytes()).hexdigest()}))
+'"'"''
+INPUT=one-table graphics/reports/sources/logs; existing task authorization; checksummed transfer
+
+REMOTE_COMPLETE {"CI_endpoints": 90, "destination": "/work/11260/jiafeng24/ML.course/transformer.EEG", "estimates": 45, "exit_status": 0, "original_statistics_unchanged": true, "png_dpi": 600, "readme_update": "Only best-model metric section replaced; other server text preserved.", "rows": 5, "status": "COMPLETE", "tables": 1, "time_chicago": "2026-12-08T18:47:12.027606-06:00", "transferred_files_checked": 20, "vector_svg": true}
+EXIT_STATUS=0

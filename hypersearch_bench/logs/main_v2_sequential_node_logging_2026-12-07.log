@@ -1,0 +1,233 @@
+{"started_utc": "2026-12-07T06:37:46.610622+00:00", "task": "Node-separated logging and cross-node metadata locking repair", "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]", "baseline_scheduler_sha256": "5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05", "baseline_wrapper_sha256": "bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a", "retained_failure": "Initial py_compile command could not write default macOS cache; use in-memory compile instead. No source/runtime error."}
+SYNTAX_PASS=hypersearch_bench/sequential_search.py
+SYNTAX_PASS=tests/test_sequential_search.py
+BASH_N_EXIT_STATUS=0
+RUNTIME_REVISION_LOCAL={"created_at_utc": "2026-12-07T06:38:28.701507+00:00", "original_sources": {"hypersearch_bench/sequential_search.py": "5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05", "hypersearch_bench/sequential_search.slurm": "bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a"}, "plan_sha256": "bcbe8af6bb25c0e1b011d48dad2ab4075c2687acaa52a0d76206989f9fba0a9f", "preserved": "Frozen plan, protocol, candidate configurations, training sources, completed R1 results, stage plans and all previous failure logs", "replacement_sources": {"hypersearch_bench/sequential_search.py": "1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6", "hypersearch_bench/sequential_search.slurm": "74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17"}, "schema_version": 1, "scope": "scheduler-only: independent node-tagged logs and cross-node atomic directory metadata lock", "user_request": "Separate the two nodes logs and label their node identity; recover the interrupted parallel search"}
+LOCAL_LOAD_PLAN=PASS
+{"started_utc": "2026-12-07T06:38:39.735611+00:00", "command": ["rsync", "-aR", "hypersearch_bench/campaigns/main_v2_sequential_search/runtime_revision.json", "hypersearch_bench/campaigns/main_v2_sequential_search/runtime_source_snapshot/", "hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh", "tests/test_sequential_search.py", "model/reports/validation/main_v2_node_logging_local_tests.log", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"], "ended_utc": "2026-12-07T06:38:41.217316+00:00", "exit_status": 0}
+
+{"started_utc": "2026-12-07T06:38:59.910615+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,subprocess,datetime,shutil\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ndef sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()\nrev=json.loads((c/'runtime_revision.json').read_text())\nassert sha(c/'plan.json')==rev['plan_sha256']\njobs=subprocess.run(['squeue','--steps','-h','-j','3646472,3648681','-o','%i|%j'],capture_output=True,text=True,check=True).stdout\nassert not any(line.split('|')[0].rsplit('.',1)[-1].isdigit() for line in jobs.splitlines()),jobs\nfor name,old in rev['original_sources'].items():\n assert sha(name)==old,('Live scheduler changed; inspect before replacing',name)\n assert sha(c/'source_snapshot'/name)==old\n assert sha(c/'runtime_source_snapshot'/name)==rev['replacement_sources'][name]\nfrozen=[c/'plan.json',c/'protocol.json',c/'r1_plan.snapshot.json']+[p for folder in ['stages','configs','trial_results'] for p in (c/folder).glob('*') if p.is_file()]\nbefore={str(p):sha(p) for p in frozen}\naudit={'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':'scheduler-only guarded replacement from runtime_source_snapshot','stopped_steps':jobs,'revision_sha256':sha(c/'runtime_revision.json'),'state_before':json.loads((c/'state.json').read_text()),'frozen_artifacts_before':before}\nfor name in rev['replacement_sources']:\n target=Path(name); temp=target.with_name(target.name+'.node_logging.partial')\n shutil.copy2(c/'runtime_source_snapshot'/name,temp);temp.replace(target)\nassert before=={str(p):sha(p) for p in frozen}\nimport importlib.util\nspec=importlib.util.spec_from_file_location('search','hypersearch_bench/sequential_search.py')\ns=importlib.util.module_from_spec(spec);spec.loader.exec_module(s)\ns.load_plan(c.resolve())\naudit.update(ended_utc=s.now(),exit_status=0,frozen_artifacts_unchanged=True,runtime_sources=rev['replacement_sources'])\ntarget=c/'runtime_repair_audit.json'\nwith target.open('x') as f:json.dump(audit,f,indent=2);f.write('\\n')\nprint(json.dumps({'runtime_load_plan':'PASS','preserved_frozen_artifacts':len(before),'sources':rev['replacement_sources'],'steps_before':jobs},indent=2))\nPY\nbash -n hypersearch_bench/sequential_search.slurm\nbash -n hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh"], "ended_utc": "2026-12-07T06:39:01.476229+00:00", "exit_status": 0}
+{
+  "runtime_load_plan": "PASS",
+  "preserved_frozen_artifacts": 21,
+  "sources": {
+    "hypersearch_bench/sequential_search.py": "1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6",
+    "hypersearch_bench/sequential_search.slurm": "74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17"
+  },
+  "steps_before": "3646472.batch|batch\n3648681.batch|batch\n"
+}
+
+{"started_utc": "2026-12-07T06:39:10.091182+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python bash hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh 3646472 3648681"], "ended_utc": "2026-12-07T06:39:11.407517+00:00", "exit_status": 1}
+START_UTC=2026-12-07T06:39:11Z COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh 3646472 3648681 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+--> Submission error: all jobs must have a queue name specified with "-p"
+
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+--> Submission error: all jobs must have a queue name specified with "-p"
+
+END_UTC=2026-12-07T06:39:11Z EXIT_STATUS=1
+
+{"started_utc": "2026-12-07T06:39:32.711416+00:00", "command": ["rsync", "-aR", "hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/"], "ended_utc": "2026-12-07T06:39:34.015244+00:00", "exit_status": 0}
+
+{"started_utc": "2026-12-07T06:39:41.799003+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && env ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small bash hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh 3646472 3648681"], "ended_utc": "2026-12-07T06:39:46.069148+00:00", "exit_status": 0}
+START_UTC=2026-12-07T06:39:43Z COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh 3646472 3648681 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.59% allocated...OK
+OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.59% allocated...OK
+START_UTC=2026-12-07T06:39:43Z NODE=v330-001.ls6.tacc.utexas.edu WORKER=0 JOB=3646472 STEP=16 RESOURCES=1CPU_0GPU
+START_UTC=2026-12-07T06:39:43Z NODE=v330-004.ls6.tacc.utexas.edu WORKER=1 JOB=3648681 STEP=9 RESOURCES=1CPU_0GPU
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+f30d99790279d450c31bceeeac12d099e5535ec107666a4147ab3ab3052cccd4  /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+f30d99790279d450c31bceeeac12d099e5535ec107666a4147ab3ab3052cccd4  /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/verify_node_logging.sh
+ENVIRONMENT 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] HOST v330-001.ls6.tacc.utexas.edu
+ENVIRONMENT 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] HOST v330-004.ls6.tacc.utexas.edu
+WORKER_PASS 0
+END_UTC=2026-12-07T06:39:45Z NODE=v330-001.ls6.tacc.utexas.edu WORKER=0 EXIT_STATUS=0
+WORKER_PASS 1
+END_UTC=2026-12-07T06:39:46Z NODE=v330-004.ls6.tacc.utexas.edu WORKER=1 EXIT_STATUS=0
+CROSS_NODE_LOCK_PASS {"total": 40, "workers": {"0": {"hostname": "v330-001.ls6.tacc.utexas.edu", "updates": 20}, "1": {"hostname": "v330-004.ls6.tacc.utexas.edu", "updates": 20}}}
+END_UTC=2026-12-07T06:39:46Z EXIT_STATUS=0
+
+{"started_utc": "2026-12-07T06:40:01.645821+00:00", "command": ["ssh", "TACC", "set -e\ncd /work/11260/jiafeng24/ML.course/transformer.EEG\nexport ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG\nexport ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python\nexport ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small\nbash hypersearch_bench/sequential_search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 --resume\nbash hypersearch_bench/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 --resume"], "ended_utc": "2026-12-07T06:40:03.099189+00:00", "exit_status": 0}
+START_UTC=2026-12-07T06:40:02Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=0 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_0_job_3646472_step_nostep_20261207T064002Z_2241452.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 --resume 
+RESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17  hypersearch_bench/sequential_search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+QUEUED_UTC=2026-12-07T06:40:02Z TMUX=ecg_v2_sequential_3646472 ALLOCATION=3646472 NODE=v330-001
+END_UTC=2026-12-07T06:40:02Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+START_UTC=2026-12-07T06:40:03Z HOST=login1.ls6.tacc.utexas.edu WORKER_INDEX=1 MODE=--on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_on-allocation_node_login1_worker_1_job_3648681_step_nostep_20261207T064003Z_2240494.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 --resume 
+RESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+1ced4f42ad8ee7d0cad29da38127e3c5606fab09815df0bc9e32201a3d3f24c6  hypersearch_bench/sequential_search.py
+74e64d84c32e018dfb04deffe53928d950829bade447ce064b679de3a308df17  hypersearch_bench/sequential_search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+QUEUED_UTC=2026-12-07T06:40:03Z TMUX=ecg_v2_sequential_3648681 ALLOCATION=3648681 NODE=v330-004
+END_UTC=2026-12-07T06:40:03Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset
+
+{"started_utc": "2026-12-07T06:40:36.799868+00:00", "command": ["ssh", "TACC", "set -e\ncd /work/11260/jiafeng24/ML.course/transformer.EEG\npython3 - <<'PY'\nfrom pathlib import Path\nimport json,datetime,subprocess,csv,hashlib\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ns=json.loads((c/'state.json').read_text())\nworkers={}\nfor k,w in s['workers'].items():\n item={f:w.get(f) for f in ['status','hostname','job_id','step_id','current_action','current_task','heartbeat_at_utc']}\n if w.get('current_task'):\n  t=s['tasks'][w['current_task']];r=Path(t['run_dir'])\n  item['run_dir']=str(r)\n  item['history_rows']=list(csv.DictReader((r/'history.csv').open()))[-1:] if (r/'history.csv').exists() else []\n  item['training_log']=str(c/'attempts'/t['task_key']/w['attempt_id']/'training.log')\n  if Path(item['training_log']).exists():\n   lines=Path(item['training_log']).read_text().splitlines()\n   item['log_header']=lines[0] if lines else ''\n workers[k]=item\nlogs={p.name:[str(q) for q in p.glob('*.log')] for p in (c/'logs').iterdir() if p.is_dir()}\naudit=json.loads((c/'runtime_repair_audit.json').read_text())\nunchanged=all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in audit['frozen_artifacts_before'].items())\nout={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stage':s['stage'],'failure':s['failure'],'workers':workers,'node_log_paths':logs,'audited_results':len(list((c/'trial_results').glob('*.json'))),'previous_frozen_artifacts_unchanged':unchanged,'slurm_steps':subprocess.run(['squeue','--steps','-u','jiafeng24','-o','%.18i %.24j %.10M %.20N'],capture_output=True,text=True).stdout}\nprint(json.dumps(out,indent=2))\np=c/'node_logging_recovery_status.json';tmp=p.with_suffix('.json.partial');tmp.write_text(json.dumps(out,indent=2)+'\\n');tmp.replace(p)\nblock=\"\\n## Node-separated logs and interrupted-search recovery \u2014 2026-12-07\\n\\nThe user's requested node-specific logging is implemented in the existing scheduler and Bash submission entry point. Each orchestration log is written under `logs/<short-hostname>/`; filenames and records include hostname, worker index, Slurm job/step, timestamp, and process identity. Worker attempts and per-trial training logs remain separate, retain all failed attempts, and include the same node/task metadata. Worker0 uses allocation3646472 on v330-001; worker1 uses allocation3648681 on v330-004.\\n\\nThe original failure concerned concurrent updates to `state.json`, not colliding text-log filenames. The old `flock` guard was only local to each node on the mounted Lustre `localflock` filesystem. Short shared-metadata transactions now use atomic directory creation at `campaign.metadata.lock/`, with owner metadata and a bounded timeout. Waiting processes never remove an existing lock. Following a hard interruption, inspect the recorded node/process/Slurm step and preserve the owner evidence before any explicit stale-lock cleanup.\\n\\nThe original frozen plan and `source_snapshot/` are retained byte-for-byte. `runtime_revision.json` and `runtime_source_snapshot/` record the two changed scheduling files and their original/replacement SHA256 values. Only those scheduling files may be revised; model/train/config/protocol identities remain checked. `runtime_repair_audit.json` records the stopped workers and all 21 frozen campaign artifacts preserved during deployment. No R1 fit, model definition, training hyperparameter, candidate order, or selection criterion was changed.\\n\\nValidation: 16 local metadata/recovery/source-integrity tests passed; see `model/reports/validation/main_v2_node_logging_local_tests.log`. The reproducible CPU-only `verify_node_logging.sh` ran on both real Lustre-connected nodes (steps3646472.16 and3648681.9), preserving all40 concurrent updates (20 per node), exiting0, and leaving no lock behind. Its separate node logs and result counter are in `lock_validation/`. The first probe submission omitted the required partition flag; its failure log is retained, and the script now explicitly supplies partition/account.\\n\\nRecovery uses the existing submission script and the frozen campaign:\\n\\n```bash\\nexport ECG_PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG\\nexport ECG_PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python\\nexport ECG_ACCOUNT=MCB25081 ECG_PARTITION=gpu-a100-small\\nbash hypersearch_bench/sequential_search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 --resume\\nbash hypersearch_bench/sequential_search.slurm --on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 --resume\\n```\\n\\nRun those commands only when the corresponding allocation has no active training step; the wrapper refuses a busy allocation. The original failed attempts remain present, and `--resume` archives the failure event and reuses the completed R1 results. This repair does not evaluate the test sets. Deployment, probe, submission and follow-up checks are retained locally in `hypersearch_bench/logs/main_v2_sequential_node_logging_2026-12-07.log`.\\n\"\nreadme=c/'README.md'\nif '## Node-separated logs and interrupted-search recovery' not in readme.read_text():\n with readme.open('a') as f:f.write(block)\nPY"], "ended_utc": "2026-12-07T06:40:38.274721+00:00", "exit_status": 0}
+{
+  "checked_utc": "2026-12-07T06:40:38.295642+00:00",
+  "stage": "r2_dropout",
+  "failure": null,
+  "workers": {
+    "0": {
+      "status": "running",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_id": "3646472",
+      "step_id": "17",
+      "current_action": "train",
+      "current_task": "trial_5786efe47081e2eedaae",
+      "heartbeat_at_utc": "2026-12-07T06:40:34.988653+00:00",
+      "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_5786efe47081e2eedaae_seed42",
+      "history_rows": [],
+      "training_log": "hypersearch_bench/campaigns/main_v2_sequential_search/attempts/trial_5786efe47081e2eedaae/node_v330-001_worker_0_job_3646472_step_17_20261207T064013.322894Z_684421/training.log",
+      "log_header": "TRIAL_CONTEXT={\"command\":\"bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_5786efe47081e2eedaae.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_seq_v1_fb744004_trial_5786efe47081e2eedaae_seed42\",\"config_sha256\":\"deb7aabb83e86106ed63478e069ac61f7cec0b19fe5a99bbfdc79ab54434b19d\",\"hostname\":\"v330-001.ls6.tacc.utexas.edu\",\"job_id\":\"3646472\",\"resume\":false,\"run_dir\":\"model/runs/main_v2/main_v2_seq_v1_fb744004_trial_5786efe47081e2eedaae_seed42\",\"runtime_revision_sha256\":\"ef4395a429f516cb7ecd395014dc945de6c23d62304f6ebe81b004051e5a9d52\",\"started_at_utc\":\"2026-12-07T06:40:14.558112+00:00\",\"status\":\"running\",\"step_id\":\"17\",\"task_key\":\"trial_5786efe47081e2eedaae\",\"training_sources\":{\"model/architectures/main_model_v2.py\":\"3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8\",\"model/architectures/main_model_v2_search.py\":\"b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61\",\"model/architectures/patch25_transformer_v10.py\":\"4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6\",\"model/common/protocol.py\":\"26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e\",\"model/train.py\":\"4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1\",\"model/train.slurm\":\"472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90\"},\"worker_index\":0}"
+    },
+    "1": {
+      "status": "running",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "job_id": "3648681",
+      "step_id": "10",
+      "current_action": "train",
+      "current_task": "trial_87fc5eaf831b7ef63303",
+      "heartbeat_at_utc": "2026-12-07T06:40:34.918625+00:00",
+      "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_87fc5eaf831b7ef63303_seed42",
+      "history_rows": [],
+      "training_log": "hypersearch_bench/campaigns/main_v2_sequential_search/attempts/trial_87fc5eaf831b7ef63303/node_v330-004_worker_1_job_3648681_step_10_20261207T064012.727100Z_2604020/training.log",
+      "log_header": "TRIAL_CONTEXT={\"command\":\"bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_87fc5eaf831b7ef63303.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_seq_v1_fb744004_trial_87fc5eaf831b7ef63303_seed42\",\"config_sha256\":\"6c8305ba59da7ef3614c93d784de229ff3e6a50c26e85d2407afbcdd8380bffe\",\"hostname\":\"v330-004.ls6.tacc.utexas.edu\",\"job_id\":\"3648681\",\"resume\":false,\"run_dir\":\"model/runs/main_v2/main_v2_seq_v1_fb744004_trial_87fc5eaf831b7ef63303_seed42\",\"runtime_revision_sha256\":\"ef4395a429f516cb7ecd395014dc945de6c23d62304f6ebe81b004051e5a9d52\",\"started_at_utc\":\"2026-12-07T06:40:14.231298+00:00\",\"status\":\"running\",\"step_id\":\"10\",\"task_key\":\"trial_87fc5eaf831b7ef63303\",\"training_sources\":{\"model/architectures/main_model_v2.py\":\"3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8\",\"model/architectures/main_model_v2_search.py\":\"b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61\",\"model/architectures/patch25_transformer_v10.py\":\"4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6\",\"model/common/protocol.py\":\"26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e\",\"model/train.py\":\"4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1\",\"model/train.slurm\":\"472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90\"},\"worker_index\":1}"
+    }
+  },
+  "node_log_paths": {
+    "v330-004": [
+      "hypersearch_bench/campaigns/main_v2_sequential_search/logs/v330-004/orchestrator_worker_node_v330-004_worker_1_job_3648681_step_10_20261207T064012.622172Z_2604020.log"
+    ],
+    "v330-001": [
+      "hypersearch_bench/campaigns/main_v2_sequential_search/logs/v330-001/orchestrator_worker_node_v330-001_worker_0_job_3646472_step_17_20261207T064013.256497Z_684421.log"
+    ]
+  },
+  "audited_results": 9,
+  "previous_frozen_artifacts_unchanged": true,
+  "slurm_steps": "            STEPID                     NAME       TIME             NODELIST\n        3646472.17       ecg_v2_full_search       0:35             v330-001\n     3646472.batch                    batch 1-06:18:57             v330-001\n        3648681.10       ecg_v2_full_search       0:35             v330-004\n     3648681.batch                    batch    5:09:00             v330-004\n"
+}
+
+{"started_utc": "2026-12-07T06:40:55.966044+00:00", "command": ["rsync", "-a", "--exclude=README.md", "--exclude=source_snapshot/", "--exclude=campaign.metadata.lock/", "--exclude=*.partial", "TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/", "hypersearch_bench/campaigns/main_v2_sequential_search/"], "ended_utc": "2026-12-07T06:40:57.640871+00:00", "exit_status": 0}
+
+{"started_utc": "2026-12-07T06:41:08.562262+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\nimport json,csv,datetime\nc=Path('hypersearch_bench/campaigns/main_v2_sequential_search')\ns=json.loads((c/'state.json').read_text())\no={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stage':s['stage'],'failure':s['failure'],'results':len(list((c/'trial_results').glob('*.json'))),'workers':{}}\nfor k,w in s['workers'].items():\n t=s['tasks'].get(w.get('current_task'),{})\n r=Path(t.get('run_dir','/nonexistent'))\n p=r/'history.csv'\n log=c/'attempts'/t.get('task_key','none')/w['attempt_id']/'training.log'\n o['workers'][k]={'status':w['status'],'hostname':w['hostname'],'job_step':w['job_id']+'.'+w['step_id'],'heartbeat':w['heartbeat_at_utc'],'last_epoch':list(csv.DictReader(p.open()))[-1:] if p.exists() else [],'log_tail':log.read_text().splitlines()[-6:] if log.exists() else []}\nprint(json.dumps(o,indent=2))\nPY"], "ended_utc": "2026-12-07T06:41:10.021697+00:00", "exit_status": 0}
+{
+  "utc": "2026-12-07T06:41:10.018151+00:00",
+  "stage": "r2_dropout",
+  "failure": null,
+  "results": 9,
+  "workers": {
+    "0": {
+      "status": "running",
+      "hostname": "v330-001.ls6.tacc.utexas.edu",
+      "job_step": "3646472.17",
+      "heartbeat": "2026-12-07T06:41:05.466738+00:00",
+      "last_epoch": [
+        {
+          "epoch": "7",
+          "train_accuracy": "0.587721768515911",
+          "train_macro_f1": "0.5068833009521112",
+          "train_balanced_accuracy": "0.6000394220942977",
+          "train_loss": "0.9591474725009721",
+          "train_unweighted_loss": "0.9626592895542189",
+          "train_target_weight_sum": "36995.998458862305",
+          "train_seconds": "3.2658762484788895",
+          "validation_accuracy": "0.5310576385002798",
+          "validation_macro_f1": "0.44467524454302154",
+          "validation_balanced_accuracy": "0.5163275975233268",
+          "validation_loss": "1.069634314949578",
+          "validation_seconds": "0.1617406690493226",
+          "completed_at_utc": "2026-12-07T06:41:07.249385+00:00"
+        }
+      ],
+      "log_tail": [
+        "2026-12-07 06:40:48,783Z INFO EPOCH model=main_v2 seed=42 epoch=2 train_loss=1.135754 validation_loss=1.090220 validation_macro_f1=0.455786 seconds=3.4 best_epoch=2 patience=0/12",
+        "2026-12-07 06:40:52,515Z INFO EPOCH model=main_v2 seed=42 epoch=3 train_loss=1.092148 validation_loss=0.943674 validation_macro_f1=0.462279 seconds=3.4 best_epoch=3 patience=0/12",
+        "2026-12-07 06:40:56,130Z INFO EPOCH model=main_v2 seed=42 epoch=4 train_loss=1.053704 validation_loss=1.120014 validation_macro_f1=0.408652 seconds=3.4 best_epoch=3 patience=1/12",
+        "2026-12-07 06:40:59,982Z INFO EPOCH model=main_v2 seed=42 epoch=5 train_loss=1.020322 validation_loss=0.931136 validation_macro_f1=0.468848 seconds=3.4 best_epoch=5 patience=0/12",
+        "2026-12-07 06:41:03,820Z INFO EPOCH model=main_v2 seed=42 epoch=6 train_loss=0.990877 validation_loss=0.976462 validation_macro_f1=0.469962 seconds=3.4 best_epoch=6 patience=0/12",
+        "2026-12-07 06:41:07,515Z INFO EPOCH model=main_v2 seed=42 epoch=7 train_loss=0.959147 validation_loss=1.069634 validation_macro_f1=0.444675 seconds=3.4 best_epoch=6 patience=1/12"
+      ]
+    },
+    "1": {
+      "status": "running",
+      "hostname": "v330-004.ls6.tacc.utexas.edu",
+      "job_step": "3648681.10",
+      "heartbeat": "2026-12-07T06:41:05.372068+00:00",
+      "last_epoch": [
+        {
+          "epoch": "7",
+          "train_accuracy": "0.5718107575330893",
+          "train_macro_f1": "0.48969102812924664",
+          "train_balanced_accuracy": "0.581025463363046",
+          "train_loss": "0.9943600428433117",
+          "train_unweighted_loss": "0.9890428917470431",
+          "train_target_weight_sum": "36995.998458862305",
+          "train_seconds": "3.154840065166354",
+          "validation_accuracy": "0.5579182988248461",
+          "validation_macro_f1": "0.46681899137607796",
+          "validation_balanced_accuracy": "0.5340408746421362",
+          "validation_loss": "1.05866643030949",
+          "validation_seconds": "0.16401861049234867",
+          "completed_at_utc": "2026-12-07T06:41:09.307053+00:00"
+        }
+      ],
+      "log_tail": [
+        "2026-12-07 06:40:51,018Z INFO EPOCH model=main_v2 seed=42 epoch=2 train_loss=1.142684 validation_loss=1.092066 validation_macro_f1=0.449995 seconds=3.4 best_epoch=2 patience=0/12",
+        "2026-12-07 06:40:54,711Z INFO EPOCH model=main_v2 seed=42 epoch=3 train_loss=1.110365 validation_loss=0.968244 validation_macro_f1=0.474828 seconds=3.4 best_epoch=3 patience=0/12",
+        "2026-12-07 06:40:58,471Z INFO EPOCH model=main_v2 seed=42 epoch=4 train_loss=1.075793 validation_loss=1.039903 validation_macro_f1=0.428835 seconds=3.5 best_epoch=3 patience=1/12",
+        "2026-12-07 06:41:02,272Z INFO EPOCH model=main_v2 seed=42 epoch=5 train_loss=1.038546 validation_loss=0.911130 validation_macro_f1=0.482855 seconds=3.4 best_epoch=5 patience=0/12",
+        "2026-12-07 06:41:05,987Z INFO EPOCH model=main_v2 seed=42 epoch=6 train_loss=1.014462 validation_loss=1.037610 validation_macro_f1=0.459157 seconds=3.4 best_epoch=5 patience=1/12",
+        "2026-12-07 06:41:09,659Z INFO EPOCH model=main_v2 seed=42 epoch=7 train_loss=0.994360 validation_loss=1.058666 validation_macro_f1=0.466819 seconds=3.3 best_epoch=5 patience=2/12"
+      ]
+    }
+  }
+}
+
+{"started_utc": "2026-12-07T06:41:27.684029+00:00", "command": ["ssh", "TACC", "cd /work/11260/jiafeng24/ML.course/transformer.EEG && python3 - <<'PY'\nfrom pathlib import Path\np=Path('hypersearch_bench/campaigns/main_v2_sequential_search/README.md')\nwith p.open('a') as f:f.write(\"\\nRecovery health check at 2026-12-07T06:41:10Z (00:41 America/Chicago): worker0 on v330-001, step3646472.17, and worker1 on v330-004, step3648681.10, both running R2 training with seven completed epochs each; shared failure=null and both worker entries/heartbeats retained. All previously frozen campaign artifacts still match their pre-repair hashes. This confirms resumed training; the full hyperparameter search remains in progress.\\n\")\nprint('Recovery health check documented.')\nPY"], "ended_utc": "2026-12-07T06:41:28.980191+00:00", "exit_status": 0}
+Recovery health check documented.
+

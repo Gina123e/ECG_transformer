@@ -1,0 +1,343 @@
+COMMAND:/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_channel_result_audit.py
+START:2026-12-08T05:40:03.024411+00:00
+test:PASS8examples,CNN+Transformer256x100,8PDFpages
+chapman_shaoxing:PASS8examples,CNN+Transformer256x100,8PDFpages
+georgia:PASS8examples,CNN+Transformer256x100,8PDFpages
+{
+  "started_at_utc": "2026-12-08T05:40:03.024411+00:00",
+  "command": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /private/tmp/hypo1_channel_result_audit.py",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "channel_output": "/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/gradcam/channel_features",
+  "scope": "Read-only stored256x100channel-contribution validation against frozen example activations and saved alpha.",
+  "tolerance": {
+    "rtol": 0.0001,
+    "atol": 1e-06
+  },
+  "cohorts": {
+    "test": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.7939677238464355e-09,
+            "alpha_vs_saved_alpha": 1.862645149230957e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 1.6763806343078613e-08,
+            "relu_vs_saved_1d": 1.3969838619232178e-08
+          },
+          "negative_cells": 102239,
+          "positive_cells": 102561,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.005191604141145945,
+            0.011001813225448132,
+            0.0031240805983543396,
+            0.010171892121434212,
+            0.0026060189120471478,
+            0.0013879600446671247,
+            0.0029625571332871914,
+            0.004610046744346619
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 1.1641532182693481e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 6.51925802230835e-09,
+            "relu_vs_saved_1d": 6.51925802230835e-09
+          },
+          "negative_cells": 104096,
+          "positive_cells": 100704,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.000731609296053648,
+            0.001640758360736072,
+            0.0007746533374302089,
+            0.0013700885465368629,
+            0.001056114910170436,
+            0.000803019676823169,
+            0.0007388159865513444,
+            0.0014151957584545016
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    },
+    "chapman_shaoxing": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 4.190951585769653e-09,
+            "alpha_vs_saved_alpha": 2.3283064365386963e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 2.421438694000244e-08,
+            "relu_vs_saved_1d": 1.4901161193847656e-08
+          },
+          "negative_cells": 101831,
+          "positive_cells": 102969,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.009586961008608341,
+            0.010241076350212097,
+            0.003781630890443921,
+            0.006373834330588579,
+            0.006650097202509642,
+            0.003039725823327899,
+            0.005740880500525236,
+            0.010223697870969772
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 9.313225746154785e-09,
+            "relu_vs_saved_1d": 3.259629011154175e-09
+          },
+          "negative_cells": 105657,
+          "positive_cells": 99143,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.0017741264309734106,
+            0.0015012078220024705,
+            0.0007315230905078351,
+            0.001991866622120142,
+            0.0011701880721375346,
+            0.001046470133587718,
+            0.0012381634442135692,
+            0.0012393970973789692
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    },
+    "georgia": {
+      "n_examples": 8,
+      "matrix_shape": [
+        8,
+        256,
+        100
+      ],
+      "layers": {
+        "cnn": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-09,
+            "alpha_vs_saved_alpha": 1.862645149230957e-09,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 1.862645149230957e-08,
+            "relu_vs_saved_1d": 1.862645149230957e-08
+          },
+          "negative_cells": 101151,
+          "positive_cells": 103649,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.005401116795837879,
+            0.006353973876684904,
+            0.0023859122302383184,
+            0.008810377679765224,
+            0.016412297263741493,
+            0.004083795007318258,
+            0.00385571108199656,
+            0.004211582243442535
+          ]
+        },
+        "transformer": {
+          "status": "passed",
+          "max_absolute_errors": {
+            "contribution_vs_saved_alpha": 2.3283064365386963e-10,
+            "alpha_vs_saved_alpha": 7.275957614183426e-12,
+            "alpha_vs_mean_gradient": 0.0,
+            "summed_signed_vs_saved_1d": 8.381903171539307e-09,
+            "relu_vs_saved_1d": 8.381903171539307e-09
+          },
+          "negative_cells": 102773,
+          "positive_cells": 102027,
+          "normalization": "one max-absolute value per entire256x100matrix; no per-row scaling",
+          "normalization_scales": [
+            0.001878167618997395,
+            0.0010018851608037949,
+            0.001623389427550137,
+            0.0011436992790549994,
+            0.0014549108454957604,
+            0.0012121406616643071,
+            0.001411135890521109,
+            0.0008185473852790892
+          ]
+        }
+      },
+      "status": "passed",
+      "pdf_pages": 8,
+      "pdf_record_ids_in_order": true
+    }
+  },
+  "channel_manifest": {
+    "files_checked": 38,
+    "status": "passed",
+    "sha256": "930f279f50d5866fd25b19a1e3d281f706583b5eba5fbe504a8e8946a21b810e"
+  },
+  "frozen_run_manifest": {
+    "files_checked": 33,
+    "status": "passed",
+    "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+  },
+  "status": "passed",
+  "n_examples": 24,
+  "n_channel_matrices": 48,
+  "n_pdf_pages": 24,
+  "n_contribution_values": 1228800,
+  "max_absolute_errors": {
+    "contribution_vs_saved_alpha": 4.190951585769653e-09,
+    "alpha_vs_saved_alpha": 2.3283064365386963e-09,
+    "alpha_vs_mean_gradient": 0,
+    "summed_signed_vs_saved_1d": 2.421438694000244e-08,
+    "relu_vs_saved_1d": 1.862645149230957e-08
+  },
+  "caveat": "Normalization is stored as scalar factors and applied by plotting; normalized matrices are not separate NPZ arrays. PDF page order checked by embedded record-ID text; pixel-level visual QA remains separate.",
+  "ended_at_utc": "2026-12-08T05:40:03.763266+00:00",
+  "audit_source_sha256": "55adbbf4dae55f4c204db31ed6fcba1029ff3ebbad68880f893d85f963bbe521"
+}
+AUDIT_SOURCE:
+from pathlib import Path
+import csv, datetime as dt, hashlib, json, sys, traceback
+import numpy as np
+from pypdf import PdfReader
+
+ROOT=Path('/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/gradcam')
+RUN=ROOT/'runs/main_v2_predicted_class_20261208_deterministic'
+OUT=ROOT/'channel_features'
+LOGS=ROOT/'logs'
+LAYERS=('cnn','transformer')
+CLASSES=('Normal','CD','STTC','HYP')
+started=dt.datetime.now(dt.timezone.utc).isoformat()
+audit={'started_at_utc':started,'command':f'{sys.executable} {__file__}',
+       'python':sys.version,'numpy':np.__version__,'channel_output':str(OUT),
+       'scope':'Read-only stored256x100channel-contribution validation against frozen example activations and saved alpha.',
+       'tolerance':{'rtol':1e-4,'atol':1e-6},'cohorts':{}}
+messages=[]
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1048576),b''):h.update(chunk)
+    return h.hexdigest()
+
+def check(test,message):
+    if not test:raise AssertionError(message)
+
+def close(actual,expected,name):
+    np.testing.assert_allclose(actual,expected,rtol=1e-4,atol=1e-6,err_msg=name)
+    return float(np.max(np.abs(actual-expected)))
+
+try:
+    for directory,key in [(OUT,'channel_manifest'),(RUN,'frozen_run_manifest')]:
+        manifest=json.loads((directory/'manifest.json').read_text())
+        check(manifest['complete'],str(directory)+' incomplete')
+        for item in manifest['files']:
+            path=directory/item['path']
+            check(path.is_file(),str(path)+' missing')
+            check(path.stat().st_size==item['bytes'],str(path)+' bytes')
+            check(sha(path)==item['sha256'],str(path)+' SHA256')
+        audit[key]={'files_checked':len(manifest['files']),'status':'passed','sha256':sha(directory/'manifest.json')}
+    status=json.loads((OUT/'status.json').read_text())
+    summary=json.loads((OUT/'summary.json').read_text())
+    check(status['status']=='completed' and status['exit_code']==0,'channel run not complete')
+    check(summary['n_examples']==24,'expected24examples')
+    check(status['source_manifest_sha256']==sha(RUN/'manifest.json'),'source run changed')
+    check(summary['matrix_shape_per_example']==[256,100],'summary matrix shape')
+    index_rows=list(csv.DictReader((OUT/'index.csv').open()))
+    check(len(index_rows)==24,'index count')
+    max_error={}
+    for cohort in ('test','chapman_shaoxing','georgia'):
+        with np.load(OUT/'results'/f'{cohort}.npz',allow_pickle=False) as z:
+            result={key:z[key] for key in z.files}
+        with np.load(RUN/'examples'/f'{cohort}.npz',allow_pickle=False) as z:
+            example={key:z[key] for key in z.files}
+        with np.load(RUN/'results'/f'{cohort}.npz',allow_pickle=False) as z:
+            frozen={key:z[key] for key in z.files}
+        rows=result['row_indices']
+        check(np.array_equal(rows,example['row_indices']),cohort+' example rows')
+        check(rows.shape==(8,),cohort+' count')
+        for key in ('record_id','target_class','y_true'):
+            check(np.array_equal(result[key],frozen[key][rows]),cohort+' '+key)
+        check(result['normalization_scale_layer_order'].tolist()==list(LAYERS),cohort+' scale ordering')
+        stats={'n_examples':8,'matrix_shape':[8,256,100],'layers':{}}
+        for j,layer in enumerate(LAYERS):
+            actual=result[layer+'_contribution']
+            check(actual.shape==(8,256,100) and np.isfinite(actual).all(),cohort+' '+layer+' shape/finite')
+            expected=(example[layer+'_activation']*frozen[layer+'_alpha'][rows,None,:]).transpose(0,2,1)
+            error={'contribution_vs_saved_alpha':close(actual,expected,cohort+' '+layer+' contribution'),
+                   'alpha_vs_saved_alpha':close(result[layer+'_alpha'],frozen[layer+'_alpha'][rows],cohort+' '+layer+' alpha')}
+            independently_recomputed_alpha=example[layer+'_gradient'].mean(1)
+            error['alpha_vs_mean_gradient']=close(result[layer+'_alpha'],independently_recomputed_alpha,cohort+' '+layer+' mean gradient')
+            signed=actual.sum(1)
+            cam=np.maximum(signed,0)
+            error['summed_signed_vs_saved_1d']=close(signed,frozen[layer+'_signed'][rows],cohort+' '+layer+' summed signed')
+            error['relu_vs_saved_1d']=close(cam,frozen[layer+'_cam'][rows],cohort+' '+layer+' ReLU')
+            scales=np.abs(actual).max(axis=(1,2))
+            check(np.array_equal(scales,result[layer+'_normalization_scale']),cohort+' '+layer+' per-matrix scale')
+            check(np.array_equal(scales,result['normalization_scale'][:,j]),cohort+' '+layer+' scale stack')
+            displayed=np.divide(actual,scales[:,None,None],out=np.zeros_like(actual),where=scales[:,None,None]>0)
+            check(np.isfinite(displayed).all() and np.max(np.abs(displayed))<=1,cohort+' '+layer+' normalized bounds')
+            check(np.array_equal(np.max(np.abs(displayed),axis=(1,2)),(scales>0).astype(np.float32)),cohort+' '+layer+' maxabs1')
+            stats['layers'][layer]={'status':'passed','max_absolute_errors':error,
+                'negative_cells':int((actual<0).sum()),'positive_cells':int((actual>0).sum()),
+                'normalization':'one max-absolute value per entire256x100matrix; no per-row scaling',
+                'normalization_scales':scales.tolist()}
+            for key,value in error.items():max_error[key]=max(max_error.get(key,0),value)
+        cohort_index=[r for r in index_rows if r['cohort']==cohort]
+        check(len(cohort_index)==8,cohort+' index count')
+        for i,item in enumerate(cohort_index):
+            check(int(item['example_index'])==i and int(item['result_row_index'])==rows[i],cohort+' index mapping')
+            check(item['record_id']==result['record_id'][i],cohort+' index record')
+            check(item['target_class']==CLASSES[result['target_class'][i]],cohort+' index target')
+            check(item['true_class']==CLASSES[result['y_true'][i]],cohort+' index truth')
+            check(int(item['pdf_page'])==i+1,cohort+' page mapping')
+            for j,layer in enumerate(LAYERS):
+                check(float(item[layer+'_normalization_scale'])==float(result['normalization_scale'][i,j]),cohort+' index scale')
+            check((OUT/item['png']).is_file(),cohort+' missing png')
+        pdf=OUT/'figures'/f'{cohort}_channel_contributions.pdf'
+        pages=PdfReader(str(pdf)).pages
+        check(len(pages)==8,cohort+' PDF page count')
+        for i,page in enumerate(pages):
+            page_text=page.extract_text()
+            check(str(result['record_id'][i]) in page_text,cohort+f' PDF page{i+1} record ID')
+        stats.update(status='passed',pdf_pages=len(pages),pdf_record_ids_in_order=True)
+        audit['cohorts'][cohort]=stats
+        messages.append(f'{cohort}:PASS8examples,CNN+Transformer256x100,8PDFpages')
+    audit.update(status='passed',n_examples=24,n_channel_matrices=48,n_pdf_pages=24,
+                 n_contribution_values=24*2*256*100,max_absolute_errors=max_error,
+                 caveat='Normalization is stored as scalar factors and applied by plotting; normalized matrices are not separate NPZ arrays. PDF page order checked by embedded record-ID text; pixel-level visual QA remains separate.')
+except BaseException:
+    audit.update(status='failed',error=traceback.format_exc())
+finally:
+    audit['ended_at_utc']=dt.datetime.now(dt.timezone.utc).isoformat()
+    audit['audit_source_sha256']=sha(Path(__file__))
+    LOGS.mkdir(exist_ok=True)
+    (LOGS/'channel_result_audit.json').write_text(json.dumps(audit,indent=2,allow_nan=False)+'\n')
+    (LOGS/'channel_result_audit.log').write_text('COMMAND:'+audit['command']+'\nSTART:'+started+'\n'+
+        '\n'.join(messages)+'\n'+json.dumps(audit,indent=2,allow_nan=False)+'\nAUDIT_SOURCE:\n'+Path(__file__).read_text())
+print(json.dumps(audit,indent=2,allow_nan=False))
+if audit['status']!='passed':sys.exit(1)

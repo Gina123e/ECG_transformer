@@ -1,0 +1,12 @@
+2026-12-07T11:11:45.341286-06:00 START bash model/run_main_v2_valf1_earlystop.sh train 3648681 scriptSHA=968e2afc0bd315cd625d05db389837b7e0c803d3ac8970f3966a25a9945a986c python=3.9.7 (default, Sep 30 2021, 18:59:18) 
+[GCC Intel(R) C++ gcc 9.4 mode]
+2026-12-07T11:11:45.352301-06:00 COMMAND=squeue -h -j 3648681 -o %T
+2026-12-07T11:11:45.372098-06:00 EXIT=0 STDOUT='RUNNING\n' STDERR=''
+2026-12-07T11:11:45.373329-06:00 COMMAND=squeue --steps -h -j 3648681 -o '%i|%j'
+2026-12-07T11:11:45.399820-06:00 EXIT=0 STDOUT='3648681.batch|batch\n' STDERR=''
+2026-12-07T11:11:45.400903-06:00 COMMAND=tmux has-session -t ecg_matched_3648681
+2026-12-07T11:11:45.407664-06:00 EXIT=1 STDOUT='' STDERR="can't find session ecg_matched_3648681\n"
+2026-12-07T11:11:45.416573-06:00 COMMAND=bash model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2_valf1_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_valf1_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after
+2026-12-07T11:11:45.518068-06:00 EXIT=0 STDOUT='START_UTC=2026-12-07T17:11:45Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation\nCOMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/main_v2_valf1_earlystop.yaml --seed 44 --device cuda --run-dir model/runs/main_v2/main_v2_valf1_earlystop_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after \nQUEUED_UTC=2026-12-07T17:11:45Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004\nEND_UTC=2026-12-07T17:11:45Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset\n' STDERR=''
+2026-12-07T11:11:45.524718-06:00 SUBMITTED; actual compute step and progress still require verification
+2026-12-07T11:11:45.525671-06:00 END exit_code=0

@@ -1,0 +1,35 @@
+{
+  "started_at_utc": "2026-12-09T00:39:45.025175+00:00",
+  "task": "Main V2 + official ResNet + BiLSTM; train/validation loss and validation-only macro-F1 paper figure",
+  "pre_edit_sha256": {
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "8db7a6d6dc37d93512beea055a15b4bf22f458a1d8680b1b7b941a6dc62e14e5",
+    "baseline_bench/README.md": "1d99c88f2aedbea63d10c42bda72087fbf5397f0d892cc7a1a9bfe7c59957f62"
+  },
+  "resources": "1 local CPU; no model inference/training; no scheduler job",
+  "render_command": "PYTHON_BIN=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 ECG_PDFTOPPM=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm bash hypersearch_bench/plot_best_ptbxl_loss.sh --paper --compare-baselines",
+  "render_exit_status": 0,
+  "source_audit": "Independent audit: current official ResNet/BiLSTM matched seed44 protocol; all3 common training/data objects equal; strict F1 replay passed; loss metrics all epoch-end eval CE.",
+  "visual_review": "Root inspected actual PDF-rendered PNG: six loss/two colors/three model shapes; three validation F1-only curves; all legend/best/stop labels clear, no clipping.",
+  "updated_at_utc": "2026-12-09T00:45:31.037578+00:00",
+  "status": "local_completed_and_independently_verified",
+  "completed_at_utc": "2026-12-09T00:44:15.259926+00:00",
+  "qa_file": "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_qa.json",
+  "qa_sha256": "4cf1efa175e16dd897d7926c1cb646140bd8ee478eb48ce1e41ba77f9a84aafd",
+  "qa_checks_passed": 46,
+  "render_metadata": "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper.json",
+  "final_render_log": "hypersearch_bench/logs/best_ptbxl_loss_20261209T004133Z_30896.log",
+  "prior_outputs_unchanged": true,
+  "remote_delivery_receipt": "baseline_bench/logs/learning_curves_paper_20261208_sync_receipt.json",
+  "exit_status": 0,
+  "readme_reconciliation": {
+    "first_sync_exit_status": 1,
+    "first_sync_error": "Concurrent edit: baseline_bench/README.md",
+    "files_written_by_failed_sync": 0,
+    "decision": "Preserve each existing README; append the exact task section to remote README rather than copying unrelated local-only documentation.",
+    "remote_original_sha256": "cd0f57be88d21a2199dbf2c6a6ebaef0b4a9463ae12dd88a3fc2369f88381b6e",
+    "remote_updated_sha256": "d06dd43b3c67614dd4116f9e00d819b94b88ddfd50fc72bfa2b2bbaddc898f0c",
+    "remote_original_snapshot": "baseline_bench/logs/learning_curves_paper_20261208_remote_README_before_sync.md",
+    "remote_updated_snapshot": "baseline_bench/logs/learning_curves_paper_20261208_remote_README_after_sync.md",
+    "local_readme_sha256": "bc714536ba50c12e18edb2fbfd7873954d2ffd7b5a1dad23f640960bae72cf10"
+  }
+}

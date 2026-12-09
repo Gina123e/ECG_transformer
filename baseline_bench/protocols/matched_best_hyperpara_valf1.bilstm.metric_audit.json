@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "audit_id": "INDEPENDENT_BILSTM_VALF1_CACHE_AUDIT_20261207",
+  "status": "passed",
+  "verified_at_chicago": "2026-12-07T14:25:36.252523-06:00",
+  "run": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44",
+  "reference_v2_run": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+  "training_or_inference_performed": false,
+  "bootstrap_performed": false,
+  "method": "Independent true/predicted integer confusion counts; exact average-rank Mann-Whitney AUROC, crosschecked against existing benchmark tied-threshold integral. Metadata, fingerprints and bytes checked without Torch. Test caches only used for reporting, not model selection.",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "threads": 1
+  },
+  "source_checks_passed": {
+    "artifacts_sha256": 29,
+    "source_sha256": 24,
+    "upstream_source_sha256": 11,
+    "supplemental_snapshot_files": 24
+  },
+  "automatic_source_snapshot_files": 4,
+  "run_fingerprint": "c551f76120ae4383606647326dc7a48138ac1b397398bc2a537bfca53b3dba1f",
+  "evaluation_fingerprint": "2f4ff51d64df5862c675b2c28fee4f3ff9f5fb86a13682d75cbc81b5f0125a3d",
+  "history": {
+    "epochs": 52,
+    "best_epoch": 40,
+    "bad_epochs": 12,
+    "best_validation_macro_f1": 0.4911180638690305,
+    "four_losses_finite": true,
+    "strict_global_f1_replay": "passed"
+  },
+  "cohorts": {
+    "test": {
+      "exact_alignment_fields": [
+        "record_id",
+        "y",
+        "groups",
+        "primary"
+      ],
+      "models_aligned": [
+        "bilstm",
+        "resnet",
+        "main_v2"
+      ],
+      "alignment": "passed_after_lexical_record_id_sort",
+      "models": {
+        "bilstm": {
+          "n_records": 1798,
+          "accuracy": 0.6023359288097887,
+          "macro_f1": 0.456170542590796,
+          "balanced_accuracy": 0.48161927635794466,
+          "macro_auroc": 0.7821105719989013,
+          "per_class_auroc": [
+            0.8051081733171153,
+            0.7535029705190001,
+            0.835869418361143,
+            0.7339617257983472
+          ],
+          "confusion_matrix_true_rows_predicted_columns": [
+            [
+              818,
+              81,
+              133,
+              107
+            ],
+            [
+              42,
+              59,
+              34,
+              41
+            ],
+            [
+              42,
+              15,
+              134,
+              35
+            ],
+            [
+              82,
+              35,
+              68,
+              72
+            ]
+          ],
+          "support": [
+            1139,
+            176,
+            226,
+            257
+          ],
+          "full_records": 1798,
+          "excluded_records": 0,
+          "primary_groups": 1604
+        },
+        "resnet": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        },
+        "main_v2": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        }
+      }
+    },
+    "chapman_shaoxing": {
+      "exact_alignment_fields": [
+        "record_id",
+        "y",
+        "groups",
+        "primary"
+      ],
+      "models_aligned": [
+        "bilstm",
+        "resnet",
+        "main_v2"
+      ],
+      "alignment": "passed_after_lexical_record_id_sort",
+      "models": {
+        "bilstm": {
+          "n_records": 8795,
+          "accuracy": 0.5960204661739624,
+          "macro_f1": 0.42142848059796717,
+          "balanced_accuracy": 0.44824580723494933,
+          "macro_auroc": 0.749199130495069,
+          "per_class_auroc": [
+            0.8355229889615703,
+            0.6369450580814567,
+            0.7704467925473121,
+            0.7538816823899371
+          ],
+          "confusion_matrix_true_rows_predicted_columns": [
+            [
+              4073,
+              294,
+              759,
+              490
+            ],
+            [
+              285,
+              215,
+              473,
+              172
+            ],
+            [
+              202,
+              147,
+              710,
+              180
+            ],
+            [
+              227,
+              101,
+              223,
+              244
+            ]
+          ],
+          "support": [
+            5616,
+            1145,
+            1239,
+            795
+          ],
+          "full_records": 8795,
+          "excluded_records": 0,
+          "primary_groups": 8795
+        },
+        "resnet": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        },
+        "main_v2": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        }
+      }
+    },
+    "georgia": {
+      "exact_alignment_fields": [
+        "record_id",
+        "y",
+        "groups",
+        "primary"
+      ],
+      "models_aligned": [
+        "bilstm",
+        "resnet",
+        "main_v2"
+      ],
+      "alignment": "passed_after_lexical_record_id_sort",
+      "models": {
+        "bilstm": {
+          "n_records": 8486,
+          "accuracy": 0.5,
+          "macro_f1": 0.45695055432181403,
+          "balanced_accuracy": 0.4708101734464158,
+          "macro_auroc": 0.7423012245075922,
+          "per_class_auroc": [
+            0.7599130870781652,
+            0.7682841873076863,
+            0.7379063903709246,
+            0.7031012332735928
+          ],
+          "confusion_matrix_true_rows_predicted_columns": [
+            [
+              2126,
+              450,
+              675,
+              390
+            ],
+            [
+              184,
+              583,
+              187,
+              183
+            ],
+            [
+              462,
+              344,
+              1102,
+              317
+            ],
+            [
+              343,
+              394,
+              314,
+              432
+            ]
+          ],
+          "support": [
+            3641,
+            1137,
+            2225,
+            1483
+          ],
+          "full_records": 8544,
+          "excluded_records": 58,
+          "primary_groups": 8486
+        },
+        "resnet": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        },
+        "main_v2": {
+          "reused_unchanged_prior_audit": "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json",
+          "metrics_recomputed": false
+        }
+      }
+    }
+  },
+  "files_sha256": {
+    "baseline_bench/protocols/matched_best_hyperpara_valf1.request.json": "c44cde6e680bc9cb57b1d6aa66c449a06c34f833075311f923a0ae71ca811574",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/manifest.json": "2c094e6df9805b9261d8ee0fbf7bf2e1a377b7123d02a87e7fae52ad2fb01641",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "b4d657e7ca8af2fe899e90ded3c5b5e56254b7732d1cb68b9563ca86445c142d",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json": "52056ef11f5051ea2038eb80c995ceea58760d74b6868110c476ad78e59708bb",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/history.csv": "2d19ce4cd4da62840f2fe8c5688ce401bb4ea3d85d8b45edc7ef921c6ef0102a",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt": "6200a982b14c91a5242bc1c2552eb95ee0b9f1a053e0d0eca95ae1234a246088",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/logs/attempt_20261207T191317Z_2615390/attempt.json": "4be8362156726c6e6c0855847d6f33f3d1a8b328019f35b01caa7ba6ad860bdd",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/evaluation_plan.json": "0587728bdce79620ed6bc05b995014312d28204fe35b4ed9196ba2443cd6cf4c",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/manifest.json": "7bd97b44e9b159be4b62e610c1212ce7944a7174af9cc8cda0909077b7ca3d0c",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/metrics.json": "0e94e1d3a79dc08d523ac93584a100097a77e287c03e2a31c3be6d81d1c80a5a",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/evaluation.json": "96bd28e4d15023a4f3de3a3f3a5177cf334b252d16c98cc8642a37f3e055f2ab",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json": "14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d",
+    "baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "7397029774fe2f4e725c4cb6ebfc2b07e75522e29071aa98f496d95c87c6397c",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "100bac6f6db9e4cf0a1a708ea2ffff482dd319835828ca2f3128cc3c446a5d26",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "236410fcecc3278ae18ccb1d3463e8f4579be22a346527e81155df78fb84b8ec",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "de85c840447ad2e4afeab44ba86198b1aa6f42241548a5d80302377575835039",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6374bb3550e422280036b1c66309842e648223e0ef3ab5e3ee52c766343ecf04",
+    "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "110396aa0fee1a5922c63dc3083698fcb7e03b6e18cff2f42308a9ac1130d91f",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+    "baseline_bench/protocols/matched_best_hyperpara_valf1.resnet.metric_audit.json": "75bebd6fb635e3903f1aa271dc95f8a92b29b5ee18532caaecab47aaeb94b9e0"
+  },
+  "audit_script_sha256": "60d3cdd81c0774dddaf90518be5372cad497f3bb303443fc235270bfb862856e",
+  "limitations": [
+    "No new Slurm query; current completed step evidence is in the separate completion record.",
+    "No waveform re-hashing or model inference; data identity binds existing recorded split and normalization hashes.",
+    "All confidence intervals await the complete three-model report; this is a point-estimate and identity audit only."
+  ]
+}

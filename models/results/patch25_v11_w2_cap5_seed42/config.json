@@ -1,0 +1,594 @@
+{
+  "architecture": {
+    "adjacent_local_support_overlap_samples": 176,
+    "attention_grouping": "fixed non-overlapping patch groups floor(j/window); identical boundaries in both layers",
+    "attention_implementation": "dense 101x101 bool mask; no sparse-compute speedup claimed",
+    "attention_mask_convention": "True blocks query-to-key attention",
+    "base_variant": "patch25_v7",
+    "cls": "learned parameter, truncated normal std=0.02; one-way global readout",
+    "cls_connectivity": "CLS queries all keys including CLS; patch queries cannot read CLS",
+    "convolutions": [
+      {
+        "bias": false,
+        "in_channels": 12,
+        "kernel": 51,
+        "out_channels": 64,
+        "padding": 25,
+        "stride": 25
+      },
+      {
+        "bias": false,
+        "in_channels": 64,
+        "kernel": 7,
+        "out_channels": 128,
+        "padding": 3,
+        "stride": 1
+      }
+    ],
+    "d_model": 128,
+    "difference_from_original_v7_cls": "original V7 lets patch queries read CLS; V10 forbids this to prevent second-layer global broadcast",
+    "dropout": 0.3,
+    "encoder_initialization": "independent cloned layers with identical initial values, as in V7",
+    "feedforward": 2048,
+    "feedforward_expansion": 16,
+    "first_convolution_centers_samples": "25*j, j=0..99",
+    "fusion_boundary": "conv1 pads 25 raw samples each side; conv2 pads three feature positions each side",
+    "global_control_definition": "all 100 patches attend all patches; same one-way CLS rule as local variants",
+    "head_dimension": 32,
+    "head_hidden_width": 128,
+    "head_input_width": 256,
+    "heads": 4,
+    "initialization": "exact V7 D128 layer construction, with deterministic nonpersistent W2 mask",
+    "layers": 2,
+    "local_convolution_receptive_field_ms": 402,
+    "local_convolution_receptive_field_samples": 201,
+    "local_receptive_field_scope": "interior positions; excludes global SE and training BatchNorm dependencies",
+    "mask_checkpoint_policy": "nonpersistent deterministic buffer reconstructed from frozen window configuration",
+    "padding_or_truncation": null,
+    "parameter_count_expected": 1321237,
+    "patch": 51,
+    "patch_duration_ms": 102,
+    "patch_padding": 0,
+    "patch_stride_ms": 50,
+    "patches": 100,
+    "pooling": "CLS plus max over 100 post-Transformer patch tokens; CLS excluded from max",
+    "positional_encoding": "sinusoidal plus learnable global scale",
+    "raw_patch_overlap": true,
+    "se_reduction": 8,
+    "se_scope": "per-sample channel weights from global mean across 100 patches",
+    "shifted_windows": false,
+    "stem_normalization_activation": "BatchNorm1d then GELU after each convolution",
+    "stride": 25,
+    "tokens_including_cls": 101,
+    "use_se": true,
+    "variant": "patch25_v11_w2_cap5",
+    "width_change": "D256 to D128; heads=4, FFN=2048 and head hidden width=128 unchanged",
+    "window": "2",
+    "window1_interpretation": "patch attention is self-only; CNN and global SE still mix information before attention",
+    "window_count": 50,
+    "window_patches": 2
+  },
+  "augmentation": null,
+  "benchmark_references": {
+    "bilstm": {
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/bistm/results/seed42",
+      "read_only": true,
+      "sha256": {
+        "best.pt": "9f0036b87100c0fd9b9a52a500e492a784f675962aae873b748271077b51cfb2",
+        "config.json": "0f5ebe43301ed1e2d6adbb7596dc434c91d5198e06ba57022b7bbc53cb08677e",
+        "metrics.json": "9e1b50b761a9295213e7a85b70dbe6bc3f53032063d8283869bea1bd03d5db6f",
+        "selection.json": "6437d083e54fb07a3d23d414bc38f8d03a2bc7f274c7c0a8316b848edbc8c43c"
+      }
+    },
+    "resnet": {
+      "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/resnet/results/seed42",
+      "read_only": true,
+      "sha256": {
+        "best.pt": "5899a97df4ab6849554d096016cafb8fce81b19e3bd5a48c51fe7e914f8df674",
+        "config.json": "874cd83b1143f7241d9bd7e1db116425fa24b3ed3167768adfd6d769c879cd18",
+        "metrics.json": "5c58cb8e4ab401680a4a976b301a698e6e4ef46a120a4386bc07bf3e5bbbce5d",
+        "selection.json": "210b774281e8ef95a9a17f482884a5a52b5509a13209eb9b156138855ce9d2ae"
+      }
+    }
+  },
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "class_weights": {
+    "augmentation": null,
+    "balanced_sampling": false,
+    "batch_reduction": "sum(w[y_i] * negative_log_probability_i) / sum(w[y_i])",
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "counts": [
+      9249,
+      1383,
+      1630,
+      1942
+    ],
+    "epoch_loss_aggregation": "sum(batch_weighted_loss * batch_target_weight_sum) / sum(all_target_weights)",
+    "fold_class_counts": {
+      "1": [
+        1143,
+        183,
+        208,
+        227
+      ],
+      "2": [
+        1174,
+        164,
+        193,
+        246
+      ],
+      "3": [
+        1165,
+        168,
+        193,
+        265
+      ],
+      "4": [
+        1147,
+        167,
+        223,
+        240
+      ],
+      "5": [
+        1156,
+        176,
+        203,
+        236
+      ],
+      "6": [
+        1152,
+        181,
+        207,
+        234
+      ],
+      "7": [
+        1147,
+        176,
+        201,
+        257
+      ],
+      "8": [
+        1165,
+        168,
+        202,
+        237
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "n_records": 14204,
+    "raw_ratios": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "recorded_train_npz_sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+    "rows": [
+      {
+        "class": "Normal",
+        "class_count_over_normal": 1.0,
+        "class_index": 0,
+        "count": 9249,
+        "normal_count_over_class": 1.0,
+        "normal_minus_class_count": 0,
+        "proportion": 0.6511546043368065,
+        "raw_loss_weight": 1.0,
+        "training_loss_weight": 1.0,
+        "weight_capped": false,
+        "weighted_class_mass": 9249.0
+      },
+      {
+        "class": "CD",
+        "class_count_over_normal": 0.1495296788842037,
+        "class_index": 1,
+        "count": 1383,
+        "normal_count_over_class": 6.68763557483731,
+        "normal_minus_class_count": 7866,
+        "proportion": 0.09736693889045339,
+        "raw_loss_weight": 6.68763557483731,
+        "training_loss_weight": 5.0,
+        "weight_capped": true,
+        "weighted_class_mass": 6915.0
+      },
+      {
+        "class": "STTC",
+        "class_count_over_normal": 0.17623526867769487,
+        "class_index": 2,
+        "count": 1630,
+        "normal_count_over_class": 5.674233128834356,
+        "normal_minus_class_count": 7619,
+        "proportion": 0.1147564066460152,
+        "raw_loss_weight": 5.674233128834356,
+        "training_loss_weight": 5.0,
+        "weight_capped": true,
+        "weighted_class_mass": 8150.0
+      },
+      {
+        "class": "HYP",
+        "class_count_over_normal": 0.2099686452589469,
+        "class_index": 3,
+        "count": 1942,
+        "normal_count_over_class": 4.762615859938208,
+        "normal_minus_class_count": 7307,
+        "proportion": 0.13672205012672486,
+        "raw_loss_weight": 4.762615859938208,
+        "training_loss_weight": 4.762615859938208,
+        "weight_capped": false,
+        "weighted_class_mass": 9249.0
+      }
+    ],
+    "source": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz",
+    "source_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "source_split": "train",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "training_label_hash_encoding": "int64 little-endian, C-order, existing record order",
+    "training_labels_sha256": "e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f",
+    "waveform_access": "none for class counting; reuse recorded archive hash",
+    "weight_cap": 5.0,
+    "weight_formula": "w_c = min(N_Normal / N_c, 5); Normal weight = 1; no exponent or smoothing",
+    "weight_scope": "training objective only; validation/test losses and all metrics are unweighted",
+    "weights": [
+      1.0,
+      5.0,
+      5.0,
+      4.762615859938208
+    ]
+  },
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v11_w2_cap5.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v11_w2_cap5_seed42 --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --unweighted-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42/w2_seed42 --weighted-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_seed42/w2_seed42 --v0-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/cnn_transformer_nope_seed42/pe_control --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 --bootstrap 1000 --stage all",
+  "comparison_scope": "versus D256 weighted W2, width changes to 128 and class weights are capped at 5; their separate effects are not isolated",
+  "data": {
+    "counts": {
+      "test": 1798,
+      "train": 14204,
+      "validation": 1787
+    },
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "test": 1604,
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "split_hashes": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_access_before_selection": "identifiers/provenance only",
+    "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+  },
+  "environment": {
+    "cpu_count": 32,
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_bytes": 42406903808,
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18",
+    "resources": {
+      "OMP_NUM_THREADS": "8",
+      "SLURM_COMMAND": "srun",
+      "SLURM_CONF": "/etc/slurm/slurm.conf",
+      "SLURM_CPUS_ON_NODE": "8",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURM_DISTRIBUTION": "cyclic",
+      "SLURM_GTIDS": "0",
+      "SLURM_JOBID": "3646472",
+      "SLURM_JOB_CPUS_PER_NODE": "32",
+      "SLURM_JOB_END_TIME": "1796689301",
+      "SLURM_JOB_GID": "828562",
+      "SLURM_JOB_ID": "3646472",
+      "SLURM_JOB_NAME": "ecg_v11_w2_cap5",
+      "SLURM_JOB_NODELIST": "v330-001",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_JOB_START_TIME": "1796516501",
+      "SLURM_JOB_UID": "906882",
+      "SLURM_JOB_USER": "jiafeng24",
+      "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+      "SLURM_LOCALID": "0",
+      "SLURM_NNODES": "1",
+      "SLURM_NODEID": "0",
+      "SLURM_NODELIST": "v330-001",
+      "SLURM_NPROCS": "1",
+      "SLURM_NTASKS": "1",
+      "SLURM_PRIO_PROCESS": "19",
+      "SLURM_PROCID": "0",
+      "SLURM_QUEUE": "gpu-a100-small",
+      "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+      "SLURM_SRUN_COMM_PORT": "37559",
+      "SLURM_STEPID": "3",
+      "SLURM_STEP_ID": "3",
+      "SLURM_STEP_LAUNCHER_PORT": "37559",
+      "SLURM_STEP_NODELIST": "v330-001",
+      "SLURM_STEP_NUM_NODES": "1",
+      "SLURM_STEP_NUM_TASKS": "1",
+      "SLURM_STEP_TASKS_PER_NODE": "1",
+      "SLURM_TACC_ACCOUNT": "MCB25081",
+      "SLURM_TACC_CORES": "1",
+      "SLURM_TACC_JOBNAME": "ecg_v11_w2_cap5",
+      "SLURM_TACC_NCORES_SET": "1",
+      "SLURM_TACC_NNODES_SET": "1",
+      "SLURM_TACC_NODES": "1",
+      "SLURM_TACC_RUNLIMIT_MINS": "240",
+      "SLURM_TASKS_PER_NODE": "1",
+      "SLURM_TASK_PID": "667899",
+      "SLURM_TOPOLOGY_ADDR": "v330-001",
+      "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+      "SLURM_TRES_PER_TASK": "cpu:8",
+      "SLURM_UMASK": "0077"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "experiment": "patch25_v11_w2_cap5",
+  "external": {
+    "chapman_shaoxing": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation)",
+        "class_counts": {
+          "0": 5616,
+          "1": 1145,
+          "2": 1239,
+          "3": 795
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+        "excluded_records": 36260,
+        "exclusion_counts": {
+          "no_frozen_benchmd_reference": 34808,
+          "source_label_outside_0_1_3_6": 1452
+        },
+        "frozen_label_sensitivity_records": 8795,
+        "matched_reference_records": 10247,
+        "patient_basis_url": "https://physionet.org/content/ecg-arrhythmia/1.0.0/",
+        "primary_class_counts": {
+          "CD": 1145,
+          "HYP": 795,
+          "Normal": 5616,
+          "STTC": 1239
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8795,
+        "records_sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+        "reference_partition": "all",
+        "reference_without_usable_record": 0,
+        "selected_all_indicators_zero": 0,
+        "selected_length_counts": {
+          "5000": 8795
+        },
+        "selected_multilabel": 3917,
+        "selected_multiple_target_indicators": 3341,
+        "selected_records": 8795,
+        "selected_target_and_outside_indicators": 1247,
+        "split": "external1_ecg_arrhythmia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 45055,
+        "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+      },
+      "csv_sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+      "metadata": {
+        "manifest.json": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a",
+        "records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116"
+      }
+    },
+    "georgia": {
+      "audit": {
+        "benchmd_commit": "2d1fe92290c65b685ad524b2f3c42306c704e212",
+        "bootstrap_unit": "record; patient identity unavailable, NOT patient-level CI",
+        "class_counts": {
+          "0": 3657,
+          "1": 1154,
+          "2": 2235,
+          "3": 1498
+        },
+        "class_names": [
+          "Normal",
+          "CD",
+          "STTC",
+          "HYP"
+        ],
+        "crop": "first_2500_samples",
+        "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+        "excluded_records": 1794,
+        "exclusion_counts": {
+          "source_label_outside_0_1_3_6": 1794
+        },
+        "frozen_label_sensitivity_records": 8544,
+        "matched_reference_records": 10338,
+        "patient_basis_url": null,
+        "primary_class_counts": {
+          "CD": 1137,
+          "HYP": 1483,
+          "Normal": 3641,
+          "STTC": 2225
+        },
+        "primary_policy": "exclude all-zero seven-class indicators; never regenerate labels",
+        "primary_records": 8486,
+        "records_sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+        "reference_partition": "all",
+        "reference_without_usable_record": 6,
+        "selected_all_indicators_zero": 58,
+        "selected_length_counts": {
+          "2500": 49,
+          "5000": 8495
+        },
+        "selected_multilabel": 4249,
+        "selected_multiple_target_indicators": 3501,
+        "selected_records": 8544,
+        "selected_target_and_outside_indicators": 1885,
+        "split": "external2_georgia",
+        "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+        "usable_records": 10338,
+        "waveform_provenance": "reuse existing normalization manifest; no full waveform hashing or prescan"
+      },
+      "csv_sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+      "metadata": {
+        "manifest.json": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1",
+        "records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+      }
+    }
+  },
+  "initialization": "from scratch, seed 42; D128 V7 parameter initialization and original W2 loader protocol",
+  "interpretation": "exploratory single-seed experiment proposed after prior test results were viewed; descriptive unadjusted bootstrap",
+  "loss_check_identity": {
+    "class_weight_fingerprint": "da683088fa0a2b32db70e4fcf3a491b08882725c1ed133f20871c29ea3178106",
+    "environment": {
+      "cuda_runtime": "12.6",
+      "cudnn": 91002,
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "torch": "2.8.0+cu126"
+    },
+    "model_adapter_sha256": "31ad3a5f855c861e1448fabf9cf16ab29132f5e6b8049c0ebfd42e4930348202",
+    "v7_backbone_sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a",
+    "w2_mask_sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6"
+  },
+  "normalization_reapplied": false,
+  "reference_d256_weighted_w2": {
+    "checkpoint_sha256": "3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b",
+    "config_sha256": "4f9a5385cf5ed298bdab14559e3d022efb2480189836ab5c26bdba1c97cf15d9",
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_seed42/w2_seed42",
+    "read_only": true,
+    "run_fingerprint": "b2994c602a738b7833ce1ca200a495d6dc5d755f3e20a5ab49be4a735c7c9b45",
+    "selection_sha256": "ca03cbb561e2317318feb81ceb7d374130b2968ffa76a8a53d4599245c797cf4"
+  },
+  "reference_unweighted_w2": {
+    "checkpoint_sha256": "b6216dfe9536054b0c2ed3f1abbb2522d99630b08c78610f504c139dfaa5fc9a",
+    "config_sha256": "6a70d11a2fbe45410273251f442953b7a0fa8e39d2b4daaa370bd26544edfd24",
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42/w2_seed42",
+    "read_only": true,
+    "run_fingerprint": "2606689e55c158e62378f537dfcef521df2598cc70ca0fc4dccef374bb59b310",
+    "selection_sha256": "e7c9a5cb930d66f3e3c992eae83371723a411351dc98e667576516a96b1e784b"
+  },
+  "reference_v0": {
+    "config_sha256": "43f897047a651aa2f04ad23302b0c0def199b659043683036930ff76bc6ade1b",
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/cnn_transformer_nope_seed42/pe_control",
+    "read_only": true,
+    "selection_sha256": "320063d9c60653de109f218f726285f4e8411b75ddf9e88fe70f663d82346611"
+  },
+  "reference_v7": {
+    "checkpoint_sha256": "b33f84d5820a9fe962def73d6057491bc3270a5201b6e32370aa7aaf817376a9",
+    "config_sha256": "cd779f50fa27d1cda87e71c59b5e23fec2f91f3f565d4f0f4b8d75e9a6d000de",
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42",
+    "prediction_sha256": {
+      "chapman_shaoxing": "cf4a76992237bd769a8d8d223447173c8b6cd3fc20e719135bff9cf547a06a88",
+      "georgia": "875dd5af81de7147019158c63f847eab5cc5bcfeb5cfb11d95c41bd57aab8d18",
+      "test": "dde1431755d2d2e4baa3d167f9fad4a0185f4d91ce07adc3f7db3904648efcde"
+    },
+    "read_only": true,
+    "run_fingerprint": "dafd8886cafeaeff998da2d7957259a878b5054b2d3f4d66a34e0ed8805ae4d8",
+    "selection_sha256": "6c714234420dd945b31bc38f81a4fa0b8b374f4361057c94672737fc01973a22"
+  },
+  "run_fingerprint": "8d8cd0062a456832e9b191e961db4ae137720db81fb18cc64b49608cb30e53ef",
+  "sources": {
+    "baseline_statistics": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py",
+      "sha256": "ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690"
+    },
+    "helper": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_cnn_transformer_nope.py",
+      "sha256": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441"
+    },
+    "helper_model_dependency": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/cnn_transformer_nope.py",
+      "sha256": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29"
+    },
+    "launcher": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v11_w2_cap5.slurm",
+      "sha256": "eeb02d31f0908b43e6f9f21d130b780300ff5b6d0005a5cbe6202688cb059043"
+    },
+    "macro_f1_statistics": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.py",
+      "sha256": "1868a783d8501d2e02bdf57f3f120e4f0357559fc739b19bb5bee889c37dfb15"
+    },
+    "trainer": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v11_w2_cap5.py",
+      "sha256": "31ad3a5f855c861e1448fabf9cf16ab29132f5e6b8049c0ebfd42e4930348202"
+    },
+    "v10_protocol": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v10.py",
+      "sha256": "4540d1e967743dfcf3da8615334dba837ee469a41ad4da2fca9291dbcb500d63"
+    },
+    "v7_backbone": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/patch25_transformer_v7.py",
+      "sha256": "89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a"
+    },
+    "w2_attention_mask": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/patch25_transformer_v10.py",
+      "sha256": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6"
+    },
+    "weighted_protocol": {
+      "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v10_w2_weighted.py",
+      "sha256": "0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a"
+    }
+  },
+  "started_at_utc": "2026-12-06T07:28:29.353414+00:00",
+  "test_policy": "freeze checkpoint using fold 9 before new test waveform inference",
+  "training": {
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "bootstrap": 1000,
+    "class_weight_formula": "w_c = min(N_Normal / N_c, 5); Normal weight = 1; no exponent or smoothing",
+    "class_weights": [
+      1.0,
+      5.0,
+      5.0,
+      4.762615859938208
+    ],
+    "device": "cuda",
+    "drop_last": false,
+    "early_stopping": true,
+    "epochs": 100,
+    "grad_clip": null,
+    "loss": "training: weighted cross entropy; validation/test: unweighted cross entropy",
+    "lr": 0.0003,
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "precision": "bf16",
+    "sampling": "ordinary shuffled records; no balanced sampler",
+    "scheduler": null,
+    "seed": 42,
+    "selection": "highest validation Macro-F1, earlier on ties",
+    "shuffle": true,
+    "threads": 8,
+    "weight_decay": 0.01,
+    "workers": 0
+  },
+  "windows": [
+    2
+  ]
+}

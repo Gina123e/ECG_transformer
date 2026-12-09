@@ -1,0 +1,41 @@
+{
+  "best_epoch": 8,
+  "checkpoint_path": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_464b4f716e74510c20f5_seed43/checkpoints/best.pt",
+  "checkpoint_sha256": "13185b98d43dbf760b8b75bbd147d67f5137f27812dc19992745a44e87033cb6",
+  "config_path": "hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_464b4f716e74510c20f5.yaml",
+  "config_sha256": "6d83e60836556c8810281ac14b1008238940feb8c794cb11242766330a687bf1",
+  "epochs_completed": 20,
+  "history_sha256": "665634c435815632570158c972a12a630723570ed23467402f9324e7eedc715a",
+  "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+  "hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  },
+  "loss_weights": [
+    1.0,
+    5.0,
+    5.0,
+    4.762615859938208
+  ],
+  "origin": "new_sequential_fit",
+  "run_dir": "model/runs/main_v2/main_v2_seq_v1_fb744004_trial_464b4f716e74510c20f5_seed43",
+  "run_fingerprint": "09db88b35e7216e663ab0bbdb72232027d10a90094fbe158a79f07f18cb19838",
+  "seed": 43,
+  "selection_sha256": "0716c3dd34f4db08dc971f26c246c45e16d3f1e42f13efada1ebcbdee544ddd5",
+  "task_key": "trial_464b4f716e74510c20f5",
+  "test_access_for_selection": false,
+  "training_index": 31,
+  "training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "validation_macro_f1": 0.47613720227924705,
+  "weight_list_sha256": "f72512f9786adca68c9d957a0200326ce2fd11cde787cb62ddc9a2c0111e4597",
+  "worker_index": 1
+}

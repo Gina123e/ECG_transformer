@@ -1,0 +1,222 @@
+{
+  "batch_size": 64,
+  "config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2_search"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "ratio_baseline": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "scope": "explicit campaign vector; training-fold counts only define ratio candidates",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      },
+      "weights": [
+        1.0,
+        5.0,
+        5.674233128834356,
+        4.762615859938208
+      ]
+    },
+    "model_id": "main_v2",
+    "protocol_id": "main_v2_sequential_search_v1",
+    "schema_version": 1,
+    "search": {
+      "campaign": "hypersearch_bench/campaigns/main_v2_sequential_search",
+      "class_weight_list_sha256": "a2f069dded21978bd5851b6bc65f29d433ed8490ed08ee59c4308542757cd135",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.001
+      },
+      "task_key": "trial_fbaf90db55015f64f365",
+      "validation_only": true
+    },
+    "seed": 42,
+    "seeds": [
+      42
+    ],
+    "source_note": "Adaptive V2 validation-only HPO; fixed candidate semantics; initialize from scratch. No test labels/waveforms/metrics or evaluation.",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+      "device": "cuda",
+      "drop_last": false,
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "loss_weights": [
+        1.0,
+        5.0,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "lr": 0.0003,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "min_delta": 0.0001,
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 42,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.001,
+      "workers": 0
+    },
+    "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+  },
+  "environment": {
+    "cpu_count": 32,
+    "cuda_runtime": "12.6",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_bytes": 42406903808,
+    "numpy": "2.2.5",
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18",
+    "resources": {
+      "OMP_NUM_THREADS": "8",
+      "SLURM_COMMAND": "srun",
+      "SLURM_CONF": "/etc/slurm/slurm.conf",
+      "SLURM_CPUS_ON_NODE": "8",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURM_DISTRIBUTION": "cyclic",
+      "SLURM_GTIDS": "0",
+      "SLURM_JOBID": "3648681",
+      "SLURM_JOB_CPUS_PER_NODE": "32",
+      "SLURM_JOB_END_TIME": "1796779898",
+      "SLURM_JOB_GID": "828562",
+      "SLURM_JOB_ID": "3648681",
+      "SLURM_JOB_NAME": "ecg_v2_full_search",
+      "SLURM_JOB_NODELIST": "v330-004",
+      "SLURM_JOB_PARTITION": "gpu-a100-small",
+      "SLURM_JOB_START_TIME": "1796607098",
+      "SLURM_JOB_UID": "906882",
+      "SLURM_JOB_USER": "jiafeng24",
+      "SLURM_LAUNCH_NODE_IPADDR": "129.114.40.81",
+      "SLURM_LOCALID": "0",
+      "SLURM_NNODES": "1",
+      "SLURM_NODEID": "0",
+      "SLURM_NODELIST": "v330-004",
+      "SLURM_NPROCS": "1",
+      "SLURM_NTASKS": "1",
+      "SLURM_PRIO_PROCESS": "19",
+      "SLURM_PROCID": "0",
+      "SLURM_QUEUE": "gpu-a100-small",
+      "SLURM_SRUN_COMM_HOST": "129.114.40.81",
+      "SLURM_SRUN_COMM_PORT": "45009",
+      "SLURM_STEPID": "10",
+      "SLURM_STEP_ID": "10",
+      "SLURM_STEP_LAUNCHER_PORT": "45009",
+      "SLURM_STEP_NODELIST": "v330-004",
+      "SLURM_STEP_NUM_NODES": "1",
+      "SLURM_STEP_NUM_TASKS": "1",
+      "SLURM_STEP_TASKS_PER_NODE": "1",
+      "SLURM_TACC_ACCOUNT": "MCB25081",
+      "SLURM_TACC_CORES": "1",
+      "SLURM_TACC_JOBNAME": "ecg_v2_full_search",
+      "SLURM_TACC_NCORES_SET": "1",
+      "SLURM_TACC_NNODES_SET": "1",
+      "SLURM_TACC_NODES": "1",
+      "SLURM_TACC_RUNLIMIT_MINS": "720",
+      "SLURM_TASKS_PER_NODE": "1",
+      "SLURM_TASK_PID": "2603995",
+      "SLURM_TOPOLOGY_ADDR": "v330-004",
+      "SLURM_TOPOLOGY_ADDR_PATTERN": "node",
+      "SLURM_TRES_PER_TASK": "cpu:8",
+      "SLURM_UMASK": "0077"
+    },
+    "sklearn": "1.9.1",
+    "torch": "2.8.0+cu126",
+    "torch_threads": 8
+  },
+  "finished_at_utc": "2026-12-07T07:02:21.206132+00:00",
+  "gpu_peak_bytes": 417758720,
+  "logits_dtype": "torch.bfloat16",
+  "loss": 1.3779491186141968,
+  "model_id": "main_v2",
+  "parameters": 3250853,
+  "passed": true,
+  "precision": "bf16",
+  "seconds": 0.7653617989271879,
+  "source_sha256": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "synthetic_only": true
+}

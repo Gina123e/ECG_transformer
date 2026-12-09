@@ -1,0 +1,20 @@
+START_UTC=2026-12-09T02:15:59Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=27
+RESOURCES=1_CPU_0_GPU MEMORY=4GB TIME_LIMIT=30min PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/logs/repository_audit_20261209T021559Z_2677326.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/audit_repository.sh --checks runtime 
+ENVIRONMENT python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] platform=Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28
+SOURCE_SHA256 56a7676017446ac9601f898c3935b21f80463995aace7ea8d2d19bb7bdf503c7 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/audit_repository.sh
+SOURCE_SHA256 c1361f6bb59af68832071590650d3d4da6aef21e2eaad6c81bcb8ce372fc0ed2 /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/audit_repository.py
+git version 2.43.7
+GIT_REVISION=unborn; source SHA256 is authoritative
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/audit_repository.py --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --checks runtime 
+INVENTORY_START CANDIDATES=9867 OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348
+CHECK_START unittest_metadata /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -v
+CHECK_END unittest_metadata EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/unittest_metadata.log
+CHECK_START hypersearch_report /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/hypersearch_report
+CHECK_END hypersearch_report EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/hypersearch_report.log
+CHECK_START synthetic_runtime bash tests/validate.slurm
+CHECK_END synthetic_runtime EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/synthetic_runtime.log
+CHECK_START normalization_synthetic /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s /work/11260/jiafeng24/ML.course/transformer.EEG/scripts/normalization -p 'test_*.py' -v
+CHECK_END normalization_synthetic EXIT_STATUS=0 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/normalization_synthetic.log
+{"exit_status": 0, "files": 9866, "findings": 49, "report": "/work/11260/jiafeng24/ML.course/transformer.EEG/provenance/reproducibility_audit/20261209T021600Z_2677348/report.json", "status": "passed"}
+END_UTC=2026-12-09T02:24:36Z EXIT_STATUS=0 JOB_ID=3649318 STEP_ID=27

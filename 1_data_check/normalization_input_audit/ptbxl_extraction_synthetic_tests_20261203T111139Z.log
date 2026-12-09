@@ -1,0 +1,17 @@
+START_UTC=20261203T111139Z
+COMMAND=['/opt/apps/intel19/python3/3.9.7/bin/python3', '-m', 'unittest', '-v', 'test_normalize_ecg.PTBXLExtractionTests']
+PYTHON=3.9.7 (default, Sep 30 2021, 18:59:18) 
+[GCC Intel(R) C++ gcc 9.4 mode]
+SHA256=7081e5d6b95fc6e0d9af64d08179ad36761890fc92f9a5c76deaaee880d96bba 1_data_check/1_extract_ptbxl.py
+SHA256=99916abf5886a415b19f68fe3a2b46108dc0e3f90860ec06afbcecdb501b81df scripts/normalization/normalize_ecg.py
+SHA256=a534c1c54ff7bbfd15f83fdc1369659210940cf1ca3b1c94bc4a782344745cee scripts/normalization/test_normalize_ecg.py
+test_cross_partition_patient_is_rejected (test_normalize_ecg.PTBXLExtractionTests) ... ok
+test_fold_archives_preserve_values_metadata_and_reuse (test_normalize_ecg.PTBXLExtractionTests) ... ok
+test_modified_archive_is_rejected (test_normalize_ecg.PTBXLExtractionTests) ... ok
+test_waveform_change_cannot_reuse_cache (test_normalize_ecg.PTBXLExtractionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.610s
+
+OK
+END_UTC=2026-12-03T11:11:53.595841+00:00 EXIT_CODE=0

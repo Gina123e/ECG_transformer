@@ -1,0 +1,63 @@
+START_UTC=2026-12-07T06:27:15Z HOST=login1.ls6.tacc.utexas.edu MODE=--launch-on-allocation JOB_ID=unset STEP_ID=unset LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_launch-on-allocation_3648681_nostep_20261207T062715Z_2115424.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm --launch-on-allocation 3648681 worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 
+RESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05  hypersearch_bench/sequential_search.py
+bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a  hypersearch_bench/sequential_search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+SRUN=srun --jobid=3648681 --nodelist=v330-004 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --time=12:00:00 --job-name=ecg_v2_full_search --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG --account=MCB25081 --partition=gpu-a100-small bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.59% allocated...OK
+START_UTC=2026-12-07T06:27:16Z HOST=v330-004.ls6.tacc.utexas.edu MODE=compute JOB_ID=3648681 STEP_ID=8 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_compute_3648681_8_20261207T062716Z_2603823.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 
+RESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05  hypersearch_bench/sequential_search.py
+bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a  hypersearch_bench/sequential_search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-821a694c-0384-f1e5-7fa4-44fea09fbe87, 570.195.03, 40960 MiB
+ENVIRONMENT Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] numpy 2.2.5 torch 2.8.0+cu126 cuda 12.6
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 
+2026-12-07 06:27:25,152Z INFO START mode=worker command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 1 python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05 job=3648681 step=8
+2026-12-07 06:27:25,538Z ERROR WORKER_FAILED worker=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 780, in worker
+    heartbeat(campaign, index, attempt['attempt_id'], current_action='resume_audit')
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 545, in heartbeat
+    worker = state['workers'][str(index)]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '1'
+2026-12-07 06:27:25,552Z ERROR END mode=worker exit_status=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 864, in main
+    worker(args, campaign)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 780, in worker
+    heartbeat(campaign, index, attempt['attempt_id'], current_action='resume_audit')
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 545, in heartbeat
+    worker = state['workers'][str(index)]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '1'
+ERROR_UTC=2026-12-07T06:27:25Z LINE=94 COMMAND="${ECG_COMMAND[@]}"
+END_UTC=2026-12-07T06:27:25Z EXIT_STATUS=1 JOB_ID=3648681 STEP_ID=8
+srun: error: v330-004: task 0: Exited with exit code 1
+ERROR_UTC=2026-12-07T06:27:25Z LINE=74 COMMAND="${ECG_SRUN[@]}"
+END_UTC=2026-12-07T06:27:25Z EXIT_STATUS=1 JOB_ID=unset STEP_ID=unset

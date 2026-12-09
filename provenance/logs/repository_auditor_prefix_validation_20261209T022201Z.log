@@ -1,0 +1,9 @@
+START_UTC 2026-12-09T02:22:01.937913+00:00 CPU_THREADS=1 GPU=none JOB_ID=local
+ENVIRONMENT 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)] macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 /Users/s441944/Documents/ChatGPT/ML_code/provenance/audit_repository.py c51a75422099988254a655872fa33f814d996624b72f3447e9d8ee50b5ef8cc7
+COMMAND=stdlib prefix-scanner equivalence, block-boundary and 16MiB deterministic binary timing probe
+BASELINE_TRANSFORMATION=Remove only the SECRET_PREFIXES guard from the current hash_and_scan AST; same regexes, block sizes, overlap, hash and line logic.
+BOUNDARY_EQUIVALENCE=passed SIGNATURE_VARIANTS 20 KINDS ['aws_access_key', 'github_fine_grained_token', 'github_token', 'openai_project_key', 'private_key', 'slack_token'] PREFIX_AND_TOKEN_BODY_SPLITS=passed SHA256_AND_LINES=identical
+BINARY_PROBE_BYTES 16777216 DURATIONS_SECONDS {"original_regex_only": 0.5782455829999998, "prefix_prefilter": 0.10487741699999997} SPEEDUP 5.513537609340626
+END_UTC 2026-12-09T02:22:03.141135+00:00 EXIT_STATUS=0

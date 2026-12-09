@@ -1,0 +1,76 @@
+START_UTC=2026-12-06T00:20:39Z JOB_ID=3642365 STEP_ID=18 NODE=v330-007.ls6.tacc.utexas.edu
+MODE=test PARTITION=gpu-a100-small NODES=1 TASKS=1 CPUS_PER_TASK=8 DEFAULT_DEVICE=cuda
+INPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz DEFAULT_OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42
+POLICY=folds1-8_train; fold9_validation; fold10_internal_test; frozen_external_cohorts; no_repeat_normalization
+6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py
+dd2789de8dc6b4d13d0900d3b7a8d58c5f80d37574752e950ad7f15738c3089c  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+ENVIRONMENT {'python': '3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]', 'executable': '/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python', 'platform': 'Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28', 'packages': {'torch': '2.8.0+cu126', 'numpy': '2.2.5', 'scikit-learn': '1.9.1'}}
+COMMAND: /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py test --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+2026-12-05 18:20:55,895 INFO START utc=2026-12-06T00:20:55.895763+00:00 mode=test command=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py test --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+2026-12-05 18:20:55,901 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3 job_id=3642365 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 18:20:55,901 INFO ARGUMENTS {'mode': 'test', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42'), 'device': 'cuda', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': False}
+2026-12-05 18:20:56,050 INFO GPU NVIDIA A100-PCIE-40GB
+2026-12-05 18:20:57,498 INFO Loading existing normalized test.npz; no normalization or waveform prescan
+2026-12-05 18:20:59,620 INFO Loaded split=test records=1798 class_counts=[1139, 176, 226, 257]
+2026-12-05 18:21:00,115 INFO PROGRESS test test batches=1/29 seconds=0.5
+2026-12-05 18:21:00,420 INFO PROGRESS test test batches=25/29 seconds=0.8
+2026-12-05 18:21:00,465 INFO PROGRESS test test batches=29/29 seconds=0.8
+2026-12-05 18:21:00,831 INFO TEST test n=1798 macro_f1=0.402002 accuracy=0.621802
+2026-12-05 18:21:02,258 INFO PROGRESS test chapman_shaoxing batches=1/138 seconds=0.6
+2026-12-05 18:21:11,403 INFO PROGRESS test chapman_shaoxing batches=25/138 seconds=9.7
+2026-12-05 18:21:20,709 INFO PROGRESS test chapman_shaoxing batches=50/138 seconds=19.0
+2026-12-05 18:21:28,712 INFO PROGRESS test chapman_shaoxing batches=75/138 seconds=27.0
+2026-12-05 18:21:37,121 INFO PROGRESS test chapman_shaoxing batches=100/138 seconds=35.4
+2026-12-05 18:21:44,867 INFO PROGRESS test chapman_shaoxing batches=125/138 seconds=43.2
+2026-12-05 18:21:48,231 INFO PROGRESS test chapman_shaoxing batches=138/138 seconds=46.5
+2026-12-05 18:21:48,754 INFO TEST chapman_shaoxing n=8795 macro_f1=0.406605 accuracy=0.633769
+2026-12-05 18:21:49,625 INFO PROGRESS test georgia batches=1/133 seconds=0.7
+2026-12-05 18:21:55,541 INFO PROGRESS test georgia batches=25/133 seconds=6.6
+2026-12-05 18:22:00,851 INFO PROGRESS test georgia batches=50/133 seconds=11.9
+2026-12-05 18:22:06,505 INFO PROGRESS test georgia batches=75/133 seconds=17.6
+2026-12-05 18:22:12,484 INFO PROGRESS test georgia batches=100/133 seconds=23.5
+2026-12-05 18:22:18,241 INFO PROGRESS test georgia batches=125/133 seconds=29.3
+2026-12-05 18:22:20,032 INFO PROGRESS test georgia batches=133/133 seconds=31.1
+2026-12-05 18:22:20,434 INFO TEST georgia n=8486 macro_f1=0.383335 accuracy=0.486448
+2026-12-05 18:22:20,480 INFO Evaluation complete: /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42/evaluations/20261206T002057483868Z_649570
+2026-12-05 18:22:20,483 INFO END utc=2026-12-06T00:22:20.483562+00:00 exit_status=0 elapsed_seconds=84.59
+END_UTC=2026-12-06T00:22:21Z EXIT_CODE=0 JOB_ID=3642365 STEP_ID=18
+START_UTC=2026-12-06T00:33:09Z JOB_ID=3642365 STEP_ID=22 NODE=v330-007.ls6.tacc.utexas.edu
+MODE=test PARTITION=gpu-a100-small NODES=1 TASKS=1 CPUS_PER_TASK=8 DEFAULT_DEVICE=cuda
+INPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz DEFAULT_OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42
+POLICY=folds1-8_train; fold9_validation; fold10_internal_test; frozen_external_cohorts; no_repeat_normalization
+28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py
+48d759a7497f2c50bfb269fdfa3a4001f90b8fdde807bc0b75fd4cb906c29e4c  /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/run_token_scale_transformer.slurm
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+ENVIRONMENT {'python': '3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]', 'executable': '/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python', 'platform': 'Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28', 'packages': {'torch': '2.8.0+cu126', 'numpy': '2.2.5', 'scikit-learn': '1.9.1'}}
+COMMAND: /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py test --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+2026-12-05 18:33:25,340 INFO START utc=2026-12-06T00:33:25.340063+00:00 mode=test command=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py test --project-root /work/11260/jiafeng24/ML.course/transformer.EEG --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42 --device cuda --threads 8 --readout cls --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42 --cohorts test chapman_shaoxing georgia --bootstrap 1000
+2026-12-05 18:33:25,345 INFO PROVENANCE source=/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/token_scale_transformer.py sha256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 job_id=3642365 python=3.11.18 torch=2.8.0+cu126 numpy=2.2.5 sklearn=1.9.1 cuda=12.6
+2026-12-05 18:33:25,345 INFO ARGUMENTS {'mode': 'test', 'project_root': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG'), 'output_dir': PosixPath('/work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42'), 'device': 'cuda', 'readout': 'cls', 'threads': 8, 'workers': 0, 'batch_size': 64, 'lr': 0.0003, 'weight_decay': 0.01, 'epochs': 100, 'patience': 12, 'min_delta': 0.0001, 'seed': 42, 'class_weights': 'none', 'resume': False, 'cohorts': ['test', 'chapman_shaoxing', 'georgia'], 'bootstrap': 1000, 'save_gates': 8, 'check_data': False}
+2026-12-05 18:33:25,495 INFO GPU NVIDIA A100-PCIE-40GB
+2026-12-05 18:33:27,135 INFO Loading existing normalized test.npz; no normalization or waveform prescan
+2026-12-05 18:33:27,340 INFO Loaded split=test records=1798 class_counts=[1139, 176, 226, 257]
+2026-12-05 18:33:27,819 INFO PROGRESS test test batches=1/29 seconds=0.5
+2026-12-05 18:33:28,110 INFO PROGRESS test test batches=25/29 seconds=0.8
+2026-12-05 18:33:28,153 INFO PROGRESS test test batches=29/29 seconds=0.8
+2026-12-05 18:33:28,415 INFO TEST test n=1798 macro_f1=0.432629 accuracy=0.627364
+2026-12-05 18:33:29,833 INFO PROGRESS test chapman_shaoxing batches=1/138 seconds=0.5
+2026-12-05 18:33:37,890 INFO PROGRESS test chapman_shaoxing batches=25/138 seconds=8.6
+2026-12-05 18:33:46,132 INFO PROGRESS test chapman_shaoxing batches=50/138 seconds=16.8
+2026-12-05 18:33:50,283 INFO PROGRESS test chapman_shaoxing batches=75/138 seconds=21.0
+2026-12-05 18:33:51,850 INFO PROGRESS test chapman_shaoxing batches=100/138 seconds=22.6
+2026-12-05 18:33:53,418 INFO PROGRESS test chapman_shaoxing batches=125/138 seconds=24.1
+2026-12-05 18:33:54,197 INFO PROGRESS test chapman_shaoxing batches=138/138 seconds=24.9
+2026-12-05 18:33:54,617 INFO TEST chapman_shaoxing n=8795 macro_f1=0.411792 accuracy=0.620239
+2026-12-05 18:33:54,887 INFO PROGRESS test georgia batches=1/133 seconds=0.1
+2026-12-05 18:33:56,388 INFO PROGRESS test georgia batches=25/133 seconds=1.6
+2026-12-05 18:33:57,961 INFO PROGRESS test georgia batches=50/133 seconds=3.1
+2026-12-05 18:33:59,572 INFO PROGRESS test georgia batches=75/133 seconds=4.8
+2026-12-05 18:34:01,198 INFO PROGRESS test georgia batches=100/133 seconds=6.4
+2026-12-05 18:34:02,764 INFO PROGRESS test georgia batches=125/133 seconds=7.9
+2026-12-05 18:34:03,243 INFO PROGRESS test georgia batches=133/133 seconds=8.4
+2026-12-05 18:34:03,660 INFO TEST georgia n=8486 macro_f1=0.402281 accuracy=0.496229
+2026-12-05 18:34:03,749 INFO Evaluation complete: /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42/evaluations/20261206T003327122084Z_649875
+2026-12-05 18:34:03,751 INFO END utc=2026-12-06T00:34:03.751061+00:00 exit_status=0 elapsed_seconds=38.41
+END_UTC=2026-12-06T00:34:04Z EXIT_CODE=0 JOB_ID=3642365 STEP_ID=22

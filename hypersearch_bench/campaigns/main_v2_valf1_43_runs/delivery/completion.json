@@ -1,0 +1,64 @@
+{
+  "completed_at_chicago": "2026-12-07T13:00:58.923409-06:00",
+  "remote_archive": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_valf1_43_runs",
+  "remote_build": {
+    "artifact_manifest_sha256": "04bf3ee71e588672e2a52346842c4d1377030e283b3e1470bcf494bb7625df4b",
+    "checkpoint_payloads_verified": 44,
+    "checkpoint_policy": "all",
+    "counts": {
+      "origins": {
+        "fresh_hpo": 42,
+        "prior_compatible_retraining": 1
+      },
+      "parameter_weight_configurations": 37,
+      "recorded_epochs": 890,
+      "runs": 43,
+      "seed_counts": {
+        "42": 36,
+        "43": 3,
+        "44": 4
+      }
+    },
+    "history_audits_passed": 43,
+    "metadata_artifacts_verified": 1153,
+    "missing_checkpoint_payloads": [],
+    "status": "passed",
+    "unique_training_checkpoints_verified": 43
+  },
+  "remote_build_log": "hypersearch_bench/logs/v2_43_build_local_nostep_20261207T185856Z_2015970.log",
+  "remote_build_log_sha256": "53190b32662c922b6972793e53f68aec87296ea4d9f1c3c18e4bcb7631e0b883",
+  "report_manifest_sha256": "84baa3eeafb7195e9b484cb7d0682ca83314f65faa1102940783147bc7d5f2a0",
+  "validation": {
+    "completed_at_chicago": "2026-12-07T13:00:43.059834-06:00",
+    "metadata_tests": 10,
+    "passed": 10,
+    "skipped": 0,
+    "exit_code": 0,
+    "command": [
+      "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/test_v2_training_archive.py"
+    ],
+    "sources_sha256": {
+      "hypersearch_bench/v2_training_archive.py": "515ed8b8073ae3e787f9465a07a5ea2e26b7ae57e3961768fb37fb4188be4612",
+      "hypersearch_bench/reproduce_v2_43.slurm": "1a31e4ac48db9174938abe2e99b6cd3d47d973668d4e84f2f56a4f7eb73437d3",
+      "tests/test_v2_training_archive.py": "bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994"
+    },
+    "log_path": "hypersearch_bench/logs/v2_43_validation_2026-12-07.log",
+    "log_sha256": "c0090644e67623a9c268fa00c310450ade2c6ab1b878d8fca222a90c1da10121",
+    "training_executed": false,
+    "coverage": [
+      "43/37/890 counts and winner",
+      "relocation without original run paths",
+      "byte-identical report regeneration",
+      "history and checkpoint tampering rejected",
+      "path escape and symlink rejection",
+      "all/available checkpoint policies",
+      "43 plan commands without side effects",
+      "non-Slurm replay rejection"
+    ]
+  },
+  "local_copy": "complete metadata; two existing unique checkpoint payloads reused; no download of other41weights",
+  "new_training_performed": false,
+  "original_campaign_modified": false,
+  "original_best_registration_preserved": true
+}

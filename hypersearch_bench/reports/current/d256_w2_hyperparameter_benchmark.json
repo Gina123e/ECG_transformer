@@ -1,0 +1,2873 @@
+{
+  "created_at_utc": "2026-12-07T05:31:43.967802+00:00",
+  "counts": {
+    "unique_configurations": 36,
+    "unique_training_runs": 42,
+    "source_result_rows": 45,
+    "reused_records_removed": 3,
+    "three_seed_configurations": 3,
+    "training_epochs": 1195
+  },
+  "fixed_parameters": [
+    {
+      "parameter": "Learning rate",
+      "value": 0.0003,
+      "role": "Selected R1"
+    },
+    {
+      "parameter": "Weight decay",
+      "value": 0.01,
+      "role": "Selected R1"
+    },
+    {
+      "parameter": "Dropout",
+      "value": 0.3,
+      "role": "Selected R2"
+    },
+    {
+      "parameter": "FFN dimension",
+      "value": 2048,
+      "role": "Selected R3"
+    },
+    {
+      "parameter": "Normal loss weight",
+      "value": 1.0,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "CD loss weight",
+      "value": 5.0,
+      "role": "Selected loss search"
+    },
+    {
+      "parameter": "STTC loss weight",
+      "value": 2.0,
+      "role": "Selected loss search"
+    },
+    {
+      "parameter": "HYP loss weight",
+      "value": 4.762615859938208,
+      "role": "Selected loss search"
+    },
+    {
+      "parameter": "Embedding dimension",
+      "value": 256,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Patch tokens",
+      "value": 100,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Window size (patches)",
+      "value": 2,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Window grouping",
+      "value": "50 fixed non-overlapping pairs; no shift",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Encoder blocks",
+      "value": 2,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Attention heads",
+      "value": 4,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Pooling",
+      "value": "Concatenate CLS and temporal Max",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Position encoding",
+      "value": "Sinusoidal + learned global scale",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "CNN stem",
+      "value": "Conv k51/s25/p25:12→64; Conv k7/s1/p3:64→256; BN/GELU + SE",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Classifier",
+      "value": "LayerNorm512 → Linear128 → GELU → Dropout → Linear4",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Optimizer",
+      "value": "AdamW; betas=(0.9,0.999)",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Batch size",
+      "value": 64,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Precision",
+      "value": "BF16",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Maximum epochs",
+      "value": 100,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Early stopping patience",
+      "value": 12,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Early stopping min_delta",
+      "value": 0.0001,
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Train / validation",
+      "value": "PTB-XL folds1–8 / fold9",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Input",
+      "value": "12 leads × 2,500 samples; 5 s at 500 Hz",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Training loss",
+      "value": "Weighted CE: sum(w[y] × NLL) / sum(w[y])",
+      "role": "Fixed formula"
+    },
+    {
+      "parameter": "Seeds retained",
+      "value": "42, 43, 44; no best-seed selection",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Checkpoint selection",
+      "value": "Highest fold9 Macro-F1; earlier epoch on ties",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Augmentation / scheduler / gradient clipping",
+      "value": "None / None / None",
+      "role": "Fixed"
+    },
+    {
+      "parameter": "Sampling",
+      "value": "Ordinary shuffled training; no balanced sampling",
+      "role": "Fixed"
+    }
+  ],
+  "configs": [
+    {
+      "config_id": "weights_5a508720514921fd",
+      "label": "Selected class weights",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 2.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_5a508720514921fd"
+      ],
+      "seed42": 0.5116218679645401,
+      "seed43": 0.46940549267511544,
+      "seed44": 0.46775802078035233,
+      "n_seeds": 3,
+      "mean": 0.482928460473336,
+      "std": 0.024862869223064875,
+      "final_rank": 1,
+      "seed42_rank": 1
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "label": "Alternative FFN512",
+      "first_stage": "R3",
+      "stages": [
+        "R3"
+      ],
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_afff05395cea14c7"
+      ],
+      "seed42": 0.4918216596027322,
+      "seed43": 0.47090740123396185,
+      "seed44": 0.47441332250334833,
+      "n_seeds": 3,
+      "mean": 0.47904746111334745,
+      "std": 0.011200802706566787,
+      "final_rank": 3,
+      "seed42_rank": 2
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "label": "Original frequency ratios",
+      "first_stage": "R1",
+      "stages": [
+        "R1",
+        "R2",
+        "R3",
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_8297a439ab5f4435",
+        "weights_7971bb59f77e3be3"
+      ],
+      "seed42": 0.4913184113554533,
+      "seed43": 0.4757783691146984,
+      "seed44": 0.4728899130180107,
+      "n_seeds": 3,
+      "mean": 0.47999556449605413,
+      "std": 0.009911656794233604,
+      "final_rank": 2,
+      "seed42_rank": 3
+    },
+    {
+      "config_id": "weights_c688691138e03db3",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 2.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_c688691138e03db3"
+      ],
+      "seed42": 0.49081789513532664,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 4
+    },
+    {
+      "config_id": "weights_9b136c77ada30866",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 2.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_9b136c77ada30866"
+      ],
+      "seed42": 0.48759806841345205,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 5
+    },
+    {
+      "config_id": "cfg_5d2f90f38f0205cb",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2",
+        "R3"
+      ],
+      "dropout": 0.4,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_5d2f90f38f0205cb"
+      ],
+      "seed42": 0.48743625145644165,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 6
+    },
+    {
+      "config_id": "cfg_a0f2128be4fbc2ee",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1",
+        "R2"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_a0f2128be4fbc2ee"
+      ],
+      "seed42": 0.4861665235551216,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 7
+    },
+    {
+      "config_id": "cfg_1b7757e643a8da21",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2"
+      ],
+      "dropout": 0.1,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_1b7757e643a8da21"
+      ],
+      "seed42": 0.48600856944748994,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 8
+    },
+    {
+      "config_id": "cfg_c113a09539d6c0e3",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2"
+      ],
+      "dropout": 0.4,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_c113a09539d6c0e3"
+      ],
+      "seed42": 0.48559298203254286,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 9
+    },
+    {
+      "config_id": "cfg_e090e0f2fa1d0874",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0001,
+      "weight_decay": 0.001,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_e090e0f2fa1d0874"
+      ],
+      "seed42": 0.485515853232693,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 10
+    },
+    {
+      "config_id": "cfg_7d92c6e20a03a038",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_7d92c6e20a03a038"
+      ],
+      "seed42": 0.4848353342513836,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 11
+    },
+    {
+      "config_id": "cfg_6235ae681436d78b",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2"
+      ],
+      "dropout": 0.2,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_6235ae681436d78b"
+      ],
+      "seed42": 0.48389751054633623,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 12
+    },
+    {
+      "config_id": "weights_b536e371f600d218",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_b536e371f600d218"
+      ],
+      "seed42": 0.4830883395684674,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 13
+    },
+    {
+      "config_id": "cfg_90d228f2a98e462e",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2"
+      ],
+      "dropout": 0.1,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_90d228f2a98e462e"
+      ],
+      "seed42": 0.4815890775481363,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 14
+    },
+    {
+      "config_id": "weights_e229d384ba748416",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 5.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_e229d384ba748416"
+      ],
+      "seed42": 0.4812272076139421,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 15
+    },
+    {
+      "config_id": "cfg_18ca73bdd1124d02",
+      "label": "",
+      "first_stage": "R3",
+      "stages": [
+        "R3"
+      ],
+      "dropout": 0.3,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_18ca73bdd1124d02"
+      ],
+      "seed42": 0.4810248904256485,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 16
+    },
+    {
+      "config_id": "cfg_0001889c5faff33d",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_0001889c5faff33d"
+      ],
+      "seed42": 0.4802303200306008,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 17
+    },
+    {
+      "config_id": "weights_243f4e6fcd6fe10c",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_243f4e6fcd6fe10c"
+      ],
+      "seed42": 0.47970174143726796,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 18
+    },
+    {
+      "config_id": "weights_ea93111845c8a35b",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 5.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_ea93111845c8a35b"
+      ],
+      "seed42": 0.4768348728013474,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 19
+    },
+    {
+      "config_id": "weights_9f63eaae9141743d",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 2.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_9f63eaae9141743d"
+      ],
+      "seed42": 0.4766485962557496,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 20
+    },
+    {
+      "config_id": "cfg_a5be217e74f4f281",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0001,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_a5be217e74f4f281"
+      ],
+      "seed42": 0.4757707142436883,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 21
+    },
+    {
+      "config_id": "cfg_5d69aec3a5765897",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_5d69aec3a5765897"
+      ],
+      "seed42": 0.4757345808878291,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 22
+    },
+    {
+      "config_id": "weights_7a2a15fe40507c28",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_7a2a15fe40507c28"
+      ],
+      "seed42": 0.4755561803245135,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 23
+    },
+    {
+      "config_id": "weights_825d0237e53c6c14",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 2.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_825d0237e53c6c14"
+      ],
+      "seed42": 0.4748187098684991,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 24
+    },
+    {
+      "config_id": "weights_60f2a6a420be4352",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 5.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_60f2a6a420be4352"
+      ],
+      "seed42": 0.47267864307469315,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 25
+    },
+    {
+      "config_id": "weights_86851292e07192dd",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 2.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_86851292e07192dd"
+      ],
+      "seed42": 0.4724678001841435,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 26
+    },
+    {
+      "config_id": "cfg_070397437a4852c6",
+      "label": "",
+      "first_stage": "R3",
+      "stages": [
+        "R3"
+      ],
+      "dropout": 0.3,
+      "feedforward": 1024,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_070397437a4852c6"
+      ],
+      "seed42": 0.4709814052607762,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 27
+    },
+    {
+      "config_id": "cfg_ded915165ac8c627",
+      "label": "",
+      "first_stage": "R2",
+      "stages": [
+        "R2"
+      ],
+      "dropout": 0.2,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_ded915165ac8c627"
+      ],
+      "seed42": 0.47008513142977715,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 28
+    },
+    {
+      "config_id": "weights_8a8372b4f118ac6e",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_8a8372b4f118ac6e"
+      ],
+      "seed42": 0.46846456347778315,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 29
+    },
+    {
+      "config_id": "weights_2a5332cd173b3587",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_2a5332cd173b3587"
+      ],
+      "seed42": 0.4680976318048652,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 30
+    },
+    {
+      "config_id": "weights_11cfeb7d1a36a092",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 2.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_11cfeb7d1a36a092"
+      ],
+      "seed42": 0.46741514647263854,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 31
+    },
+    {
+      "config_id": "cfg_f550bc21e54dbc56",
+      "label": "",
+      "first_stage": "R3",
+      "stages": [
+        "R3"
+      ],
+      "dropout": 0.4,
+      "feedforward": 1024,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_f550bc21e54dbc56"
+      ],
+      "seed42": 0.46670991619606755,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 32
+    },
+    {
+      "config_id": "weights_fd163e581ca5f05d",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_fd163e581ca5f05d"
+      ],
+      "seed42": 0.46592763475474014,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 33
+    },
+    {
+      "config_id": "cfg_2ba4dec1c2cdb3bb",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_2ba4dec1c2cdb3bb"
+      ],
+      "seed42": 0.46550784540141305,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 34
+    },
+    {
+      "config_id": "cfg_46768416a352e011",
+      "label": "",
+      "first_stage": "R1",
+      "stages": [
+        "R1"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.001,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_46768416a352e011"
+      ],
+      "seed42": 0.4644509231446802,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 35
+    },
+    {
+      "config_id": "weights_026d840bfb303811",
+      "label": "",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 5.0,
+      "weight_HYP": 2.0,
+      "source_ids": [
+        "weights_026d840bfb303811"
+      ],
+      "seed42": 0.4521901264103073,
+      "seed43": null,
+      "seed44": null,
+      "n_seeds": 1,
+      "mean": null,
+      "std": null,
+      "final_rank": null,
+      "seed42_rank": 36
+    }
+  ],
+  "finalists": [
+    {
+      "config_id": "weights_5a508720514921fd",
+      "label": "Selected class weights",
+      "first_stage": "Loss weights",
+      "stages": [
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 5.0,
+      "weight_STTC": 2.0,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "weights_5a508720514921fd"
+      ],
+      "seed42": 0.5116218679645401,
+      "seed43": 0.46940549267511544,
+      "seed44": 0.46775802078035233,
+      "n_seeds": 3,
+      "mean": 0.482928460473336,
+      "std": 0.024862869223064875,
+      "final_rank": 1,
+      "seed42_rank": 1
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "label": "Original frequency ratios",
+      "first_stage": "R1",
+      "stages": [
+        "R1",
+        "R2",
+        "R3",
+        "Loss weights"
+      ],
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_8297a439ab5f4435",
+        "weights_7971bb59f77e3be3"
+      ],
+      "seed42": 0.4913184113554533,
+      "seed43": 0.4757783691146984,
+      "seed44": 0.4728899130180107,
+      "n_seeds": 3,
+      "mean": 0.47999556449605413,
+      "std": 0.009911656794233604,
+      "final_rank": 2,
+      "seed42_rank": 3
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "label": "Alternative FFN512",
+      "first_stage": "R3",
+      "stages": [
+        "R3"
+      ],
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "weight_Normal": 1.0,
+      "weight_CD": 6.68763557483731,
+      "weight_STTC": 5.674233128834356,
+      "weight_HYP": 4.762615859938208,
+      "source_ids": [
+        "cfg_afff05395cea14c7"
+      ],
+      "seed42": 0.4918216596027322,
+      "seed43": 0.47090740123396185,
+      "seed44": 0.47441332250334833,
+      "n_seeds": 3,
+      "mean": 0.47904746111334745,
+      "std": 0.011200802706566787,
+      "final_rank": 3,
+      "seed42_rank": 2
+    }
+  ],
+  "runs": [
+    {
+      "config_id": "weights_5a508720514921fd",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_5a508720514921fd",
+      "seed": 42,
+      "score": 0.5116218679645401,
+      "best_epoch": 19,
+      "epochs_completed": 31,
+      "started_at_utc": "2026-12-07T01:45:26.046722+00:00",
+      "completed_at_utc": "2026-12-07T01:47:17.632633+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json",
+      "best_checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "run_fingerprint": "e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016",
+      "run_id": "weights_5a508720514921fd_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 261,
+          "last_line": 293,
+          "started_at_log": "2026-12-07 01:45:26,106Z",
+          "completed_at_log": "2026-12-07 01:47:17,655Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_5a508720514921fd",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_5a508720514921fd",
+      "seed": 43,
+      "score": 0.46940549267511544,
+      "best_epoch": 9,
+      "epochs_completed": 21,
+      "started_at_utc": "2026-12-07T02:05:04.695736+00:00",
+      "completed_at_utc": "2026-12-07T02:06:18.205554+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed43/selection.json",
+      "best_checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "run_fingerprint": "ffef505bfdf5889e56cd855ec73097766c244c82298e3ab0a5d64de5df37fe8f",
+      "run_id": "weights_5a508720514921fd_seed43",
+      "canonical_selection_path": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 611,
+          "last_line": 633,
+          "started_at_log": "2026-12-07 02:05:04,752Z",
+          "completed_at_log": "2026-12-07 02:06:18,229Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_5a508720514921fd",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_5a508720514921fd",
+      "seed": 44,
+      "score": 0.46775802078035233,
+      "best_epoch": 3,
+      "epochs_completed": 15,
+      "started_at_utc": "2026-12-07T02:06:18.254147+00:00",
+      "completed_at_utc": "2026-12-07T02:07:10.700191+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed44/selection.json",
+      "best_checkpoint_sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "run_fingerprint": "cc8a93cb99e536510571d3463d314075334b90b892cf52933ce8d0fe1e410b07",
+      "run_id": "weights_5a508720514921fd_seed44",
+      "canonical_selection_path": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 634,
+          "last_line": 650,
+          "started_at_log": "2026-12-07 02:06:18,313Z",
+          "completed_at_log": "2026-12-07 02:07:10,729Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_afff05395cea14c7",
+      "seed": 42,
+      "score": 0.4918216596027322,
+      "best_epoch": 18,
+      "epochs_completed": 30,
+      "started_at_utc": "2026-12-06T08:28:21.371046+00:00",
+      "completed_at_utc": "2026-12-06T08:30:05.866709+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_afff05395cea14c7_seed42/selection.json",
+      "best_checkpoint_sha256": "dedb9bb978b30a2d970dd2d9957fba7e4023eab70e5cf72f01830c0cc631e97f",
+      "run_fingerprint": "4a0ae14c4aeecea39e97906f9b48353c3db7ddb6025dbae6aa80595e4a26dfed",
+      "run_id": "cfg_afff05395cea14c7_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_afff05395cea14c7_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 507,
+          "last_line": 538,
+          "started_at_log": "2026-12-06 08:28:21,417Z",
+          "completed_at_log": "2026-12-06 08:30:05,884Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round3"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_afff05395cea14c7",
+      "seed": 43,
+      "score": 0.47090740123396185,
+      "best_epoch": 17,
+      "epochs_completed": 29,
+      "started_at_utc": "2026-12-06T08:31:06.358308+00:00",
+      "completed_at_utc": "2026-12-06T08:32:47.318371+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_afff05395cea14c7_seed43/selection.json",
+      "best_checkpoint_sha256": "a098ed29ce64c3480b0b8c6f8035c2e640b5d7964fa017226292fde0672de19e",
+      "run_fingerprint": "a8deebf26e0e2245b6ccc526e5777569460250f058cd39371d0e81993e082fbd",
+      "run_id": "cfg_afff05395cea14c7_seed43",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_afff05395cea14c7_seed43/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 561,
+          "last_line": 591,
+          "started_at_log": "2026-12-06 08:31:06,405Z",
+          "completed_at_log": "2026-12-06 08:32:47,338Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_afff05395cea14c7",
+      "seed": 44,
+      "score": 0.47441332250334833,
+      "best_epoch": 6,
+      "epochs_completed": 18,
+      "started_at_utc": "2026-12-06T08:32:47.364445+00:00",
+      "completed_at_utc": "2026-12-06T08:33:50.739941+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_afff05395cea14c7_seed44/selection.json",
+      "best_checkpoint_sha256": "58593ab0d9a66b7699274e0cfbccb8ce22ef68346bef9479ab1306968f37f02a",
+      "run_fingerprint": "32bc72804a83a13e6800a877fab78091d103ede383178dfa458c771789496ef2",
+      "run_id": "cfg_afff05395cea14c7_seed44",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_afff05395cea14c7_seed44/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 592,
+          "last_line": 611,
+          "started_at_log": "2026-12-06 08:32:47,412Z",
+          "completed_at_log": "2026-12-06 08:33:50,761Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_8297a439ab5f4435",
+      "seed": 42,
+      "score": 0.4913184113554533,
+      "best_epoch": 23,
+      "epochs_completed": 35,
+      "started_at_utc": "2026-12-06T08:07:00.289310+00:00",
+      "completed_at_utc": "2026-12-06T08:09:06.440831+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json",
+      "best_checkpoint_sha256": "7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc",
+      "run_fingerprint": "763965add440d9a739d29d404e59aa972af1e7c295898b9e77c18f5f6d1cecb1",
+      "run_id": "cfg_8297a439ab5f4435_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 118,
+          "last_line": 154,
+          "started_at_log": "2026-12-06 08:07:00,349Z",
+          "completed_at_log": "2026-12-06 08:09:06,461Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_8297a439ab5f4435",
+      "seed": 43,
+      "score": 0.4757783691146984,
+      "best_epoch": 6,
+      "epochs_completed": 18,
+      "started_at_utc": "2026-12-06T08:33:50.789160+00:00",
+      "completed_at_utc": "2026-12-06T08:34:54.530674+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed43/selection.json",
+      "best_checkpoint_sha256": "dff64a57bb2e13b7b16fbbaf93a7fe9a53956614caf43dc2acfe95023f42289f",
+      "run_fingerprint": "48117721ae645be4da8db0fa205911fa191bc16d03a0d9ebc9530569ce381674",
+      "run_id": "cfg_8297a439ab5f4435_seed43",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed43/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 612,
+          "last_line": 631,
+          "started_at_log": "2026-12-06 08:33:50,855Z",
+          "completed_at_log": "2026-12-06 08:34:54,551Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_8297a439ab5f4435",
+      "seed": 44,
+      "score": 0.4728899130180107,
+      "best_epoch": 12,
+      "epochs_completed": 24,
+      "started_at_utc": "2026-12-06T08:34:54.576787+00:00",
+      "completed_at_utc": "2026-12-06T08:36:18.986019+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed44/selection.json",
+      "best_checkpoint_sha256": "a772c4c04556a395e44705535d9f67e752951e04d01de62ef4cfeb9919f44e8e",
+      "run_fingerprint": "4b2f88973f56d65b6965257ee25eda8572a38415dd7baf5245d3a577b10e671e",
+      "run_id": "cfg_8297a439ab5f4435_seed44",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed44/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 632,
+          "last_line": 657,
+          "started_at_log": "2026-12-06 08:34:54,634Z",
+          "completed_at_log": "2026-12-06 08:36:19,004Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_c688691138e03db3",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_c688691138e03db3",
+      "seed": 42,
+      "score": 0.49081789513532664,
+      "best_epoch": 8,
+      "epochs_completed": 20,
+      "started_at_utc": "2026-12-07T01:30:16.993990+00:00",
+      "completed_at_utc": "2026-12-07T01:32:22.480485+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_c688691138e03db3_seed42/selection.json",
+      "best_checkpoint_sha256": "11ccc45a68b11088a57e3daf2581b1b0053419fc85f8f42522e4caf36860078e",
+      "run_fingerprint": "6e9d4f0cfe02367ce2bf483a6abd3d4ac22b6aa1d1d3144f773fefee91ce5f62",
+      "run_id": "weights_c688691138e03db3_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_c688691138e03db3_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 9,
+          "last_line": 30,
+          "started_at_log": "2026-12-07 01:30:45,129Z",
+          "completed_at_log": "2026-12-07 01:32:22,507Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_9b136c77ada30866",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_9b136c77ada30866",
+      "seed": 42,
+      "score": 0.48759806841345205,
+      "best_epoch": 39,
+      "epochs_completed": 51,
+      "started_at_utc": "2026-12-07T01:32:22.535663+00:00",
+      "completed_at_utc": "2026-12-07T01:35:24.911129+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_9b136c77ada30866_seed42/selection.json",
+      "best_checkpoint_sha256": "63f8e8f8c2d001e25dbc12ece19175175f21b45a5457ca1a81b7cd0640b10d60",
+      "run_fingerprint": "5ffeb354de50c515af9ad7e0c8cb1a4c3eb1aeb1ed4033c93c7a89ae08d97a37",
+      "run_id": "weights_9b136c77ada30866_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_9b136c77ada30866_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 31,
+          "last_line": 83,
+          "started_at_log": "2026-12-07 01:32:22,602Z",
+          "completed_at_log": "2026-12-07 01:35:24,931Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_5d2f90f38f0205cb",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_5d2f90f38f0205cb",
+      "seed": 42,
+      "score": 0.48743625145644165,
+      "best_epoch": 23,
+      "epochs_completed": 35,
+      "started_at_utc": "2026-12-06T08:23:54.167710+00:00",
+      "completed_at_utc": "2026-12-06T08:26:00.456363+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_5d2f90f38f0205cb_seed42/selection.json",
+      "best_checkpoint_sha256": "0485e852efa43d6c3e1f80312240ff4396953cc5678a866e714bf969d639affb",
+      "run_fingerprint": "e71e66ede3493ce50a880771d9703b0734f4c65b802edc959109bd9085ae13c2",
+      "run_id": "cfg_5d2f90f38f0205cb_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_5d2f90f38f0205cb_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 424,
+          "last_line": 460,
+          "started_at_log": "2026-12-06 08:23:54,225Z",
+          "completed_at_log": "2026-12-06 08:26:00,477Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_a0f2128be4fbc2ee",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_a0f2128be4fbc2ee",
+      "seed": 42,
+      "score": 0.4861665235551216,
+      "best_epoch": 20,
+      "epochs_completed": 32,
+      "started_at_utc": "2026-12-06T08:09:06.484905+00:00",
+      "completed_at_utc": "2026-12-06T08:11:01.647103+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_a0f2128be4fbc2ee_seed42/selection.json",
+      "best_checkpoint_sha256": "4a18e68fb3afb020df490a437fb662fe1e37d5fbec259add7a1d1cb57ae9cb47",
+      "run_fingerprint": "72c8178b53e54cce7820fc0f716b4119571408e731759339e4cbe4f0ba41b5cf",
+      "run_id": "cfg_a0f2128be4fbc2ee_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_a0f2128be4fbc2ee_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 155,
+          "last_line": 188,
+          "started_at_log": "2026-12-06 08:09:06,602Z",
+          "completed_at_log": "2026-12-06 08:11:01,667Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_1b7757e643a8da21",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_1b7757e643a8da21",
+      "seed": 42,
+      "score": 0.48600856944748994,
+      "best_epoch": 18,
+      "epochs_completed": 30,
+      "started_at_utc": "2026-12-06T08:15:19.409519+00:00",
+      "completed_at_utc": "2026-12-06T08:17:07.011016+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_1b7757e643a8da21_seed42/selection.json",
+      "best_checkpoint_sha256": "17320b9541ce89e14256c3e16d118c14739df1afe9ae9c894ea98cf9333589e1",
+      "run_fingerprint": "500f21941aa3df5c75aeb96ce963b0fd9d48e1d2a06b2f939e27cd26ae39c55a",
+      "run_id": "cfg_1b7757e643a8da21_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_1b7757e643a8da21_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 268,
+          "last_line": 299,
+          "started_at_log": "2026-12-06 08:15:19,465Z",
+          "completed_at_log": "2026-12-06 08:17:07,035Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_c113a09539d6c0e3",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_c113a09539d6c0e3",
+      "seed": 42,
+      "score": 0.48559298203254286,
+      "best_epoch": 20,
+      "epochs_completed": 32,
+      "started_at_utc": "2026-12-06T08:18:57.889731+00:00",
+      "completed_at_utc": "2026-12-06T08:20:51.390866+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_c113a09539d6c0e3_seed42/selection.json",
+      "best_checkpoint_sha256": "f93b624d2fdd9b7b3415cb1aded05bc7e470f3b0164ef722d35f2c9d04a28d0e",
+      "run_fingerprint": "6f2ccba35fdaff1a0e4a53d57f5149c0db4216958718ec0626c1b465849a478f",
+      "run_id": "cfg_c113a09539d6c0e3_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_c113a09539d6c0e3_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 334,
+          "last_line": 367,
+          "started_at_log": "2026-12-06 08:18:57,944Z",
+          "completed_at_log": "2026-12-06 08:20:51,410Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_e090e0f2fa1d0874",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_e090e0f2fa1d0874",
+      "seed": 42,
+      "score": 0.485515853232693,
+      "best_epoch": 11,
+      "epochs_completed": 23,
+      "started_at_utc": "2026-12-06T08:00:50.466559+00:00",
+      "completed_at_utc": "2026-12-06T08:02:23.905877+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_e090e0f2fa1d0874_seed42/selection.json",
+      "best_checkpoint_sha256": "5afd5cdf428a69a92947b012d3ea3d867f6633a90af4684d9652da7275f4f476",
+      "run_fingerprint": "f2d9550a3752950b36e740410e8954ce9b227b2877fd85466523aa279f323fc6",
+      "run_id": "cfg_e090e0f2fa1d0874_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_e090e0f2fa1d0874_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 11,
+          "last_line": 35,
+          "started_at_log": "2026-12-06 08:01:00,002Z",
+          "completed_at_log": "2026-12-06 08:02:23,925Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_7d92c6e20a03a038",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_7d92c6e20a03a038",
+      "seed": 42,
+      "score": 0.4848353342513836,
+      "best_epoch": 11,
+      "epochs_completed": 23,
+      "started_at_utc": "2026-12-06T08:05:37.756873+00:00",
+      "completed_at_utc": "2026-12-06T08:07:00.246016+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_7d92c6e20a03a038_seed42/selection.json",
+      "best_checkpoint_sha256": "aeb87d03c81fa08733ec63ad23e06bf405b6e12c89507556812a96fd352f4e77",
+      "run_fingerprint": "f20b9f9b0720d2970a952344b1c88bf4199422e0852727b11709cbfd333dcd68",
+      "run_id": "cfg_7d92c6e20a03a038_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_7d92c6e20a03a038_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 93,
+          "last_line": 117,
+          "started_at_log": "2026-12-06 08:05:37,819Z",
+          "completed_at_log": "2026-12-06 08:07:00,267Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_6235ae681436d78b",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_6235ae681436d78b",
+      "seed": 42,
+      "score": 0.48389751054633623,
+      "best_epoch": 19,
+      "epochs_completed": 31,
+      "started_at_utc": "2026-12-06T08:17:07.059861+00:00",
+      "completed_at_utc": "2026-12-06T08:18:57.800829+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_6235ae681436d78b_seed42/selection.json",
+      "best_checkpoint_sha256": "113c1acf1a5f2fea8cd7fab15d2c019205d012383184b6562c0f3c11bb20fdb9",
+      "run_fingerprint": "a93ee35f9f1a992a116e906bb208316e6ae26d3adb9182104525f5b8cf4d498f",
+      "run_id": "cfg_6235ae681436d78b_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_6235ae681436d78b_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 300,
+          "last_line": 332,
+          "started_at_log": "2026-12-06 08:17:07,118Z",
+          "completed_at_log": "2026-12-06 08:18:57,819Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_b536e371f600d218",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_b536e371f600d218",
+      "seed": 42,
+      "score": 0.4830883395684674,
+      "best_epoch": 19,
+      "epochs_completed": 31,
+      "started_at_utc": "2026-12-07T01:52:51.190566+00:00",
+      "completed_at_utc": "2026-12-07T01:54:43.819230+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_b536e371f600d218_seed42/selection.json",
+      "best_checkpoint_sha256": "f779366a89722d2236ac343dc664c84ae22fc769f51769285c981ec2d0383fdc",
+      "run_fingerprint": "e2b6be816e1733315f1909cc058d5b82d3505c9c1bbd0cccd95ff2bfec2774dd",
+      "run_id": "weights_b536e371f600d218_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_b536e371f600d218_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 392,
+          "last_line": 424,
+          "started_at_log": "2026-12-07 01:52:51,245Z",
+          "completed_at_log": "2026-12-07 01:54:43,840Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_90d228f2a98e462e",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_90d228f2a98e462e",
+      "seed": 42,
+      "score": 0.4815890775481363,
+      "best_epoch": 9,
+      "epochs_completed": 21,
+      "started_at_utc": "2026-12-06T08:20:51.433415+00:00",
+      "completed_at_utc": "2026-12-06T08:22:06.393139+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_90d228f2a98e462e_seed42/selection.json",
+      "best_checkpoint_sha256": "9ab4adf1e875ac8b217719d78aefb88bbd6aded4f44e1cdaed6bef864e9ddc81",
+      "run_fingerprint": "907cfa79bf6617f60eb2157e3add82f0192b5c053e05462b5660c8a24a2bfbdf",
+      "run_id": "cfg_90d228f2a98e462e_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_90d228f2a98e462e_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 368,
+          "last_line": 390,
+          "started_at_log": "2026-12-06 08:20:51,490Z",
+          "completed_at_log": "2026-12-06 08:22:06,418Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_e229d384ba748416",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_e229d384ba748416",
+      "seed": 42,
+      "score": 0.4812272076139421,
+      "best_epoch": 35,
+      "epochs_completed": 47,
+      "started_at_utc": "2026-12-07T01:36:59.918383+00:00",
+      "completed_at_utc": "2026-12-07T01:39:49.171057+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_e229d384ba748416_seed42/selection.json",
+      "best_checkpoint_sha256": "e539e02102371beadf9decb5db4e0fc6f4cd0bf0aba962d62f7c74a4f330e29f",
+      "run_fingerprint": "cf12ffc339f1e345c5fb97b99164485daae7b4e8e8547e5f3c9284dbf71fe493",
+      "run_id": "weights_e229d384ba748416_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_e229d384ba748416_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 112,
+          "last_line": 160,
+          "started_at_log": "2026-12-07 01:36:59,975Z",
+          "completed_at_log": "2026-12-07 01:39:49,191Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_18ca73bdd1124d02",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_18ca73bdd1124d02",
+      "seed": 42,
+      "score": 0.4810248904256485,
+      "best_epoch": 5,
+      "epochs_completed": 17,
+      "started_at_utc": "2026-12-06T08:26:00.545398+00:00",
+      "completed_at_utc": "2026-12-06T08:27:00.528465+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_18ca73bdd1124d02_seed42/selection.json",
+      "best_checkpoint_sha256": "24cbd92a6e2d37e9986c2d55c83f8948caf2ec88deaaef6f96505231e92b7416",
+      "run_fingerprint": "d234afcbc97714d98062107f207789c1c946cc8f5e27a8cb163f7d21546ddad9",
+      "run_id": "cfg_18ca73bdd1124d02_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_18ca73bdd1124d02_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 462,
+          "last_line": 480,
+          "started_at_log": "2026-12-06 08:26:00,590Z",
+          "completed_at_log": "2026-12-06 08:27:00,547Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round3"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_0001889c5faff33d",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_0001889c5faff33d",
+      "seed": 42,
+      "score": 0.4802303200306008,
+      "best_epoch": 22,
+      "epochs_completed": 34,
+      "started_at_utc": "2026-12-06T08:11:01.690827+00:00",
+      "completed_at_utc": "2026-12-06T08:13:03.676531+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_0001889c5faff33d_seed42/selection.json",
+      "best_checkpoint_sha256": "d18376ecba9f32954396f09da5a8b2f237297bdb3b89d28da0b7eac7ec342980",
+      "run_fingerprint": "279d31272534e7e85f94cfec13abefe28f7e6513ee9118ab31b15be029585f0f",
+      "run_id": "cfg_0001889c5faff33d_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_0001889c5faff33d_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 189,
+          "last_line": 224,
+          "started_at_log": "2026-12-06 08:11:01,748Z",
+          "completed_at_log": "2026-12-06 08:13:03,699Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_243f4e6fcd6fe10c",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_243f4e6fcd6fe10c",
+      "seed": 42,
+      "score": 0.47970174143726796,
+      "best_epoch": 32,
+      "epochs_completed": 44,
+      "started_at_utc": "2026-12-07T01:41:24.968625+00:00",
+      "completed_at_utc": "2026-12-07T01:44:02.325926+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_243f4e6fcd6fe10c_seed42/selection.json",
+      "best_checkpoint_sha256": "565d1c9b9a2caa72bb49f2548b3d4644b9f7d7dbba510e4811f8522565b0e78d",
+      "run_fingerprint": "73cce6688e747cb331846a6380084dc1114e8e08af5508d0a3c684a7fa21550f",
+      "run_id": "weights_243f4e6fcd6fe10c_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_243f4e6fcd6fe10c_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 190,
+          "last_line": 235,
+          "started_at_log": "2026-12-07 01:41:25,028Z",
+          "completed_at_log": "2026-12-07 01:44:02,347Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_ea93111845c8a35b",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_ea93111845c8a35b",
+      "seed": 42,
+      "score": 0.4768348728013474,
+      "best_epoch": 22,
+      "epochs_completed": 34,
+      "started_at_utc": "2026-12-07T01:48:22.332937+00:00",
+      "completed_at_utc": "2026-12-07T01:50:26.551719+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_ea93111845c8a35b_seed42/selection.json",
+      "best_checkpoint_sha256": "c94cae19ad0a2c122669cdae7e1b68a53fbdc7e70cbbb9893b87c2ba8e13b59e",
+      "run_fingerprint": "1de1f94de64438566fcaa57a3682a446e4f5334d7b6903a591b794b868a8c158",
+      "run_id": "weights_ea93111845c8a35b_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_ea93111845c8a35b_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 314,
+          "last_line": 349,
+          "started_at_log": "2026-12-07 01:48:22,393Z",
+          "completed_at_log": "2026-12-07 01:50:26,574Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_9f63eaae9141743d",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_9f63eaae9141743d",
+      "seed": 42,
+      "score": 0.4766485962557496,
+      "best_epoch": 20,
+      "epochs_completed": 32,
+      "started_at_utc": "2026-12-07T01:54:43.865369+00:00",
+      "completed_at_utc": "2026-12-07T01:56:38.642362+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_9f63eaae9141743d_seed42/selection.json",
+      "best_checkpoint_sha256": "8a0ca38b8986bf27d7e706cfcc2b59331d2ffcbc167f21c8436936a11cac2b77",
+      "run_fingerprint": "8736653a92847f4426e5fff31a87c0c2fb8780c25285bdbde6114bdccdd09251",
+      "run_id": "weights_9f63eaae9141743d_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_9f63eaae9141743d_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 425,
+          "last_line": 458,
+          "started_at_log": "2026-12-07 01:54:43,927Z",
+          "completed_at_log": "2026-12-07 01:56:38,664Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_a5be217e74f4f281",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_a5be217e74f4f281",
+      "seed": 42,
+      "score": 0.4757707142436883,
+      "best_epoch": 18,
+      "epochs_completed": 30,
+      "started_at_utc": "2026-12-06T08:03:48.201816+00:00",
+      "completed_at_utc": "2026-12-06T08:05:37.716934+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_a5be217e74f4f281_seed42/selection.json",
+      "best_checkpoint_sha256": "a1c2e98ea8b8bcc2f3a54db8db01e8d9a7cbd2e1abebe7fd3ebbed6deb5b5133",
+      "run_fingerprint": "10978c7811b9ae5aee981a1878e2242b2a0a3e925ddded5e280dbee7328712fa",
+      "run_id": "cfg_a5be217e74f4f281_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_a5be217e74f4f281_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 61,
+          "last_line": 92,
+          "started_at_log": "2026-12-06 08:03:48,261Z",
+          "completed_at_log": "2026-12-06 08:05:37,735Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_5d69aec3a5765897",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_5d69aec3a5765897",
+      "seed": 42,
+      "score": 0.4757345808878291,
+      "best_epoch": 11,
+      "epochs_completed": 23,
+      "started_at_utc": "2026-12-06T08:02:23.949147+00:00",
+      "completed_at_utc": "2026-12-06T08:03:48.159988+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_5d69aec3a5765897_seed42/selection.json",
+      "best_checkpoint_sha256": "d3f0e3742b9c32cefe1cce94b8350e8dd4f32aa06f95e065419f10d31a5c91f5",
+      "run_fingerprint": "10e14ff5e33ccb6b3e9da4db9fd70d4d5fcba62ff41da1ffd6c0177ee5897afc",
+      "run_id": "cfg_5d69aec3a5765897_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_5d69aec3a5765897_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 36,
+          "last_line": 60,
+          "started_at_log": "2026-12-06 08:02:24,012Z",
+          "completed_at_log": "2026-12-06 08:03:48,180Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_7a2a15fe40507c28",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_7a2a15fe40507c28",
+      "seed": 42,
+      "score": 0.4755561803245135,
+      "best_epoch": 5,
+      "epochs_completed": 17,
+      "started_at_utc": "2026-12-07T02:01:40.263908+00:00",
+      "completed_at_utc": "2026-12-07T02:02:40.948672+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_7a2a15fe40507c28_seed42/selection.json",
+      "best_checkpoint_sha256": "24b14215f52fae6ae65999cc6c9b0b1427de61b37be588dd37bf09e6d92ceae7",
+      "run_fingerprint": "cf36888b6d4f4052ee14808c64fe3170ad2b9f7c55b9397ee4da474498379408",
+      "run_id": "weights_7a2a15fe40507c28_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_7a2a15fe40507c28_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 547,
+          "last_line": 565,
+          "started_at_log": "2026-12-07 02:01:40,323Z",
+          "completed_at_log": "2026-12-07 02:02:40,971Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_825d0237e53c6c14",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_825d0237e53c6c14",
+      "seed": 42,
+      "score": 0.4748187098684991,
+      "best_epoch": 11,
+      "epochs_completed": 23,
+      "started_at_utc": "2026-12-07T01:44:02.372809+00:00",
+      "completed_at_utc": "2026-12-07T01:45:25.993340+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_825d0237e53c6c14_seed42/selection.json",
+      "best_checkpoint_sha256": "49917ac603bf8a7bbd75d2c12253ba95dab7bea377acd1332520c83f6ed01f6c",
+      "run_fingerprint": "3f028fe1933907e192c497b0ee18b14f30ae214d96ed07acae44783d39a4cdb2",
+      "run_id": "weights_825d0237e53c6c14_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_825d0237e53c6c14_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 236,
+          "last_line": 260,
+          "started_at_log": "2026-12-07 01:44:02,431Z",
+          "completed_at_log": "2026-12-07 01:45:26,018Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_60f2a6a420be4352",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_60f2a6a420be4352",
+      "seed": 42,
+      "score": 0.47267864307469315,
+      "best_epoch": 14,
+      "epochs_completed": 26,
+      "started_at_utc": "2026-12-07T01:35:24.959750+00:00",
+      "completed_at_utc": "2026-12-07T01:36:59.870920+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_60f2a6a420be4352_seed42/selection.json",
+      "best_checkpoint_sha256": "c936e0ff5fd299610a25a77c23dab11c2d1d943d842d6ef771f2ca672759a89f",
+      "run_fingerprint": "b52c1c4d5a893f40cd9292468f21a83679e120c52b013a55a76568667e99d792",
+      "run_id": "weights_60f2a6a420be4352_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_60f2a6a420be4352_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 84,
+          "last_line": 111,
+          "started_at_log": "2026-12-07 01:35:25,016Z",
+          "completed_at_log": "2026-12-07 01:36:59,893Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_86851292e07192dd",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_86851292e07192dd",
+      "seed": 42,
+      "score": 0.4724678001841435,
+      "best_epoch": 15,
+      "epochs_completed": 27,
+      "started_at_utc": "2026-12-07T01:39:49.218324+00:00",
+      "completed_at_utc": "2026-12-07T01:41:24.920367+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_86851292e07192dd_seed42/selection.json",
+      "best_checkpoint_sha256": "1b76efd1c6635265eb9cce159ffcb4a13a996af77544965c2e1136e3b068bbc9",
+      "run_fingerprint": "d48a3bffb3ea89378a61a76ecda4f8c0fb3b66f753d571685e07190be22c090a",
+      "run_id": "weights_86851292e07192dd_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_86851292e07192dd_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 161,
+          "last_line": 189,
+          "started_at_log": "2026-12-07 01:39:49,275Z",
+          "completed_at_log": "2026-12-07 01:41:24,943Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_070397437a4852c6",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_070397437a4852c6",
+      "seed": 42,
+      "score": 0.4709814052607762,
+      "best_epoch": 11,
+      "epochs_completed": 23,
+      "started_at_utc": "2026-12-06T08:27:00.571925+00:00",
+      "completed_at_utc": "2026-12-06T08:28:21.277529+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_070397437a4852c6_seed42/selection.json",
+      "best_checkpoint_sha256": "a1a653972728f7831a24c6c0dbb3eaf1204f6330e3da5ece13b54c11aaab272d",
+      "run_fingerprint": "4fd7655bbe35ec6dc64454cc86c6efd547cde780df28b13bc637e381cee8a23b",
+      "run_id": "cfg_070397437a4852c6_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_070397437a4852c6_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 481,
+          "last_line": 505,
+          "started_at_log": "2026-12-06 08:27:00,623Z",
+          "completed_at_log": "2026-12-06 08:28:21,296Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round3"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_ded915165ac8c627",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_ded915165ac8c627",
+      "seed": 42,
+      "score": 0.47008513142977715,
+      "best_epoch": 18,
+      "epochs_completed": 30,
+      "started_at_utc": "2026-12-06T08:22:06.446558+00:00",
+      "completed_at_utc": "2026-12-06T08:23:54.073388+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_ded915165ac8c627_seed42/selection.json",
+      "best_checkpoint_sha256": "a35b4eb1d7fca73ffb33c15f4b4438669d4c4a044b46d0f30b7869c98cfe026c",
+      "run_fingerprint": "35b16692e9a066738c1ad33ab48fb95c1424ad092b37c0b9c3a04ec93e5a3559",
+      "run_id": "cfg_ded915165ac8c627_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_ded915165ac8c627_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 391,
+          "last_line": 422,
+          "started_at_log": "2026-12-06 08:22:06,510Z",
+          "completed_at_log": "2026-12-06 08:23:54,092Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round2"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_8a8372b4f118ac6e",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_8a8372b4f118ac6e",
+      "seed": 42,
+      "score": 0.46846456347778315,
+      "best_epoch": 28,
+      "epochs_completed": 40,
+      "started_at_utc": "2026-12-07T01:50:26.601544+00:00",
+      "completed_at_utc": "2026-12-07T01:52:51.142883+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_8a8372b4f118ac6e_seed42/selection.json",
+      "best_checkpoint_sha256": "3bded9e628a1c7a7950f4283b53ce21c8474ebffdc1e92656ca2fee565977b62",
+      "run_fingerprint": "3604992f4c643274acb7dc3b765b4600a61e98de76b8fb4b79c6655904af3087",
+      "run_id": "weights_8a8372b4f118ac6e_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_8a8372b4f118ac6e_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 350,
+          "last_line": 391,
+          "started_at_log": "2026-12-07 01:50:26,661Z",
+          "completed_at_log": "2026-12-07 01:52:51,166Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_2a5332cd173b3587",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_2a5332cd173b3587",
+      "seed": 42,
+      "score": 0.4680976318048652,
+      "best_epoch": 29,
+      "epochs_completed": 41,
+      "started_at_utc": "2026-12-07T02:02:40.997346+00:00",
+      "completed_at_utc": "2026-12-07T02:05:04.598811+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_2a5332cd173b3587_seed42/selection.json",
+      "best_checkpoint_sha256": "11cfbba2eee53db9aebd15d43ed64041c50f2affb9c5939f54408fe1c0d5fe6f",
+      "run_fingerprint": "bc4fd3a86cd67688d385ca64da0b94cdcc7da2bf9a354726591c90eda4e7e076",
+      "run_id": "weights_2a5332cd173b3587_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_2a5332cd173b3587_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 566,
+          "last_line": 608,
+          "started_at_log": "2026-12-07 02:02:41,056Z",
+          "completed_at_log": "2026-12-07 02:05:04,620Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_11cfeb7d1a36a092",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_11cfeb7d1a36a092",
+      "seed": 42,
+      "score": 0.46741514647263854,
+      "best_epoch": 20,
+      "epochs_completed": 32,
+      "started_at_utc": "2026-12-07T01:56:38.690342+00:00",
+      "completed_at_utc": "2026-12-07T01:58:34.419929+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_11cfeb7d1a36a092_seed42/selection.json",
+      "best_checkpoint_sha256": "01efb582cd89c39a6f74afd6d86cddfb7d9342f1b4fcd35edcf60de9cf97d1f3",
+      "run_fingerprint": "084c01fab3b3593f2330d34d9e394a3212a8378b8780de6ca04d3248a80be168",
+      "run_id": "weights_11cfeb7d1a36a092_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_11cfeb7d1a36a092_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 459,
+          "last_line": 492,
+          "started_at_log": "2026-12-07 01:56:38,750Z",
+          "completed_at_log": "2026-12-07 01:58:34,441Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_f550bc21e54dbc56",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_f550bc21e54dbc56",
+      "seed": 42,
+      "score": 0.46670991619606755,
+      "best_epoch": 5,
+      "epochs_completed": 17,
+      "started_at_utc": "2026-12-06T08:30:05.910804+00:00",
+      "completed_at_utc": "2026-12-06T08:31:06.198807+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_f550bc21e54dbc56_seed42/selection.json",
+      "best_checkpoint_sha256": "ab9ce6e7c2fba11815a4e5f08d06f55ca0914d8422505bbfa9a53564ecd910f9",
+      "run_fingerprint": "d83ad7f9e8bb4a66f1ef5fa02e929469e17429c6d2bccd8f2385d796b5ad2066",
+      "run_id": "cfg_f550bc21e54dbc56_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_f550bc21e54dbc56_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 539,
+          "last_line": 557,
+          "started_at_log": "2026-12-06 08:30:05,966Z",
+          "completed_at_log": "2026-12-06 08:31:06,217Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round3"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_fd163e581ca5f05d",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_fd163e581ca5f05d",
+      "seed": 42,
+      "score": 0.46592763475474014,
+      "best_epoch": 40,
+      "epochs_completed": 52,
+      "started_at_utc": "2026-12-07T01:58:34.467770+00:00",
+      "completed_at_utc": "2026-12-07T02:01:40.217439+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_fd163e581ca5f05d_seed42/selection.json",
+      "best_checkpoint_sha256": "f6596e06b9526b39a8ce08a4f20cbfd9444bd879f905beeedc45fc4eddd3deee",
+      "run_fingerprint": "91de8b649263514c269d7ee9d65972ce60e362f4efe9e7ff92f8e84d0999c0fa",
+      "run_id": "weights_fd163e581ca5f05d_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_fd163e581ca5f05d_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 493,
+          "last_line": 546,
+          "started_at_log": "2026-12-07 01:58:34,525Z",
+          "completed_at_log": "2026-12-07 02:01:40,238Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_2ba4dec1c2cdb3bb",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_2ba4dec1c2cdb3bb",
+      "seed": 42,
+      "score": 0.46550784540141305,
+      "best_epoch": 8,
+      "epochs_completed": 20,
+      "started_at_utc": "2026-12-06T08:13:03.722833+00:00",
+      "completed_at_utc": "2026-12-06T08:14:15.492662+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_2ba4dec1c2cdb3bb_seed42/selection.json",
+      "best_checkpoint_sha256": "1bfdb3c0474b44134921b4f7a727ed4c864269015ca94c8b9ddf03e8f91f92f6",
+      "run_fingerprint": "94163e8179e1684e17cb1f26af9f0bec5f60714243815477b1ec3c2241399f22",
+      "run_id": "cfg_2ba4dec1c2cdb3bb_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_2ba4dec1c2cdb3bb_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 225,
+          "last_line": 246,
+          "started_at_log": "2026-12-06 08:13:03,781Z",
+          "completed_at_log": "2026-12-06 08:14:15,513Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_46768416a352e011",
+      "source_search": "patch25_v10_w2_weighted_search",
+      "source_id": "cfg_46768416a352e011",
+      "seed": 42,
+      "score": 0.4644509231446802,
+      "best_epoch": 6,
+      "epochs_completed": 18,
+      "started_at_utc": "2026-12-06T08:14:15.537226+00:00",
+      "completed_at_utc": "2026-12-06T08:15:19.319016+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_46768416a352e011_seed42/selection.json",
+      "best_checkpoint_sha256": "c758af5603968e76d154ab8f7eed47c93f5442b4edc24ffce2dc4c11b8152e12",
+      "run_fingerprint": "72471212ede95db8e75dba103198310e1ef599e939b132d085897202980bd804",
+      "run_id": "cfg_46768416a352e011_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_46768416a352e011_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 247,
+          "last_line": 266,
+          "started_at_log": "2026-12-06 08:14:15,594Z",
+          "completed_at_log": "2026-12-06 08:15:19,337Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "weights_026d840bfb303811",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_026d840bfb303811",
+      "seed": 42,
+      "score": 0.4521901264103073,
+      "best_epoch": 6,
+      "epochs_completed": 18,
+      "started_at_utc": "2026-12-07T01:47:17.682019+00:00",
+      "completed_at_utc": "2026-12-07T01:48:22.272014+00:00",
+      "selection_path": "models/results/patch25_v10_w2_loss_weight_search/trials/weights_026d840bfb303811_seed42/selection.json",
+      "best_checkpoint_sha256": "75ad68b5ce838802eed3c9260868b72b1b9d8910850f1bed5fc24145a6b9a032",
+      "run_fingerprint": "21162259ddfe6bcefd5930db35f98e1f8afc8542984b6ba4648394604e576a8b",
+      "run_id": "weights_026d840bfb303811_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/weights_026d840bfb303811_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/logs/execution_20261207T012931Z_680296.log",
+          "sha256": "34d338e069f10040b9d71c8f43b44721823941b51b7d8d1a59860d2bffb32839",
+          "first_line": 294,
+          "last_line": 313,
+          "started_at_log": "2026-12-07 01:47:17,741Z",
+          "completed_at_log": "2026-12-07 01:48:22,300Z",
+          "job_id": "3646472",
+          "step_id": "7",
+          "stage": "weight_grid_seed42"
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "R1",
+      "description": "Learning rate × weight decay",
+      "candidates": 9,
+      "new_configurations": 9,
+      "new_training_runs": 9,
+      "winner_id": "cfg_8297a439ab5f4435",
+      "winner_seed42": 0.4913184113554533
+    },
+    {
+      "stage": "R2",
+      "description": "Dropout on R1 top two",
+      "candidates": 8,
+      "new_configurations": 6,
+      "new_training_runs": 6,
+      "winner_id": "cfg_8297a439ab5f4435",
+      "winner_seed42": 0.4913184113554533
+    },
+    {
+      "stage": "R3",
+      "description": "FFN on R2 top two",
+      "candidates": 6,
+      "new_configurations": 4,
+      "new_training_runs": 4,
+      "winner_id": "cfg_afff05395cea14c7",
+      "winner_seed42": 0.4918216596027322
+    },
+    {
+      "stage": "HP seed confirmation",
+      "description": "Top two of all 19 HP configurations, add seeds43/44",
+      "candidates": 2,
+      "new_configurations": 0,
+      "new_training_runs": 4,
+      "winner_id": "cfg_8297a439ab5f4435",
+      "winner_seed42": 0.4913184113554533
+    },
+    {
+      "stage": "Loss weights",
+      "description": "18 weight vectors; original baseline reused",
+      "candidates": 18,
+      "new_configurations": 17,
+      "new_training_runs": 17,
+      "winner_id": "weights_5a508720514921fd",
+      "winner_seed42": 0.5116218679645401
+    },
+    {
+      "stage": "Weight seed confirmation",
+      "description": "Top two; baseline seeds43/44 reused",
+      "candidates": 2,
+      "new_configurations": 0,
+      "new_training_runs": 2,
+      "winner_id": "weights_5a508720514921fd",
+      "winner_seed42": 0.5116218679645401
+    }
+  ],
+  "selection": {
+    "config_id": "weights_5a508720514921fd",
+    "hyperparameters": {
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "dropout": 0.3,
+      "feedforward": 2048
+    },
+    "loss_weights": [
+      1.0,
+      5.0,
+      2.0,
+      4.762615859938208
+    ],
+    "mean": 0.482928460473336,
+    "std": 0.024862869223064875,
+    "delta_vs_original_baseline": 0.0029328959772818575,
+    "checkpoints": [
+      {
+        "seed": 42,
+        "path": "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/best.pt",
+        "sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+        "best_epoch": 19,
+        "locally_verified": true
+      },
+      {
+        "seed": 43,
+        "path": "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/best.pt",
+        "sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+        "best_epoch": 9,
+        "locally_verified": true
+      },
+      {
+        "seed": 44,
+        "path": "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/best.pt",
+        "sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+        "best_epoch": 3,
+        "locally_verified": true
+      }
+    ]
+  },
+  "limits": [
+    "Final ranking uses fold9 validation Macro-F1 mean over seeds42/43/44. SD is sample SD (ddof=1), not a confidence interval.",
+    "All 36 configurations have seed42; only three have seeds43/44. Single-seed screening scores are not mixed into the final mean ranking.",
+    "Sequential searches: loss weights varied only at the selected model/optimizer setting. This is not a full joint factorial search or a global optimum guarantee.",
+    "The selected mean is higher by 0.2933 percentage points than the original-ratio baseline, but seeds43/44 are lower and variability is greater; no stable or significant improvement is established.",
+    "No new training or test evaluation was performed. Historical architecture/test comparisons in the existing README are separate and do not enter this selection."
+  ],
+  "sources": [
+    {
+      "name": "patch25_v10_w2_weighted_search",
+      "directory": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen",
+      "job_id": "3646472.6",
+      "elapsed_seconds": 2151,
+      "started_at_utc": "2026-12-06T08:00:29Z",
+      "ended_at_utc": "2026-12-06T08:36:20Z"
+    },
+    {
+      "name": "patch25_v10_w2_loss_weight_search",
+      "directory": "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen",
+      "job_id": "3646472.7",
+      "elapsed_seconds": 2362,
+      "started_at_utc": "2026-12-07T01:28:00Z",
+      "ended_at_utc": "2026-12-07T02:07:22Z"
+    }
+  ],
+  "removed_duplicate_references": [
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_7971bb59f77e3be3",
+      "seed": 42,
+      "score": 0.4913184113554533,
+      "best_epoch": 23,
+      "epochs_completed": 35,
+      "started_at_utc": "2026-12-06T08:07:00.289310+00:00",
+      "completed_at_utc": "2026-12-06T08:09:06.440831+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json",
+      "best_checkpoint_sha256": "7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc",
+      "run_fingerprint": "763965add440d9a739d29d404e59aa972af1e7c295898b9e77c18f5f6d1cecb1",
+      "run_id": "cfg_8297a439ab5f4435_seed42",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed42/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 118,
+          "last_line": 154,
+          "started_at_log": "2026-12-06 08:07:00,349Z",
+          "completed_at_log": "2026-12-06 08:09:06,461Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "round1"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_7971bb59f77e3be3",
+      "seed": 43,
+      "score": 0.4757783691146984,
+      "best_epoch": 6,
+      "epochs_completed": 18,
+      "started_at_utc": "2026-12-06T08:33:50.789160+00:00",
+      "completed_at_utc": "2026-12-06T08:34:54.530674+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed43/selection.json",
+      "best_checkpoint_sha256": "dff64a57bb2e13b7b16fbbaf93a7fe9a53956614caf43dc2acfe95023f42289f",
+      "run_fingerprint": "48117721ae645be4da8db0fa205911fa191bc16d03a0d9ebc9530569ce381674",
+      "run_id": "cfg_8297a439ab5f4435_seed43",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed43/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 612,
+          "last_line": 631,
+          "started_at_log": "2026-12-06 08:33:50,855Z",
+          "completed_at_log": "2026-12-06 08:34:54,551Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "source_search": "patch25_v10_w2_loss_weight_search",
+      "source_id": "weights_7971bb59f77e3be3",
+      "seed": 44,
+      "score": 0.4728899130180107,
+      "best_epoch": 12,
+      "epochs_completed": 24,
+      "started_at_utc": "2026-12-06T08:34:54.576787+00:00",
+      "completed_at_utc": "2026-12-06T08:36:18.986019+00:00",
+      "selection_path": "models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed44/selection.json",
+      "best_checkpoint_sha256": "a772c4c04556a395e44705535d9f67e752951e04d01de62ef4cfeb9919f44e8e",
+      "run_fingerprint": "4b2f88973f56d65b6965257ee25eda8572a38415dd7baf5245d3a577b10e671e",
+      "run_id": "cfg_8297a439ab5f4435_seed44",
+      "canonical_selection_path": "model/runs/d256_w2/cfg_8297a439ab5f4435_seed44/legacy/selection.json",
+      "training_log_refs": [
+        {
+          "path": "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/logs/execution_20261206T080041Z_668422.log",
+          "sha256": "463900bbe0022890cfa5f68dda5158c146aa7ed798da21c1bde8a15cd581b0ad",
+          "first_line": 632,
+          "last_line": 657,
+          "started_at_log": "2026-12-06 08:34:54,634Z",
+          "completed_at_log": "2026-12-06 08:36:19,004Z",
+          "job_id": "3646472",
+          "step_id": "6",
+          "stage": "final_seeds"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "directory": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_and_external_access": "none: no test NPZ, external labels, prior model metrics or test prediction cache opened",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769",
+    "waveform_policy": "training/validation arrays cached once per invocation; no re-normalization or full-file hashing"
+  },
+  "validation": {
+    "status": "PASS",
+    "source_completion_audits_pass": true,
+    "matching_data_and_protocol": true,
+    "deduplication_verified": true,
+    "selected_local_checkpoint_hashes_verified": true,
+    "all_history_best_epochs_verified": true,
+    "all_training_logs_linked": true
+  },
+  "provenance": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "command": [
+      "/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/benchmark.py",
+      "--project-dir",
+      "/Users/s441944/Documents/ChatGPT/ML_code",
+      "--verify-checkpoints",
+      "--export-replay",
+      "hypersearch_bench/campaigns/fixed_candidate_replay"
+    ],
+    "program_sha256": "9a6cbc4e4b065fd40448ab446a90c2928c3c79c36fe45d92210e99d0aa7e563e",
+    "input_sha256": {
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/completion_validation.json": "7fd89f31cc5f77356db1a6686383e58c1a69cce3dd1fc6a8ff8fe331428371b6",
+      "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/completion_validation.json": "d3eb42c51c2f0d2403f20ac4d7bfcc15de4c7066808666d3ffb3b1ca75eed75d",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/selection.json": "faa84fe5e4d40fd58b90c8b4d325a5aee666658bcf7795b899d9934e8c99e71a",
+      "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/selection.json": "5452d31451ea88e86c26f25dfc323e572571639fdd12489dbd7f8f0bca4fbeb2",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/leaderboard.json": "64de75eaa6833f7bdb20f2a68fdfba3dda1eb6efa6bfe00a40833d2695afc2da",
+      "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/leaderboard.json": "b580686a82dd2823d5427b83f47a4db2c3c5af63846a1e618f0958ce613d226d",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round1_plan.json": "300c559fdb6d06175a94603042da7c54a1b6c1ce487af1a24cd537d8e8094538",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round1_selection.json": "bd50510f76e8d991e9efff32995a3d8b10a6cff10d53789d50e18f358b128448",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round2_plan.json": "bd605324459fd6db87fa61fe74ca1bcc9bf73d28bcbbb8a564e5003d279fed76",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round2_selection.json": "1392b8b37112a7c86938617d9c7e7646fe8bb8cbc86860bd01fbaac410471da4",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round3_plan.json": "9eed1b739783bcc7f438dcc1c3f057bc2691d9380b4ce070903b752ba2d861ab",
+      "hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/round3_selection.json": "c194af56ce070b804fe311d10998a8f510c96b2f33035f902b591b42d7d75a4e",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed42/legacy/selection.json": "956e6eec9e560f3678cbef62c77fbaee552637b8e9769ea01751bccf22d7db21",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed42/legacy/config.json": "557af877ea26940964802778e80c6d8f06061983ad8856f5585a7110bbe36c0d",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed42/legacy/history.csv": "3ba5b8a82d5c393896b1bd39f5f004b94e08ffe998f0c44c553b69dccf13a6d4",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed42/legacy/selection.json": "70cc5da03c0411c4be026091d619b7d20a9f670f814cdde9c6d710b17defd9e6",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed42/legacy/config.json": "2e0c0d6d88f6ccefa1928856dbcbb5a9a9a2604d6aadcec736c1b157cf206e01",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed42/legacy/history.csv": "15bd0e1dad10178586b5970faedacfa5bd539e4f5465c3b3727eb250702faabc",
+      "model/runs/d256_w2/cfg_5d2f90f38f0205cb_seed42/legacy/selection.json": "c244a84c17de4df902ce02bde767e0afe4d702d60d1039ca7703757a05476ccd",
+      "model/runs/d256_w2/cfg_5d2f90f38f0205cb_seed42/legacy/config.json": "c8d144c726f6fff53677f490a9d3dca4283be3b4dfccd4e91d662fc30708687c",
+      "model/runs/d256_w2/cfg_5d2f90f38f0205cb_seed42/legacy/history.csv": "4fa32f5ac8b853eafb50dc9ef0a4d348ea6d5caee4274b449f3e97d418f66eab",
+      "model/runs/d256_w2/cfg_a0f2128be4fbc2ee_seed42/legacy/selection.json": "275eb04ab6dc234ac54a435295f2b90a4eac036e73c067e015ea87799c43e5be",
+      "model/runs/d256_w2/cfg_a0f2128be4fbc2ee_seed42/legacy/config.json": "77dfd72c3441b5b61bb48ef0d3d08b181595c6f63525e85ea399b9fc0d83a803",
+      "model/runs/d256_w2/cfg_a0f2128be4fbc2ee_seed42/legacy/history.csv": "18fcd219d349b9e8857899e73167214fd4a4267d07fb68c1913c2e03ee550df4",
+      "model/runs/d256_w2/cfg_1b7757e643a8da21_seed42/legacy/selection.json": "bef797e6ea60930a23e8b16a6e74ad909e5b90843ef813e6408f99e89ae99908",
+      "model/runs/d256_w2/cfg_1b7757e643a8da21_seed42/legacy/config.json": "d1c3ffa747555d9e848ad5dcc1292f396c91ed72213b68fae89d61006541359b",
+      "model/runs/d256_w2/cfg_1b7757e643a8da21_seed42/legacy/history.csv": "2612b13a21d53e4f189fbff8a92a853b603048b4f1f1ab5b542e72360a53cf15",
+      "model/runs/d256_w2/cfg_c113a09539d6c0e3_seed42/legacy/selection.json": "9fa5cd5601fe90e803ed286748585b34656c124315627b16ff78c632ba191bc8",
+      "model/runs/d256_w2/cfg_c113a09539d6c0e3_seed42/legacy/config.json": "acb62a3e9c73eca3f1b5cd12a2cbb51128d09406354989e04b014f203e3abd84",
+      "model/runs/d256_w2/cfg_c113a09539d6c0e3_seed42/legacy/history.csv": "53071c4b7f592473dcb2d6803ed1eca9baf79bb80a52d24e25578f6b38586810",
+      "model/runs/d256_w2/cfg_e090e0f2fa1d0874_seed42/legacy/selection.json": "8cb77949e9612d5b9ef2dc471b1dfe90d679b7b2c626a51c631f32123113c8a1",
+      "model/runs/d256_w2/cfg_e090e0f2fa1d0874_seed42/legacy/config.json": "4501131af00798914eddfb06a6da8a0b1e3e7f4bffa8cfdb6146325cb000edcb",
+      "model/runs/d256_w2/cfg_e090e0f2fa1d0874_seed42/legacy/history.csv": "c5aabb1c20289ca6b912b7180e6a9358f981c144a2712fdbeb18a48cf0317c78",
+      "model/runs/d256_w2/cfg_7d92c6e20a03a038_seed42/legacy/selection.json": "a838621a5160362d92e1dc8a100ed089de79a8878bcd0593df6163d9bd09a956",
+      "model/runs/d256_w2/cfg_7d92c6e20a03a038_seed42/legacy/config.json": "7ddea749cb75c0976c9066ca561910a31059d243c27162f6e3a91fe0ea82e425",
+      "model/runs/d256_w2/cfg_7d92c6e20a03a038_seed42/legacy/history.csv": "953ffdcde086b9536033351f34d0666fefb73864e336100196d7acb3f23bc152",
+      "model/runs/d256_w2/cfg_6235ae681436d78b_seed42/legacy/selection.json": "fa662a154a468a7729c12c6e26f232cb52f9c02e51c6e74cd8401ab265fa313b",
+      "model/runs/d256_w2/cfg_6235ae681436d78b_seed42/legacy/config.json": "b1cb29fe13b879404e5173001fc91f06beea809d28c9fdd8271bdea4ddee298a",
+      "model/runs/d256_w2/cfg_6235ae681436d78b_seed42/legacy/history.csv": "bc94562c0fc19324da0cc4c732669291aaab053ca7bfd59da58b043847b8dfde",
+      "model/runs/d256_w2/cfg_90d228f2a98e462e_seed42/legacy/selection.json": "0ebd832d2ffaabd6fcdf811cacdbcf5d43460b26898c50f5186dcdea33119a60",
+      "model/runs/d256_w2/cfg_90d228f2a98e462e_seed42/legacy/config.json": "f40d2a6a68ae4c5045ff4b4860c33efc6977f91738d1993f275c2ad30d84025f",
+      "model/runs/d256_w2/cfg_90d228f2a98e462e_seed42/legacy/history.csv": "648fdfd8f6d5e1f15b390a6c39ef2aff5f1c81f0caf1598c78b075645f1ea49c",
+      "model/runs/d256_w2/cfg_18ca73bdd1124d02_seed42/legacy/selection.json": "bf038c86e46d72836bee250bf5d81788a99735ca6e616d50b963c2679cae230f",
+      "model/runs/d256_w2/cfg_18ca73bdd1124d02_seed42/legacy/config.json": "58bfd581451ccd43c1041fda84234708a6d307947fd802fa80dbcbf0f709690f",
+      "model/runs/d256_w2/cfg_18ca73bdd1124d02_seed42/legacy/history.csv": "e50dca2fb63bc7fb278055cb0693373d9b1551c3c1e8d86a730e1d024cf5ca6d",
+      "model/runs/d256_w2/cfg_0001889c5faff33d_seed42/legacy/selection.json": "78acb680743323adbcd5b704655ea875d38cea5b6a32e04d50a9c9e8b6c27df4",
+      "model/runs/d256_w2/cfg_0001889c5faff33d_seed42/legacy/config.json": "d2ee0a52fd5adef2b8acff2d71e789a5a789f5f0c57a5a2a5f111d1dd8f22af3",
+      "model/runs/d256_w2/cfg_0001889c5faff33d_seed42/legacy/history.csv": "9c7dfa50f71b1a370afedfa6622c788417fb2b9ac952e3f5e83ccbbf7b70c281",
+      "model/runs/d256_w2/cfg_a5be217e74f4f281_seed42/legacy/selection.json": "03351b97b18f3b1fdbebfa68cb53673b0c74ef2e137456280b04497f7f66e887",
+      "model/runs/d256_w2/cfg_a5be217e74f4f281_seed42/legacy/config.json": "d06d601e976a1947808706c50f4c3d69d906eec55735361efb6f5a32464e0798",
+      "model/runs/d256_w2/cfg_a5be217e74f4f281_seed42/legacy/history.csv": "de4dd4eb25265e887318512184457317fbd7eef970dcc4c25829ab82a2753c02",
+      "model/runs/d256_w2/cfg_5d69aec3a5765897_seed42/legacy/selection.json": "fc0ffdc1974e7dd2ee0159f042fec84372270dd2117ce7b383931eac52b268b5",
+      "model/runs/d256_w2/cfg_5d69aec3a5765897_seed42/legacy/config.json": "c30bbf2f6ca76d5745c88567c1ce7acf9d13bb3177e4524a4071b1788a664706",
+      "model/runs/d256_w2/cfg_5d69aec3a5765897_seed42/legacy/history.csv": "4c472211812e59dc4e2595c58c8522ed56a292c856e320b8f6ba5e1323915645",
+      "model/runs/d256_w2/cfg_070397437a4852c6_seed42/legacy/selection.json": "cc477338517cb36b0f2c28c611f3e2f47b24f318b070b7c4530125afe9a6ef7a",
+      "model/runs/d256_w2/cfg_070397437a4852c6_seed42/legacy/config.json": "52d5f43e2f890214990c630d46cc2b477c39f25d59cd4935b87b8f8fe493103f",
+      "model/runs/d256_w2/cfg_070397437a4852c6_seed42/legacy/history.csv": "7c10d678adf452b33ddd2cefd2c61af52fed7db6d5dbc91d7dc2e3ce8b804373",
+      "model/runs/d256_w2/cfg_ded915165ac8c627_seed42/legacy/selection.json": "d4b0ffe1478f3d251cef39309f07c9f371d6a635fdfe2aa3f1cab761749c1fe7",
+      "model/runs/d256_w2/cfg_ded915165ac8c627_seed42/legacy/config.json": "54f522bf04619dcfd2fe953368ddae739a199dba90d7e7e485a517a0383a58d2",
+      "model/runs/d256_w2/cfg_ded915165ac8c627_seed42/legacy/history.csv": "83e5347f9359aa0977bf15921de7193fac3625ed2563d41625474ff39d6691fd",
+      "model/runs/d256_w2/cfg_f550bc21e54dbc56_seed42/legacy/selection.json": "faf7076d628d30a14d0a11e94070599b59b799139d3c5d33f02a14414116f508",
+      "model/runs/d256_w2/cfg_f550bc21e54dbc56_seed42/legacy/config.json": "b9b81f0475fd84394371f1f39891b3fa77872a4f27850bd6167285a7f66542c0",
+      "model/runs/d256_w2/cfg_f550bc21e54dbc56_seed42/legacy/history.csv": "ed725c2cb77ac1a21e159841c7f4daee202afadc3cda637ef012f44c2695b083",
+      "model/runs/d256_w2/cfg_2ba4dec1c2cdb3bb_seed42/legacy/selection.json": "76c0a25e70ea1c2afa99f350122a22e13c3b6d13b5cfa571763adb3fa14f0621",
+      "model/runs/d256_w2/cfg_2ba4dec1c2cdb3bb_seed42/legacy/config.json": "daf90f09b1f2887c2abbee69508e437b278db936242d439b8cca8d288eff7d75",
+      "model/runs/d256_w2/cfg_2ba4dec1c2cdb3bb_seed42/legacy/history.csv": "e49ec1bfb1476b9fc9200e0cf4bce65b8f08a9f7b1a63ee5f41c67ee911259e1",
+      "model/runs/d256_w2/cfg_46768416a352e011_seed42/legacy/selection.json": "f1a6adff28ed72d40f2bf301be8ee2d198ae1ef94bf9307cad57b41d2d38d3e4",
+      "model/runs/d256_w2/cfg_46768416a352e011_seed42/legacy/config.json": "f402b9194ff05c15c1a7aa55415b37682fa1e6a3b88d6a16d68dcf15cbf05dc1",
+      "model/runs/d256_w2/cfg_46768416a352e011_seed42/legacy/history.csv": "ac17c9ad376f9df904032274e2cc9321a9d3b343658221b4f4267dc4ec800fdd",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed43/legacy/selection.json": "eebca0c1505fc2d4fb06cd1ad13e0c7edf202afd9020e1061b179277b1dd8839",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed43/legacy/config.json": "915a9f0e2430c346aa50fa7f521a62cb518ab011989a596b800ad7fc8f9d0e6e",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed43/legacy/history.csv": "d239bc41acb06711b0254b4f30a380b95ab7f0b7ee0b28c140a266fcf8586dce",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed43/legacy/selection.json": "7bf01c84f60a26fca38325da147f0b41202968a5f5544ae1ffbf04958e8c9ece",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed43/legacy/config.json": "79d1e4d311742ac887d3e0aa5e41164ef85fa1823d7b31a0abd6c1ed067a023b",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed43/legacy/history.csv": "4463baf836e8b108e198674803e5a87318d737e11e6adc4db84f2cff29d73312",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed44/legacy/selection.json": "547f2d35e5916ddcb0fabc897ec61c24758d0d51ff586f91c44bc493311d21b1",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed44/legacy/config.json": "f13bf609bcf2b319c31626abc3973d4e0c1a045489add36af8554dc26107a44a",
+      "model/runs/d256_w2/cfg_afff05395cea14c7_seed44/legacy/history.csv": "54bdd4fdb2a42e386e921853156bb2237c1f0c5b78e1b84b547688b4a5555b85",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed44/legacy/selection.json": "aa88670412e44110e5f3e5a299075cae0473e3c2909acad3a407777f212d82a9",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed44/legacy/config.json": "9f08b33033226851fc417c967b8a36bd3020624e59a5c350a597bd9545e09a5a",
+      "model/runs/d256_w2/cfg_8297a439ab5f4435_seed44/legacy/history.csv": "ff9dc07eb7247ffcb4abd220182f613d1a3791d9343f7358fc9c01557b238f23",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/selection.json": "d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/config.json": "59f7f6967d0f726d031ac688a2bd568cc053a5365f88a4d0d3ef3adcd414f05a",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed42/legacy/history.csv": "9234479e6eef02c4cca5e24cd2f76c284ea10143c6a5cce75c07914695c316a4",
+      "model/runs/d256_w2/weights_c688691138e03db3_seed42/legacy/selection.json": "f0cc4aa7277ea66cdafaea346bdf34dfe6d18386c9caed57524794eed1c4b369",
+      "model/runs/d256_w2/weights_c688691138e03db3_seed42/legacy/config.json": "40818a7162d292a268b6fa4604090c734a33c9feb0fc4856d075b9d3bf5fa7ce",
+      "model/runs/d256_w2/weights_c688691138e03db3_seed42/legacy/history.csv": "0442b7fc4c12c96e662169d131c4923ace2f832f8786e70d1a23c1ba63bb2419",
+      "model/runs/d256_w2/weights_9b136c77ada30866_seed42/legacy/selection.json": "1f372033eed4f5ae673514025d6d91b020fc25afc442cfc5793ee9d1317f6e6a",
+      "model/runs/d256_w2/weights_9b136c77ada30866_seed42/legacy/config.json": "4f6df818c3cd0b00ef8afe40f2f63940f953f03808470a4aabebf5c6b27197c6",
+      "model/runs/d256_w2/weights_9b136c77ada30866_seed42/legacy/history.csv": "ead7de7adf852b2b1d2f41917505bafac4226be39db29721ee7e0fbf389e9a71",
+      "model/runs/d256_w2/weights_b536e371f600d218_seed42/legacy/selection.json": "bd4947216c8003441bc449ae5b1ab0c84a332465cd743b8a99bef90e647739e3",
+      "model/runs/d256_w2/weights_b536e371f600d218_seed42/legacy/config.json": "a67a9810b245f34be6ffe22406d1eefbf539001259572b959637e00aeaf1e0a6",
+      "model/runs/d256_w2/weights_b536e371f600d218_seed42/legacy/history.csv": "c481deeafdea8180fd69fbdbbf9261aff45f43278cd8cde1c369da39c6286ebd",
+      "model/runs/d256_w2/weights_e229d384ba748416_seed42/legacy/selection.json": "27ab60b4f40dee0fd35206eecae618279b068ee6e998bb8edb1f31948dac72c1",
+      "model/runs/d256_w2/weights_e229d384ba748416_seed42/legacy/config.json": "672afd219acd9fed467236219878ae96e398eacf02857662c8e6916b3b96d220",
+      "model/runs/d256_w2/weights_e229d384ba748416_seed42/legacy/history.csv": "90c4f04eacd65049e08c28af3a76fae68b333e7a631ce308f57aecf17d608b49",
+      "model/runs/d256_w2/weights_243f4e6fcd6fe10c_seed42/legacy/selection.json": "69fba448f53c87f2a2a945e2af972e8d407a3d34b164fb148ca23ca135f89f56",
+      "model/runs/d256_w2/weights_243f4e6fcd6fe10c_seed42/legacy/config.json": "66b6264856cedcf544f1d2b74eb8868a8baee0aa9bb3a166d2e94d4f27fc760b",
+      "model/runs/d256_w2/weights_243f4e6fcd6fe10c_seed42/legacy/history.csv": "bfd5a995c3af33571ee8cddd3ac4c6404fbd57c872a7cb9215c349e66ff407df",
+      "model/runs/d256_w2/weights_ea93111845c8a35b_seed42/legacy/selection.json": "c4697bf6e959ee102badd7040dfde3b97ed57db0cdd888e49bb0cb259c110a0b",
+      "model/runs/d256_w2/weights_ea93111845c8a35b_seed42/legacy/config.json": "0ee90ed7d5575e334550de46fe51c88ae76bace643925f5312754b45a1c4480a",
+      "model/runs/d256_w2/weights_ea93111845c8a35b_seed42/legacy/history.csv": "e5c2761ef0f6e693297a6b1e9ca34095baf01168e2387f356c8cb90ed24f18af",
+      "model/runs/d256_w2/weights_9f63eaae9141743d_seed42/legacy/selection.json": "55a2aa91b90580f02ddefa80d802d4ea4a3d726cafa8cbdfe423aa03abe4495e",
+      "model/runs/d256_w2/weights_9f63eaae9141743d_seed42/legacy/config.json": "6a4133ec7d874a25ba3e32a48e050e81c8007f45410bb2c5a4e56c65aaf99e37",
+      "model/runs/d256_w2/weights_9f63eaae9141743d_seed42/legacy/history.csv": "be15dbc8e1a65609f5ddd8a29c4c2c9d730b5bc4ec30877587d2c222824a0b2d",
+      "model/runs/d256_w2/weights_7a2a15fe40507c28_seed42/legacy/selection.json": "b900f5ee1ae357829bd900d618614d9db34fc127764d4eb9863eeac8d22a8b0f",
+      "model/runs/d256_w2/weights_7a2a15fe40507c28_seed42/legacy/config.json": "579f8d87c45fc41eb9de8f585868c08da06e0621cc02c4112424b5dae7fef351",
+      "model/runs/d256_w2/weights_7a2a15fe40507c28_seed42/legacy/history.csv": "c862f5d6322d02534095732c3a461b547ad5cce58818fa4ff75f8c5783cf20ec",
+      "model/runs/d256_w2/weights_825d0237e53c6c14_seed42/legacy/selection.json": "c8276e888d32526fead7a22a2cbd337e30f1c625097f24ac4b0b63e10644e4d4",
+      "model/runs/d256_w2/weights_825d0237e53c6c14_seed42/legacy/config.json": "c8b470b1cd1df4fcb108f3043e9ae5794e0e97da93783eefbface2142fa0e910",
+      "model/runs/d256_w2/weights_825d0237e53c6c14_seed42/legacy/history.csv": "4b7789b6a9865a0d8429b403cba53f34bed8db3d15f06b82d73bd011a8d774fd",
+      "model/runs/d256_w2/weights_60f2a6a420be4352_seed42/legacy/selection.json": "38b61839df076648014b96990108d59bdf70e35f162e474cca5bd234f0ea8f8a",
+      "model/runs/d256_w2/weights_60f2a6a420be4352_seed42/legacy/config.json": "04d0f3029cade013c5b1d52bd3c9534f6dadf55ee159bc05d594f38266b93355",
+      "model/runs/d256_w2/weights_60f2a6a420be4352_seed42/legacy/history.csv": "31fe8b51753aba953856e4448e37d43ca96c6982fee28c68d4940a23d62fec65",
+      "model/runs/d256_w2/weights_86851292e07192dd_seed42/legacy/selection.json": "5615f40aa6e68f37cc4d9eb34869f839f6a89817c1e1503d789a959702526c89",
+      "model/runs/d256_w2/weights_86851292e07192dd_seed42/legacy/config.json": "bce254ff61d1887fe732f3c9f88432ba15396accb78c8f55ea2e27947dc0cc5e",
+      "model/runs/d256_w2/weights_86851292e07192dd_seed42/legacy/history.csv": "58678d80163c7084e4fb899ff92835625ba4e439d0e12617bb60f5452ca1f6ca",
+      "model/runs/d256_w2/weights_8a8372b4f118ac6e_seed42/legacy/selection.json": "dd8984f0833b3401fc8e1995302a281df36100e59285f7c81606eff424e04e32",
+      "model/runs/d256_w2/weights_8a8372b4f118ac6e_seed42/legacy/config.json": "a746a22951706b62950f33176e112866e691c7d92a026c86ea720a1a33beabbc",
+      "model/runs/d256_w2/weights_8a8372b4f118ac6e_seed42/legacy/history.csv": "33319311b366c25b0238062e06b28469724e76c6b067d8c2dbccb556411b193a",
+      "model/runs/d256_w2/weights_2a5332cd173b3587_seed42/legacy/selection.json": "97022aad0975293d6137657a4499115bc510d817a39e70e6622174aab99834a8",
+      "model/runs/d256_w2/weights_2a5332cd173b3587_seed42/legacy/config.json": "655d73e1afb5bcfa57353ddece8b8781eb0aea7cced2049b75dcc33a61205374",
+      "model/runs/d256_w2/weights_2a5332cd173b3587_seed42/legacy/history.csv": "75dfe9d3d82194c0595ae19bb575794c917fc2d6510e7e52501c96000855eead",
+      "model/runs/d256_w2/weights_11cfeb7d1a36a092_seed42/legacy/selection.json": "0df850f0d7bfeeaecc64e82cb51c846eb57d0d3000ff76346c7671a15579a4c5",
+      "model/runs/d256_w2/weights_11cfeb7d1a36a092_seed42/legacy/config.json": "96a343611d010ca6422ef1573aaa2125629552552270cd142bbb24b249ad91c1",
+      "model/runs/d256_w2/weights_11cfeb7d1a36a092_seed42/legacy/history.csv": "e0c73c6c2094d80954036c4d8db4ba90d6ccd3fd8ec0b60e2a20ce11e4579fa8",
+      "model/runs/d256_w2/weights_fd163e581ca5f05d_seed42/legacy/selection.json": "54da0c4d51e42a3034d3df2f6ecfc88b56e6723933bdab23281efe5b3f1806ba",
+      "model/runs/d256_w2/weights_fd163e581ca5f05d_seed42/legacy/config.json": "bc28f281142dbdf760bbb0c84172bf6627c40058475fb9a76014dfba52abc9a2",
+      "model/runs/d256_w2/weights_fd163e581ca5f05d_seed42/legacy/history.csv": "d01a631ccd85f45dda055266eadf5dbccb8d05ce4f6c69cd05b711eea155aaa9",
+      "model/runs/d256_w2/weights_026d840bfb303811_seed42/legacy/selection.json": "1dd11943aff4433c92fe7395e89a7f2ada6a7e732fb03034a585ae901ff3f9bd",
+      "model/runs/d256_w2/weights_026d840bfb303811_seed42/legacy/config.json": "0a8bfefefb5e20023be25b7a9d44a303e5ff053a2f55dfce7a406885a3b70445",
+      "model/runs/d256_w2/weights_026d840bfb303811_seed42/legacy/history.csv": "b1ed5bb49c95e8539ea920b36f5fb3f337ff2a7974eb2dbcd069ab8f00e13d16",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/selection.json": "f00258145524304e52afb0493214bdf709ead8034fe7facfdc2d464ef027c7ca",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/config.json": "6a9e185432bf9e60d80851f8a9a483a3f390bca410158c7ecdc6dc06b0918353",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed43/legacy/history.csv": "36074f32a23a98f97c0c1adceb7d33bb0c9ff22baec82b69865671d11dd1e316",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/selection.json": "7350073a63f4517a5a4212b5d0109e8732db82f16148413f0840e318012f631b",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/config.json": "1a331023e3cff2f8fea105810a817784b7fdb7dddd4d433a0d6ea5e2ce2502df",
+      "model/runs/d256_w2/weights_5a508720514921fd_seed44/legacy/history.csv": "bf2e7256c5d9b1db5f7960522264cef2fc9b3582d9e49242f8887ddff089ea4a",
+      "hypersearch_bench/campaigns/patch25_v10_w2_loss_weight_search/frozen/seed42_selection.json": "92c1f385ca18baec1e42f3e52f8f25f1ff8663e02dcbb865fc56c4736cd39e8f"
+    },
+    "artifact_mapping_sha256": "68aca5db1ee62695258fd00b686c2d2c7d3198e6c59b6e129d47c0cb8367b90a",
+    "log_index_sha256": "0b3a73bb9d8b6233420ad16216a4c442df160ddc618ff1e38759254f7e044bd2"
+  }
+}

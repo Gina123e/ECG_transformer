@@ -1,0 +1,11 @@
+ATTEMPT_001 FAILED: system Python lacks hashlib.file_digest (Python <3.11). No input changed. Partial copy safely overwritten on retry; retry uses streaming hashlib.sha256. EXIT_STATUS=1
+ATTEMPT_002 START_UTC=2026-12-07T05:27:03.942705+00:00
+COMMAND=Python stdlib byte-preserving copy of search campaign metadata/source snapshots/logs excluding trials; copy historical reports; parse TRIAL_START/TRIAL_COMPLETE into 1-based inclusive log spans
+INPUTS=models/results/patch25_v10_w2_{weighted,loss_weight}_search; models/logs/*v10_w2_weighted_search*; 3_benchmarking/d256_w2_hyperparameter_benchmark*
+OUTPUTS=hypersearch_bench/campaigns; hypersearch_bench/reports/historical
+JOB_ID=local CPU_THREADS=1 GPU=none
+PYTHON=3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)]
+FILES_COPIED=90 LOG_MAPPED_RUNS=42
+All copied files SHA256 matched originals; no input changed.
+END_UTC=2026-12-07T05:27:04.039079+00:00 EXIT_STATUS=0

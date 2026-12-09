@@ -1,0 +1,125 @@
+START_UTC=2026-12-07T10:19:16Z HOST=v330-004.ls6.tacc.utexas.edu JOB_ID=3648681 STEP_ID=20
+RESOURCES=1 CPU; GPU=0; threads=1; time_limit=9min; synthetic fixtures only
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/model/reports/validation/synthetic_20261207T101916Z_3648681_20_2608359.log
+WRAPPER_COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/tests/validate.slurm test_ptbxl_official.py 
+ENVIRONMENT={"cpu_threads": 1, "cuda_available": false, "cuda_runtime": "12.6", "numpy": "2.2.5", "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "resources": {"CUDA_VISIBLE_DEVICES": "-1", "ECG_TEST_DEVICE": "cpu", "ECG_TEST_THREADS": "1", "OMP_NUM_THREADS": "1", "SLURM_CPUS_PER_TASK": "1", "SLURM_JOB_ID": "3648681", "SLURM_JOB_PARTITION": "gpu-a100-small", "SLURM_NODELIST": "v330-004", "SLURM_STEP_ID": "20"}, "sklearn": "1.9.1", "torch": "2.8.0+cu126"}
+GIT_REVISION=unavailable; file SHA256 below is authoritative
+SHA256=f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383 FILE=tests/validate.slurm
+SHA256=4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c FILE=model/train.py
+SHA256=26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e FILE=model/common/protocol.py
+SHA256=ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185 FILE=hypersearch_bench/campaigns/patch25_v10_w2_weighted_search/frozen/source_snapshot/search_patch25_v10_w2_weighted.py
+SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 FILE=model/architectures/__init__.py
+SHA256=29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd FILE=model/architectures/baselines.py
+SHA256=7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29 FILE=model/architectures/cnn_transformer_nope.py
+SHA256=ed032b0ab7bb6a300d1fe89a82f6103eea75ad4da7861de0c882a5947f623c26 FILE=model/architectures/d256_configurable.py
+SHA256=3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8 FILE=model/architectures/main_model_v2.py
+SHA256=b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61 FILE=model/architectures/main_model_v2_search.py
+SHA256=f44b9bfb01430bae49d285616c54040cc57b0b72e77942a5d84e94d48eee1540 FILE=model/architectures/patch25_transformer.py
+SHA256=4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6 FILE=model/architectures/patch25_transformer_v10.py
+SHA256=d4ed27a338768d1329e52328c854f722e845d37f961d14e6dd3ef8e03c015f60 FILE=model/architectures/patch25_transformer_v11.py
+SHA256=1049281e82d5fa4cde4945a1a131294986885f1f346942a9c481cded604f7f8d FILE=model/architectures/patch25_transformer_v2.py
+SHA256=cd715e7e2d08ec674919c83336f094cc3a3ae8e47faaf0c9b4b8030273bdbec5 FILE=model/architectures/patch25_transformer_v3.py
+SHA256=0e6876ccbfaedd4425439cd23405429bae9882ee90fc09e8e771cb01edbf42f3 FILE=model/architectures/patch25_transformer_v4.py
+SHA256=94834bbeadf32bae179b9b265ba01d2f6a01dafeb2e56413275368523e4ca7d9 FILE=model/architectures/patch25_transformer_v5.py
+SHA256=694956ef209f909491f6c232e703dd6dd2751ae26b28d3f8af68411c9fcef484 FILE=model/architectures/patch25_transformer_v6.py
+SHA256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a FILE=model/architectures/patch25_transformer_v7.py
+SHA256=78fe6c0dcddf616ee380e0a4357092ce3d2d08592c0640e1f1e762ff47aa7518 FILE=model/architectures/patch_transformer_v8.py
+SHA256=3ca935f9d02e22e1d313f58f0c482691348979b0d215d4a8ebb0bb1d3b9338c8 FILE=model/architectures/patch_transformer_v9.py
+SHA256=50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382 FILE=model/architectures/ptbxl_official.py
+SHA256=c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9 FILE=model/architectures/reference_transformer.py
+SHA256=28786535538a73ec33428db973e0b1cf7fcf01afb5ba86fca2b66a644e039030 FILE=model/architectures/token_scale_transformer.py
+SHA256=4bf30ffd0212b2fe25f3b0ba079c44bb7dc64c13ab4d4e4af4760f2f43b4f4c5 FILE=model/configs/alternatives/d128_w2_cap5.yaml
+SHA256=ca8e90e3c8bfee347351847c1e577a0bb790f5be03f68df3eea4437f718f6f42 FILE=model/configs/alternatives/d256_global.yaml
+SHA256=da9c8580f80c1b90a43fe8ebdc7565d3744f7c83a7adb12b5d0506c6698b29c8 FILE=model/configs/alternatives/d256_w1.yaml
+SHA256=d40bdc08e4f914655fa2971cbd57ba31cbada7203dc57518e0eceaf0d8c41fa8 FILE=model/configs/alternatives/d256_w10.yaml
+SHA256=f928aa126c663895a766d16c020d05cdb75334c8edb09bb22ff28cf409261672 FILE=model/configs/alternatives/d256_w5.yaml
+SHA256=9f66827184dfd90a800bcd4127547f5e5aa1dddaf153398899168b16b5faf3d3 FILE=model/configs/alternatives/multiscale_d128_cls.yaml
+SHA256=124724089b1513660baef503b5e9788d82cc44fec7889e73fe2f3d268474e6f1 FILE=model/configs/alternatives/multiscale_d128_mean.yaml
+SHA256=ded8ec53abaebb530e3b6056b9425e7dbb851833ab5b450ba4c7463a4bc0178f FILE=model/configs/alternatives/v0_nope.yaml
+SHA256=511fda5e774c923e73e0d0e427d334c841c4c2150f5739600e49192ec243712c FILE=model/configs/alternatives/v0_reference_pe.yaml
+SHA256=b648cf82c375c6fad126195a299be0b629450603b990e196b14ef2c598dc3fe1 FILE=model/configs/alternatives/v10_frequency_weighted_w2.yaml
+SHA256=54e5d63ba28d0ea166824ea7769297d379491b8f350cfeb1687454d4f1c51dfa FILE=model/configs/alternatives/v10_unweighted_w2.yaml
+SHA256=2d0033f36f0d289c33c035300619a189370ecb8bb89aae5421ebb4bc04fa6a82 FILE=model/configs/alternatives/v1_cls_mean.yaml
+SHA256=647ac4a946d4e9182ac822696f2ed1d1a07e9c7219532f5905620948171d36cc FILE=model/configs/alternatives/v2_cls_attention.yaml
+SHA256=b123688919c0c24d5ad66fff3e936e7fa55daf88ed3155c5448f696fd8ebf8aa FILE=model/configs/alternatives/v3_nope.yaml
+SHA256=c718228665bc82f5a8c71563bfb94dbb4ef3d3ffb06e0f7b22faef7e72deaa05 FILE=model/configs/alternatives/v4_d160.yaml
+SHA256=55ffa1707d74993688a116ad08ab55d0cc7b9fd223deade5200094aea5909bdc FILE=model/configs/alternatives/v5_four_layers.yaml
+SHA256=1e90283eb475d59be94d1a30bce921814ac56b2bc62ace589aa00e6b4a498d7f FILE=model/configs/alternatives/v6_patch_fusion.yaml
+SHA256=c5f775716009ffe192ee2ae65b688550a4858778bd7afe27ec19041d6636612c FILE=model/configs/alternatives/v7_cls_max.yaml
+SHA256=e30f54244dcc5e082b1d18f0f3ee0b026e5def2322dc46555ccf06a21ca1758d FILE=model/configs/alternatives/v7_gaussian.yaml
+SHA256=f568ced55edce5a5414c2d33ec133ddf92fb4819f02eb39edbd253297c3ff74f FILE=model/configs/alternatives/v8_p15.yaml
+SHA256=425979f4a691100844f938f6e1e6f29f35006fd19d0fe4fcf5f9a58947fd0516 FILE=model/configs/alternatives/v8_p20.yaml
+SHA256=9f8eac1f0f1d98194fc3425f355dfe67cd9826f67fbdbcad801f3231207ba98c FILE=model/configs/alternatives/v9_p30.yaml
+SHA256=21dff844daea688efde6eebf27dbd49dd40de9cab08df135de36a963f4e0483a FILE=model/configs/alternatives/v9_p40.yaml
+SHA256=6fd367298ac3e1b7b5da3ee433daf9feb0017dfb344de372cf42c5f1475a7735 FILE=model/configs/alternatives/v9_p50.yaml
+SHA256=3203d5e910dfface069f536b14d61b9f156a316be488aaeed4f6c1a599cb0e10 FILE=model/configs/baselines/bilstm.yaml
+SHA256=7e0ffa0d77ffe457468c8d514354c1c047845861915fd29bb29ebe7079211435 FILE=model/configs/baselines/bilstm_main_v2_best_seed44.yaml
+SHA256=11646f1464db7315a9879768a90a3d0e6776401dc98908530518c25d4848d3ce FILE=model/configs/baselines/bilstm_main_v2_trainloss_best.yaml
+SHA256=cc2ba9965a1c735938b0473fcbf41093c1908df3d5deb579931e27cf4b800b21 FILE=model/configs/baselines/resnet.yaml
+SHA256=5b9c1dd25cf4a779b330e7660d64f7a5e96cce42da49951438fe6accf0f71621 FILE=model/configs/baselines/resnet_main_v2_best_seed44.yaml
+SHA256=d714fd318af66e318ae072501580a4f7c410b83ddefce14e4f8adbd6260ac0fa FILE=model/configs/baselines/resnet_main_v2_trainloss_best.yaml
+SHA256=38d75963f866eff0cec1dd3daa6d953f8c25458bb7d1f66f3286dcaa2044bf95 FILE=model/configs/main_d256_w2.yaml
+SHA256=02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721 FILE=model/configs/main_v2.yaml
+SHA256=7bee6935db2d20ad7e9fcfe60e9177d7df8df10b776f2f299bbf9c4a9bf14a00 FILE=model/configs/main_v2_best.yaml
+SHA256=7394ab8ec16ad0980a5630c075070400a9bcf556c4121d93dfa7a04875e9b755 FILE=model/configs/main_v2_loss_earlystop.yaml
+SHA256=5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0 FILE=model/configs/main_v2_trainloss_best.yaml
+SHA256=86fb128437d25cf4fad79701b268b53269753d3024746b650716bba8b677d0c8 FILE=model/configs/training_profiles/matched_main_v1.yaml
+SHA256=c7085c0ec0d8b18a903a41eede14eef6a2bd21c546eb2b4e7b03b4a2edfdf2aa FILE=tests/test_hypersearch.py
+SHA256=9f479a8cb18e86df851c25080ad64fdcaea1db9e4d8acd3774f2103c44895df7 FILE=tests/test_main_model_v2.py
+SHA256=e41d435ec8369fc8c3b89dd5b18f2569193fae71aecf1ba1dfc97d1250815c4b FILE=tests/test_main_v2_search.py
+SHA256=616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5 FILE=tests/test_ptbxl_official.py
+SHA256=7ca01738f83fc4f9108917314fb6a864f1a61cf6395005c5c2e46e1fb0b2e71f FILE=tests/test_repository.py
+SHA256=c8930c88fbb855c2a5f485916c705f1766863ad08ed9aa8f5213d11ec7f22673 FILE=tests/test_sequential_search.py
+SHA256=983f2a2e3cbee348b642cfac6d5272e4eabee7f2bd0f91257bbfa190575f8cf7 FILE=tests/test_training.py
+TEST_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -m unittest discover -s tests -p test_ptbxl_official.py -v 
+PTBXL_OFFICIAL_EVIDENCE={"adapter_sha256": "50e633f13be703dfc7bf0524414d33805d0bbad34cc2fc45c8f651c821a5b382", "device": "cpu", "frozen_port_sha256": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd", "input_kind": "synthetic; no dataset or training checkpoint access", "kind": "environment", "mkldnn_enabled": true, "numerical_atol": 2e-06, "numerical_rtol": 2e-05, "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28", "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "source_manifest_sha256": "f3a0841e870b2b3f69c04be9ad011386051bb765b50d523c3858be7b94f26b4c", "test_sha256": "616079d52bcce9e8759a06b3f07f1b0f42bf06be34f4cda5b9045c10fff9f7d5", "threads": 1, "torch": "2.8.0+cu126", "update_atol": 1e-07, "update_rtol": 1e-06, "upstream_commit": "cdbf4e66d7e57d9b6a2657b6024716212b8d0afa"}
+test_01_sources_and_actual_official_constructors (test_ptbxl_official.OfficialPTBXLContracts.test_01_sources_and_actual_official_constructors) ... PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "fastai_v1/LICENSE", "sha256": "f586cb64edd3544ca004eddb59ad56c00e769025cdee871fb234c4282741edcc", "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/LICENSE"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "fastai_v1/fastai/core.py", "sha256": "0ddeeb2d92175829d4e924a238b2dfa807cf9644d91528b24c32c5d19c936acf", "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/fastai/core.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "fastai_v1/fastai/layers.py", "sha256": "516bf0c5dccd98e136f259afc5eb0dcab2546d1d949fb05ff8d2dd8a28a37cec", "url": "https://raw.githubusercontent.com/fastai/fastai1/1.0.61/fastai/layers.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/LICENSE", "sha256": "e6578626d3157e87fe844beb4ac72eb7703b075a6d9cbfaf968a61cade89d803", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/LICENSE"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/code/configs/fastai_configs.py", "sha256": "d85026c7c7f8a7be7faa3dd967d06bc11e37cce49495297716b003cb219cf8ac", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/configs/fastai_configs.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/code/models/basic_conv1d.py", "sha256": "c802ee9aedf00ae7f4f2395d60ad8b5177fde5647d976538c49b7936275561ef", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/basic_conv1d.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/code/models/fastai_model.py", "sha256": "134ac943236d07ada5cebab649dfe125c7f45b497e6278915a1fbcc1757f2420", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/fastai_model.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/code/models/resnet1d.py", "sha256": "f7daf632caed66a7d2f4ebcf5773828a3b92fbc2701d57a685c04d8eac21e659", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/resnet1d.py"}
+PTBXL_OFFICIAL_EVIDENCE={"kind": "vendor_source", "path": "ptbxl_benchmarking/code/models/rnn1d.py", "sha256": "a2cf77b43db17155c8f595616e8952d6d182da632099fd3e602a2e20d08518a9", "url": "https://raw.githubusercontent.com/helme/ecg_ptbxl_benchmarking/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/rnn1d.py"}
+PTBXL_OFFICIAL_EVIDENCE={"class_name": "RNN1d", "executed_source": "model/architectures/vendor/ptbxl_benchmarking/code/models/rnn1d.py", "kind": "official_constructor", "model": "bilstm", "sha256": "a2cf77b43db17155c8f595616e8952d6d182da632099fd3e602a2e20d08518a9"}
+PTBXL_OFFICIAL_EVIDENCE={"class_name": "ResNet1d", "executed_source": "model/architectures/vendor/ptbxl_benchmarking/code/models/resnet1d.py", "kind": "official_constructor", "model": "resnet1d_wang", "sha256": "f7daf632caed66a7d2f4ebcf5773828a3b92fbc2701d57a685c04d8eac21e659"}
+ok
+test_02_seeded_initialization_and_bidirectional_state_mapping (test_ptbxl_official.OfficialPTBXLContracts.test_02_seeded_initialization_and_bidirectional_state_mapping) ... PTBXL_OFFICIAL_EVIDENCE={"all_bitwise_equal": true, "kind": "same_seed_initialization", "model": "bilstm", "tensor_count": 30}
+PTBXL_OFFICIAL_EVIDENCE={"all_bitwise_equal": true, "kind": "state_roundtrip", "model": "bilstm", "tensor_count": 30}
+PTBXL_OFFICIAL_EVIDENCE={"all_bitwise_equal": true, "kind": "same_seed_initialization", "model": "resnet1d_wang", "tensor_count": 68}
+PTBXL_OFFICIAL_EVIDENCE={"all_bitwise_equal": true, "kind": "state_roundtrip", "model": "resnet1d_wang", "tensor_count": 68}
+ok
+test_03_eval_outputs_at_short_odd_and_full_input_lengths (test_ptbxl_official.OfficialPTBXLContracts.test_03_eval_outputs_at_short_odd_and_full_input_lengths) ... PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_25", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_101", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_2500", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_25", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_101", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "eval_length_2500", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+ok
+test_04_train_rng_loss_gradients_buffers_and_adamw_update (test_ptbxl_official.OfficialPTBXLContracts.test_04_train_rng_loss_gradients_buffers_and_adamw_update) ... PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "train_logits_same_rng", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "weighted_ce", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "input_gradients", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 24, "kind": "all_parameter_gradients", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 24}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 6, "kind": "train_batchnorm_buffers", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 2e-05, "tensor_count": 6}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 1e-07, "exact_tensor_count": 30, "kind": "adamw_one_step_state", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "bilstm", "rtol": 1e-06, "tensor_count": 30}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "train_logits_same_rng", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "weighted_ce", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 1, "kind": "input_gradients", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 1}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 35, "kind": "all_parameter_gradients", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 35}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 2e-06, "exact_tensor_count": 33, "kind": "train_batchnorm_buffers", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 2e-05, "tensor_count": 33}
+PTBXL_OFFICIAL_EVIDENCE={"atol": 1e-07, "exact_tensor_count": 68, "kind": "adamw_one_step_state", "largest_error_tensor": null, "max_absolute_error": 0.0, "model": "resnet1d_wang", "rtol": 1e-06, "tensor_count": 68}
+ok
+test_05_mapping_rejects_missing_extra_shape_and_dtype (test_ptbxl_official.OfficialPTBXLContracts.test_05_mapping_rejects_missing_extra_shape_and_dtype) ... PTBXL_OFFICIAL_EVIDENCE={"direction": "port_to_official", "faults": ["missing", "extra", "shape", "dtype"], "kind": "invalid_state_rejected", "model": "bilstm"}
+PTBXL_OFFICIAL_EVIDENCE={"direction": "official_to_port", "faults": ["missing", "extra", "shape", "dtype"], "kind": "invalid_state_rejected", "model": "bilstm"}
+PTBXL_OFFICIAL_EVIDENCE={"direction": "port_to_official", "faults": ["missing", "extra", "shape", "dtype"], "kind": "invalid_state_rejected", "model": "resnet1d_wang"}
+PTBXL_OFFICIAL_EVIDENCE={"direction": "official_to_port", "faults": ["missing", "extra", "shape", "dtype"], "kind": "invalid_state_rejected", "model": "resnet1d_wang"}
+ok
+test_06_official_unidirectional_lstm_is_separate_supported_model (test_ptbxl_official.OfficialPTBXLContracts.test_06_official_unidirectional_lstm_is_separate_supported_model) ... PTBXL_OFFICIAL_EVIDENCE={"bidirectional": false, "current_comparison_changed": false, "kind": "unidirectional_lstm_smoke", "shape": [2, 4]}
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.089s
+
+OK
+END_UTC=2026-12-07T10:20:32Z EXIT_STATUS=0 JOB_ID=3648681 STEP_ID=20

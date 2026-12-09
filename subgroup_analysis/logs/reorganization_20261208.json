@@ -1,0 +1,61 @@
+{
+  "created_at_utc": "2026-12-08T08:44:12.198439+00:00",
+  "status": "complete",
+  "scope": "User requested dedicated subgroup_analysis directory; no subgroup statistics run",
+  "environment": "3.9.6",
+  "moves": [
+    {
+      "old_path": "baseline_bench/protocols/subgroup_error_analysis_plan.md",
+      "new_path": "subgroup_analysis/PLAN.md",
+      "sha256_at_move": "04c44cb8ffeb8bbd5d54482113195db2ad58bad7552599bddd6ae0329f1ae4d1",
+      "bytes": 13684
+    },
+    {
+      "old_path": "data/audit_subgroup_metadata.sh",
+      "new_path": "subgroup_analysis/audit_subgroup_metadata.sh",
+      "sha256_at_move": "9c404f6f0a11e4152e7146a69b196dc5aa4b349cc58b4a71e55118196cc0dfe8",
+      "bytes": 8684
+    },
+    {
+      "old_path": "data/manifests/subgroup_metadata_audit_20261208.json",
+      "new_path": "subgroup_analysis/results/subgroup_metadata_audit_20261208.json",
+      "sha256_at_move": "2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93",
+      "bytes": 17250
+    },
+    {
+      "old_path": "provenance/logs/subgroup_metadata_audit_20261208T082647Z_46341.log",
+      "new_path": "subgroup_analysis/logs/subgroup_metadata_audit_20261208T082647Z_46341.log",
+      "sha256_at_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "old_path": "provenance/logs/subgroup_metadata_audit_20261208T082657Z_46367.log",
+      "new_path": "subgroup_analysis/logs/subgroup_metadata_audit_20261208T082657Z_46367.log",
+      "sha256_at_move": "16a63b55ca4286dc0def375ebd666842554951779027e54bfc3fb6e5156273af",
+      "bytes": 4847
+    },
+    {
+      "old_path": "provenance/logs/subgroup_metadata_inventory_20261208.log",
+      "new_path": "subgroup_analysis/logs/subgroup_metadata_inventory_20261208.log",
+      "sha256_at_move": "50c44ce4e39a2ce5e708ddf3973c8a2dd52440902caacba80eda5671e60a5651",
+      "bytes": 7636
+    },
+    {
+      "old_path": "baseline_bench/logs/subgroup_analysis_planning_20261208.log",
+      "new_path": "subgroup_analysis/logs/subgroup_analysis_planning_20261208.log",
+      "sha256_at_move": "ba0fa271c2ce9b5fcaeb5c8bbe035b8ce010aee4ef6e19f08ee9a7413631027a",
+      "bytes": 1449
+    }
+  ],
+  "historical_path_policy": "Historical result/log contents retain original command paths and hashes. Original audit source is preserved in metadata_audit_source_before_move_20261208.zip.",
+  "validation": [
+    "moved historical results/logs byte-identical",
+    "original script snapshot hash verified",
+    "embedded Python audit logic unchanged",
+    "bash -n passed",
+    "current navigation links resolve",
+    "old active paths removed"
+  ],
+  "new_source_sha256": "3f6400ec28f4d51bd213376861ef0743e99aca2350ebeb446a3a50b6c80eb3f4",
+  "checked_at_utc": "2026-12-08T08:45:38.213843+00:00"
+}

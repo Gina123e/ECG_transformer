@@ -1,0 +1,48 @@
+{
+  "started_chicago": "2026-12-07T17:45:49.283876-06:00",
+  "sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "baseline_bench/patch_sensitivity.py": "10ad31e249a73485a84b236523b64f97545f59250decba6342a4077dc0279619",
+    "baseline_bench/run_patch_sensitivity.sh": "1dbc6850c7fe7910ef9f076cf86f38dd19c48f380f359d537a13d223857f1b6e"
+  },
+  "inputs": {
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "model/configs/best_hyperpara.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2"
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "numpy": "2.2.5",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "device": "NVIDIA A100-PCIE-40GB",
+    "host": "v330-008.ls6.tacc.utexas.edu",
+    "job": "3649318",
+    "step": "11",
+    "precision": "float32",
+    "autocast": false,
+    "tf32": false,
+    "grad_enabled": true,
+    "threads": 8,
+    "batch_size": 32
+  },
+  "argv": [
+    "baseline_bench/patch_sensitivity.py",
+    "analyze",
+    "--batch-size",
+    "32"
+  ],
+  "target": "true-class logit",
+  "maps": "channel L2 gradient norm, L1 across100patch positions",
+  "cohorts": {
+    "test": 1798,
+    "chapman_shaoxing": 8795,
+    "georgia": 8486
+  }
+}

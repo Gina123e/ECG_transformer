@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "model_id": "d256_w2",
+  "protocol_id": "historical_fixed_candidate_replay_v1",
+  "architecture": {
+    "module": "model.architectures.d256_configurable",
+    "factory": "build_model",
+    "kwargs": {
+      "window": 2,
+      "dropout": 0.3,
+      "feedforward": 512
+    }
+  },
+  "training": {
+    "augmentation": null,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+    "device": "cuda",
+    "drop_last": false,
+    "dropout": 0.3,
+    "epochs": 100,
+    "feedforward": 512,
+    "grad_clip": null,
+    "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+    "lr": 0.0003,
+    "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "patience": 12,
+    "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+    "precision": "bf16",
+    "sampling": "ordinary shuffle",
+    "scheduler": null,
+    "seed": 42,
+    "shuffle": true,
+    "threads": 8,
+    "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); uncapped train-fold weights",
+    "validation_loss": "ordinary unweighted CE",
+    "weight_decay": 0.01,
+    "workers": 0,
+    "eps": 1e-08,
+    "loss_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ]
+  },
+  "data": {
+    "class_names": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "folds": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        9
+      ]
+    },
+    "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+    "patient_counts": {
+      "train": 12685,
+      "validation": 1632
+    },
+    "patient_splits_disjoint": true,
+    "recorded_split_sha256": {
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "split_counts": {
+      "train": 14204,
+      "validation": 1787
+    },
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "test_and_external_access": "none: no test NPZ, external labels, prior model metrics or test prediction cache opened",
+    "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769",
+    "waveform_policy": "training/validation arrays cached once per invocation; no re-normalization or full-file hashing"
+  },
+  "provenance": {
+    "type": "fixed_candidate_historical_replay",
+    "original_run_id": "cfg_18ca73bdd1124d02_seed42",
+    "original_run_fingerprint": "d234afcbc97714d98062107f207789c1c946cc8f5e27a8cb163f7d21546ddad9",
+    "original_checkpoint_sha256": "24cbd92a6e2d37e9986c2d55c83f8948caf2ec88deaaef6f96505231e92b7416"
+  }
+}

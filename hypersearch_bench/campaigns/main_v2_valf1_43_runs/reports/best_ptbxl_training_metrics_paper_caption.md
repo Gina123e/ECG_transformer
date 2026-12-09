@@ -1,0 +1,5 @@
+# PTB-XL main V2 training dynamics
+
+Training dynamics of the selected V2 model on PTB-XL using folds 1-8 for training and fold 9 for validation. (a) Unweighted cross-entropy evaluated on both splits using the end-of-epoch model in evaluation mode. (b) Training and validation macro-F1. Training macro-F1 is computed from predictions accumulated during the training epoch (online, training mode); validation macro-F1 is evaluated with the end-of-epoch model. The dotted lines mark the selected checkpoint at epoch 11, which achieved the highest validation macro-F1 (0.4955). The dashed lines mark early stopping at epoch 23, after 12 consecutive epochs without a strict improvement in validation macro-F1. All recorded observations are shown without smoothing.
+
+The training loss curve uses `train_eval_loss`, which has the same unweighted cross-entropy definition as validation. The separately saved `train_loss` is the online, class-weighted optimization objective and is not shown. The selected checkpoint is determined by validation macro-F1, not by minimum loss.

@@ -1,0 +1,1100 @@
+{
+  "date_chicago": "2026-12-08T20:00:20.691334-06:00",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "input_sha256": {
+    "subgroup_analysis/results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+    "subgroup_analysis/results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "subgroup_analysis/results/class_distribution.csv": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1"
+  },
+  "method": "Read-only recomputation of descriptive counts from fixed V2 joined records; Georgia primary only. No training, inference, bootstrap, relabeling, or significance tests. Standardization uses PTB-XL true-class subgroup weights. No causal interpretation.",
+  "pairs": {
+    "CD -> STTC": {
+      "overall": {
+        "test": {
+          "k": 39,
+          "n": 176,
+          "rate": 0.2215909090909091,
+          "existing_ci": [
+            0.15696294010653503,
+            0.28948536281532233
+          ]
+        },
+        "chapman_shaoxing": {
+          "k": 500,
+          "n": 1145,
+          "rate": 0.4366812227074236,
+          "existing_ci": [
+            0.4085418476686939,
+            0.46533467288911934
+          ]
+        },
+        "georgia": {
+          "k": 212,
+          "n": 1137,
+          "rate": 0.1864555848724714,
+          "existing_ci": [
+            0.16266558849955076,
+            0.20903917670190778
+          ]
+        }
+      },
+      "strata": {
+        "label_multiplicity": {
+          "multiple_targets": {
+            "test": {
+              "k": 34,
+              "n": 159,
+              "rate": 0.2138364779874214
+            },
+            "chapman_shaoxing": {
+              "k": 214,
+              "n": 536,
+              "rate": 0.39925373134328357
+            },
+            "georgia": {
+              "k": 162,
+              "n": 666,
+              "rate": 0.24324324324324326
+            }
+          },
+          "single_target": {
+            "test": {
+              "k": 5,
+              "n": 17,
+              "rate": 0.29411764705882354
+            },
+            "chapman_shaoxing": {
+              "k": 286,
+              "n": 609,
+              "rate": 0.4696223316912972
+            },
+            "georgia": {
+              "k": 50,
+              "n": 471,
+              "rate": 0.10615711252653928
+            }
+          }
+        },
+        "age_group": {
+          "40-59": {
+            "test": {
+              "k": 6,
+              "n": 31,
+              "rate": 0.1935483870967742
+            },
+            "chapman_shaoxing": {
+              "k": 149,
+              "n": 318,
+              "rate": 0.46855345911949686
+            },
+            "georgia": {
+              "k": 59,
+              "n": 254,
+              "rate": 0.23228346456692914
+            }
+          },
+          "60-79": {
+            "test": {
+              "k": 22,
+              "n": 89,
+              "rate": 0.24719101123595505
+            },
+            "chapman_shaoxing": {
+              "k": 206,
+              "n": 469,
+              "rate": 0.43923240938166314
+            },
+            "georgia": {
+              "k": 108,
+              "n": 647,
+              "rate": 0.16692426584234932
+            }
+          },
+          "<40": {
+            "test": {
+              "k": 1,
+              "n": 16,
+              "rate": 0.0625
+            },
+            "chapman_shaoxing": {
+              "k": 58,
+              "n": 138,
+              "rate": 0.42028985507246375
+            },
+            "georgia": {
+              "k": 7,
+              "n": 54,
+              "rate": 0.12962962962962962
+            }
+          },
+          ">=80": {
+            "test": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25
+            },
+            "chapman_shaoxing": {
+              "k": 87,
+              "n": 220,
+              "rate": 0.39545454545454545
+            },
+            "georgia": {
+              "k": 37,
+              "n": 178,
+              "rate": 0.20786516853932585
+            }
+          },
+          "Unknown": {
+            "test": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "chapman_shaoxing": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "georgia": {
+              "k": 1,
+              "n": 4,
+              "rate": 0.25
+            }
+          }
+        },
+        "sex": {
+          "Female": {
+            "test": {
+              "k": 23,
+              "n": 84,
+              "rate": 0.27380952380952384
+            },
+            "chapman_shaoxing": {
+              "k": 271,
+              "n": 533,
+              "rate": 0.5084427767354597
+            },
+            "georgia": {
+              "k": 86,
+              "n": 421,
+              "rate": 0.2042755344418052
+            }
+          },
+          "Male": {
+            "test": {
+              "k": 16,
+              "n": 92,
+              "rate": 0.17391304347826086
+            },
+            "chapman_shaoxing": {
+              "k": 229,
+              "n": 612,
+              "rate": 0.3741830065359477
+            },
+            "georgia": {
+              "k": 126,
+              "n": 716,
+              "rate": 0.17597765363128492
+            }
+          }
+        }
+      },
+      "standardized_rates_to_ptb": {
+        "label_multiplicity": {
+          "test": 0.22159090909090912,
+          "chapman_shaoxing": 0.4060506984223531,
+          "georgia": 0.23000196925356164
+        },
+        "age_group": {
+          "test": 0.2215909090909091,
+          "chapman_shaoxing": 0.43272534753985037,
+          "georgia": 0.1843507265749489
+        },
+        "sex": {
+          "test": 0.22159090909090912,
+          "chapman_shaoxing": 0.43826153322207845,
+          "georgia": 0.1894834603817605
+        }
+      }
+    },
+    "Normal -> STTC": {
+      "overall": {
+        "test": {
+          "k": 158,
+          "n": 1139,
+          "rate": 0.13871817383669885,
+          "existing_ci": [
+            0.11804221525892314,
+            0.15918201140918128
+          ]
+        },
+        "chapman_shaoxing": {
+          "k": 885,
+          "n": 5616,
+          "rate": 0.15758547008547008,
+          "existing_ci": [
+            0.14803000096430924,
+            0.16696496094950625
+          ]
+        },
+        "georgia": {
+          "k": 823,
+          "n": 3641,
+          "rate": 0.226036803076078,
+          "existing_ci": [
+            0.21326944216114477,
+            0.23955203496312483
+          ]
+        }
+      },
+      "strata": {
+        "label_multiplicity": {
+          "multiple_targets": {
+            "test": {
+              "k": 107,
+              "n": 367,
+              "rate": 0.29155313351498635
+            },
+            "chapman_shaoxing": {
+              "k": 465,
+              "n": 1172,
+              "rate": 0.3967576791808874
+            },
+            "georgia": {
+              "k": 390,
+              "n": 923,
+              "rate": 0.4225352112676056
+            }
+          },
+          "single_target": {
+            "test": {
+              "k": 51,
+              "n": 772,
+              "rate": 0.06606217616580311
+            },
+            "chapman_shaoxing": {
+              "k": 420,
+              "n": 4444,
+              "rate": 0.09450945094509451
+            },
+            "georgia": {
+              "k": 433,
+              "n": 2718,
+              "rate": 0.159308314937454
+            }
+          }
+        },
+        "age_group": {
+          "40-59": {
+            "test": {
+              "k": 48,
+              "n": 406,
+              "rate": 0.11822660098522167
+            },
+            "chapman_shaoxing": {
+              "k": 308,
+              "n": 2243,
+              "rate": 0.13731609451627286
+            },
+            "georgia": {
+              "k": 261,
+              "n": 1349,
+              "rate": 0.19347664936990364
+            }
+          },
+          "60-79": {
+            "test": {
+              "k": 77,
+              "n": 421,
+              "rate": 0.1828978622327791
+            },
+            "chapman_shaoxing": {
+              "k": 396,
+              "n": 2130,
+              "rate": 0.18591549295774648
+            },
+            "georgia": {
+              "k": 371,
+              "n": 1460,
+              "rate": 0.2541095890410959
+            }
+          },
+          "<40": {
+            "test": {
+              "k": 8,
+              "n": 226,
+              "rate": 0.035398230088495575
+            },
+            "chapman_shaoxing": {
+              "k": 95,
+              "n": 984,
+              "rate": 0.09654471544715447
+            },
+            "georgia": {
+              "k": 119,
+              "n": 578,
+              "rate": 0.20588235294117646
+            }
+          },
+          ">=80": {
+            "test": {
+              "k": 25,
+              "n": 86,
+              "rate": 0.29069767441860467
+            },
+            "chapman_shaoxing": {
+              "k": 86,
+              "n": 259,
+              "rate": 0.33204633204633205
+            },
+            "georgia": {
+              "k": 65,
+              "n": 222,
+              "rate": 0.2927927927927928
+            }
+          },
+          "Unknown": {
+            "test": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "chapman_shaoxing": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "georgia": {
+              "k": 7,
+              "n": 32,
+              "rate": 0.21875
+            }
+          }
+        },
+        "sex": {
+          "Female": {
+            "test": {
+              "k": 89,
+              "n": 544,
+              "rate": 0.1636029411764706
+            },
+            "chapman_shaoxing": {
+              "k": 510,
+              "n": 2575,
+              "rate": 0.19805825242718447
+            },
+            "georgia": {
+              "k": 458,
+              "n": 1787,
+              "rate": 0.2562954672635702
+            }
+          },
+          "Male": {
+            "test": {
+              "k": 69,
+              "n": 595,
+              "rate": 0.11596638655462185
+            },
+            "chapman_shaoxing": {
+              "k": 375,
+              "n": 3041,
+              "rate": 0.12331469911213416
+            },
+            "georgia": {
+              "k": 365,
+              "n": 1854,
+              "rate": 0.19687162891046386
+            }
+          }
+        }
+      },
+      "standardized_rates_to_ptb": {
+        "label_multiplicity": {
+          "test": 0.13871817383669885,
+          "chapman_shaoxing": 0.19189759823441496,
+          "georgia": 0.2441233026048514
+        },
+        "age_group": {
+          "test": 0.13871817383669885,
+          "chapman_shaoxing": 0.16189275430716374,
+          "georgia": 0.22584833061928736
+        },
+        "sex": {
+          "test": 0.13871817383669888,
+          "chapman_shaoxing": 0.15901311263574025,
+          "georgia": 0.22525316364627584
+        }
+      }
+    },
+    "HYP -> Normal": {
+      "overall": {
+        "test": {
+          "k": 65,
+          "n": 257,
+          "rate": 0.2529182879377432,
+          "existing_ci": [
+            0.19845650532673434,
+            0.30472382213571164
+          ]
+        },
+        "chapman_shaoxing": {
+          "k": 257,
+          "n": 795,
+          "rate": 0.3232704402515723,
+          "existing_ci": [
+            0.2899096706920801,
+            0.3577486000339386
+          ]
+        },
+        "georgia": {
+          "k": 299,
+          "n": 1483,
+          "rate": 0.20161834120026972,
+          "existing_ci": [
+            0.18205511382628425,
+            0.22405578686904462
+          ]
+        }
+      },
+      "strata": {
+        "label_multiplicity": {
+          "multiple_targets": {
+            "test": {
+              "k": 63,
+              "n": 246,
+              "rate": 0.25609756097560976
+            },
+            "chapman_shaoxing": {
+              "k": 235,
+              "n": 683,
+              "rate": 0.3440702781844802
+            },
+            "georgia": {
+              "k": 122,
+              "n": 899,
+              "rate": 0.135706340378198
+            }
+          },
+          "single_target": {
+            "test": {
+              "k": 2,
+              "n": 11,
+              "rate": 0.18181818181818182
+            },
+            "chapman_shaoxing": {
+              "k": 22,
+              "n": 112,
+              "rate": 0.19642857142857142
+            },
+            "georgia": {
+              "k": 177,
+              "n": 584,
+              "rate": 0.3030821917808219
+            }
+          }
+        },
+        "age_group": {
+          "40-59": {
+            "test": {
+              "k": 24,
+              "n": 63,
+              "rate": 0.38095238095238093
+            },
+            "chapman_shaoxing": {
+              "k": 82,
+              "n": 179,
+              "rate": 0.4581005586592179
+            },
+            "georgia": {
+              "k": 132,
+              "n": 461,
+              "rate": 0.28633405639913234
+            }
+          },
+          "60-79": {
+            "test": {
+              "k": 28,
+              "n": 134,
+              "rate": 0.208955223880597
+            },
+            "chapman_shaoxing": {
+              "k": 132,
+              "n": 427,
+              "rate": 0.3091334894613583
+            },
+            "georgia": {
+              "k": 98,
+              "n": 705,
+              "rate": 0.13900709219858157
+            }
+          },
+          "<40": {
+            "test": {
+              "k": 9,
+              "n": 16,
+              "rate": 0.5625
+            },
+            "chapman_shaoxing": {
+              "k": 27,
+              "n": 53,
+              "rate": 0.5094339622641509
+            },
+            "georgia": {
+              "k": 54,
+              "n": 143,
+              "rate": 0.3776223776223776
+            }
+          },
+          ">=80": {
+            "test": {
+              "k": 4,
+              "n": 44,
+              "rate": 0.09090909090909091
+            },
+            "chapman_shaoxing": {
+              "k": 16,
+              "n": 136,
+              "rate": 0.11764705882352941
+            },
+            "georgia": {
+              "k": 14,
+              "n": 171,
+              "rate": 0.08187134502923976
+            }
+          },
+          "Unknown": {
+            "test": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "chapman_shaoxing": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "georgia": {
+              "k": 1,
+              "n": 3,
+              "rate": 0.3333333333333333
+            }
+          }
+        },
+        "sex": {
+          "Female": {
+            "test": {
+              "k": 32,
+              "n": 119,
+              "rate": 0.2689075630252101
+            },
+            "chapman_shaoxing": {
+              "k": 48,
+              "n": 219,
+              "rate": 0.2191780821917808
+            },
+            "georgia": {
+              "k": 125,
+              "n": 681,
+              "rate": 0.18355359765051396
+            }
+          },
+          "Male": {
+            "test": {
+              "k": 33,
+              "n": 138,
+              "rate": 0.2391304347826087
+            },
+            "chapman_shaoxing": {
+              "k": 209,
+              "n": 576,
+              "rate": 0.3628472222222222
+            },
+            "georgia": {
+              "k": 174,
+              "n": 802,
+              "rate": 0.2169576059850374
+            }
+          }
+        }
+      },
+      "standardized_rates_to_ptb": {
+        "label_multiplicity": {
+          "test": 0.2529182879377432,
+          "chapman_shaoxing": 0.33775098334278764,
+          "georgia": 0.14287028732539203
+        },
+        "age_group": {
+          "test": 0.2529182879377432,
+          "chapman_shaoxing": 0.3253371080459706,
+          "georgia": 0.18019569311673098
+        },
+        "sex": {
+          "test": 0.2529182879377432,
+          "chapman_shaoxing": 0.2963233791731073,
+          "georgia": 0.20149038033597794
+        }
+      }
+    },
+    "HYP -> STTC": {
+      "overall": {
+        "test": {
+          "k": 69,
+          "n": 257,
+          "rate": 0.26848249027237353,
+          "existing_ci": [
+            0.2136991033160388,
+            0.3228407026044821
+          ]
+        },
+        "chapman_shaoxing": {
+          "k": 288,
+          "n": 795,
+          "rate": 0.3622641509433962,
+          "existing_ci": [
+            0.3304537497798133,
+            0.39676919391369997
+          ]
+        },
+        "georgia": {
+          "k": 451,
+          "n": 1483,
+          "rate": 0.30411328388401887,
+          "existing_ci": [
+            0.2809907809091408,
+            0.3276735472486245
+          ]
+        }
+      },
+      "strata": {
+        "label_multiplicity": {
+          "multiple_targets": {
+            "test": {
+              "k": 65,
+              "n": 246,
+              "rate": 0.26422764227642276
+            },
+            "chapman_shaoxing": {
+              "k": 244,
+              "n": 683,
+              "rate": 0.35724743777452417
+            },
+            "georgia": {
+              "k": 303,
+              "n": 899,
+              "rate": 0.3370411568409344
+            }
+          },
+          "single_target": {
+            "test": {
+              "k": 4,
+              "n": 11,
+              "rate": 0.36363636363636365
+            },
+            "chapman_shaoxing": {
+              "k": 44,
+              "n": 112,
+              "rate": 0.39285714285714285
+            },
+            "georgia": {
+              "k": 148,
+              "n": 584,
+              "rate": 0.2534246575342466
+            }
+          }
+        },
+        "age_group": {
+          "40-59": {
+            "test": {
+              "k": 8,
+              "n": 63,
+              "rate": 0.12698412698412698
+            },
+            "chapman_shaoxing": {
+              "k": 53,
+              "n": 179,
+              "rate": 0.29608938547486036
+            },
+            "georgia": {
+              "k": 156,
+              "n": 461,
+              "rate": 0.3383947939262473
+            }
+          },
+          "60-79": {
+            "test": {
+              "k": 46,
+              "n": 134,
+              "rate": 0.34328358208955223
+            },
+            "chapman_shaoxing": {
+              "k": 155,
+              "n": 427,
+              "rate": 0.3629976580796253
+            },
+            "georgia": {
+              "k": 207,
+              "n": 705,
+              "rate": 0.2936170212765957
+            }
+          },
+          "<40": {
+            "test": {
+              "k": 1,
+              "n": 16,
+              "rate": 0.0625
+            },
+            "chapman_shaoxing": {
+              "k": 7,
+              "n": 53,
+              "rate": 0.1320754716981132
+            },
+            "georgia": {
+              "k": 44,
+              "n": 143,
+              "rate": 0.3076923076923077
+            }
+          },
+          ">=80": {
+            "test": {
+              "k": 14,
+              "n": 44,
+              "rate": 0.3181818181818182
+            },
+            "chapman_shaoxing": {
+              "k": 73,
+              "n": 136,
+              "rate": 0.5367647058823529
+            },
+            "georgia": {
+              "k": 44,
+              "n": 171,
+              "rate": 0.2573099415204678
+            }
+          },
+          "Unknown": {
+            "test": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "chapman_shaoxing": {
+              "k": 0,
+              "n": 0,
+              "rate": null
+            },
+            "georgia": {
+              "k": 0,
+              "n": 3,
+              "rate": 0.0
+            }
+          }
+        },
+        "sex": {
+          "Female": {
+            "test": {
+              "k": 40,
+              "n": 119,
+              "rate": 0.33613445378151263
+            },
+            "chapman_shaoxing": {
+              "k": 104,
+              "n": 219,
+              "rate": 0.4748858447488584
+            },
+            "georgia": {
+              "k": 232,
+              "n": 681,
+              "rate": 0.3406754772393539
+            }
+          },
+          "Male": {
+            "test": {
+              "k": 29,
+              "n": 138,
+              "rate": 0.21014492753623187
+            },
+            "chapman_shaoxing": {
+              "k": 184,
+              "n": 576,
+              "rate": 0.3194444444444444
+            },
+            "georgia": {
+              "k": 219,
+              "n": 802,
+              "rate": 0.2730673316708229
+            }
+          }
+        }
+      },
+      "standardized_rates_to_ptb": {
+        "label_multiplicity": {
+          "test": 0.26848249027237353,
+          "chapman_shaoxing": 0.3587715885757258,
+          "georgia": 0.3334622405281968
+        },
+        "age_group": {
+          "test": 0.2684824902723736,
+          "chapman_shaoxing": 0.36196954114233204,
+          "georgia": 0.29925395804822924
+        },
+        "sex": {
+          "test": 0.2684824902723736,
+          "chapman_shaoxing": 0.3914192562585505,
+          "georgia": 0.30437227066948125
+        }
+      }
+    }
+  },
+  "prior_decomposition": {
+    "test": {
+      "observed_error": 0.41212458286985537,
+      "ptb_reference_error": 0.41212458286985537,
+      "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.4121245828698553,
+      "prior_composition_term_pp": -5.551115123125783e-15,
+      "conditional_error_term_pp": 5.551115123125783e-15,
+      "total_difference_pp": 0.0,
+      "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+    },
+    "chapman_shaoxing": {
+      "observed_error": 0.4178510517339397,
+      "ptb_reference_error": 0.41212458286985537,
+      "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.40110458707851465,
+      "prior_composition_term_pp": -1.101999579134072,
+      "conditional_error_term_pp": 1.6746464655425064,
+      "total_difference_pp": 0.5726468864084344,
+      "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+    },
+    "georgia": {
+      "observed_error": 0.49139759604053734,
+      "ptb_reference_error": 0.41212458286985537,
+      "error_using_cohort_class_shares_and_ptb_class_error_rates": 0.4423022692193682,
+      "prior_composition_term_pp": 3.0177686349512847,
+      "conditional_error_term_pp": 4.909532682116913,
+      "total_difference_pp": 7.927301317068197,
+      "interpretation": "Algebraic descriptive decomposition with PTB error rates as reference. Neither term estimates a causal effect."
+    }
+  },
+  "svtac_diagnostic_subtype_shift": {
+    "method": "PTB-XL SVTAC presence in scp_codes joined via HR+zero-padded ecg_id to frozen labels, folds 1-8 train,9 validation,10 test. External exact header Dx code426761007; primary cohort only. Code426761007 maps to cd in all three fixed source mappings; no cross-dataset label-category difference for this code. Counts use code presence, not clinical adjudication.",
+    "source_sha256": {
+      "data/manifests/ptbxl_database.csv": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+      "data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9",
+      "subgroup_analysis/logs/benchmd_generate_labels_2d1fe922.py": "2acc4d41b995da85a0019980cf8c32796723b06d11a51a4259c1f04632a05371",
+      "data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+      "data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+    },
+    "ptb": {
+      "train": {
+        "n_four_class": 14204,
+        "n_code": 18,
+        "code_frozen_class_counts": {
+          "CD": 8,
+          "STTC": 9,
+          "HYP": 1
+        },
+        "n_true_cd": 1383,
+        "n_true_cd_code": 8,
+        "code_share_within_true_cd": 0.005784526391901663,
+        "scp_code_likelihood_counts": {
+          "0.0": 18
+        }
+      },
+      "validation": {
+        "n_four_class": 1787,
+        "n_code": 2,
+        "code_frozen_class_counts": {
+          "CD": 2
+        },
+        "n_true_cd": 173,
+        "n_true_cd_code": 2,
+        "code_share_within_true_cd": 0.011560693641618497,
+        "scp_code_likelihood_counts": {
+          "0.0": 2
+        }
+      },
+      "test": {
+        "n_four_class": 1798,
+        "n_code": 3,
+        "code_frozen_class_counts": {
+          "HYP": 1,
+          "CD": 1,
+          "Normal": 1
+        },
+        "n_true_cd": 176,
+        "n_true_cd_code": 1,
+        "code_share_within_true_cd": 0.005681818181818182,
+        "scp_code_likelihood_counts": {
+          "0.0": 3
+        },
+        "code": {
+          "n": 3,
+          "predicted_class_counts": {
+            "STTC": 1,
+            "CD": 1,
+            "Normal": 1
+          },
+          "record_ids": [
+            "ptbxl/336",
+            "ptbxl/7075",
+            "ptbxl/10356"
+          ]
+        },
+        "cd_code": {
+          "n": 1,
+          "predicted_class_counts": {
+            "CD": 1
+          },
+          "record_ids": [
+            "ptbxl/7075"
+          ]
+        },
+        "cd_without_code": {
+          "n": 175,
+          "predicted_class_counts": {
+            "CD": 64,
+            "Normal": 32,
+            "HYP": 40,
+            "STTC": 39
+          },
+          "record_ids": null
+        }
+      }
+    },
+    "external": {
+      "chapman_shaoxing": {
+        "n_four_class": 8795,
+        "n_code": 583,
+        "code_frozen_class_counts": {
+          "CD": 508,
+          "HYP": 39,
+          "STTC": 36
+        },
+        "n_true_cd": 1145,
+        "n_true_cd_code": 508,
+        "code_share_within_true_cd": 0.44366812227074237,
+        "n_cd_to_sttc": 500,
+        "cd_code": {
+          "n": 508,
+          "predicted_class_counts": {
+            "STTC": 284,
+            "CD": 135,
+            "Normal": 48,
+            "HYP": 41
+          },
+          "n_sttc_prediction": 284,
+          "n_sttc_original_positive": 43,
+          "sttc_prediction_original_sttc_positive": 33,
+          "multiplicity_counts": {
+            "single_target": 437,
+            "multiple_targets": 71
+          },
+          "by_multiplicity": {
+            "single_target": {
+              "n": 437,
+              "sttc_predictions": 237
+            },
+            "multiple_targets": {
+              "n": 71,
+              "sttc_predictions": 47
+            }
+          }
+        },
+        "cd_without_code": {
+          "n": 637,
+          "predicted_class_counts": {
+            "HYP": 73,
+            "STTC": 216,
+            "Normal": 153,
+            "CD": 195
+          },
+          "n_sttc_prediction": 216,
+          "n_sttc_original_positive": 205,
+          "sttc_prediction_original_sttc_positive": 126,
+          "multiplicity_counts": {
+            "multiple_targets": 465,
+            "single_target": 172
+          },
+          "by_multiplicity": {
+            "single_target": {
+              "n": 172,
+              "sttc_predictions": 49
+            },
+            "multiple_targets": {
+              "n": 465,
+              "sttc_predictions": 167
+            }
+          }
+        }
+      },
+      "georgia": {
+        "n_four_class": 8486,
+        "n_code": 25,
+        "code_frozen_class_counts": {
+          "STTC": 3,
+          "Normal": 1,
+          "CD": 16,
+          "HYP": 5
+        },
+        "n_true_cd": 1137,
+        "n_true_cd_code": 16,
+        "code_share_within_true_cd": 0.014072119613016711,
+        "n_cd_to_sttc": 212,
+        "cd_code": {
+          "n": 16,
+          "predicted_class_counts": {
+            "STTC": 8,
+            "CD": 5,
+            "Normal": 1,
+            "HYP": 2
+          },
+          "n_sttc_prediction": 8,
+          "n_sttc_original_positive": 12,
+          "sttc_prediction_original_sttc_positive": 6,
+          "multiplicity_counts": {
+            "multiple_targets": 13,
+            "single_target": 3
+          },
+          "by_multiplicity": {
+            "single_target": {
+              "n": 3,
+              "sttc_predictions": 1
+            },
+            "multiple_targets": {
+              "n": 13,
+              "sttc_predictions": 7
+            }
+          }
+        },
+        "cd_without_code": {
+          "n": 1121,
+          "predicted_class_counts": {
+            "CD": 650,
+            "STTC": 204,
+            "HYP": 128,
+            "Normal": 139
+          },
+          "n_sttc_prediction": 204,
+          "n_sttc_original_positive": 307,
+          "sttc_prediction_original_sttc_positive": 119,
+          "multiplicity_counts": {
+            "single_target": 468,
+            "multiple_targets": 653
+          },
+          "by_multiplicity": {
+            "single_target": {
+              "n": 468,
+              "sttc_predictions": 49
+            },
+            "multiple_targets": {
+              "n": 653,
+              "sttc_predictions": 155
+            }
+          }
+        }
+      }
+    }
+  }
+}

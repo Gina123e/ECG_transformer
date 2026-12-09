@@ -1,0 +1,6 @@
+Title: Recurring classification errors, label overlap, and class-distribution differences
+
+Caption: Results for the fixed V2 model (seed 44, epoch 11). (1) Normal→STTC and HYP→STTC errors as percentages of their respective frozen true classes in PTB-XL (n=1,798), Chapman–Shaoxing (n=8,795), and Georgia (primary cohort, n=8,486). Error bars show existing 95% percentile intervals from 1,000 bootstrap resamples, using patients for PTB-XL and records for the external cohorts. (2) Within each directed error group, the percentage of records whose original target indicators also include STTC; in-bar annotations give the positive count divided by the number of errors in that direction. These are descriptive proportions without newly estimated intervals. (3) Frozen single-label class proportions in the PTB-XL training set (n=14,204) and three test cohorts. Normal denotes the benchmark label and does not necessarily establish clinical normality. Label overlap and class-distribution differences provide context for the errors; their causal contributions are not established.
+
+中文说明：
+三个面板横向排列：（1）Normal→STTC和HYP→STTC在三个测试集中的定向错误率，分母为各自冻结真实类别的记录数，误差线直接复用已有95% bootstrap区间；（2）这些错误中，STTC本来也是原始阳性目标的比例，条内标注为“原本STTC阳性的错误数/该方向错误数”，仅作描述性计数、不新增置信区间；（3）PTB训练集及三个测试集的四分类占比。前两面板的两种颜色表示两种错误方向，第三面板另用四种颜色表示类别。图支持讨论单标签压缩和类别分布变化，不能据此确定因果原因；Normal为基准标签，不代表已确认临床正常。

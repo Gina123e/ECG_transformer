@@ -1,0 +1,105 @@
+TASK_START_UTC=2026-12-06T05:53:17.307286+00:00
+REQUEST=Based on just completed D256 window2, count abnormal classes versusNormal;rarerclassreceivesgreaterlossweight;train/testcompare.
+DESIGN=FrozenV10D256W2 architecture unchanged,fromscratchseed42;trainingCEweight=Nnormal/Nclass computedonlyfolds1-8 actualy;Normal1;nooversampling,noaugmentation;allotherhyperparamsunchanged. ValidationordinaryCE/MacroF1select;test10/externalonlyafterfreeze.
+INITIAL_EVIDENCE=OriginalV10formaltrainlogs5timescounts[9249,1383,1630,1942] classorderNormal,CD,STTC,HYP;actualtrainlabelsverifiedbynewjob.
+REFERENCE_WEIGHTS=[1.0,6.68763557483731,5.674233128834356,4.762615859938208]
+INSPECTION=ReadlocalAGENTS,existingV10model/trainer/launcher/config/metrics/logs/helper;noexistingweightedexperimentfound.
+INSPECTION_COMMAND=ssh TACC date;squeue;squeue--steps;findmodelweighted;ls data_normalized_500hz/ptbxl
+INSPECTION_EXIT=2 due nonexistentptbxlsubdirectory;correctlayoutdata_normalized_500hz/train.npz confirmedfromfrozenhelper. NoGPUfailure/retry.
+RESOURCE=3646472,v330-001,RUNNINGonly.batch,remaining1d18h28m;3642365v330-007remaining46mnotused,noparentcancel.
+RESULTS=models/results/patch25_v10_w2_weighted_seed42;one_maintrainer,newBashentry,reusefrozenmodel/helpers.
+COMPARATORS=unweightedW2(primary),V7,BiLSTM,ResNet;read-onlycachedpredictionssamecohorts;macroF1pairedbootstrap1000,perclassPRF1.
+-rw------- 1 jiafeng24 G-828562 1.6G Dec  3 13:40 /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz
+BASELINE_PATHS_PRESENT
+4540d1e967743dfcf3da8615334dba837ee469a41ad4da2fca9291dbcb500d63  /work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v10.py
+4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6  /work/11260/jiafeng24/ML.course/transformer.EEG/models/patch25_transformer_v10.py
+STATIC_REVIEW_UTC=2026-12-06T05:56:21.693824+00:00
+STATIC_REVIEW=Independent review passed,ASTpassed,bash-npassed;6frozendependencySHAandunweightedW2bestSHAagree;baselineschemaactualremoteconfirmedarchitecture/training+parameter_count.
+FROZEN_SOURCE_SHA256 train_patch25_transformer_v10_w2_weighted.py 0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a
+FROZEN_SOURCE_SHA256 train_patch25_transformer_v10_w2_weighted.slurm 21a04d0b93a5fa116dbbc5e692fca0bd61ccc91354b1f736f029608224be6737
+FORMAL_COMMAND=bash train_patch25_transformer_v10_w2_weighted.slurm --on-allocation 3646472 --stage all
+2026-12-06 05:56:47,767Z INFO TRAIN_CLASS_COUNTS counts=[9249, 1383, 1630, 1942] weights=[1.0, 6.68763557483731, 5.674233128834356, 4.762615859938208] train_label_sha256=e69d607fbf90ebc46c8fb0978113c441ecad0f1cdb2e5e3860bb949ac73b4e2f
+2026-12-06 05:56:49,192Z INFO LOSS_CHECK_COMPLETE {"autocast":"bf16","complete":true,"completed_at_utc":"2026-12-06T05:56:49.149781+00:00","gradient_max_abs_error":2.9802322387695312e-08,"identity":{"class_weight_fingerprint":"33695967ed5f40d076ed20806f4eb79f5462bcbefd84e70bcf69d8d486d6fab9","environment":{"cuda_runtime":"12.6","cudnn":91002,"gpu":"NVIDIA A100-PCIE-40GB","torch":"2.8.0+cu126"},"model_sha256":"4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6","reused_model_check":"/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_seed42/check.json","reused_model_check_sha256":"bfb64d55fa2d9a6a8e584a13b2daa4c57d3b00cf632972e1f718da39b2b1d4ab","trainer_sha256":"0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a"},"manual_loss":1.9807523488998413,"model_synthetic_check_repeated":false,"passed":true,"precision_of_ce":"torch.float32","rng_consumed":false,"test_labels_or_waveforms_read":false,"weighted_loss":1.9807525873184204}
+2026-12-06 05:57:02,518Z INFO TRAIN_START window=2 parameter_count=2868773
+
+FINAL_REVIEW_UTC=2026-12-06T06:01:23.702242+00:00
+FORMAL_JOB=3646472.2; node=v330-001; start=2026-12-05T23:56:30 America/Chicago; end=2026-12-05T23:59:40 America/Chicago; state=COMPLETED; exit=0:0; elapsed=00:03:10; no training failure/retry; parent allocation retained.
+COMPLETION_CAPTURE_COMMAND=ssh TACC date/sacct/squeue/find logs/sha256sum sources,summary,best/ls last.pt; saved in v10_w2_weighted_completion_2026-12-05.log; exit=0.
+2026-12-06 05:59:09,090Z INFO TRAINING_FROZEN window=2 selection={"best_checkpoint_sha256":"3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b","best_epoch":23,"best_validation_macro_f1":0.4913184113554533,"epochs_completed":35,"run_fingerprint":"b2994c602a738b7833ce1ca200a495d6dc5d755f3e20a5ab49be4a735c7c9b45","stopping_reason":"patience"}
+2026-12-06 05:59:09,608Z INFO TEST_RESULT window=2 cohort=test n=1798 macro_f1=0.479124
+2026-12-06 05:59:17,732Z INFO TEST_RESULT window=2 cohort=chapman_shaoxing n=8795 macro_f1=0.429477
+2026-12-06 05:59:35,503Z INFO TEST_RESULT window=2 cohort=georgia n=8486 macro_f1=0.452743
+2026-12-06 05:59:38,780Z INFO REPORT_COMPLETE fingerprint=66694e29d8e410cacce8e32312ef4f402d4c02c49282894138fbfa588bf4c793 rows=27 class_rows=60 output=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_seed42
+2026-12-06 05:59:38,792Z INFO END time=2026-12-06T05:59:38Z exit_status=0
+END_UTC=2026-12-06T05:59:40Z EXIT_STATUS=0 JOB_ID=3646472 STEP_ID=2
+INDEPENDENT_REVIEW=PASS; exact counts/weights; loss check; 27 summary and 60 classwise CSV rows equal JSON; 15 confusion matrices reproduce points and all class metrics; 12 paired-delta points and signs correct; source snapshot and report artifact hashes match; new best SHA matches selection/metrics; all new versus unweighted-W2 primary record_id/groups/y identical; highest fold9 epoch23 of35. Historical V7 best remains remote; formal loader verified it there. No repeated inference/bootstrap.
+VISUAL_REVIEW=summary.png rendered and inspected; all five model labels, three cohort titles, points, intervals, annotations and footer visible; no clipping.
+REPRODUCIBILITY_NOTE=PyTorch memory-efficient attention backward emitted non-deterministic algorithm warning, preserved in compute log. Same seed/init/shuffle configuration does not promise bitwise deterministic GPU rerun.
+SYNC=Result rsync successful; local best/predictions/report/config/history/source/logs present; last.pt kept remote. Compute logs synced using inclusion filters to protect local audit. Old model/results untouched.
+SYNCHRONIZATION_COMMAND=rsync -az --exclude=last.pt --exclude=*.partial TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_seed42/ models/results/patch25_v10_w2_weighted_seed42/
+FINAL_METRIC={"ci_high": 0.5051825291088958, "ci_low": 0.45095434254477185, "dataset": "test", "estimate": 0.4791237479573878, "metric": "macro_f1", "model": "w2_weighted", "reference": ""}
+FINAL_METRIC={"ci_high": 0.05862477867891306, "ci_low": -0.0012762515872827005, "dataset": "test", "estimate": 0.02801143356871799, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "unweighted_w2"}
+FINAL_METRIC={"ci_high": 0.06052658269562841, "ci_low": 0.0005210653503053015, "dataset": "test", "estimate": 0.02994479695373581, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "v7"}
+FINAL_METRIC={"ci_high": 0.09416400372715177, "ci_low": 0.029723569561812182, "dataset": "test", "estimate": 0.06118603924115168, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "bilstm"}
+FINAL_METRIC={"ci_high": 0.07038483686386868, "ci_low": 0.010579794443244556, "dataset": "test", "estimate": 0.04027556526781817, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "resnet"}
+FINAL_METRIC={"ci_high": 0.4400111993328819, "ci_low": 0.4182866698287216, "dataset": "chapman_shaoxing", "estimate": 0.4294766806759806, "metric": "macro_f1", "model": "w2_weighted", "reference": ""}
+FINAL_METRIC={"ci_high": 0.013420271039724384, "ci_low": -0.013906298058638371, "dataset": "chapman_shaoxing", "estimate": -0.00019700098685465628, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "unweighted_w2"}
+FINAL_METRIC={"ci_high": -0.0015720859939166536, "ci_low": -0.026584693228223332, "dataset": "chapman_shaoxing", "estimate": -0.013932169799356686, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "v7"}
+FINAL_METRIC={"ci_high": 0.023725871378506236, "ci_low": -0.0029309668426156744, "dataset": "chapman_shaoxing", "estimate": 0.010665518701088506, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "bilstm"}
+FINAL_METRIC={"ci_high": 0.029508899116930803, "ci_low": 0.0026118653954788993, "dataset": "chapman_shaoxing", "estimate": 0.015984046755248893, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "resnet"}
+FINAL_METRIC={"ci_high": 0.463541129154136, "ci_low": 0.4415356202292428, "dataset": "georgia", "estimate": 0.45274292517573506, "metric": "macro_f1", "model": "w2_weighted", "reference": ""}
+FINAL_METRIC={"ci_high": 0.02363725366147815, "ci_low": -0.0007714109266124252, "dataset": "georgia", "estimate": 0.011645387354868031, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "unweighted_w2"}
+FINAL_METRIC={"ci_high": 0.008555375570164225, "ci_low": -0.015464094879846593, "dataset": "georgia", "estimate": -0.0030610560352401506, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "v7"}
+FINAL_METRIC={"ci_high": 0.05840765883955307, "ci_low": 0.03202109751078161, "dataset": "georgia", "estimate": 0.04572086123076963, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "bilstm"}
+FINAL_METRIC={"ci_high": 0.05674473458738952, "ci_low": 0.0309553818187775, "dataset": "georgia", "estimate": 0.044049033029587514, "metric": "delta_macro_f1", "model": "w2_weighted", "reference": "resnet"}
+FINAL_INTERPRETATION=Weighted model point estimates exceed both baselines on all cohorts; versus unweightedW2 PTB+0.02801143,Chapman-0.00019700,Georgia+0.01164539,all paired CIs include0. All anomaly recalls rise; Normal recall falls. V7 remains higher on both external cohorts. Single-seed exploratory result, not untouched confirmatory testing.
+README_UPDATED=models/README.md, completed weighted-experiment section with exact method,counts,protocol,commands,job,times,hashes,test/paired-CI/classwise results,validation and limitations.
+LOCAL_SHA256 99a828775c811d90d812f979d60b07fabe9793a20e26cac930cf118b782480d2 models/results/patch25_v10_w2_weighted_seed42/summary.json
+LOCAL_SHA256 3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b models/results/patch25_v10_w2_weighted_seed42/w2_seed42/best.pt
+LOCAL_SHA256 06417dc1ad0342e3e904d98f6831415ce351309db60c9520aeeefd8cb41d80f2 models/README.md
+FINAL_DOCUMENT_SYNC_UTC=2026-12-06T06:01:49.451969+00:00
+FINAL_DOCUMENT_SYNC=scp models/README.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/README.md; exit=0.
+LAUNCH_LOG_SYNC=Exact launch-on-allocation/on-allocation/training_allocation patterns downloaded; exit=0; local audit not overwritten.
+FINAL_AUDIT_SYNC=scp audit,submission,completion logs to remote models/logs/; final hashes checked after copy.
+
+MODEL_ADOPTION_TIME_AMERICA_CHICAGO=2026-12-06T00:03:26.271598-06:00
+USER_DECISION=Adopt D256 + window2 + training class-weighted CE as principal model for subsequent experiments and manuscript.
+ACTION=Reviewed existing AGENTS,README,config,selection,result/log locations; verified best.pt SHA; added adoption section to existing models/README.md; preserve frozen experiment artifacts; no new training/job submitted.
+ADOPTED_MODEL=patch25_v10_w2_weighted_seed42/w2_seed42/best.pt; epoch=23; SHA256=3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b
+SELECTION_PROVENANCE=User adoption after observing existing tests; checkpoint was selected exclusively by fold9 validation.
+DOCUMENT_SYNC_COMMAND=scp models/README.md to remote models/README.md; scp updated existing audit to remote models/logs/; verify matching SHA256.
+ADOPTION_REVIEW=Independent read-only review PASS: best/selection/config match, epoch23, 100x256 plus CLS, fixed window2 two serial encoders, weights affect training CE only. README accurately identifies adopted model; no new source or artifact changes required.
+
+V0_COMPARISON_TIME_AMERICA_CHICAGO=2026-12-06T00:27:06.934739-06:00
+REQUEST=Compare adopted weighted D256 W2 model with V0; inspect structural similarity and existing test Macro-F1.
+INSPECTION=Reused existing README/source/config/selection/metrics/predictions; V0 explicitly pe_control with-PE, not noPE. No new training/inference/bootstrap/job.
+INSPECTION_COMMANDS=rg existing README/files; read original 3_benchmarking/transformer/reference/transformer.py and frozen configs; standard-library JSON/ZIP/NPY metadata/payload comparison.
+INSPECTION_ERROR=Initial local Python comparison import numpy failed with ModuleNotFoundError; no files modified by failed attempt. Completed fallback using standard-library zipfile/ast and exact NPY dtype/shape/payload equality; no installation or environment change.
+PAIRED_COHORT_CHECK=PASS: record_id,y,groups,primary identical dtype/shape/order/data bytes in all3 caches. Raw records1798/8795/8544; primary1798/8795/8486.
+ARCHITECTURE_REVIEW=Independent read-only source/config audit agrees: common CNN+SE+CLS+PE+Transformer family; V0 D160/157patch/4layers/global/CLS+mean/unweighted versus current D256/100patch/2layers/W2/onewayCLS/CLS+max/weightedCE.
+V0_COMPARISON={"cohort": "test", "v0": 0.4677357606154656, "current": 0.4791237479573878, "difference_percentage_points": 1.13879873419222}
+V0_COMPARISON={"cohort": "chapman_shaoxing", "v0": 0.42520151079422736, "current": 0.4294766806759806, "difference_percentage_points": 0.4275169881753249}
+V0_COMPARISON={"cohort": "georgia", "v0": 0.4519069760867709, "current": 0.45274292517573506, "difference_percentage_points": 0.08359490889641719}
+PARAMETERS=V0 3882585; current2868773; reduction26.11177862percent.
+INTERPRETATION=Same architecture family with multiple simultaneous modifications; current point estimates slightly higher on all3,Georgia essentially tied. No paired-significance claim; no attribution to one changed component.
+COMPARISON_SOURCE_SHA256 43f897047a651aa2f04ad23302b0c0def199b659043683036930ff76bc6ade1b models/results/cnn_transformer_nope_seed42/pe_control/config.json
+COMPARISON_SOURCE_SHA256 db821a3f35925b66f908bfb7aff719535915cb1407debbd0dcfa4ffc4d37221a models/results/cnn_transformer_nope_seed42/pe_control/metrics.json
+COMPARISON_SOURCE_SHA256 4f9a5385cf5ed298bdab14559e3d022efb2480189836ab5c26bdba1c97cf15d9 models/results/patch25_v10_w2_weighted_seed42/w2_seed42/config.json
+COMPARISON_SOURCE_SHA256 7611c55e72244f62d09f9db5e4fbcf5f28a6cfb92b0b5a1c50ba8e0ed602e6aa models/results/patch25_v10_w2_weighted_seed42/w2_seed42/metrics.json
+COMPARISON_SOURCE_SHA256 c6392faf60dac648efa98fca52c636a503d103e2526d8599ceeb0dcc91236d91 models/README.md
+COMPARISON_DELIVERY=Updated existing README and this audit, sync same two paths to remote and verify hashes; frozen source/config/checkpoints/metrics/summary left unchanged.
+
+D256_READOPTION_AND_HPARAM_ADVICE_UTC=2026-12-06T07:39:54.636080+00:00
+USER_REQUEST=Restore D256 weighted as principal model; ask which hyperparameters to search.
+SCOPE=Adoption and documented search advice only; no training source changes, no new model computation or job submission.
+INSPECTION=Read AGENTS/existing README/model/trainer/config/selection/logs; verify best.pt SHA256; independent read-only hyperparameter/code review completed.
+ADOPTED_MODEL=patch25_v10_w2_weighted_seed42/w2_seed42/best.pt; D256,W2,two encoders,CLS+max,unclipped train class weights [1,6.68763557483731,5.674233128834356,4.762615859938208]; epoch23 selected by fold9 Macro-F1=0.4913184113554533.
+BEST_SHA256=3139167a64e692ce610c756c3a35134dd0701d4d5721568b235b8aba7b2be31b; local file verified.
+PROPOSED_SEARCH=lr[1e-4,3e-4,1e-3],weight_decay[1e-3,1e-2,5e-2],dropout[.1,.2,.3,.4]; optional later FFN[512,1024,2048],heads[4,8],batch[32,64,128]. Ranges are recommendations, not implemented or executed.
+PROPOSED_BUDGET=12 initial configurations including baseline plus11 unique random candidates; seed42 first; top3 each addseeds43/44 and select by meanfold9 Macro-F1; never optimize seed. Shared100epochs/patience12/min_delta1e-4. Baseline reuse requires equivalence verification.
+IMPLEMENTATION_REVIEW=PASS; old trainer CLI has strict fixed values/output path and matching-protocol guard; structure dropout/FFN/heads/layers hardcoded. Need a dedicated search entry point before future execution, retain frozen sources/artifacts.
+DATA_PROTOCOL=folds1-8 train; fold9 sole search/early stopping/checkpoint metric; no candidate test evaluations during search; after final freeze evaluate all predeclared seeds onfold10 andexternaldatasets. Earlier test-informed development remains exploratory.
+REFERENCES=https://jmlr.org/papers/v13/bergstra12a.html ; https://scikit-learn.org/stable/modules/cross_validation.html ; only general random-search/validation rationale, specific ranges/budget are project recommendations.
+README_CHANGE=Current D256 adoption/search advice prepended, D128 retained as historical completed comparator; no frozen result rewrites.
+README_SHA256=a8dff72cefd9bd9de0f3078ef66b2caacd8189e48d6c4d3c43d23e3dbb4cc744
+SYNC_COMMANDS=scp models/README.md TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/README.md ; scp existingaudit TACC:/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/ ; remote SHA256 verification to same existing models/logs directory.

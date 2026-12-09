@@ -1,0 +1,34 @@
+TASK=Compare frozen token-scale Transformer versus existing BiLSTM and ResNet on all three primary test cohorts, Macro-F1.
+USER_AUTHORIZATION=拿这个和LSTM, resnet这2个benchmarking在所有test data上比较macro-F1
+INSPECTION=Read remote AGENTS.md, existing project directory, baseline README, existing finalize_benchmark.py/.sh, performance table and baseline artifacts. Reuse existing normalized data, frozen primary cohorts, and cached baseline predictions. No retraining or model selection from test results.
+REMOTE_PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG
+TEST_COMMAND=bash 2_transformer_implementation/run_token_scale_transformer.slurm --on-allocation 3642365 test --cohorts test chapman_shaoxing georgia --bootstrap 1000
+TEST_START_UTC=2026-12-06T00:20:39Z
+TEST_START_CT=2026-12-05T18:20:39-06:00
+TEST_STEP=3642365.18
+TEST_NODE=v330-007
+RESOURCES=existing A100 Small allocation3642365, 1node/1task/8CPU, max4h; environment /work/11260/jiafeng24/miniconda3/envs/mosaic; no additional allocation requested.
+PYTHON_SOURCE_SHA256=6074b60f2bf39db502fbb8187cecefe814fb7ac931f943cbcd2e666bbe2d33f3
+TRANSFORMER_CHECKPOINT_SHA256=46739a875a1f2279044c44c5690c256e40b2121e47c937ce9f64079fe23a6c89
+TRAINING_SELECTION=epoch35, fold9MacroF1=0.42999804407476794, seed42, configuration frozen before tests.
+ENVIRONMENT=Python3.11.18 torch2.8.0+cu126 numpy2.2.5 sklearn1.9.1 cuda12.6; NVIDIA A100-PCIE-40GB.
+TEST_LOG=2_transformer_implementation/logs/token_scale_test_3642365.log
+BASELINE_NAMES=ResNet(resnet1d_wang), BiLSTM(2layers,hidden256bidirectional); existing immutable selected checkpoints and cached predictions.
+COHORTS=PTB-XLfold10 n1798; Chapman-Shaoxing n8795; Georgia primary n8486 excluding58 all-zero-indicator records. Do not mix Georgia sensitivity n8544 with primary results.
+PLAN=Verify exact record identities, labels and bootstrap groups across3models; report fixed4class Macro-F1, shared1000draw pairedbootstrap differences, and persistent CSV/JSON/PNG/PDF artifacts. Use patient clusters for PTB-XL and one-record-per-patient Chapman; Georgia record-level only.
+TEST_END_CT=2026-12-05T18:22:21-06:00
+TEST_END_UTC=2026-12-06T00:22:21Z
+TEST_FINAL=3642365.18 COMPLETED ExitCode0:0 SlurmElapsed00:01:42 PythonElapsed84.59seconds
+TRANSFORMER_EVALUATION=2_transformer_implementation/results/token_scale_seed42/evaluations/20261206T002057483868Z_649570; metrics.complete=true; finished2026-12-06T00:22:20.470015+00:00
+TRANSFORMER_MACRO_F1=test0.4020022448043815 chapman_shaoxing0.4066052740645775 georgia0.38333450941743996
+LOCAL_MIRROR=All evaluation metrics/predictions/gates/audit and test step log downloaded to matching local paths. Frozen training selection file intentionally unchanged; completed test status in evaluation/metrics.json.
+
+STATISTICS_COMMAND=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --transformer-evaluation /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_seed42/evaluations/20261206T002057483868Z_649570 --bootstrap 1000 --seed 42
+STATISTICS_STEP=3642365.19 COMPLETED ExitCode0:0 Elapsed00:00:05 StartCT2026-12-05T18:23:55 EndCT2026-12-05T18:24:00
+STATISTICS_SOURCE_SHA256=9521d3a64c77329cca9370b249bc2e6d6f1150db8b8ce9eea3bba5c849bd1c06
+STATISTICS_WRAPPER_SHA256=182076415ec560729331c3098bbc807f4a919f80d1ddeb62639d91187dc4842c
+STATISTICS_ENVIRONMENT={"matplotlib": "3.11.2", "numpy": "2.2.5", "python": "3.11.18"}
+VERIFICATION=15 complete rows; all primary recordID/labels/groups matched; stored9pointestimates matched; 6baseline points/CIs reproduce oldperformance_table to1e-12; outputSHA256 checks passed; PNG visually reviewed.
+INTERPRETATION=All Transformer pointestimates belowbothbaselines. Unadjusted95percent pairedCI excludes0 for test-vsResNet and Georgia-vsboth; includes0 for other3. Singletrainingseed, differingtrainingprotocols; GeorgiarecordlevelCI.
+OUTPUT_SHA256={"token_scale_macro_f1.csv": "e479d0d8f94d146a3f86d26d8aea4490ad46176881dbf27baa0caad2460ad618", "token_scale_macro_f1.pdf": "705ab30df6c86bff19ce86292bc72caa85da50a5cabd07d394bb35389881ce29", "token_scale_macro_f1.png": "5cc4ffbee73c918e8661746b164722e65e0aa733eec4779020e8c619083ee263"}
+END_STATUS=SUCCESS; existing allocations preserved; no training rerun or test-driven selection. README and artifacts saved locally and synchronized remotely.

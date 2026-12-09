@@ -1,0 +1,378 @@
+{
+  "runs": [
+    {
+      "checkpoint": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test",
+      "model": "main_v2",
+      "seed": 44,
+      "selection": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+      "training_config": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test",
+      "model": "bilstm",
+      "seed": 44,
+      "selection": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json",
+      "training_config": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt",
+      "evaluation_dir": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test",
+      "model": "resnet",
+      "seed": 44,
+      "selection": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/selection.json",
+      "training_config": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/config.resolved.yaml"
+    }
+  ],
+  "verified_runs": [
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "evaluation_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test",
+      "input_sha256": {
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/evaluation_plan.json": "f619107c9991f862330c47a60b5bdf844cee29f11a5cd1f6899498ba5d54b4a2",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/manifest.json": "14515edbc532433329d02ce10e18d405f38f6ca108529fa3f318429a59d7ec8b",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/evaluation.json": "d5471a4a76f76a57f747131acc96f0f1fc31ccda75656929b3a70382ece8ce5f",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374",
+        "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0"
+      },
+      "model": "main_v2",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_monitor": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+          "device": "cuda",
+          "drop_last": false,
+          "early_stopping": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "epochs": 100,
+          "eps": 1e-08,
+          "grad_clip": null,
+          "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+          "loss_weights": [
+            1.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "seed": 44,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.001,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+      "seed": 44,
+      "selection": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+      "training_config": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "6200a982b14c91a5242bc1c2552eb95ee0b9f1a053e0d0eca95ae1234a246088",
+      "evaluation_dir": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test",
+      "input_sha256": {
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt": "6200a982b14c91a5242bc1c2552eb95ee0b9f1a053e0d0eca95ae1234a246088",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "b4d657e7ca8af2fe899e90ded3c5b5e56254b7732d1cb68b9563ca86445c142d",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/evaluation_plan.json": "0587728bdce79620ed6bc05b995014312d28204fe35b4ed9196ba2443cd6cf4c",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/manifest.json": "7bd97b44e9b159be4b62e610c1212ce7944a7174af9cc8cda0909077b7ca3d0c",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/metrics.json": "0e94e1d3a79dc08d523ac93584a100097a77e287c03e2a31c3be6d81d1c80a5a",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "236410fcecc3278ae18ccb1d3463e8f4579be22a346527e81155df78fb84b8ec",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/evaluation.json": "96bd28e4d15023a4f3de3a3f3a5177cf334b252d16c98cc8642a37f3e055f2ab",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "6374bb3550e422280036b1c66309842e648223e0ef3ab5e3ee52c766343ecf04",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "7397029774fe2f4e725c4cb6ebfc2b07e75522e29071aa98f496d95c87c6397c",
+        "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json": "52056ef11f5051ea2038eb80c995ceea58760d74b6868110c476ad78e59708bb"
+      },
+      "model": "bilstm",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_monitor": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+          "device": "cuda",
+          "drop_last": false,
+          "early_stopping": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "epochs": 100,
+          "eps": 1e-08,
+          "grad_clip": null,
+          "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+          "loss_weights": [
+            1.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "seed": 44,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.001,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "c551f76120ae4383606647326dc7a48138ac1b397398bc2a537bfca53b3dba1f",
+      "seed": 44,
+      "selection": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json",
+      "training_config": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml"
+    },
+    {
+      "checkpoint_file_verified": true,
+      "checkpoint_sha256": "1f2677017929f90e1674236f8e098ad75adbaff796cc4e45d3af812f3f529107",
+      "evaluation_dir": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test",
+      "input_sha256": {
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt": "1f2677017929f90e1674236f8e098ad75adbaff796cc4e45d3af812f3f529107",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "56f74fa1359acd14f2c03231c3176861e4edfa0a442a53652a4a78ca24901d0d",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/evaluation_plan.json": "2e05bd7bc5a5e99f3792688a5ca43ed042d033cbc4802b50f5c0dd1ed683b941",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/manifest.json": "77d7a6ae05ee67c084468e732832766012c3ef764a40feec4a1e29960f9ac141",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/metrics.json": "45807d8b756f4df73030dc397b71da7d1689bbe5f437088a8ec88269f98a92f4",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": "de85c840447ad2e4afeab44ba86198b1aa6f42241548a5d80302377575835039",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/evaluation.json": "e03b0f5a9f864c1d2566c00c2f4e83016b6248c14061c8bc74b50c99ddb97667",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": "110396aa0fee1a5922c63dc3083698fcb7e03b6e18cff2f42308a9ac1130d91f",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/predictions/test_predictions.npz": "100bac6f6db9e4cf0a1a708ea2ffff482dd319835828ca2f3128cc3c446a5d26",
+        "model/runs/resnet/matched_best_hyperpara_valf1_seed44/selection.json": "82dea1dc983811f8469355371a10ad95d441ca7458eaf42d6072c6bef0915857"
+      },
+      "model": "resnet",
+      "protocol": {
+        "architecture_specific_fields_excluded": [
+          "dropout",
+          "feedforward",
+          "hidden_size",
+          "layers"
+        ],
+        "data_checked": {
+          "class_names": [
+            "Normal",
+            "CD",
+            "STTC",
+            "HYP"
+          ],
+          "folds": {
+            "train": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "validation": [
+              9
+            ]
+          },
+          "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+          "patient_counts": {
+            "train": 12685,
+            "validation": 1632
+          },
+          "patient_splits_disjoint": true,
+          "recorded_split_sha256": {
+            "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+            "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+          },
+          "split_counts": {
+            "train": 14204,
+            "validation": 1787
+          },
+          "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+          "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+        },
+        "matched": true,
+        "mismatches": {},
+        "seed": 44,
+        "settings_checked": {
+          "augmentation": null,
+          "batch_size": 64,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "checkpoint_monitor": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+          "device": "cuda",
+          "drop_last": false,
+          "early_stopping": {
+            "mode": "max",
+            "monitor": "validation_macro_f1"
+          },
+          "epochs": 100,
+          "eps": 1e-08,
+          "grad_clip": null,
+          "initialization": "from scratch; seed44; no warm start or checkpoint reuse",
+          "loss_weights": [
+            1.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "lr": 0.0003,
+          "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+          "optimizer": "AdamW",
+          "patience": 12,
+          "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+          "precision": "bf16",
+          "sampling": "ordinary shuffle",
+          "scheduler": null,
+          "seed": 44,
+          "shuffle": true,
+          "threads": 8,
+          "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+          "validation_loss": "ordinary unweighted CE",
+          "weight_decay": 0.001,
+          "workers": 0
+        }
+      },
+      "run_fingerprint": "a54746657a95e144321c07919983f6715c0c8355bd8100a0a5ea02d050d330f4",
+      "seed": 44,
+      "selection": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/selection.json",
+      "training_config": "model/runs/resnet/matched_best_hyperpara_valf1_seed44/config.resolved.yaml"
+    }
+  ]
+}

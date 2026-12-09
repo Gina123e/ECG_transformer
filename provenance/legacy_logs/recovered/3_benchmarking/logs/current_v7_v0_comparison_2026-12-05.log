@@ -1,0 +1,30 @@
+TASK=Compare current TASF+CLS model with existing V7 and V0; inspect code and all three test-cohort results; reuse existing predictions when available.
+USER_REQUEST=那你再比较，就是你拿三个模型，就是我们现在的模型，V7模型还有V0模型。
+CURRENT_MODEL=2_transformer_implementation/results/token_scale_cls_seed42; no larger-window/sliding-attention variant has been implemented or trained.
+WORKSPACE_INSPECTION=Read AGENTS.md, existing comparison program/wrapper/README, current CLS code and model logs; local models initially contained unrelated historical LR files only.
+CONNECTION_ATTEMPT_1=ssh TACC under default sandbox: Control socket Operation not permitted; no remote mutation performed. Retried with approved sandbox escalation.
+CONNECTION_ATTEMPT_2=ssh TACC approved; remote models directory found patch25_transformer.py and patch25_transformer_v7.py, README.md, results, and existing evaluation program.
+NEXT=Read original model identification, frozen test metrics and per-record predictions; determine comparison scope from evidence.
+
+AUDIT_TIME_UTC=2026-12-06T05:14:59.117003+00:00
+IDENTIFICATION=V0 is original with_pe CNN Transformer, not patch25_seed42 (V1). Source: models/README.md and pe_control/config.json. V7 means patch25_v7_seed42, excludes Gaussian augmentation.
+SOURCE_PATHS=V0 original 3_benchmarking/transformer/results/seed42; V0 extended evaluation models/results/cnn_transformer_nope_seed42/pe_control; V7 models/results/patch25_v7_seed42.
+READ_ONLY_COMMANDS=ssh TACC directory inventory/config reads; scp remote models/README.md,patch25_transformer.py,patch25_transformer_v7.py,evaluate_patch25_transformer.py to local models/; rsync include JSON and *predictions.npz from V7 and pe_control; rsync V0 reference transformer.py,runner,config/selection/metrics/history; scp V0 heldout_evaluation.npz/test_predictions.csv. All copies preserve existing remote results.
+RESOURCES=Existing allocations 3642365 v330-007 and 3646472 v330-001 RUNNING. Planned CPU-only saved-prediction statistics on existing 3642365, 8 CPUs, no retraining/inference.
+READ_ONLY_FINDINGS=V0 parameters3882585, bestepoch20 valF1.4667898541691401; V7 parameters1321237, bestepoch11 valF1.4637998293149541; currentCLS parameters485383, bestepoch15 valF1.43508379265131397.
+SANDBOX_CONNECTION_CLEANUP=Initial default-sandbox SSH remained stalled; interrupted only that read-only attempt, exit130. Approved connection succeeded.
+AUDIT_TIME_UTC=2026-12-06T05:15:21.332915+00:00
+LOCAL_SOURCE_SHA256=models/README.md 60b63beeb99f7cfaa9fff96535d193af6ca4bcc0176927979a79884f5d64c58a
+LOCAL_SOURCE_SHA256=models/patch25_transformer_v7.py 89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a
+LOCAL_SOURCE_SHA256=3_benchmarking/transformer/reference/transformer.py c440ab57d8dc905232d72a12c7021f83194871dbec75a0b25e82a9c3c1ce58c9
+LOCAL_SOURCE_SHA256=3_benchmarking/transformer/results/seed42/config.json bf19e891e4ad8b7e05225edea1d9a42d6404efd293a4239431aa28702813cb95
+LOCAL_SOURCE_SHA256=models/results/patch25_v7_seed42/config.json cd779f50fa27d1cda87e71c59b5e23fec2f91f3f565d4f0f4b8d75e9a6d000de
+LOCAL_SOURCE_SHA256=models/results/cnn_transformer_nope_seed42/pe_control/config.json 43f897047a651aa2f04ad23302b0c0def199b659043683036930ff76bc6ade1b
+FINAL_JOB=3642365.24 ecg_v0_v7_compare COMPLETED ExitCode0:0 StartCT2026-12-05T23:16:55 EndCT2026-12-05T23:17:03 Elapsed00:00:08
+EXECUTED_COMMAND=/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/compare_token_scale.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --transformer-evaluation /work/11260/jiafeng24/ML.course/transformer.EEG/2_transformer_implementation/results/token_scale_cls_seed42/evaluations/20261206T003327122084Z_649875 --variant current-v7-v0 --v7-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --v0-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/cnn_transformer_nope_seed42/pe_control --bootstrap 1000 --seed 42
+ENVIRONMENT={"matplotlib": "3.11.2", "numpy": "2.2.5", "python": "3.11.18"}
+CODE_SHA256=1868a783d8501d2e02bdf57f3f120e4f0357559fc739b19bb5bee889c37dfb15 WRAPPER_SHA256=42fc432f681b79d9b7732678e333ab6836cea5d00e80665b5a44d9e0fe82e2e1
+VERIFY=complete=true;18rows/9models/9pairs; allIDs/labels/groups aligned; all9savedpointestimates reproduced;source/wrapper/outputSHAverified;PNG visually readable/no clipping.
+PAIR_INTERPRETATION=Current<V0 on all3 with CIbelow0; Current<V7 on Chapman/Georgia CIbelow0, PTB includes0; V7>V0 onlyChapman CIabove0;V7-V0PTB/Georgia include0. Unadjusteddescriptive95CI,seed42only.
+OUTPUT_SHA256={"current_v7_v0_macro_f1.csv": "0bd3548ec87a9ed79029d85ea72daa39d63b44e0d0a2948ca053d102fb85fb1b", "current_v7_v0_macro_f1.pdf": "5b619e3f151cbdd27d05ad81a3ac59a3f7581f9948a0167726fc2999ea7a88d0", "current_v7_v0_macro_f1.png": "70c9a143bfb707f07d0d278ecaea7140ce3afc8a2f83d53181e7b68d69b6f597"}
+END_STATUS=SUCCESS END_UTC=2026-12-06T05:18:20.707158+00:00

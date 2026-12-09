@@ -1,0 +1,78 @@
+START_CHICAGO=2026-12-07T17:45:32-06:00 JOB=3649318 STEP=11 HOST=v330-008.ls6.tacc.utexas.edu
+10ad31e249a73485a84b236523b64f97545f59250decba6342a4077dc0279619  baseline_bench/patch_sensitivity.py
+1dbc6850c7fe7910ef9f076cf86f38dd19c48f380f359d537a13d223857f1b6e  baseline_bench/run_patch_sensitivity.sh
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-c4c09014-9567-91f5-10ca-85ed4ab1909b, 570.195.03, 40960 MiB
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u baseline_bench/patch_sensitivity.py analyze --batch-size 32
+{"time_chicago": "2026-12-07T17:45:49.291319-06:00", "event": "START", "environment": {"python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]", "numpy": "2.2.5", "torch": "2.8.0+cu126", "cuda": "12.6", "device": "NVIDIA A100-PCIE-40GB", "host": "v330-008.ls6.tacc.utexas.edu", "job": "3649318", "step": "11", "precision": "float32", "autocast": false, "tf32": false, "grad_enabled": true, "threads": 8, "batch_size": 32}, "sources": {"model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8", "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61", "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6", "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e", "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03", "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90", "baseline_bench/patch_sensitivity.py": "10ad31e249a73485a84b236523b64f97545f59250decba6342a4077dc0279619", "baseline_bench/run_patch_sensitivity.sh": "1dbc6850c7fe7910ef9f076cf86f38dd19c48f380f359d537a13d223857f1b6e"}}
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:775.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{"time_chicago": "2026-12-07T17:45:58.100708-06:00", "event": "PREFLIGHT_PASS", "hooked_logits_maxabs": 0.0, "batch_gradient_maxabs": 7.152557373046875e-07, "cls_gradient_maxabs": 4.470348358154297e-08, "n_records": 4, "status": "passed"}
+{"time_chicago": "2026-12-07T17:45:58.189247-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 32, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.283728-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 352, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.373922-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 672, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.460375-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 992, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.550319-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 1312, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.641869-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 1632, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:58.713238-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "test", "records": 1798, "total": 1798}
+{"time_chicago": "2026-12-07T17:45:59.433543-06:00", "event": "COHORT_COMPLETE", "cohort": "test", "n_records": 1798, "mean_spearman": [0.7294181386992987, 0.6579432030988406]}
+{"time_chicago": "2026-12-07T17:45:59.642106-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 32, "total": 8795}
+{"time_chicago": "2026-12-07T17:45:59.985853-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 352, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:00.306253-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 672, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:00.623614-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 992, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:00.946672-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 1312, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:01.270130-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 1632, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:01.592790-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 1952, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:01.918661-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 2272, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:02.242091-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 2592, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:02.564747-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 2912, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:02.887665-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 3232, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:03.209867-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 3552, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:03.532749-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 3872, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:03.855701-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 4192, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:04.181701-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 4512, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:04.508372-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 4832, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:04.832895-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 5152, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:05.155858-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 5472, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:05.478659-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 5792, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:05.802001-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 6112, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:06.125896-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 6432, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:06.452816-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 6752, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:06.772515-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 7072, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:07.093498-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 7392, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:07.415575-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 7712, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:07.736609-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 8032, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:08.057195-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 8352, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:08.379565-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 8672, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:08.729284-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "chapman_shaoxing", "records": 8795, "total": 8795}
+{"time_chicago": "2026-12-07T17:46:11.543587-06:00", "event": "COHORT_COMPLETE", "cohort": "chapman_shaoxing", "n_records": 8795, "mean_spearman": [0.7155480232169832, 0.6402386955380359]}
+{"time_chicago": "2026-12-07T17:46:12.119676-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 32, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:14.944096-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 352, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:17.547222-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 672, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:19.151342-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 992, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:20.594710-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 1312, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:21.747845-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 1632, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:23.084740-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 1952, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:24.290606-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 2272, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:25.603594-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 2592, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:26.842827-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 2912, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:27.949478-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 3232, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:29.287051-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 3552, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:30.526147-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 3872, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:31.291711-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 4192, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:31.613335-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 4512, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:31.935643-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 4832, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:32.257530-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 5152, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:32.579729-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 5472, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:32.901590-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 5792, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:33.227216-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 6112, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:33.551774-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 6432, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:33.874773-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 6752, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:34.196700-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 7072, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:34.518603-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 7392, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:34.840606-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 7712, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:35.162600-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 8032, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:35.488694-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 8352, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:35.682684-06:00", "event": "SENSITIVITY_PROGRESS", "cohort": "georgia", "records": 8544, "total": 8544}
+{"time_chicago": "2026-12-07T17:46:38.364141-06:00", "event": "COHORT_COMPLETE", "cohort": "georgia", "n_records": 8486, "mean_spearman": [0.711222513233646, 0.6365123590470472]}

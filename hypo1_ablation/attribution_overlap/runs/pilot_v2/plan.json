@@ -1,0 +1,173 @@
+{
+  "args": {
+    "atol": 0.01,
+    "audit_per_class": 1,
+    "bootstrap": 200,
+    "cohorts": [
+      "test"
+    ],
+    "command": "run",
+    "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "device": "cuda",
+    "internal_batch": 64,
+    "label_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels",
+    "max_steps": 512,
+    "output": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/runs/pilot_v2",
+    "per_class": 4,
+    "random_orders": 10,
+    "record_batch": 4,
+    "rtol": 0.01,
+    "seed": 20261208,
+    "steps": 128,
+    "threads": 8
+  },
+  "baselines": [
+    "per-lead original-record temporal mean, fixed/detached along path",
+    "zero standardized input sensitivity"
+  ],
+  "caveats": "one training seed; previously observed test cohorts; mean and zero baselines are low-information references, not physiological ECG; signed-support deletion may include negative evidence at larger budgets; random masks match patch count but not contiguous-run geometry",
+  "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/analyze.py run --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --output /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/runs/pilot_v2 --cohorts test --per-class 4 --audit-per-class 1 --bootstrap 200",
+  "environment": {
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "job_id": "3649318",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.2.5",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.15.3",
+      "torch": "2.8.0+cu126"
+    },
+    "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "step_id": "19"
+  },
+  "models": {
+    "C": {
+      "checkpoint_sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+      "name": "main_v2_no_transformer_fusion",
+      "selection": {
+        "best_checkpoint_sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+        "best_epoch": 6,
+        "best_train_loss": 0.10483913489723633,
+        "best_validation_macro_f1": 0.45939186740794097,
+        "checkpoint_monitor": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "checkpoint_tie_rule": "earlier epoch",
+        "completed_at_utc": "2026-12-07T22:49:59.600369+00:00",
+        "early_stopping": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "early_stopping_rule": "strict new global maximum validation Macro-F1; initial best=-1.0; ties retain earlier epoch; no delta threshold",
+        "epoch_loss_diagnostics": {
+          "enabled": true,
+          "loss_definitions": {
+            "test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.",
+            "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.",
+            "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.",
+            "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."
+          },
+          "purpose": "observation_only",
+          "test_cohort": "PTB-XL fold 10",
+          "test_split": "test",
+          "test_used_for_early_stopping": false,
+          "test_used_for_selection": false,
+          "train_eval": true
+        },
+        "epochs_completed": 18,
+        "final_model_restored_from_best": true,
+        "model_id": "main_v2_no_transformer_fusion",
+        "restore_final_best_checkpoint_sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+        "restore_final_best_epoch": 6,
+        "run_fingerprint": "046196d6b9ef641dca28f8768552bbabdbccd9318e93a1f911a9b4aa4e298e67",
+        "seed": 44,
+        "selected_validation_loss": 0.8887053137393923,
+        "selected_validation_macro_f1": 0.45939186740794097,
+        "selection_data": "PTB-XL fold 9 only",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "stopping_reason": "patience",
+        "test_access": true,
+        "test_used_for_early_stopping": false,
+        "test_used_for_selection": false
+      }
+    },
+    "T": {
+      "checkpoint_sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+      "name": "main_v2_no_cnn_fusion",
+      "selection": {
+        "best_checkpoint_sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+        "best_epoch": 11,
+        "best_train_loss": 0.7552773673111368,
+        "best_validation_macro_f1": 0.49243458904041754,
+        "checkpoint_monitor": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "checkpoint_tie_rule": "earlier epoch",
+        "completed_at_utc": "2026-12-07T22:50:51.354608+00:00",
+        "early_stopping": {
+          "mode": "max",
+          "monitor": "validation_macro_f1"
+        },
+        "early_stopping_rule": "strict new global maximum validation Macro-F1; initial best=-1.0; ties retain earlier epoch; no delta threshold",
+        "epoch_loss_diagnostics": {
+          "enabled": true,
+          "loss_definitions": {
+            "test_loss": "Unweighted CE on PTB-XL fold 10 using the end-of-epoch model in evaluation mode; observation only, never stopping or checkpoint selection.",
+            "train_eval_loss": "Unweighted CE on the complete clean training split using the end-of-epoch model in evaluation mode; observation only.",
+            "train_loss": "Online training-mode objective across changing batch weights; configured class weighting and training augmentation apply; loss monitor only when explicitly configured.",
+            "validation_loss": "Unweighted CE on PTB-XL fold 9 using the end-of-epoch model in evaluation mode; early-stopping input only when validation_loss is the configured monitor."
+          },
+          "purpose": "observation_only",
+          "test_cohort": "PTB-XL fold 10",
+          "test_split": "test",
+          "test_used_for_early_stopping": false,
+          "test_used_for_selection": false,
+          "train_eval": true
+        },
+        "epochs_completed": 23,
+        "final_model_restored_from_best": true,
+        "model_id": "main_v2_no_cnn_fusion",
+        "restore_final_best_checkpoint_sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+        "restore_final_best_epoch": 11,
+        "run_fingerprint": "fed56cc8c2d2f3c58b7b6e40a7a24076990d0960e37fae8c34244d86babc79fd",
+        "seed": 44,
+        "selected_validation_loss": 0.9358927974436759,
+        "selected_validation_macro_f1": 0.49243458904041754,
+        "selection_data": "PTB-XL fold 9 only",
+        "selection_metric": "validation_macro_f1",
+        "selection_mode": "max",
+        "stopping_reason": "patience",
+        "test_access": true,
+        "test_used_for_early_stopping": false,
+        "test_used_for_selection": false
+      }
+    }
+  },
+  "quadrature": "Gauss-Legendre in t with alpha=t^3 and Jacobian3t^2; unchanged IG path integral, more nodes near baseline; changed after pilot_v1 numerical failures, not based on overlap results",
+  "sampling": "lowest SHA256(seed:cohort:record_id) up to per_class in each true class; errors included; balanced-record estimand, not population prevalence",
+  "scope": "frozen retrained models; no training, no attention/CKA or architecture intervention",
+  "source_sha256": {
+    "attribution_overlap/README.md": "53752d963d2a19f147b3421bde86f7796ee2f4006b21c6cae9cbf198f0665c0f",
+    "attribution_overlap/analyze.py": "3f991eadfc8bfe06768f7ea4fff44218f87e41f72a72c15ae62a7e0b479b92fb",
+    "attribution_overlap/run.slurm": "a510f0c986b6a080593086d2977fc41fd37f1da382d543695902e3996890d826",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_ablation.py": "d3b8550aa2fac8c1eadee95814b2aece1cf163efa64d6448188f2d8bf5eb2ae6",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "9fc34443ae1e4eaee7ffc24d5c0b353f4c3cc1fbf5ea82ecf83a7570a852dfea",
+    "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/selection.json": "0ad1439fe684ead57303ffb8c91932292834c7dfc4a0d72fdbb735d72b3e0efb",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/config.resolved.yaml": "afafa00cf72760f75dae7b0e4cd21f014a491a52042b08abd9a3b51fe0e78c0c",
+    "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/selection.json": "467d9876b9c393b9958cd401b12c50c8538e61c135fec7dab3b615bed43db094",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37",
+    "tests/test_attribution_overlap.py": "95fb529f7c9398fbebf81f909a17e521e819f6883633e731bc81dc433bd98e1a"
+  },
+  "started_at_utc": "2026-12-08T06:18:44.410755+00:00",
+  "target": "fixed true class; z_y - logsumexp(z_other); margin is log odds"
+}

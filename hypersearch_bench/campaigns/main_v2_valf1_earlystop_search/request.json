@@ -1,0 +1,36 @@
+{
+  "created_at_chicago": "2026-12-07T11:56:44.134913-06:00",
+  "authorization": "User explicitly authorized fresh V2 HPO under strict validation Macro-F1 patience12/max100 and each-epoch PTB train/test/validation losses, 3 nodes with 2 workers each; seed part of candidate",
+  "scope": "original V2 patch25; all fresh; same staged numerical search space; single-run validation ranking at every stage and final all42/44; task_key ties; no seed mean; observational test only",
+  "source_sha256": {
+    "hypersearch_bench/sequential_search.py": "7f492f86abd39bf73ea4b54ee1bf3ea7414235cbe59180bfa8795d3a5a7fe150",
+    "hypersearch_bench/sequential_search.slurm": "806e9a23b7de908b9e544ae1280f0d2dc5c1477852abcd428adb076a0885517a",
+    "tests/test_sequential_search.py": "5733eb5b6f2ee5f63c5ade7f6614bace4fc068fc95c3b07556bd663396abd634",
+    "model/configs/main_v2_valf1_search.yaml": "8493d96af8c2f41795d2c2970b7aba5e53c11aeed2f2e8e53ef26e2609ebc55e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search/worker_placements.json": "832cd34d6769170685ca79507c663333317da18bc6fccbec3948e4a6aabb7fbf"
+  },
+  "validation": {
+    "metadata_tests": 50,
+    "passed": 50,
+    "skipped": 0,
+    "command": [
+      "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "tests.test_sequential_search",
+      "-v"
+    ],
+    "bash_syntax_exit": 0,
+    "independent_review": "GO; no remaining blocker",
+    "existing_actual_trainer_cpu_tests": "model/reports/validation/main_v2_valf1_earlystop_2026-12-07.json",
+    "evidence_log": "hypersearch_bench/logs/main_v2_valf1_earlystop_search_2026-12-07.log"
+  },
+  "deployment_status": "pending",
+  "new_email_authorized": false
+}

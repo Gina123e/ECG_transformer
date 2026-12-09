@@ -1,0 +1,6 @@
+Class-wise prediction errors across internal and external ECG cohorts
+
+Confusion matrices for the fixed four-class ECG classifier on the (1) PTB-XL internal test cohort (1,798 records), (2) Chapman/Shaoxing external cohort (8,795 records), and (3) Georgia primary external cohort (8,486 records). Rows indicate frozen reference labels and columns indicate predicted labels. Each cell reports the record count and the percentage within its reference-label row; color represents the same row percentage on a common 0–100% scale. Rows with no reference-label support, if present, are marked NA. The Normal→STTC and HYP→STTC error directions recur across all three cohorts. “Normal” denotes the frozen evaluation label and does not establish clinical normality when the original record has additional positive diagnosis indicators. Cross-cohort differences are descriptive and may reflect case mix and label distributions.
+
+中文说明：
+从左到右为固定四分类模型在 PTB-XL 内部测试集（1,798 条）、Chapman/Shaoxing 外部测试集（8,795 条）和 Georgia 主分析外部测试集（8,486 条）的混淆矩阵。行表示冻结参考标签，列表示预测标签。每格同时显示记录数和该真实类别内的行百分比，颜色使用统一的 0–100% 标度；没有真实类别支持的行标为 NA。三个队列中均反复出现 Normal→STTC 和 HYP→STTC。Normal 是冻结评估标签；原始记录可能同时存在其他阳性诊断，不能据此视为临床正常。队列差异可能涉及病例构成和标签分布，属于描述性比较。

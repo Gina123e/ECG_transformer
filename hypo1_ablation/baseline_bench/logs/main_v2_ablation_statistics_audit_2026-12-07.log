@@ -1,0 +1,179 @@
+LAUNCH_START_UTC=2026-12-07T22:57:38.375152+00:00
+CWD=/Users/s441944/Documents/ChatGPT/ML_code
+INLINE_SOURCE_SHA256=4f69141bc6c835dd455386f4bd39f769382ef0aa74fed235b104b52c21df7f61
+REPRODUCTION_COMMAND_START
+env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 AUDIT_SOURCE_SHA256=4f69141bc6c835dd455386f4bd39f769382ef0aa74fed235b104b52c21df7f61 /Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'AUDIT_PY'
+import csv
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import sys
+import time
+from zoneinfo import ZoneInfo
+import numpy as np
+
+ROOT = Path.cwd()
+OUT = ROOT / "baseline_bench/protocols/main_v2_ablation_v1.statistics_audit.json"
+REPORT = ROOT / "baseline_bench/comparisons/main_v2_ablation_v1"
+RUNS = ROOT / "baseline_bench/protocols/main_v2_ablation_v1_runs.json"
+CLASSES = ("Normal", "CD", "STTC", "HYP")
+METRICS = (("all", "macro_f1"), ("CD", "recall"), ("STTC", "recall"), ("HYP", "recall"))
+COHORTS = ("test", "chapman_shaoxing", "georgia")
+EXPECTED = ((1798, 1604), (8795, 8795), (8486, 8486))
+START = dt.datetime.now(ZoneInfo("America/Chicago")).isoformat()
+T0 = time.monotonic()
+assert not OUT.exists(), "Preserve existing independent audit"
+print("START", START, "PYTHON", sys.version.replace("\n", " "), "NUMPY", np.__version__, "PLATFORM", platform.platform(), flush=True)
+print("SOURCE_SHA256", os.environ["AUDIT_SOURCE_SHA256"], "CPU_THREADS=1 GPU=none JOB_ID=local", flush=True)
+assert platform.python_version() == "3.12.14" and np.__version__ == "2.3.5"
+inputs = {}
+def read_json(path):
+    return json.loads(path.read_text())
+def fingerprint(path):
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    inputs[str(path.relative_to(ROOT))] = digest
+    return digest
+for path in (RUNS, REPORT / "reports/metrics.csv", REPORT / "reports/paired_differences.csv", REPORT / "ABLATION_SUMMARY.md", REPORT / "manifest.json", ROOT / "baseline_bench/benchmark.py"):
+    fingerprint(path)
+runs = read_json(RUNS)["runs"]
+models = [run["model"] for run in runs]
+assert models == ["main_v2", "main_v2_no_positional", "main_v2_no_cnn_fusion", "main_v2_no_transformer_fusion"]
+metric_rows = list(csv.DictReader((REPORT / "reports/metrics.csv").open()))
+difference_rows = list(csv.DictReader((REPORT / "reports/paired_differences.csv").open()))
+summary_lines = (REPORT / "ABLATION_SUMMARY.md").read_text().splitlines()
+markdown = {}
+for line in summary_lines:
+    if line.startswith("| "):
+        fields = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(fields) == 6 and fields[0] in COHORTS:
+            assert (fields[0], fields[1]) not in markdown
+            markdown[(fields[0], fields[1])] = fields[2:]
+assert len(markdown) == 21
+
+def calculate_primary(confusions):
+    # Independent per-cluster confusion aggregation; no benchmark functions imported.
+    tp = np.diagonal(confusions, axis1=-2, axis2=-1).astype(np.float64)
+    actual = confusions.sum(axis=-1).astype(np.float64)
+    predicted = confusions.sum(axis=-2).astype(np.float64)
+    recall = np.divide(tp, actual, out=np.zeros_like(tp), where=actual != 0)
+    precision = np.divide(tp, predicted, out=np.zeros_like(tp), where=predicted != 0)
+    f1 = np.divide(2 * precision * recall, precision + recall, out=np.zeros_like(tp), where=(precision + recall) != 0)
+    return np.concatenate((f1.mean(axis=-1, keepdims=True), recall[..., 1:]), axis=-1)
+
+maximum_error = 0.0
+point_count = difference_count = markdown_count = 0
+cohort_audits = []
+macro_differences = []
+all_checked = []
+def check_row(rows, cohort, model, metric_index, values, seed, aggregation, markdown_key):
+    global maximum_error, markdown_count
+    label, metric = METRICS[metric_index]
+    selected = [row for row in rows if row["dataset"] == cohort and row["analysis"] == "primary" and row["model"] == model and row["class"] == label and row["metric"] == metric]
+    assert len(selected) == 1, (cohort, model, label, metric, len(selected))
+    row = selected[0]
+    assert row["aggregation"] == aggregation and row["seed"] == "44"
+    assert int(row["bootstrap_seed"]) == seed and int(row["bootstrap_repetitions"]) == 1000 and int(row["n_valid_bootstrap"]) == 1000
+    actual = np.array([float(row[name]) for name in ("estimate", "ci_low", "ci_high")])
+    error = float(np.max(np.abs(actual - values)))
+    maximum_error = max(maximum_error, error)
+    assert error <= 1e-12, (cohort, model, metric, label, actual, values, error)
+    display = "%.6f [%.6f, %.6f]" % tuple(values)
+    assert markdown[(cohort, markdown_key)][metric_index] == display, (cohort, markdown_key, metric_index, display)
+    markdown_count += 1
+    all_checked.append({"dataset": cohort, "model": model, "class": label, "metric": metric, "estimate": float(values[0]), "ci_low": float(values[1]), "ci_high": float(values[2]), "max_abs_csv_error": error})
+
+for cohort_index, cohort in enumerate(COHORTS):
+    arrays = []
+    for run in runs:
+        directory = ROOT / run["evaluation_dir"]
+        cache_path = directory / "predictions" / (cohort + "_predictions.npz")
+        cache_sha = fingerprint(cache_path)
+        frozen_metrics = read_json(directory / "metrics.json")
+        assert frozen_metrics["cohorts"][cohort]["prediction_sha256"] == cache_sha
+        with np.load(cache_path, allow_pickle=False) as cache:
+            item = {name: cache[name].copy() for name in ("record_id", "groups", "primary", "y", "probabilities")}
+        item["record_id"] = item["record_id"].astype(str)
+        item["groups"] = item["groups"].astype(str)
+        order = np.argsort(item["record_id"], kind="stable")
+        item = {name: value[order] for name, value in item.items()}
+        assert len(np.unique(item["record_id"])) == len(order)
+        assert item["primary"].dtype == bool
+        assert np.isfinite(item["probabilities"]).all()
+        if arrays:
+            for name in ("record_id", "groups", "primary", "y"):
+                assert np.array_equal(arrays[0][name], item[name]), (cohort, run["model"], name)
+        arrays.append(item)
+    mask = arrays[0]["primary"]
+    labels = arrays[0]["y"][mask]
+    group_values, group_index = np.unique(arrays[0]["groups"][mask], return_inverse=True)
+    count, n_groups = int(mask.sum()), len(group_values)
+    assert (count, n_groups) == EXPECTED[cohort_index]
+    if cohort == "georgia":
+        assert np.array_equal(arrays[0]["groups"], arrays[0]["record_id"])
+    group_confusions = np.zeros((n_groups, 4, 4, 4), dtype=np.int64)
+    for model_index, item in enumerate(arrays):
+        predictions = item["probabilities"][mask].argmax(axis=1)
+        np.add.at(group_confusions, (group_index, model_index, labels, predictions), 1)
+    estimates = calculate_primary(group_confusions.sum(axis=0))
+    bootstrap_seed = 10042 + cohort_index
+    random = np.random.default_rng(bootstrap_seed)
+    draws = np.empty((1000, 4, 4), dtype=np.float64)
+    for b in range(1000):
+        selected_groups = random.integers(0, n_groups, size=n_groups)
+        multiplicity = np.bincount(selected_groups, minlength=n_groups)
+        resampled_confusions = np.einsum("g,gmij->mij", multiplicity, group_confusions, optimize=False)
+        draws[b] = calculate_primary(resampled_confusions)
+    intervals = np.quantile(draws, [0.025, 0.975], axis=0, method="linear")
+    assert np.isfinite(draws).all()
+    for model_index, model in enumerate(models):
+        for metric_index in range(4):
+            values = np.array([estimates[model_index, metric_index], intervals[0, model_index, metric_index], intervals[1, model_index, metric_index]])
+            check_row(metric_rows, cohort, model, metric_index, values, bootstrap_seed, "single_seed", model)
+            point_count += 1
+    for model_index, model in enumerate(models[1:], start=1):
+        diffs = draws[:, 0] - draws[:, model_index]
+        bounds = np.quantile(diffs, [0.025, 0.975], axis=0, method="linear")
+        points = estimates[0] - estimates[model_index]
+        for metric_index in range(4):
+            values = np.array([points[metric_index], bounds[0, metric_index], bounds[1, metric_index]])
+            check_row(difference_rows, cohort, "main_v2_minus_" + model, metric_index, values, bootstrap_seed, "paired_mean_difference", model.removeprefix("main_v2_"))
+            difference_count += 1
+        macro_differences.append({"dataset": cohort, "ablation": model.removeprefix("main_v2_"), "estimate": float(points[0]), "ci_low": float(bounds[0, 0]), "ci_high": float(bounds[1, 0]), "includes_zero": bool(bounds[0, 0] <= 0 <= bounds[1, 0])})
+    cohort_audits.append({"dataset": cohort, "primary_records": count, "cluster_count": n_groups, "cluster_unit": "record" if cohort == "georgia" else "patient", "bootstrap_seed": bootstrap_seed, "replicates": 1000, "identical_cluster_draws_across_models": True})
+    print("COHORT_PASS", cohort, "records", count, "groups", n_groups, "seed", bootstrap_seed, "elapsed_seconds", round(time.monotonic()-T0, 3), flush=True)
+
+assert (point_count, difference_count, markdown_count) == (48, 36, 84)
+assert len(macro_differences) == 9 and all(row["includes_zero"] for row in macro_differences)
+END = dt.datetime.now(ZoneInfo("America/Chicago")).isoformat()
+audit = {"schema_version": 1, "protocol_id": "main_v2_ablation_v1", "status": "passed", "started_at_chicago": START, "ended_at_chicago": END, "elapsed_seconds": time.monotonic()-T0,
+         "scope": "Independent recomputation of only macro-F1 and CD/STTC/HYP recall, plus full-minus-ablation differences, from frozen NPZ predictions; no training, inference, waveform read, or other-metric bootstrap.",
+         "implementation": "Independently aggregate 4x4 confusion counts per cluster/model, bootstrap summed cluster confusion matrices, calculate precision/recall and harmonic F1; compare unrounded CSV and exact six-decimal Markdown. No code imported from benchmark.py.",
+         "python": sys.version, "numpy": np.__version__, "platform": platform.platform(), "job_id": "local", "cpu_threads": 1, "gpu": False,
+         "reproduction_log": "baseline_bench/logs/main_v2_ablation_statistics_audit_2026-12-07.log", "inline_source_sha256": os.environ["AUDIT_SOURCE_SHA256"], "inputs_sha256": inputs,
+         "cohorts": cohort_audits, "primary_metric_rows_verified": point_count, "full_minus_ablation_rows_verified": difference_count, "markdown_cells_verified": markdown_count,
+         "csv_scalar_values_verified": 3*(point_count+difference_count), "maximum_absolute_csv_error": maximum_error, "absolute_tolerance": 1e-12,
+         "all_nine_paired_macro_f1_intervals_include_zero": True, "paired_macro_f1": macro_differences, "verified_primary_values": all_checked,
+         "limitations": ["One fixed seed44 checkpoint per model; intervals exclude training-seed variability.", "Georgia uses record rather than patient resampling.", "Paired intervals are unadjusted exploratory intervals."]}
+with OUT.open("x", encoding="utf-8") as stream:
+    stream.write(json.dumps(audit, sort_keys=True, indent=2, allow_nan=False) + "\n")
+print("PASS primary_rows=48 paired_rows=36 markdown_cells=84 scalar_values=252 max_abs_error=" + str(maximum_error), flush=True)
+print("ALL_NINE_PAIRED_MACRO_F1_INTERVALS_INCLUDE_ZERO=True", flush=True)
+print("OUTPUT", OUT, "SHA256", hashlib.sha256(OUT.read_bytes()).hexdigest(), flush=True)
+print("END", END, "EXIT_STATUS=0", flush=True)
+
+AUDIT_PY
+REPRODUCTION_COMMAND_END
+START 2026-12-07T16:57:38.446104-06:00 PYTHON 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] NUMPY 2.3.5 PLATFORM macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 4f69141bc6c835dd455386f4bd39f769382ef0aa74fed235b104b52c21df7f61 CPU_THREADS=1 GPU=none JOB_ID=local
+COHORT_PASS test records 1798 groups 1604 seed 10042 elapsed_seconds 0.083
+COHORT_PASS chapman_shaoxing records 8795 groups 8795 seed 10043 elapsed_seconds 0.226
+COHORT_PASS georgia records 8486 groups 8486 seed 10044 elapsed_seconds 0.397
+PASS primary_rows=48 paired_rows=36 markdown_cells=84 scalar_values=252 max_abs_error=1.1102230246251565e-16
+ALL_NINE_PAIRED_MACRO_F1_INTERVALS_INCLUDE_ZERO=True
+OUTPUT /Users/s441944/Documents/ChatGPT/ML_code/baseline_bench/protocols/main_v2_ablation_v1.statistics_audit.json SHA256 152dc82c688d902af7c4f55804e4cfcbb60ef9cca8c48ff5f5c12bce3fd78970
+END 2026-12-07T16:57:38.842979-06:00 EXIT_STATUS=0
+LAUNCH_END_UTC=2026-12-07T22:57:38.856904+00:00 EXIT_STATUS=0

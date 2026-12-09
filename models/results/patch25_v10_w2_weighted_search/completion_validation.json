@@ -1,0 +1,98 @@
+{
+  "verified_at_utc": "2026-12-06T08:44:07.897146+00:00",
+  "status": "PASS",
+  "scope": "Frozen sources/artifacts/identity, all remote best checkpoint hashes, selected local copies, trial count and final arithmetic; independent stage/history review saved separately",
+  "job_id": "3646472.6",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "started_at_utc": "2026-12-06T08:00:29Z",
+  "ended_at_utc": "2026-12-06T08:36:20Z",
+  "elapsed_seconds": 2151,
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "trial_count": 23,
+  "unique_seed42_configurations": 19,
+  "verified_remote_best_checkpoints": 23,
+  "verified_local_selected_checkpoints": [
+    {
+      "seed": 42,
+      "local_path": "/Users/s441944/Documents/ChatGPT/ML_code/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/best.pt",
+      "sha256": "7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc",
+      "bytes": 11596176
+    },
+    {
+      "seed": 43,
+      "local_path": "/Users/s441944/Documents/ChatGPT/ML_code/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed43/best.pt",
+      "sha256": "dff64a57bb2e13b7b16fbbaf93a7fe9a53956614caf43dc2acfe95023f42289f",
+      "bytes": 11596176
+    },
+    {
+      "seed": 44,
+      "local_path": "/Users/s441944/Documents/ChatGPT/ML_code/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed44/best.pt",
+      "sha256": "a772c4c04556a395e44705535d9f67e752951e04d01de62ef4cfeb9919f44e8e",
+      "bytes": 11596176
+    }
+  ],
+  "verified_source_sha256": {
+    "train_cnn_transformer_nope.py": "782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441",
+    "patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "train_patch25_transformer_v10_w2_weighted.py": "0ea304d8342ad11d2fffaf3aefedd91e3b4ed830eaf40fc387cdb546f950c82a",
+    "cnn_transformer_nope.py": "7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29",
+    "search_patch25_v10_w2_weighted.slurm": "a791fcb215ccfa421dd80831e0b03214ff68633cbbc77e6a8e479ff726473bef",
+    "search_patch25_v10_w2_weighted.py": "ccdf8bbabb35a392c19c3962f91d005a4f181fc23d1e42dba631753bd0c04185"
+  },
+  "final_artifact_sha256": {
+    "finalist_seed_summary.csv": "c3a15f93c4d579614be61635c5f8bd595e587b206a537d820bf4d7305186b351",
+    "finalist_seed_summary.json": "a1ae9a1ede8a2fce04718113b2ae246e0a1b9325331ce118172a97ae71e6bc93",
+    "leaderboard.csv": "946997c6120581ba8bc50e986904bb925d1fddc4b09a6012255932d06d8c5e7a",
+    "leaderboard.json": "64de75eaa6833f7bdb20f2a68fdfba3dda1eb6efa6bfe00a40833d2695afc2da"
+  },
+  "selected_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "finalists": [
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.47999556449605413,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4913184113554533,
+      "seed43_validation_macro_f1": 0.4757783691146984,
+      "seed44_validation_macro_f1": 0.4728899130180107,
+      "std_validation_macro_f1": 0.009911656794233604,
+      "weight_decay": 0.01
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "dropout": 0.4,
+      "feedforward": 512,
+      "lr": 0.0003,
+      "mean_validation_macro_f1": 0.4790474611133475,
+      "n_seeds": 3,
+      "seed42_validation_macro_f1": 0.4918216596027322,
+      "seed43_validation_macro_f1": 0.47090740123396185,
+      "seed44_validation_macro_f1": 0.47441332250334833,
+      "std_validation_macro_f1": 0.011200802706566787,
+      "weight_decay": 0.05
+    }
+  ],
+  "test_evaluation_performed": false,
+  "new_training_or_inference_during_verification": false,
+  "retained_remote": "All best.pt and last.pt; no deletion or parent allocation cancellation",
+  "evidence": [
+    "models/logs/v10_w2_weighted_search_final_remote_hashes_20261206.log",
+    "models/logs/v10_w2_weighted_search_monitor_20261206T084213Z.log"
+  ],
+  "independent_review": {
+    "status": "PASS",
+    "log": "models/logs/v10_w2_weighted_search_independent_final_review_20261206.log",
+    "sha256": "419863cc5edcc64a46f9fe244efde10168277245024eaaaf50826155fdd22b42",
+    "stage_promotions_recomputed": true,
+    "all_593_epochs_best_and_patience_replayed": true,
+    "baseline_35_epochs_numerically_identical_to_original_excluding_timing": true
+  }
+}

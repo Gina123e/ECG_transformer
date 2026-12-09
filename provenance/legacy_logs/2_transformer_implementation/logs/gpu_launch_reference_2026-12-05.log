@@ -1,0 +1,342 @@
+        }
+    done
+    if [[ "$ECG_MODE" == queue ]]; then
+        tmux has-session -t eeg_a100_48h
+        ECG_WINDOWS="$(tmux list-windows -t eeg_a100_48h -F '#{window_name}')"
+        if grep -Fxq v9 <<< "$ECG_WINDOWS"; then
+            echo 'Existing v9 queue found; refusing duplicate launch' >&2; exit 2;
+        fi
+        ECG_QUEUE_STEPS="$(squeue --steps -h -j "$ECG_ALLOCATION" -o '%j')"
+        if grep -Eq '^ecg_patch(30|40|50)_v9$' <<< "$ECG_QUEUE_STEPS"; then
+            echo 'Existing V9 step found; refusing duplicate launch' >&2; exit 2;
+        fi
+        for ECG_P in "${ECG_VARIANTS[@]}"; do
+            printf 'QUEUED_V9_UTC=%s PATCH_POINTS=%s ALLOCATION=%s AFTER_STEP=%s ORDER=%s RESUME=%s\n' \
+                "$(date -u +%FT%TZ)" "$ECG_P" "$ECG_ALLOCATION" "$ECG_AFTER_STEP" "$ECG_PATCH" "$ECG_RESUME" \
+                >> "$ECG_ROOT/logs/v9_${ECG_P}tp_job_${ECG_ALLOCATION}.log"
+            printf '%s\n' "$ECG_ALLOCATION" > "$ECG_ROOT/logs/patch${ECG_P}_v9_training_job_id.txt"
+        done
+        printf -v ECG_TMUX_COMMAND '%q ' bash "$ECG_SCRIPT" --patch-points "$ECG_PATCH" --wait-and-run "$ECG_ALLOCATION" --after-step "$ECG_AFTER_STEP" "${ECG_RESUME_ARGS[@]}"
+        tmux new-window -d -t eeg_a100_48h -n v9 "$ECG_TMUX_COMMAND"
+        printf 'Queued V9=%s in tmux eeg_a100_48h:v9; parent=%s\n' "$ECG_PATCH" "$ECG_ALLOCATION"
+        exit 0
+    fi
+    exec >> "$ECG_QUEUE_LOG" 2>&1
+    ECG_CURRENT=waiting
+    ECG_DONE=
+    trap 'ECG_STATUS=$?; printf "V9_QUEUE_END_UTC=%s EXIT_CODE=%s ALLOCATION=%s CURRENT=%s COMPLETED=%s\n" "$(date -u +%FT%TZ)" "$ECG_STATUS" "$ECG_ALLOCATION" "$ECG_CURRENT" "$ECG_DONE"' EXIT
+    trap 'printf "V9_QUEUE_ERROR_UTC=%s LINE=%s COMMAND=%s\n" "$(date -u +%FT%TZ)" "$LINENO" "$BASH_COMMAND" >&2' ERR
+    # One lock on the existing launcher prevents concurrent V9 queue runners.
+    exec 9< "$ECG_SCRIPT"
+    flock -n 9 || { echo 'Another V9 queue runner holds the launcher lock' >&2; exit 2; }
+    ECG_LAST_STATE=
+    while :; do
+        if ! ECG_PARENT_STATE="$(squeue -h -j "$ECG_ALLOCATION" -o '%T')"; then
+            printf 'WAIT_QUERY_ERROR_UTC=%s parent unavailable\n' "$(date -u +%FT%TZ)"; sleep 30; continue
+        fi
+        if [[ -z "$ECG_PARENT_STATE" ]]; then
+            printf 'WAIT_QUERY_EMPTY_UTC=%s parent unknown; no step started\n' "$(date -u +%FT%TZ)"; sleep 30; continue
+        fi
+        [[ "$ECG_PARENT_STATE" == RUNNING ]] || exit 2
+        if ! ECG_STEP_STATE="$(sacct -n -P -j "$ECG_AFTER_STEP" --format=JobIDRaw,State,ExitCode | awk -F'|' -v wanted="$ECG_AFTER_STEP" '$1==wanted {print $2 "|" $3; exit}')"; then
+            printf 'WAIT_QUERY_ERROR_UTC=%s prerequisite unavailable\n' "$(date -u +%FT%TZ)"; sleep 30; continue
+        fi
+        if [[ -z "$ECG_STEP_STATE" ]]; then
+            printf 'WAIT_QUERY_EMPTY_UTC=%s prerequisite unknown\n' "$(date -u +%FT%TZ)"; sleep 30; continue
+        fi
+        if [[ "$ECG_STEP_STATE" != "$ECG_LAST_STATE" ]]; then
+            printf 'WAIT_UTC=%s AFTER_STEP=%s STATE=%s\n' "$(date -u +%FT%TZ)" "$ECG_AFTER_STEP" "$ECG_STEP_STATE"
+            ECG_LAST_STATE="$ECG_STEP_STATE"
+        fi
+        case "${ECG_STEP_STATE%%|*}" in
+            COMPLETED) [[ "$ECG_STEP_STATE" == 'COMPLETED|0:0' ]] || exit 2; break ;;
+            FAILED|CANCELLED*|TIMEOUT|PREEMPTED|NODE_FAIL|OUT_OF_MEMORY|BOOT_FAIL|DEADLINE|REVOKED) echo 'Prerequisite failed; stop V9 queue' >&2; exit 2 ;;
+        esac
+        sleep 30
+    done
+    for ECG_P in "${ECG_VARIANTS[@]}"; do
+        ECG_CURRENT="$ECG_P"
+        ECG_LOG="$ECG_ROOT/logs/v9_${ECG_P}tp_job_${ECG_ALLOCATION}.log"
+        ECG_PARENT_STATE="$(squeue -h -j "$ECG_ALLOCATION" -o '%T')"
+        [[ "$ECG_PARENT_STATE" == RUNNING ]] || { echo 'Parent no longer RUNNING' >&2; exit 2; }
+        ECG_ACTIVE_STEPS="$(squeue --steps -h -j "$ECG_ALLOCATION" -o '%i|%j' | awk -F'|' '$1 ~ /[.][0-9]+$/')"
+        [[ -z "$ECG_ACTIVE_STEPS" ]] || { printf 'Active numeric steps prevent V9 start: %s\n' "$ECG_ACTIVE_STEPS" >&2; exit 2; }
+        if ecg_report_complete "$ECG_P"; then
+            printf 'SKIP_COMPLETE_V9_UTC=%s PATCH_POINTS=%s no_inference_or_statistics=true\n' "$(date -u +%FT%TZ)" "$ECG_P" >> "$ECG_LOG"
+        else
+            ECG_CHECK_STATUS=$?
+            [[ "$ECG_CHECK_STATUS" -eq 1 ]] || exit "$ECG_CHECK_STATUS"
+            ECG_RUN_RESUME=()
+            if [[ -e "$ECG_ROOT/results/patch${ECG_P}_v9_seed42/config.json" ]]; then
+                [[ "$ECG_RESUME" == true ]] || exit 2
+                ECG_RUN_RESUME=(--resume)
+            fi
+            printf 'START_V9_STEP_REQUEST_UTC=%s PATCH_POINTS=%s RESUME=%s\n' "$(date -u +%FT%TZ)" "$ECG_P" "${ECG_RUN_RESUME[*]:-false}" >> "$ECG_LOG"
+            set -x
+            srun -p gpu-a100-small -A MCB25081 -t 04:00:00 --jobid="$ECG_ALLOCATION" \
+                --overlap --exact --nodes=1 --ntasks=1 --cpus-per-task=8 --job-name="ecg_patch${ECG_P}_v9" \
+                --chdir="$ECG_ROOT" --open-mode=append --output="$ECG_LOG" --error="$ECG_LOG" \
+                bash "$ECG_SCRIPT" --patch-points "$ECG_P" "${ECG_RUN_RESUME[@]}"
+            set +x
+            ecg_report_complete "$ECG_P" || { echo 'V9 step exited without a complete report; stop queue' >&2; exit 2; }
+            printf 'V9_VARIANT_END_UTC=%s PATCH_POINTS=%s EXIT_CODE=0\n' "$(date -u +%FT%TZ)" "$ECG_P" >> "$ECG_LOG"
+        fi
+        ECG_DONE="${ECG_DONE:+$ECG_DONE,}$ECG_P"
+    done
+    ECG_CURRENT=complete
+    exit 0
+fi
+
+[[ -z "$ECG_AFTER_STEP" ]] || { echo '--after-step requires --on-allocation' >&2; exit 2; }
+[[ -n "${SLURM_JOB_ID:-}" ]] || { echo 'Use Slurm or --on-allocation' >&2; exit 2; }
+ECG_OUTPUT="$ECG_ROOT/results/patch${ECG_PATCH}_v9_seed42"
+ECG_LOG="$ECG_ROOT/logs/v9_${ECG_PATCH}tp_job_${SLURM_JOB_ID}.log"
+exec >> "$ECG_LOG" 2>&1
+ECG_THREADS="${SLURM_CPUS_PER_TASK:-8}"
+trap 'ECG_STATUS=$?; printf "END_UTC=%s EXIT_CODE=%s JOB_ID=%s STEP_ID=%s PATCH_POINTS=%s\n" "$(date -u +%FT%TZ)" "$ECG_STATUS" "${SLURM_JOB_ID:-none}" "${SLURM_STEP_ID:-batch}" "$ECG_PATCH"' EXIT
+trap 'printf "ERROR_UTC=%s LINE=%s COMMAND=%s\n" "$(date -u +%FT%TZ)" "$LINENO" "$BASH_COMMAND" >&2' ERR
+printf 'START_UTC=%s JOB_ID=%s STEP_ID=%s NODE=%s PATCH_POINTS=%s\n' "$(date -u +%FT%TZ)" "$SLURM_JOB_ID" "${SLURM_STEP_ID:-batch}" "$(hostname)" "$ECG_PATCH"
+printf '%s\n' "$SLURM_JOB_ID" > "$ECG_ROOT/logs/patch${ECG_PATCH}_v9_training_job_id.txt"
+unset PYTHONPATH PYTHONHOME LD_LIBRARY_PATH
+export PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+export OMP_NUM_THREADS="$ECG_THREADS" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS="$ECG_THREADS" NUMEXPR_NUM_THREADS=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+set +u
+source /work/11260/jiafeng24/miniconda3/etc/profile.d/conda.sh
+conda activate "$ECG_PREFIX"
+set -u
+unset PYTHONPATH PYTHONHOME LD_LIBRARY_PATH
+cd "$ECG_ROOT"
+set -x
+scontrol show job "$SLURM_JOB_ID"
+sha256sum patch_transformer_v9.py train_patch_transformer_v9.py train_patch_transformer_v9.slurm \
+    train_cnn_transformer_nope.py cnn_transformer_nope.py \
+    "$ECG_PROJECT/3_benchmarking/finalize_benchmark.py" "$ECG_DATA/training_npz_manifest.json" \
+    "$ECG_LABELS/ChapmanShaoxing_splits.csv" "$ECG_LABELS/Ga_splits.csv"
+ECG_COMMAND=("$ECG_PREFIX/bin/python" -u "$ECG_ROOT/train_patch_transformer_v9.py" \
+    --patch-points "$ECG_PATCH" --data-dir "$ECG_DATA" --label-dir "$ECG_LABELS" --output-dir "$ECG_OUTPUT" \
+    --source-results "$ECG_ROOT/results/patch20_v8_seed42" \
+    --protocol-dir "$ECG_PROJECT/3_benchmarking" --device cuda --precision bf16 \
+    --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 \
+    --patience 12 --min-delta 0.0001 --workers 0 --threads "$ECG_THREADS" --bootstrap 1000)
+"${ECG_COMMAND[@]}" "${ECG_RESUME_ARGS[@]}"
+#!/usr/bin/bash
+# -*- shell-script -*-
+# Version 2.1 -- New Document
+
+#
+# For TACC the system startup file /etc/profile.d/z95_idev.<csh|sh>
+# takes care of sourcing /tmp/idev_<csh|sh>_env.<jobid> if the file
+# exists, and exports the env. vars: IDEV_SETUP_BYPASS="1.0",
+# idev_ip=cyxz-abc, idev_env_status=[0|1].
+# If the sourcing file  exists in /tmp on the compute node 
+# idev_env_status is set to 0, the file is sourced, shell cd's
+# to $IDEV_PWD, and DDTMPIRUN=ibrun is exported.  This is called
+# System Sourcing.
+
+# If System Sourcing exists for the machine, IDEV_ENV_REPLICATION
+# is exported as SYSTEM, and no user startup file (.profile, etc.)
+# is instrumented to source an environment file.  This can be 
+# bypassed by including:
+#       IDEV_ENV_REPLICATION=USER
+# in the .idevrc file.
+# Note: For SYSTEM /tmp/idev_<csh|sh>_env.<jobid> is the sourcing file
+#       For USER     /tmp/my_<csh|sh>_env.<jobid> is the sourcing file
+
+# SLURM
+# If user account becomes invalid, or single-project mode 
+# is not longer valid (user acquires an additional project), 
+# the idev_project line (default project) is removed from ~/.idevrc.
+#                       re-written 11/6/2023     06/28/2013 KentM
+
+# SLURM 
+# Reservations can be requested. Users are queried
+# about any active reservation-- do they want to use it. 
+# Use "idev -r none" to avoid questions.
+#                                                09/20/2013 KentM
+# Removed SSH_xxx from environment
+# Allow users to remove environment variables
+# by adding idev_rm_env=<space-separated list of env vars>
+#
+# Eliminates PERL5LIB from idev environment when
+# executing idev perl commands.
+#                                                03/30/2015 KentM 
+# Include setup for Wrangler
+#                                                04/11/2015 KentM
+
+# set IDEV_KEEP_M_JOB_DIR to store idev job output other than $HOME/.slurm
+#        
+#                                                12/09/2015 KentM 
+#
+#Hidden grace-serial queue 
+#   Added -p <queue_name> option to squeue (to see queue)
+#   Allow -n 1 for default for grace-serial queue
+#   Changed format from 9 to 15 for queue name (grace-serial is 12 chars)
+#                                                01/29/2016 KentM 
+#
+#   Setup for Large mem cluster on ls5/6
+#   All systems can use -qselect/-pselect and -queues
+#
+#   Fixed auto project.  If 2nd project added, user is
+#   prompted for a default.  (Much cleaner way to do this now.)
+#
+#   Only file $HOME/.slurm/${JOB_NAME}.o%j is retained now.
+#                                                 08/11/2016 Kent Milfeld
+#
+#   Defined sbatch function/alias for bash/tcsh in idev_utils.
+#   States that sbatch is not allowed on compute nodes.
+#                                                 08/30/2016  Kent Milfeld
+
+#   /tmp/idev_${USER}_${idev_login_shell}_env.${JOBID} is the SOURCE file
+#   Older machines use a old /etc/profile.d/z85_idev.sh/tcsh that sources
+#   a SOURCE file with _${USER}.  This is controlled by Rober McClay.
+#
+#       uses _${USER} zfile prefix Compute node regex   
+#              v      v             V                  
+#        ls6  yes z85_ c[0-9][0-9][0-9]-    v[0-9][0-9][0-9]-  lgmem[0-9][0-9]
+#   wrangler  yes z85_ c[0-9][0-9][0-9]-[0-9][0-9][0-9]   vis[0-9]  visbig
+#   maverick2 no  z85_ c[0-9][0-9][0-9]-[0-9][0-9][0-9]
+#   maverick  no  z85_ c[0-9][0-9][0-9]-[0-9][0-9][0-9]   vis & gpu
+#   stampede3          c[0-9][0-9][0-9]-[0-9][0-9][0-9]
+#   vista              c[0-9][0-9][0-9]-   i[0-9][0-9][0-9]-
+
+#   remove "c[0-9]-c[0-9]", this is wrong
+
+#   _${USER} file is now created on all machines
+#   on stampede/maverick2 _${USER} file is copied to directory without _${USER}
+#                                                 08/30/2016  Kent Milfeld
+#
+#   All defaults are now printed at beginning (e.g. total tasks, # of nodes).
+#   "Using ... x" is printed when default is changed by command line arg.
+#                                                 09/06/2016  Kent Milfeld
+#
+#   Added options --tasks-per-node --ntasks-per-node and -tpn
+#   Final option  -- allows non-conflicting SLURM options after --
+#   Added new logic for -N enforcement
+#   Enforce -N requirement when cmd line only uses -n or tasks-per-node.
+#   For queues with Hyperthreaded compute nodes, request users to
+#     select a default Tasks per Node (TpN) and save in .idevrc--
+#     idev suggests to use Cores per Node (CpN) value.
+#   " ->" is the official sentinel for an idev response
+
+#   New format for resource report
+# knl$ ./idev -N 2 -- w c562-033
+# -> Defaults file    : ~/.idevrc   
+# -> System           : knl         
+# -> Queue            : normal        (idev  default       )  [If long wait, use development queue.    ]
+# -> Nodes            : 2             (cmd line: -N        )
+# -> Tasks per Node   : 68            (~/.idevrc           )
+# -> Time (minutes)   : 30            (idev  default       )
+# -> Project          : A-ccsc        (~/.idevrc           )
+# -> SLURM options    : w c562-033    (cmd line: --        )
+#
+#  Don't export functions in zsh (e.g. function sbatch()). Reqested by R.McLay
+#
+#  If command line -p option supplied, and user is asked to accept a reservation,
+#  advise user that -p option will be ignored (reservation must use queue of 
+#  reserved nodes).  Requested by Lars Koesterke
+#
+#-> ** WARNING "-p <QUEUE> option will be ignored if you accept this reservation.
+#->             Reservation uses queue of reserved nodes.
+#->             Respond no if you want to use the <QUEUE> queue.
+#
+#                                                 02/15/2017  Kent Milfeld
+#
+#  Included logic to exit if idev execution is attempted on a compute node.
+#                                                 04/10/2017  Kent Milfeld
+#  If queue is not in "up" state, advise user.
+#  Put back MANPATH variable on nodes.
+#  If use has more than 1 active reservation, as for a selection.
+#  Now there is a generic select_one (of these) function.
+#  Print out reservation information in details of idev submission.
+#  4 testing: IDEV_RES_INPUT=<res file to use>; put scontrol show res in "reservation" file
+#  fixed typos, rewording of reservation info (now that reservations are listed).
+#
+#                                                 07/09/2017  Kent Milfeld
+#
+#  If more than 2 ACTIVE reservation, now allow user to opt out of
+#  using a reservation.
+#  Advise users of rogue (old) version to use updated version.
+#                                                 02/09/2018  Kent Milfeld
+#
+#  1.5.4 Moved reservation detection before "tpn" determination.
+#  (Fixed Bug of reservation queue not considered in tpn determination.)
+#                                                 04/13/2018  Kent Milfeld
+#  Added default queue (normal) for wrangler      04/25/2018  Kent Milfeld
+#  Added machine information for maverick         
+#  Remove shell functions imported from front-end environment.
+#  Let profile.d regenerate user function, LMOD regenerates its functions.
+#                                                 09/06/2018  Kent Milfeld
+#  Exit immediately after options determination if informational (-h|v)
+#  or option error, so that "defaults" questioning is not performed.
+#  Informational trap exit  processed without "graceful exit" notice.
+#  http://redsymbol.net/articles/bash-exit-traps/
+#                                                 03/12/2019  Kent Milfeld
+#  Added Frontera
+#                                                 09/06/2019  Kent Milfeld
+#  Inserted Robert McLay's getopt parsing for options.  Uses can now
+#  Can now specify option numbers wo space  (now -n1 works for -n 1)
+#  Can use single or double "-" for long options (--qselect works for -qselect)
+#  New options for job begin email
+#  -e <e-address>   (-e now requires email address)
+#  -E               (new, uses email address in ~./idevrc)
+#
+#                                                 09/09/2019  Kent Milfeld
+#  -R added, no argument, Finds reservation for user
+#                                                 09/10/2019  Kent Milfeld
+#  Fixed END_DASH problem.
+#  If an option requiring an argument is present without the option and
+#  it followd by another option getopts thinks it is the argument.
+#  (as in "idev -n  -N 2")
+#  Quick and dirty fix: Each option requiring an argument tests to make sure 
+#  the next $@ value starts witht "-".  If there is, a break in argument 
+#  processing occurs, the error is report, and an exit occurs.
+#
+#  These args are hardcoded in the ssh into a compute node:
+#  -Y -A  -o "StrictHostKeyChecking no" 
+#  There is a -A argument that is there by default (MY_SSH_ARGS="-A")
+#  This can be changed by setting IDEV_SSH_ARGS
+#  IDEV_SSH_ARGS="<args>" forces MY_SSH_ARGS to be "<args>" ("" allowed).
+#  IDEV_SSH_ARGS="default <args>" makes args the new default
+#  ("default" is allowed). Default value appears as idev_ssh_args in .idevrc)
+#  Note, "" or "default" allows for a default of no argument.
+#                                                 10/01/2019  Kent Milfeld
+#
+#  1.) User account info is now extracted from TACC map files in /usr/local/etc.
+#  2.) Reservations algorithm is "simpler", and accommodates use of Accounts
+#      (Accounts=...) in reservtion.
+#  3.) Much of the knl logic has been removed for stampede, but retention of MID 
+#      (Machine ID suffix) is maintained for multi-machine use later.
+#  4.) Removed -R (find reservation) option.
+#  5.) Move the long multi-line USAGE string out of the command line parsing
+#  6.) Report all Reservations with show res, and user's Accounts with show acct
+#  7.) If Account in .idevrc is not available, ask to select use another one.
+#      (old one is replace)
+#                                                 2024-01-01  Kent Milfeld
+#
+#  Added Support for disabled accounts -- for pre-production machines @ TACC
+#  User must supply account name on command line or in .idevrc (proj_name <name>)
+#  Or by setting ACCOUNT env var to name, which will be entered into .idevrc.
+#
+#  If /etc/profile.d/z85_idev.sh is not in place, include the following in .profile
+#
+#  export IDEV_SETUP_BYPASS="1.0"  #guard: if in both ~/.profile & /etc/profile.d/z85_idev.sh.
+#  idev_hostname=`hostname -f`
+#  export idev_ip=${idev_hostname%%.*}
+
+#  if [ $USER != "root" -a  -n "$PS1" -a "$SHLVL" = 1 -a -z "$IDEV_SETUP_BYPASS"  ]; then
+#    if [[ $idev_ip =~ [cvi][0-9][0-9][0-9]-[0-9][0-9][0-9] ]]; then
+#      for i in /tmp/idev_${USER}_bash_env.[0-9]* /tmp/idev_bash_env.[0-9]*; do
+#        if [ -r $i ]; then
+#            . $i
+#            cd "$IDEV_PWD";
+#            break
+#        fi
+#      done
+#    fi
+#  fi
+#                                                 2024-06-03  Kent Milfeld
+# Account names in TACC map files are used, throughout, even if reservation
+# or user specifies a name with all upper/lower/mixed case.
+# The getent utility now finds user login shell. (Because TACC now uses LDAP 
+# on Vista, and user info is no longer in /etc/passwd.)

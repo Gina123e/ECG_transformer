@@ -1,0 +1,53 @@
+START_UTC=2026-12-07T06:27:14Z HOST=v330-001.ls6.tacc.utexas.edu MODE=compute JOB_ID=3646472 STEP_ID=15 LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/sequential_compute_3646472_15_20261207T062714Z_684201.log
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.slurm worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 
+RESOURCES=1_GPU_8_CPUs_12hours PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small
+5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05  hypersearch_bench/sequential_search.py
+bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a  hypersearch_bench/sequential_search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61  model/architectures/main_model_v2_search.py
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-a3f516c0-0ff7-5bcf-97d9-4631fc7e63ed, 570.195.03, 40960 MiB
+ENVIRONMENT Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28 3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] numpy 2.2.5 torch 2.8.0+cu126 cuda 12.6
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 
+2026-12-07 06:27:24,184Z INFO START mode=worker command=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py worker --campaign hypersearch_bench/campaigns/main_v2_sequential_search --worker-index 0 python=3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0] source_sha256=5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05 job=3646472 step=15
+2026-12-07 06:27:24,460Z INFO R1_IMPORTED task=trial_1077e72aac37c24393c2 score=0.474852668 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_5a08dfddabdf_seed42
+2026-12-07 06:27:24,600Z INFO R1_IMPORTED task=trial_68966358ef5b6d087e49 score=0.479614812 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_1893e0d3d111_seed42
+2026-12-07 06:27:24,663Z INFO R1_IMPORTED task=trial_6b7853f808b21bd32b20 score=0.476542811 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_de5257d22117_seed42
+2026-12-07 06:27:24,763Z INFO R1_IMPORTED task=trial_6d013b8ebdcfe100c6d6 score=0.459979607 run=model/runs/main_v2/main_v2_user_v1_seed42
+2026-12-07 06:27:24,828Z INFO R1_IMPORTED task=trial_ab97a9780a8b66a00185 score=0.471767817 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_dd8d9e56adcf_seed42
+2026-12-07 06:27:24,895Z INFO R1_IMPORTED task=trial_b3c183e40f760b184b1b score=0.472860399 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_c68c85f4ad39_seed42
+2026-12-07 06:27:24,963Z INFO R1_IMPORTED task=trial_b92c3451d0b92883856b score=0.478639213 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_394d828eff58_seed42
+2026-12-07 06:27:25,101Z INFO R1_IMPORTED task=trial_c0247d23fac511fed6f5 score=0.454786245 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_114c26234080_seed42
+2026-12-07 06:27:25,242Z INFO R1_IMPORTED task=trial_e2f5b696244b2fbe5ba7 score=0.481384738 run=model/runs/main_v2/main_v2_optimizer_v1_cfg_223a4641f349_seed42
+2026-12-07 06:27:25,455Z INFO WORKER_STATUS worker=0 stage=r2_dropout action=train audited_results=9 tasks=15
+2026-12-07 06:27:25,480Z INFO TRIAL_START worker=0 task=trial_5786efe47081e2eedaae command=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm train --config /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/campaigns/main_v2_sequential_search/configs/trial_5786efe47081e2eedaae.yaml --seed 42 --device cuda --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --run-dir /work/11260/jiafeng24/ML.course/transformer.EEG/model/runs/main_v2/main_v2_seq_v1_fb744004_trial_5786efe47081e2eedaae_seed42 log=hypersearch_bench/campaigns/main_v2_sequential_search/attempts/trial_5786efe47081e2eedaae/worker0_20261207T062724.224562Z_684224/training.log
+2026-12-07 06:27:30,579Z ERROR WORKER_FAILED worker=0
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 800, in worker
+    train_task(campaign, plan, task, index, attempt, args.poll_seconds)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 637, in train_task
+    monitor_peers(campaign, index)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 657, in monitor_peers
+    require(state['failure'] is None, 'Campaign stopped by worker failure: ' + canonical(state['failure']))
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 47, in require
+    raise ValueError(message)
+ValueError: Campaign stopped by worker failure: {"at_utc":"2026-12-07T06:27:25.516167+00:00","attempt_id":"worker1_20261207T062725.255145Z_2603846","error":"KeyError('1')","stage":"r2_dropout","worker_index":1}
+2026-12-07 06:27:30,593Z ERROR END mode=worker exit_status=1
+Traceback (most recent call last):
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 864, in main
+    worker(args, campaign)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 800, in worker
+    train_task(campaign, plan, task, index, attempt, args.poll_seconds)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 637, in train_task
+    monitor_peers(campaign, index)
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 657, in monitor_peers
+    require(state['failure'] is None, 'Campaign stopped by worker failure: ' + canonical(state['failure']))
+  File "/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/sequential_search.py", line 47, in require
+    raise ValueError(message)
+ValueError: Campaign stopped by worker failure: {"at_utc":"2026-12-07T06:27:25.516167+00:00","attempt_id":"worker1_20261207T062725.255145Z_2603846","error":"KeyError('1')","stage":"r2_dropout","worker_index":1}
+ERROR_UTC=2026-12-07T06:27:30Z LINE=94 COMMAND="${ECG_COMMAND[@]}"
+END_UTC=2026-12-07T06:27:30Z EXIT_STATUS=1 JOB_ID=3646472 STEP_ID=15

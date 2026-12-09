@@ -1,0 +1,210 @@
+QUEUED_UTC=2026-12-04T23:42:55Z ALLOCATION=3642365 AFTER_STEP=3642365.11 RESUME=false
+WAIT_UTC=2026-12-04T23:42:55Z AFTER_STEP=3642365.11 STATE=COMPLETED|0:0
+START_AFTER_STEP_UTC=2026-12-04T23:42:55Z PREREQUISITE=3642365.11 FINAL_STATE=COMPLETED|0:0
++ srun -p gpu-a100-small -A MCB25081 -t 04:00:00 --jobid=3642365 --overlap --exact --nodes=1 --ntasks=1 --cpus-per-task=8 --job-name=ecg_patch25_v7_gaussian --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/models --open-mode=append --output=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/v7_gaussian_job_3642365.log --error=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/v7_gaussian_job_3642365.log bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v7_gaussian.slurm
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login2)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 77.32% allocated...OK
+START_UTC=2026-12-04T23:42:56Z JOB_ID=3642365 STEP_ID=12 NODE=v330-007.ls6.tacc.utexas.edu
++ scontrol show job 3642365
+JobId=3642365 JobName=ecg_idev_48h
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=3524 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=17:03:24 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-03T23:38:27 EligibleTime=2026-12-03T23:38:27
+   AccrueTime=2026-12-03T23:38:27
+   StartTime=2026-12-04T00:39:36 EndTime=2026-12-06T00:39:36 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T00:39:36 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login2:370853
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-007
+   BatchHost=v330-007
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.371071
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv71071.o3642365
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
++ sha256sum patch25_transformer_v7.py train_patch25_transformer_v7_gaussian.py train_patch25_transformer_v7_gaussian.slurm train_cnn_transformer_nope.py cnn_transformer_nope.py /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
+89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a  patch25_transformer_v7.py
+3329a0d07ba1e4dda7cf5a076b685438feab4e66f3974a7f88d9caa168e38656  train_patch25_transformer_v7_gaussian.py
+e3631e359c1a49fe44abdc6ecce599fa4a3cc5cc80a87358dff0bfca0ede2b12  train_patch25_transformer_v7_gaussian.slurm
+782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441  train_cnn_transformer_nope.py
+7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29  cnn_transformer_nope.py
+ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690  /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py
+63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9  /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json
+b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv
+6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a  /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv
++ ECG_COMMAND=("$ECG_PREFIX/bin/python" -u "$ECG_ROOT/train_patch25_transformer_v7_gaussian.py" --data-dir "$ECG_DATA" --label-dir "$ECG_LABELS" --output-dir "$ECG_OUTPUT" --source-results "$ECG_ROOT/results/patch25_v7_seed42" --protocol-dir "$ECG_PROJECT/3_benchmarking" --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads "$ECG_THREADS" --bootstrap 1000 --noise-std 0.05)
++ /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v7_gaussian.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42 --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 --bootstrap 1000 --noise-std 0.05
+2026-12-04 23:43:16,358Z INFO START_V7_GAUSSIAN time=2026-12-04T23:43:16.356795+00:00 command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v7_gaussian.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42 --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 --bootstrap 1000 --noise-std 0.05 trainer_sha256=3329a0d07ba1e4dda7cf5a076b685438feab4e66f3974a7f88d9caa168e38656 model_sha256=89261f524df0dfc73795793e112e34de2d4d0fba7b7a9896777a95dbb411e97a helper_sha256=782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441 statistics_sha256=ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690
+2026-12-04 23:43:18,525Z INFO RUN fingerprint=126ea918f9f61b2aaaa132c374d1ecf9d701fc7d625ccc290e2fe870a060da87 command=/work/11260/jiafeng24/ML.course/transformer.EEG/models/train_patch25_transformer_v7_gaussian.py --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --output-dir /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42 --source-results /work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42 --protocol-dir /work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking --device cuda --precision bf16 --seed 42 --epochs 100 --batch-size 64 --lr 0.0003 --weight-decay 0.01 --patience 12 --min-delta 0.0001 --workers 0 --threads 8 --bootstrap 1000 --noise-std 0.05 architecture={"adjacent_local_support_overlap_ms":352,"adjacent_local_support_overlap_samples":176,"center_shift_from_v6_ms":-24,"center_shift_from_v6_samples":-12,"cls":"learned parameter, truncated normal std=0.02; retained separate readout branch","convolutions":[{"bias":false,"in_channels":12,"kernel":51,"out_channels":64,"padding":25,"stride":25},{"bias":false,"in_channels":64,"kernel":7,"out_channels":128,"padding":3,"stride":1}],"d_model":128,"dropout":0.3,"embedding_type":"V6 extension with first-convolution overlap and CLS+max readout","encoder_initialization":"independent cloned layers with identical initial values","feedforward":2048,"feedforward_expansion":16,"first_convolution_adjacent_overlap_ms":52,"first_convolution_adjacent_overlap_samples":26,"first_convolution_centers_samples":"25*j, j=0..99; V6 centers were 25*j+12","first_convolution_receptive_field_ms":102,"first_convolution_receptive_field_samples":51,"fused_token_local_support_overlap":true,"fusion_boundary":"conv1 pads 25 raw samples each side; conv2 pads three feature positions each side; fewer real samples/neighbors at edges","head_input_width":256,"heads":4,"layers":2,"local_convolution_receptive_field_ms":402,"local_convolution_receptive_field_samples":201,"local_fusion_patch_count":7,"local_patch_fusion":"overlapping first-convolution windows; second convolution mixes j-3 through j+3","local_receptive_field_scope":"interior positions; excludes SE, training BatchNorm and attention global dependencies","padding_or_truncation":null,"patch":51,"patch_duration_ms":102,"patch_stride_ms":50,"patches":100,"pooling":"CLS plus max over 100 post-Transformer patch tokens; CLS excluded from max","pooling_max_semantics":"per-feature-channel maximum activation; not a channel gate or normalized weight","positional_encoding":"sinusoidal plus learnable global scale","post_encoder_channel_gate":false,"raw_patch_overlap":true,"se_reduction":8,"se_scope":"per-sample channel weights from global mean across 100 patches","stem_normalization_activation":"BatchNorm1d then GELU after each convolution","stride":25,"tokens_including_cls":101,"use_se":true,"variant":"patch25_v7"}
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+2026-12-04 23:43:18,813Z INFO Model parameters=1321237
+2026-12-04 23:43:28,455Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz recorded_manifest_sha256=8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a; no waveform scan
+2026-12-04 23:43:39,828Z INFO Loaded train shape=(14204, 12, 2500) class_counts=[9249, 1383, 1630, 1942]
+2026-12-04 23:43:39,829Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz recorded_manifest_sha256=65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a; no waveform scan
+2026-12-04 23:43:41,804Z INFO Loaded validation shape=(1787, 12, 2500) class_counts=[1130, 173, 224, 260]
+2026-12-04 23:43:41,804Z INFO TRAIN_NOISE mean=0 std=0.05 units=normalized seed=1000042 independent=record/lead/time fresh=each_access
+/work/11260/jiafeng24/miniconda3/envs/mosaic/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:110.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-04 23:43:48,585Z INFO epoch=1 train_loss=0.921469 train_f1=0.29067 val_loss=0.867186 val_f1=0.36231 val_accuracy=0.63179 seconds=6.6 best_epoch=1 patience=0/12
+2026-12-04 23:43:54,371Z INFO epoch=2 train_loss=0.824704 train_f1=0.39377 val_loss=0.847074 val_f1=0.42572 val_accuracy=0.64689 seconds=5.6 best_epoch=2 patience=0/12
+2026-12-04 23:44:00,104Z INFO epoch=3 train_loss=0.808208 train_f1=0.40681 val_loss=0.841302 val_f1=0.39581 val_accuracy=0.65417 seconds=5.6 best_epoch=2 patience=1/12
+2026-12-04 23:44:05,806Z INFO epoch=4 train_loss=0.788336 train_f1=0.42348 val_loss=0.856790 val_f1=0.36219 val_accuracy=0.63794 seconds=5.6 best_epoch=2 patience=2/12
+2026-12-04 23:44:11,456Z INFO epoch=5 train_loss=0.770774 train_f1=0.43239 val_loss=0.886149 val_f1=0.35002 val_accuracy=0.64186 seconds=5.5 best_epoch=2 patience=3/12
+2026-12-04 23:44:17,098Z INFO epoch=6 train_loss=0.762437 train_f1=0.44454 val_loss=0.825322 val_f1=0.40880 val_accuracy=0.65976 seconds=5.5 best_epoch=2 patience=4/12
+2026-12-04 23:44:22,871Z INFO epoch=7 train_loss=0.747806 train_f1=0.45234 val_loss=0.835529 val_f1=0.41723 val_accuracy=0.64410 seconds=5.6 best_epoch=2 patience=5/12
+2026-12-04 23:44:28,581Z INFO epoch=8 train_loss=0.735666 train_f1=0.46311 val_loss=0.858309 val_f1=0.38687 val_accuracy=0.64633 seconds=5.6 best_epoch=2 patience=6/12
+2026-12-04 23:44:34,323Z INFO epoch=9 train_loss=0.725047 train_f1=0.46705 val_loss=0.831937 val_f1=0.38971 val_accuracy=0.65081 seconds=5.6 best_epoch=2 patience=7/12
+2026-12-04 23:44:40,082Z INFO epoch=10 train_loss=0.706602 train_f1=0.48142 val_loss=0.879024 val_f1=0.40814 val_accuracy=0.65193 seconds=5.6 best_epoch=2 patience=8/12
+2026-12-04 23:44:45,833Z INFO epoch=11 train_loss=0.695999 train_f1=0.49344 val_loss=0.848361 val_f1=0.43661 val_accuracy=0.63794 seconds=5.6 best_epoch=11 patience=0/12
+2026-12-04 23:44:51,509Z INFO epoch=12 train_loss=0.683913 train_f1=0.49885 val_loss=0.856898 val_f1=0.43407 val_accuracy=0.65361 seconds=5.6 best_epoch=11 patience=1/12
+2026-12-04 23:44:57,179Z INFO epoch=13 train_loss=0.674057 train_f1=0.51284 val_loss=0.876347 val_f1=0.43576 val_accuracy=0.64410 seconds=5.5 best_epoch=11 patience=2/12
+2026-12-04 23:45:02,952Z INFO epoch=14 train_loss=0.661815 train_f1=0.51504 val_loss=0.892486 val_f1=0.43797 val_accuracy=0.63067 seconds=5.6 best_epoch=14 patience=0/12
+2026-12-04 23:45:08,622Z INFO epoch=15 train_loss=0.649500 train_f1=0.54256 val_loss=0.884237 val_f1=0.41365 val_accuracy=0.63794 seconds=5.6 best_epoch=14 patience=1/12
+2026-12-04 23:45:14,283Z INFO epoch=16 train_loss=0.630727 train_f1=0.56267 val_loss=0.896946 val_f1=0.40794 val_accuracy=0.64410 seconds=5.5 best_epoch=14 patience=2/12
+2026-12-04 23:45:19,959Z INFO epoch=17 train_loss=0.613670 train_f1=0.55917 val_loss=0.928334 val_f1=0.41234 val_accuracy=0.62283 seconds=5.6 best_epoch=14 patience=3/12
+2026-12-04 23:45:25,618Z INFO epoch=18 train_loss=0.593332 train_f1=0.58611 val_loss=1.021550 val_f1=0.43111 val_accuracy=0.65249 seconds=5.6 best_epoch=14 patience=4/12
+2026-12-04 23:45:31,343Z INFO epoch=19 train_loss=0.579491 train_f1=0.60196 val_loss=1.006696 val_f1=0.42879 val_accuracy=0.63570 seconds=5.6 best_epoch=14 patience=5/12
+2026-12-04 23:45:37,109Z INFO epoch=20 train_loss=0.567623 train_f1=0.61358 val_loss=1.015029 val_f1=0.42172 val_accuracy=0.62451 seconds=5.7 best_epoch=14 patience=6/12
+2026-12-04 23:45:42,926Z INFO epoch=21 train_loss=0.550127 train_f1=0.62463 val_loss=1.082935 val_f1=0.38080 val_accuracy=0.62619 seconds=5.7 best_epoch=14 patience=7/12
+2026-12-04 23:45:48,784Z INFO epoch=22 train_loss=0.532706 train_f1=0.64907 val_loss=1.110921 val_f1=0.42880 val_accuracy=0.62955 seconds=5.7 best_epoch=14 patience=8/12
+2026-12-04 23:45:54,494Z INFO epoch=23 train_loss=0.511994 train_f1=0.65428 val_loss=1.140212 val_f1=0.42234 val_accuracy=0.61612 seconds=5.6 best_epoch=14 patience=9/12
+2026-12-04 23:46:00,261Z INFO epoch=24 train_loss=0.497193 train_f1=0.66779 val_loss=1.211705 val_f1=0.41998 val_accuracy=0.62339 seconds=5.6 best_epoch=14 patience=10/12
+2026-12-04 23:46:05,940Z INFO epoch=25 train_loss=0.478372 train_f1=0.68489 val_loss=1.136758 val_f1=0.43554 val_accuracy=0.63738 seconds=5.6 best_epoch=14 patience=11/12
+2026-12-04 23:46:11,533Z INFO epoch=26 train_loss=0.457753 train_f1=0.70263 val_loss=1.179964 val_f1=0.43237 val_accuracy=0.60996 seconds=5.5 best_epoch=14 patience=12/12
+2026-12-04 23:46:13,001Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-04 23:46:13,002Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-04 23:46:14,340Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-04 23:46:14,347Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=0.0
+2026-12-04 23:46:14,397Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=0.1
+2026-12-04 23:46:14,451Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=0.1
+2026-12-04 23:46:14,503Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=0.2
+2026-12-04 23:46:14,878Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-04 23:46:14,880Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-04 23:46:14,961Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-04 23:46:15,653Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.7
+2026-12-04 23:46:20,919Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=6.0
+2026-12-04 23:46:25,999Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=11.0
+2026-12-04 23:46:32,260Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=17.3
+2026-12-04 23:46:37,646Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=22.7
+2026-12-04 23:46:42,902Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=27.9
+2026-12-04 23:46:48,708Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=33.7
+2026-12-04 23:46:54,470Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=39.5
+2026-12-04 23:47:00,748Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=45.8
+2026-12-04 23:47:06,135Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=51.2
+2026-12-04 23:47:10,936Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=56.0
+2026-12-04 23:47:16,495Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=61.5
+2026-12-04 23:47:22,138Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=67.2
+2026-12-04 23:47:27,149Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=72.2
+2026-12-04 23:47:30,838Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=75.9
+2026-12-04 23:47:31,157Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-04 23:47:31,159Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-04 23:47:31,275Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-04 23:47:31,996Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.7
+2026-12-04 23:47:35,381Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=4.1
+2026-12-04 23:47:37,166Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=5.9
+2026-12-04 23:47:39,159Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=7.9
+2026-12-04 23:47:41,075Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=9.8
+2026-12-04 23:47:43,128Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=11.9
+2026-12-04 23:47:45,098Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=13.8
+2026-12-04 23:47:46,936Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=15.7
+2026-12-04 23:47:48,518Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=17.2
+2026-12-04 23:47:50,252Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=19.0
+2026-12-04 23:47:52,078Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=20.8
+2026-12-04 23:47:54,044Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=22.8
+2026-12-04 23:47:54,932Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=23.7
+2026-12-04 23:47:55,488Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=24.2
+2026-12-04 23:47:55,686Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=24.4
+2026-12-04 23:47:57,687Z INFO COMPLETE_V7_GAUSSIAN_MODEL_STAGE best_epoch=14 PTBXL_macro_f1=0.422895 Shaoxing_macro_f1=0.440163 Georgia_macro_f1=0.441933
+2026-12-04 23:47:57,717Z INFO REPORT_COMPLETION_SOURCE model=v7 path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42/metrics.json sha256=631e630d5e3843c12b2eb7eadc7ff3db81c09b7da39a072838f19e26f3f3e726
+2026-12-04 23:47:57,718Z INFO REPORT_COMPLETION_SOURCE model=v7 path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42/evaluation.json sha256=3cc11dd5aefcdbf8548251cb8f5273ff35a6cdaff18f09e70937b9bbce98ffd0
+2026-12-04 23:47:57,772Z INFO REPORT_COMPLETION_SOURCE model=v7_gaussian path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/metrics.json sha256=3f82e92547123ca86a4396b3f4dfdad44c6ad3d3604a24bf54a676e82d82731f
+2026-12-04 23:47:57,773Z INFO REPORT_COMPLETION_SOURCE model=v7_gaussian path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/evaluation.json sha256=5489432edc5428de431576efc228a71e395cb2464019e4970332e566e2568b3b
+2026-12-04 23:47:57,818Z INFO V7_GAUSSIAN_REPORT_FINGERPRINT=ce559b4ae43e7444434a57d0ae0c74d5143311e28ff8905bed4d1e713ff2009c PROVENANCE={"arguments":{"auprc":"non-interpolated AP","bootstrap":1000,"ci_quantiles":[0.025,0.975],"classes":["Normal","CD","STTC","HYP"],"cohorts":["test","chapman_shaoxing","georgia"],"ece_bins":15,"models":["v7","v7_gaussian"],"paired_difference":"v7_gaussian minus v7","primary_policy":"identical committed primary masks","seed":42},"inputs":{"v7/chapman_shaoxing_predictions.npz":"cf4a76992237bd769a8d8d223447173c8b6cd3fc20e719135bff9cf547a06a88","v7/config.json":"cd779f50fa27d1cda87e71c59b5e23fec2f91f3f565d4f0f4b8d75e9a6d000de","v7/georgia_predictions.npz":"875dd5af81de7147019158c63f847eab5cc5bcfeb5cfb11d95c41bd57aab8d18","v7/selected_checkpoint:/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_seed42/best.pt":"b33f84d5820a9fe962def73d6057491bc3270a5201b6e32370aa7aaf817376a9","v7/selection.json":"6c714234420dd945b31bc38f81a4fa0b8b374f4361057c94672737fc01973a22","v7/test_predictions.npz":"dde1431755d2d2e4baa3d167f9fad4a0185f4d91ce07adc3f7db3904648efcde","v7_gaussian/chapman_shaoxing_predictions.npz":"e21723b2af1b8dc345110956ad534009873803b9f3e0e576f63fdb58a8ddbe59","v7_gaussian/config.json":"fcb65f5f9d316ff09ee2565be40485352aa0dd135f5913eb7604cb0ca0b0171e","v7_gaussian/georgia_predictions.npz":"456c8a766947a06d473ea42cb59de575a7619c6f5db8f278450302909aa59fad","v7_gaussian/selected_checkpoint:/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/best.pt":"757eab7a6bcd9dae38c0add3e88f5e60a19e40279b74c52fe5db696de9fbd82c","v7_gaussian/selection.json":"7ed5a6c0c860bfc5bb5e6057ac3e504c46a783ff362bb4b94f8ed0929560c481","v7_gaussian/test_predictions.npz":"f9f0f960433bb89d35293431ea9496782f2503e363ae885e6e2f087a7d5b82ba"},"launcher_sha256":"e3631e359c1a49fe44abdc6ecce599fa4a3cc5cc80a87358dff0bfca0ede2b12","statistical_sha256":"ad5425d19d66331054aa19c693e2d581a9bafa665995003765c523f0adeef690","statistical_source":"/work/11260/jiafeng24/ML.course/transformer.EEG/3_benchmarking/finalize_benchmark.py","trainer_sha256":"3329a0d07ba1e4dda7cf5a076b685438feab4e66f3974a7f88d9caa168e38656"}
+2026-12-04 23:47:57,825Z INFO V7_GAUSSIAN_BOOTSTRAP_START dataset=test analysis=primary records=1798 units=1604 unit=patient (official PTB-XL patient_id) repetitions=1000 seed=10042
+2026-12-04 23:47:57,911Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=100/1000 seconds=0.1
+2026-12-04 23:47:57,993Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=200/1000 seconds=0.2
+2026-12-04 23:47:58,074Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=300/1000 seconds=0.2
+2026-12-04 23:47:58,154Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=400/1000 seconds=0.3
+2026-12-04 23:47:58,235Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=500/1000 seconds=0.4
+2026-12-04 23:47:58,317Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=600/1000 seconds=0.5
+2026-12-04 23:47:58,400Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=700/1000 seconds=0.6
+2026-12-04 23:47:58,484Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=800/1000 seconds=0.7
+2026-12-04 23:47:58,575Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=900/1000 seconds=0.8
+2026-12-04 23:47:58,666Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=test analysis=primary draw=1000/1000 seconds=0.8
+2026-12-04 23:47:58,685Z INFO V7_GAUSSIAN_BOOTSTRAP_START dataset=chapman_shaoxing analysis=primary records=8795 units=8795 unit=patient (one-record-per-subject per PhysioNet ecg-arrhythmia documentation) repetitions=1000 seed=10043
+2026-12-04 23:47:58,904Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=100/1000 seconds=0.2
+2026-12-04 23:47:59,122Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=200/1000 seconds=0.4
+2026-12-04 23:47:59,328Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=300/1000 seconds=0.6
+2026-12-04 23:47:59,543Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=400/1000 seconds=0.9
+2026-12-04 23:47:59,755Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=500/1000 seconds=1.1
+2026-12-04 23:47:59,970Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=600/1000 seconds=1.3
+2026-12-04 23:48:00,170Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=700/1000 seconds=1.5
+2026-12-04 23:48:00,362Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=800/1000 seconds=1.7
+2026-12-04 23:48:00,553Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=900/1000 seconds=1.9
+2026-12-04 23:48:00,745Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=chapman_shaoxing analysis=primary draw=1000/1000 seconds=2.1
+2026-12-04 23:48:00,761Z INFO V7_GAUSSIAN_BOOTSTRAP_START dataset=georgia analysis=primary records=8486 units=8486 unit=record; patient identity unavailable, NOT patient-level CI repetitions=1000 seed=10044
+2026-12-04 23:48:00,945Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=100/1000 seconds=0.2
+2026-12-04 23:48:01,127Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=200/1000 seconds=0.4
+2026-12-04 23:48:01,310Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=300/1000 seconds=0.5
+2026-12-04 23:48:01,494Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=400/1000 seconds=0.7
+2026-12-04 23:48:01,675Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=500/1000 seconds=0.9
+2026-12-04 23:48:01,858Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=600/1000 seconds=1.1
+2026-12-04 23:48:02,042Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=700/1000 seconds=1.3
+2026-12-04 23:48:02,223Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=800/1000 seconds=1.5
+2026-12-04 23:48:02,406Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=900/1000 seconds=1.6
+2026-12-04 23:48:02,589Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=primary draw=1000/1000 seconds=1.8
+2026-12-04 23:48:02,606Z INFO V7_GAUSSIAN_BOOTSTRAP_START dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators records=8544 units=8544 unit=record; patient identity unavailable, NOT patient-level CI repetitions=1000 seed=20044
+2026-12-04 23:48:02,788Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=100/1000 seconds=0.2
+2026-12-04 23:48:02,972Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=200/1000 seconds=0.4
+2026-12-04 23:48:03,156Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=300/1000 seconds=0.6
+2026-12-04 23:48:03,338Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=400/1000 seconds=0.7
+2026-12-04 23:48:03,522Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=500/1000 seconds=0.9
+2026-12-04 23:48:03,707Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=600/1000 seconds=1.1
+2026-12-04 23:48:03,889Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=700/1000 seconds=1.3
+2026-12-04 23:48:04,073Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=800/1000 seconds=1.5
+2026-12-04 23:48:04,256Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=900/1000 seconds=1.7
+2026-12-04 23:48:04,438Z INFO V7_GAUSSIAN_BOOTSTRAP_PROGRESS dataset=georgia analysis=frozen_csv_sensitivity_including_zero_indicators draw=1000/1000 seconds=1.8
+2026-12-04 23:48:04,443Z INFO V7_GAUSSIAN_FINAL_PLOTS matplotlib=3.11.2
+2026-12-04 23:48:06,179Z INFO V7_GAUSSIAN_FINAL_TABLE rows=268 path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/performance_table.csv sha256=bfdf4e05f70d3464e2e8ff5e88441db61fc1a4d23c184fbd7ce19d53efda351d
+2026-12-04 23:48:06,180Z INFO V7_GAUSSIAN_FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/macro_f1_comparison.png sha256=464e04b99b155edbec294e46b0d050557764beb2ba8eca588cf6a40a7cd94360
+2026-12-04 23:48:06,180Z INFO V7_GAUSSIAN_FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/external_confusion_matrices.png sha256=56c413ee5b1f148addf63f376bcf75f765457c44b46eaee760105f4d19effee3
+2026-12-04 23:48:06,180Z INFO V7_GAUSSIAN_FINAL_PNG path=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v7_gaussian_seed42/calibration.png sha256=615483c1e21e1294d72af4e03fde0acf6aef3a53212d27536772d113c3be3d5b
+2026-12-04 23:48:06,180Z INFO COMPLETE_V7_GAUSSIAN_COMPARISON models=v7,v7_gaussian patient_level_ci_requirement_complete=false Georgia_unit=record; patient identity unavailable, NOT patient-level CI
+2026-12-04 23:48:06,208Z INFO COMPLETE_V7_GAUSSIAN best_epoch=14 test_macro_f1=0.422895 Shaoxing_macro_f1=0.440163 Georgia_macro_f1=0.441933 patient_level_ci_requirement_complete=False
+2026-12-04 23:48:06,209Z INFO END_V7_GAUSSIAN time=2026-12-04T23:48:06.208994+00:00 exit_status=0
++ ECG_STATUS=0
+++ date -u +%FT%TZ
+END_UTC=2026-12-04T23:48:07Z EXIT_CODE=0 JOB_ID=3642365 STEP_ID=12
++ printf 'END_UTC=%s EXIT_CODE=%s JOB_ID=%s STEP_ID=%s\n' 2026-12-04T23:48:07Z 0 3642365 12
++ exit 0
++ ECG_STATUS=0
+++ date -u +%FT%TZ
++ printf 'QUEUE_END_UTC=%s EXIT_CODE=%s ALLOCATION=%s\n' 2026-12-04T23:48:07Z 0 3642365
+QUEUE_END_UTC=2026-12-04T23:48:07Z EXIT_CODE=0 ALLOCATION=3642365

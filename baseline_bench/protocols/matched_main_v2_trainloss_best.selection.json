@@ -1,0 +1,136 @@
+{
+  "artifacts_sha256": {
+    "baseline_bench/protocols/matched_main_v2_trainloss_best.yaml": "21647a09e4fc4466866b8ff60a47dea8439332a5eb676c8c77abcf5847391db8",
+    "baseline_bench/protocols/matched_main_v2_trainloss_best_runs.json": "f639b5179081d17aeb4859548eb824a6864f8132acd69404b9ec0e5942321e12",
+    "model/configs/baselines/bilstm_main_v2_trainloss_best.yaml": "11646f1464db7315a9879768a90a3d0e6776401dc98908530518c25d4848d3ce",
+    "model/configs/baselines/resnet_main_v2_trainloss_best.yaml": "d714fd318af66e318ae072501580a4f7c410b83ddefce14e4f8adbd6260ac0fa",
+    "model/configs/main_v2_trainloss_best.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0"
+  },
+  "baseline_architecture_templates_sha256": {
+    "model/configs/baselines/bilstm_main_v2_best_seed44.yaml": "7e0ffa0d77ffe457468c8d514354c1c047845861915fd29bb29ebe7079211435",
+    "model/configs/baselines/resnet_main_v2_best_seed44.yaml": "5b9c1dd25cf4a779b330e7660d64f7a5e96cce42da49951438fe6accf0f71621"
+  },
+  "campaign": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search",
+  "hpo_artifacts_sha256": {
+    "RESULTS.md": "ab89544e48909c868265d0066ceab5bc3d4b0b84e1e8c1eafd08a2fbfed6740e",
+    "finalist_seed_summary.csv": "3650721f8e3ae588d9defe94ad9506b2af6656b31c40206039a4d5a0eb1ee95d",
+    "leaderboard.csv": "847dad77f877b6f697c9019ca7dcccda77017f4fe9a15709251f036fb42ffda3",
+    "run_index.json": "873b97eec585bfd365ceb2fbc17170fb2d28fb151e72fb9a58c7c3162bef56ab",
+    "selection.json": "9f0e7eb246b864a1aece1354b8ab86b0405cc56e37eea3540822172844a88c6b"
+  },
+  "hpo_completed_at_utc": "2026-12-07T09:29:20.333655+00:00",
+  "hpo_mean_selection_preserved": true,
+  "hpo_plan_sha256": "087b9d6e811d4f0cd5c9661f3f87be79b2d1106ef685eb1c088ac6e9a0797bed",
+  "hpo_result_count": 44,
+  "hpo_selection_sha256": "9f0e7eb246b864a1aece1354b8ab86b0405cc56e37eea3540822172844a88c6b",
+  "hpo_slurm_steps": {
+    "3646472.19": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    "3646472.22": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    "3648681.14": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    "3648681.17": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    "3649318.0": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    "3649318.3": {
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    }
+  },
+  "hpo_unique_configurations": 36,
+  "hpo_worker_attempts": {
+    "0": "node_v330-001_worker_0_job_3646472_step_19_20261207T075800.361177Z_686172",
+    "1": "node_v330-004_worker_1_job_3648681_step_14_20261207T075745.976549Z_2605893",
+    "2": "node_v330-008_worker_2_job_3649318_step_0_20261207T082315.841479Z_2646212",
+    "3": "node_v330-001_worker_3_job_3646472_step_22_20261207T084611.939373Z_687222",
+    "4": "node_v330-004_worker_4_job_3648681_step_17_20261207T084612.007619Z_2606855",
+    "5": "node_v330-008_worker_5_job_3649318_step_3_20261207T084612.332105Z_2646773"
+  },
+  "launch": {
+    "bilstm": {
+      "config": "model/configs/baselines/bilstm_main_v2_trainloss_best.yaml",
+      "mode": "train",
+      "run_dir": "model/runs/bilstm/matched_main_v2_trainloss_best_seed44",
+      "seed": 44
+    },
+    "main_v2": {
+      "config": "model/configs/main_v2_trainloss_best.yaml",
+      "mode": "evaluate",
+      "run_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44",
+      "seed": 44
+    },
+    "resnet": {
+      "config": "model/configs/baselines/resnet_main_v2_trainloss_best.yaml",
+      "mode": "train",
+      "run_dir": "model/runs/resnet/matched_main_v2_trainloss_best_seed44",
+      "seed": 44
+    }
+  },
+  "protocol_id": "matched_main_v2_trainloss_best",
+  "schema_version": 1,
+  "selected_seed": 44,
+  "selected_trial": {
+    "best_epoch": 11,
+    "best_train_loss": 0.04592168346452708,
+    "checkpoint_path": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+    "checkpoint_sha256": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+    "config_path": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_640073218b9217635774.yaml",
+    "config_sha256": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "early_stopping_monitor": "train_loss",
+    "epochs_completed": 100,
+    "history_sha256": "83e553f380c2561df081c6359a7cab85f771708f22b4021f391ea898effdc1cb",
+    "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+    "hyperparameters": {
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "origin": "new_sequential_fit",
+    "run_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44",
+    "run_fingerprint": "4f2b79e043de900803fbef3d7c386a2af53b35f4e677b1a78059e11d25d08bf0",
+    "seed": 44,
+    "selected_validation_loss": 0.9577554755192198,
+    "selection_metric": "validation_macro_f1",
+    "selection_mode": "max",
+    "selection_sha256": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1",
+    "task_key": "trial_640073218b9217635774",
+    "test_access_for_selection": false,
+    "training_index": 43,
+    "training_sources": {
+      "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "model/train.py": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c",
+      "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+    },
+    "validation_macro_f1": 0.4954673944381526,
+    "weight_list_sha256": "bcc41a18502cfadf25289f0f5c6d402542af5573a5391dc7d21c42880507e6a5",
+    "worker_index": 1
+  },
+  "selection_rule": "highest single-run fold9 validation_macro_f1 across all fresh trial_results; ties by ascending task_key; seed participates in selection",
+  "source_sha256": {
+    "baseline_bench/run_main_v2_trainloss_best.sh": "cd8e270d8c153943e7ca50ae14f9df8275929d34c7df106138fd30b85e218deb",
+    "model/architectures/baselines.py": "29ae7ff4ee80388c41ba0d6f28f10cb245b673082bcc66ade31c6e1af1abc7bd"
+  },
+  "test_access_for_selection": false
+}

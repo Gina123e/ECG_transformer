@@ -1,0 +1,13 @@
+START_UTC=2026-12-07T06:19:54Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation ALLOCATION=3646472 JOB_ID=unset STEP_ID=unset
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/search.slurm --on-allocation 3646472 worker --campaign hypersearch_bench/campaigns/main_v2_optimizer_search --worker-index 0 
+PROJECT_ROOT=/work/11260/jiafeng24/ML.course/transformer.EEG PYTHON=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python ACCOUNT=MCB25081 PARTITION=gpu-a100-small LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/hypersearch_bench/logs/search_on-allocation_3646472_nostep_20261207T061954Z_2040719.log
+EXPECTED_RESOURCES=1_GPU_8_CPUs_12hours BASH_VERSION=4.4.20(1)-release
+a33038b826f58211e4a91260e97806957d1f4cefb22109609c123478874392d4  hypersearch_bench/search.py
+bd6930a6b871584ddc9b65eb7c46639125b76c89208d45273723a57ce0a08beb  hypersearch_bench/search.slurm
+4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1  model/train.py
+472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90  model/train.slurm
+26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e  model/common/protocol.py
+3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8  model/architectures/main_model_v2.py
+02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721  model/configs/main_v2.yaml
+QUEUED_UTC=2026-12-07T06:19:54Z TMUX=ecg_v2_search_3646472 ALLOCATION=3646472 NODE=v330-001
+END_UTC=2026-12-07T06:19:54Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset

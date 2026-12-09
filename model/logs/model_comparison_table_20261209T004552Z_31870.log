@@ -1,0 +1,56 @@
+START_UTC=2026-12-09T00:45:52Z
+RESOURCES=1_CPU_no_GPU
+JOB_ID=local_PID_31870
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 model/render_model_comparison_table.py --input /Users/s441944/Documents/ChatGPT/ML_code/model/reports/model_comparison_table_source.md --output /Users/s441944/Documents/ChatGPT/ML_code/model/reports/model_comparison_table.png --dpi 300 --layout best-metrics --input baseline_bench/comparisons/matched_best_hyperpara_valf1/best_model_metrics.csv --output model/reports/best_model_metrics_table.png --dpi 600 
+{
+  "source": "Authenticated frozen current-best metric selection; formatting only.",
+  "input": "baseline_bench/comparisons/matched_best_hyperpara_valf1/best_model_metrics.csv",
+  "input_sha256": "6b921c7ecfd8d2b4726b1b0cd47449dc5b00c17252302444c8d1409fdc3a24b4",
+  "provenance_sha256": "7338e104a4f7b5b6a8bf532da207458bbe258ea0d30e80b3225a2d4f66ebcc5d",
+  "program_sha256": "e4729793ad4c2521d02a5feb7ca8c875614bd9cecd41a08e16b98dfe5ae47f88",
+  "runner_sha256": "9cb521084c02fd063fafcd9b458104b0c3b3ff0544a0f0799a752ba691625795",
+  "font_sha256": {
+    "/System/Library/Fonts/Supplemental/Times New Roman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+    "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "pillow": "13.0.0",
+  "image_size": [
+    3751,
+    1344
+  ],
+  "dpi": 600,
+  "layout": "best-metrics",
+  "title": "Best-model performance across three ECG cohorts",
+  "caption": "Performance of the validation-selected V2 model (seed 44, epoch 11). Entries are estimates [95% bootstrap CI] on a 0\u20131 scale. P, C, and G denote PTB-XL, Chapman\u2013Shaoxing, and Georgia, respectively. Intervals use 1,000 resamples of patients for P/C and records for G. AUROC is one-vs-rest; ECE uses 15 equal-width confidence bins (lower is better). Dashes indicate metrics not applicable to that row.",
+  "headers": [
+    "Model",
+    "Class",
+    "Macro-F1",
+    "Balanced\naccuracy",
+    "Precision",
+    "Recall",
+    "AUROC",
+    "ECE \u2193"
+  ],
+  "row_classes": [
+    "all",
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "table_count": 1,
+  "entry_count": 45,
+  "vertical_rules": 0,
+  "bounds_check": "pass",
+  "outputs": {
+    "best_model_metrics_table.png": "e208fb0b27ce4c65d9bfcea224da6cfe6c062d17af90700a613a432bd0fc83a9",
+    "best_model_metrics_table.svg": "2c6079a436fe821d5fdaf1db4fe398b5c4898117ccfdb6554dbd42ff26e56abc",
+    "best_model_metrics_table.txt": "28e348dc7e21f17c11bb61717f671ab8e6838c3497b3f1374c9c3ba1cd952068"
+  },
+  "scope": "No model, prediction, estimate or confidence interval changed."
+}
+STATUS=complete; 45 entries; one table; text bounds verified
+END_UTC=2026-12-09T00:45:52Z EXIT_STATUS=0

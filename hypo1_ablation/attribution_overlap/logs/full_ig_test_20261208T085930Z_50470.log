@@ -1,0 +1,83 @@
+START_UTC=2026-12-08T08:59:30Z LOCAL_HOST=hgd-587610 PHASE=test RUN_TAG=v1
+LOCAL_COMMAND=bash attribution_overlap/logs/submit_full_ig_20261208.sh test 
+eb369ddae331c0ab30647a75727726e6c39c023c328f865c223d404f30b0922a  attribution_overlap/logs/submit_full_ig_20261208.sh
+f1a7c5e754a4fb6d2856814f1f7900656330b54c3b1b8345bf75cfdb58c63600  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/analyze.py
+a510f0c986b6a080593086d2977fc41fd37f1da382d543695902e3996890d826  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/run.slurm
+d072f6ce99269eee03673eb3cf22f3eb4d9ca23ea7f1561dd6ca923394092136  /Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/tests/test_attribution_overlap.py
+SSH_COMMAND=ssh -o BatchMode=yes -o ConnectTimeout=15 -T -S /Users/s441944/.ssh/tacc-recovery-jiafeng24@login2.ls6.tacc.utexas.edu-22 tacc bash -s -- /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz /work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python 3649318 test v1 
+REMOTE_START_UTC=2026-12-08T08:59:32Z HOST=login2.ls6.tacc.utexas.edu ALLOCATION=3649318
+f1a7c5e754a4fb6d2856814f1f7900656330b54c3b1b8345bf75cfdb58c63600  attribution_overlap/analyze.py
+a510f0c986b6a080593086d2977fc41fd37f1da382d543695902e3996890d826  attribution_overlap/run.slurm
+d072f6ce99269eee03673eb3cf22f3eb4d9ca23ea7f1561dd6ca923394092136  tests/test_attribution_overlap.py
+JobId=3649318 JobName=ecg_idev_48h_dec07
+   UserId=jiafeng24(906882) GroupId=G-828562(828562) MCS_label=N/A
+   Priority=2851 Nice=0 Account=MCB25081 QOS=qdefault
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=1-00:45:33 TimeLimit=2-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-07T02:06:50 EligibleTime=2026-12-07T02:06:50
+   AccrueTime=2026-12-07T02:06:50
+   StartTime=2026-12-07T02:13:59 EndTime=2026-12-09T02:13:59 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-07T02:13:59 Scheduler=Main
+   Partition=gpu-a100-small AllocNode:Sid=login1:3123343
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=v330-008
+   BatchHost=v330-008
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=1M,node=1,billing=8
+   AllocTRES=cpu=32,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home1/11260/jiafeng24/.slurm/myjob_jiafeng24.3123411
+   WorkDir=/work/11260/jiafeng24/ML.course/transformer.EEG/models
+   StdErr=/home1/11260/jiafeng24/.slurm/idv23411.o3649318
+   StdIn=/dev/null
+   StdOut=/home1/11260/jiafeng24/.slurm/idv23411.o3649318
+   Power=
+   TresPerTask=cpu:8
+   MailUser=Jiafeng.Liao@UTSouthwestern.edu MailType=BEGIN
+   
+
+COMPUTE_COMMAND=srun --jobid=3649318 --partition=gpu-a100-small --account=MCB25081 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --exclusive --time=01:00:00 --job-name=full_ig_test --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation bash attribution_overlap/run.slurm test --device cpu 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login2)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.43% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 82.82% allocated...OK
+START_UTC=2026-12-08T08:59:32Z HOST=v330-008.ls6.tacc.utexas.edu JOB_ID=3649318 STEP_ID=22
+COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/attribution_overlap/analyze.py test --device cpu 
+test_constants_are_undefined_and_rows_remain_independent (test_attribution_overlap.AttributionSimilarityNumerics.test_constants_are_undefined_and_rows_remain_independent) ... ok
+test_signed_antialignment_differs_from_absolute_location_agreement (test_attribution_overlap.AttributionSimilarityNumerics.test_signed_antialignment_differs_from_absolute_location_agreement) ... ok
+test_topk_overlap_has_known_partial_intersection (test_attribution_overlap.AttributionSimilarityNumerics.test_topk_overlap_has_known_partial_intersection) ... ok
+test_invalid_showcase_cannot_bypass_primary_or_index_bounds (test_attribution_overlap.FullModelIGSelection.test_invalid_showcase_cannot_bypass_primary_or_index_bounds) ... ok
+test_pilot_only_is_showcase_only_and_requests_every_class (test_attribution_overlap.FullModelIGSelection.test_pilot_only_is_showcase_only_and_requests_every_class) ... ok
+test_quantitative_caps_empty_strata_and_cache_order_independence (test_attribution_overlap.FullModelIGSelection.test_quantitative_caps_empty_strata_and_cache_order_independence) ... ok
+test_showcase_union_preserves_quantitative_membership_and_target_axes (test_attribution_overlap.FullModelIGSelection.test_showcase_union_preserves_quantitative_membership_and_target_axes) ... ok
+test_adaptive_steps_and_residuals_keep_original_record_mapping (test_attribution_overlap.IntegratedGradientsNumerics.test_adaptive_steps_and_residuals_keep_original_record_mapping) ... ok
+test_affine_margin_exact_attribution_signed_and_complete (test_attribution_overlap.IntegratedGradientsNumerics.test_affine_margin_exact_attribution_signed_and_complete) ... ok
+test_attribution_invariant_to_input_dependent_common_logit_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_attribution_invariant_to_input_dependent_common_logit_shift) ... ok
+test_internal_batch_partition_and_single_record_agree (test_attribution_overlap.IntegratedGradientsNumerics.test_internal_batch_partition_and_single_record_agree) ... ok
+test_mixed_class_targets_stay_aligned_with_each_record_and_path (test_attribution_overlap.IntegratedGradientsNumerics.test_mixed_class_targets_stay_aligned_with_each_record_and_path) ... ok
+test_nonlinear_quadrature_converges_to_componentwise_analytic_integral (test_attribution_overlap.IntegratedGradientsNumerics.test_nonlinear_quadrature_converges_to_componentwise_analytic_integral) ... ok
+test_score_is_log_odds_and_invariant_to_large_common_shift (test_attribution_overlap.IntegratedGradientsNumerics.test_score_is_log_odds_and_invariant_to_large_common_shift) ... ok
+test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints (test_attribution_overlap.RegionReplacementNumerics.test_adjacent_patches_interpolate_as_one_run_using_unmasked_endpoints) ... ok
+test_baseline_replaces_exact_selected_raw_patches_on_all_leads (test_attribution_overlap.RegionReplacementNumerics.test_baseline_replaces_exact_selected_raw_patches_on_all_leads) ... ok
+test_boundary_runs_use_nearest_retained_endpoint_without_wraparound (test_attribution_overlap.RegionReplacementNumerics.test_boundary_runs_use_nearest_retained_endpoint_without_wraparound) ... ok
+test_no_mask_is_identity_and_does_not_mutate_inputs (test_attribution_overlap.RegionReplacementNumerics.test_no_mask_is_identity_and_does_not_mutate_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.070s
+
+OK
+END_UTC=2026-12-08T09:01:23Z EXIT_STATUS=0
+END_UTC=2026-12-08T09:01:23Z EXIT_STATUS=0

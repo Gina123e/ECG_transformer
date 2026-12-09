@@ -1,0 +1,90 @@
+ECG V2、BiLSTM、ResNet单seed比较及patch大小benchmark已完成。
+报告完成并通过远端同步核验时间：2026-12-07T05:14:44.404150-06:00 (America/Chicago)。
+
+每模型仅一个固定训练seed44，不比较seed、不作ensemble。最佳V2参数+seed从本次44个fresh已审计HPO结果中按单run最高fold9 validation Macro-F1选择（同分按task_key字典序）；原HPO三seed均值selection保留历史。赢家trial_640073218b9217635774，validation Macro-F1=0.4954673944381526。测试未用于改选此参数、seed或checkpoint。
+
+共同训练：AdamW/lr0.0003/weight_decay0.001，Normal/CD/STTC/HYP weighted-CE=[1,2,5,2]，batch64/BF16/8threads；无scheduler、augmentation、gradient clipping。V2为256维、2层、4heads、FFN2048、dropout0.3。两个baseline保留原结构及head dropout0.25/0.5，只复制全部共同training/data字段。停止规则为epoch train loss严格低于此前全局最低值才清零bad_epochs，连续12epoch不降低或100epoch停止，无min_delta/delta_loss；checkpoint按最高fold9 validation Macro-F1，同分留更早epoch。Validation不重置早停。
+
+数据：12导联500Hz前2500时间点，PTB官方fold1–8训练、fold9验证、fold10测试，train-only逐导联z-score。PTB测试1798records/1604patients，Chapman8795records/patients，Georgia primary8486records（完整8544排58）。沿用BenchMD官方CSV标签与已记录四类适配，未重建映射；读取/窗口/归一化/筛选是经记录验证的适配，不能称原样BenchMD loader/config。
+
+95%CI：1000次paired percentile bootstrap，PTB/Chapman按patient，Georgia因无patient ID按record；模型和差值共享draws。base RNG42仅是统计随机数seed，不是训练seed比较。四类OvR Macro-AUROC使用连续概率；F1/Recall使用固定argmax。CI仅反映固定checkpoint的测试抽样不确定性，不含训练随机性；未作多重比较校正。区间含0不代表等效。共同超参数在V2上搜索，未对baseline独立调参；这些测试集此前已检查，不是新的盲测集。
+
+
+一、三模型正式结果
+
+数值范围0–1，方括号为95%CI。
+
+| 测试集 | 模型/对比 | Macro-F1 [95% CI] | Macro-AUROC [95% CI] | Macro-Recall [95% CI] |
+| --- | --- | --- | --- | --- |
+| PTB-XL fold10 | V2 patch25 | 0.4532 [0.4265, 0.4764] | 0.7930 [0.7768, 0.8083] | 0.4906 [0.4615, 0.5181] |
+| PTB-XL fold10 | BiLSTM | 0.4562 [0.4273, 0.4802] | 0.7821 [0.7650, 0.7992] | 0.4816 [0.4502, 0.5087] |
+| PTB-XL fold10 | ResNet | 0.4588 [0.4326, 0.4853] | 0.8082 [0.7932, 0.8231] | 0.4986 [0.4725, 0.5259] |
+| Chapman-Shaoxing | V2 patch25 | 0.4122 [0.4012, 0.4231] | 0.7313 [0.7228, 0.7399] | 0.4431 [0.4322, 0.4546] |
+| Chapman-Shaoxing | BiLSTM | 0.4214 [0.4097, 0.4332] | 0.7492 [0.7407, 0.7575] | 0.4482 [0.4361, 0.4603] |
+| Chapman-Shaoxing | ResNet | 0.4028 [0.3913, 0.4144] | 0.7517 [0.7435, 0.7594] | 0.4403 [0.4303, 0.4502] |
+| Georgia primary | V2 patch25 | 0.4629 [0.4524, 0.4733] | 0.7376 [0.7303, 0.7446] | 0.4855 [0.4746, 0.4960] |
+| Georgia primary | BiLSTM | 0.4570 [0.4464, 0.4684] | 0.7423 [0.7350, 0.7500] | 0.4708 [0.4600, 0.4820] |
+| Georgia primary | ResNet | 0.4543 [0.4435, 0.4653] | 0.7436 [0.7360, 0.7509] | 0.4689 [0.4587, 0.4799] |
+
+Macro-F1点估计最高者：PTB为ResNet、Chapman为BiLSTM、Georgia为V2。V2对任一baseline在各集的F1差值CI均含0，不能断言其F1更高或更低。ResNet相对V2的AUROC三个集合均更高，名义配对CI均不含0。V2在Georgia的Macro-Recall高于两baseline；对ResNet差值+1.66个百分点[+0.53,+2.73]。Chapman的BiLSTM F1高于ResNet，配对CI不含0。
+
+差值单位为百分点，方向为前者减后者。
+
+| 测试集 | 模型/对比 | Macro-F1 [95% CI] | Macro-AUROC [95% CI] | Macro-Recall [95% CI] |
+| --- | --- | --- | --- | --- |
+| PTB-XL fold10 | V2 patch25 − BiLSTM | -0.30 [-3.22, +2.70] | +1.09 [-0.41, +2.59] | +0.90 [-2.25, +4.28] |
+| PTB-XL fold10 | V2 patch25 − ResNet | -0.56 [-3.48, +2.16] | -1.51 [-2.71, -0.27] | -0.80 [-3.81, +2.14] |
+| PTB-XL fold10 | BiLSTM − ResNet | -0.26 [-2.98, +2.32] | -2.60 [-3.84, -1.41] | -1.70 [-4.60, +0.95] |
+| Chapman-Shaoxing | V2 patch25 − BiLSTM | -0.92 [-2.04, +0.26] | -1.79 [-2.60, -0.97] | -0.52 [-1.72, +0.69] |
+| Chapman-Shaoxing | V2 patch25 − ResNet | +0.94 [-0.11, +2.09] | -2.05 [-2.74, -1.41] | +0.27 [-0.77, +1.37] |
+| Chapman-Shaoxing | BiLSTM − ResNet | +1.86 [+0.72, +2.90] | -0.25 [-0.83, +0.37] | +0.79 [-0.32, +1.81] |
+| Georgia primary | V2 patch25 − BiLSTM | +0.60 [-0.61, +1.69] | -0.47 [-1.10, +0.16] | +1.47 [+0.22, +2.64] |
+| Georgia primary | V2 patch25 − ResNet | +0.86 [-0.27, +1.91] | -0.60 [-1.18, -0.06] | +1.66 [+0.53, +2.73] |
+| Georgia primary | BiLSTM − ResNet | +0.27 [-0.77, +1.29] | -0.13 [-0.65, +0.34] | +0.19 [-0.83, +1.24] |
+
+
+二、patch5与patch25探索性比较
+
+patch大小25点/50ms改5点/10ms，使每2500点序列从100变500个独立256维token。attention仍固定W2、fusion仍k7（均以token计），其名义原始时间跨度同时由100→20ms、350→70ms缩小。首层参数量也变更；相同seed不保证形状变化后共享层初始化相同。本次为看过原测试结果后的探索性比较，不是保持物理感受野的纯patch因果对照，不以此测试更新原best指针。
+
+
+数值范围0–1，方括号为95%CI。
+
+| 测试集 | 模型/对比 | Macro-F1 [95% CI] | Macro-AUROC [95% CI] | Macro-Recall [95% CI] |
+| --- | --- | --- | --- | --- |
+| PTB-XL fold10 | V2 patch5 | 0.4439 [0.4176, 0.4673] | 0.7685 [0.7520, 0.7856] | 0.4643 [0.4355, 0.4901] |
+| PTB-XL fold10 | V2 patch25 | 0.4532 [0.4265, 0.4764] | 0.7930 [0.7768, 0.8083] | 0.4906 [0.4615, 0.5181] |
+| Chapman-Shaoxing | V2 patch5 | 0.3839 [0.3734, 0.3945] | 0.7028 [0.6942, 0.7114] | 0.4133 [0.4017, 0.4253] |
+| Chapman-Shaoxing | V2 patch25 | 0.4122 [0.4012, 0.4231] | 0.7313 [0.7228, 0.7399] | 0.4431 [0.4322, 0.4546] |
+| Georgia primary | V2 patch5 | 0.4394 [0.4284, 0.4510] | 0.7136 [0.7058, 0.7214] | 0.4377 [0.4261, 0.4493] |
+| Georgia primary | V2 patch25 | 0.4629 [0.4524, 0.4733] | 0.7376 [0.7303, 0.7446] | 0.4855 [0.4746, 0.4960] |
+
+patch5未提高本次宏指标：AUROC三个集合均低于patch25，差值95%CI均低于0；F1和Macro-Recall在Chapman与Georgia差值CI低于0，PTB区间含0。不能说所有类别下降：patch5的HYP Recall三集分别增加14.79、11.70、11.73个百分点，95%CI分别[9.28,20.30]、[8.95,14.95]、[9.36,14.11]。完整类别取舍、Precision、Accuracy、AUPRC/AP均保留，没有只挑有利指标。
+
+差值单位为百分点，方向为前者减后者。
+
+| 测试集 | 模型/对比 | Macro-F1 [95% CI] | Macro-AUROC [95% CI] | Macro-Recall [95% CI] |
+| --- | --- | --- | --- | --- |
+| PTB-XL fold10 | V2 patch5 − V2 patch25 | -0.93 [-3.46, +1.74] | -2.45 [-3.88, -1.07] | -2.63 [-5.54, +0.33] |
+| Chapman-Shaoxing | V2 patch5 − V2 patch25 | -2.83 [-3.89, -1.74] | -2.85 [-3.49, -2.23] | -2.98 [-4.21, -1.73] |
+| Georgia primary | V2 patch5 − V2 patch25 | -2.35 [-3.38, -1.22] | -2.40 [-2.99, -1.83] | -4.78 [-5.86, -3.63] |
+
+
+四个模型均训练100epochs，验证选中epoch分别V2=11、BiLSTM=40、ResNet=28、patch5=18。实际Slurm steps3649318.4、3646472.23、3648681.19、3648681.22与当前attempt全部正常exit0，三测试集评估均completed。训练/数据/源码/checkpoint/prediction/报告哈希和记录对齐检查通过，独立F1/accuracy/连续概率AUROC复算一致。无重复训练、重复推理、seed平均/seedSD/ensemble。
+
+来源说明：实际baseline为官方fastai_lstm_bidir和resnet1d_wang的冻结原生PyTorch移植，保留原结构。官方commit cdbf4e66d7e57d9b6a2657b6024716212b8d0afa与有限CPU FP32数值等价证据已保存；不能称既有run直接由官方fastai源码训练。BenchMD官方CSV标签和PTB官方folds保留；500Hz/5秒窗口/train-only逐导联z-score/Georgia筛选属于已记录验证的四类适配。
+
+报告本地根目录：/Users/s441944/Documents/ChatGPT/ML_code
+远端根目录：/work/11260/jiafeng24/ML.course/transformer.EEG
+相对路径：
+model/configs/main_v2_trainloss_best.yaml
+model/configs/main_v2_trainloss_best.selection.json
+baseline_bench/comparisons/matched_main_v2_trainloss_best/SUMMARY.md
+baseline_bench/comparisons/main_v2_patch_size_benchmark/SUMMARY.md
+各报告reports/metrics.csv包含Precision/Recall/Accuracy/F1/AUROC/AUPRC等完整结果；reports/paired_differences.csv包含完整配对差值CI，SUMMARY包含复现Bash命令和来源链接。
+
+matched_main_v2_trainloss_best manifest SHA256=527dfee34305ddc2ad7f94f7f94ac22a873754928a77c52e7432224cf8f72d4d
+main_v2_patch_size_benchmark manifest SHA256=2fee249dcd07002d3db8f833de275c21e1c939cd43753ace7e911f7df586cd81
+单run选择SHA256=9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef
+
+本邮件仅在两份报告完整完成并同步后一次提交。

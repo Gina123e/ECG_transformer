@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/benchmark.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --protocol /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1.yaml --runs /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/protocols/main_v2_ablation_v1_runs.json --output /work/11260/jiafeng24/ML.course/transformer.EEG/baseline_bench/comparisons/main_v2_ablation_v1 --bootstrap-repetitions 1000 --bootstrap-seed 42 --skip-secondary-georgia

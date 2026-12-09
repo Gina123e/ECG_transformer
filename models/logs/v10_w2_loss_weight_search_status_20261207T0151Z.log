@@ -1,0 +1,34 @@
+2026-12-07T01:51:46Z
+            STEPID         TIME NODELIST
+         3646472.7        23:46 v330-001
+     3646472.batch   1-01:30:05 v330-001
+3646472.7|RUNNING|0:0|2026-12-06T19:28:00|Unknown|00:23:46
+{
+  "available_result_records": 13,
+  "completed_new_training_runs": 10,
+  "completed_seed42_records": 11,
+  "current_bad_epochs": 1,
+  "current_best_epoch": 20,
+  "current_best_validation_macro_f1": 0.4664204890353059,
+  "current_epoch": 21,
+  "current_stage": "weight_grid_seed42",
+  "current_trial": "weights_8a8372b4f118ac6e_seed42",
+  "current_validation_macro_f1": 0.4469548859933052,
+  "job_id": "3646472",
+  "maximum_new_training_runs": 21,
+  "minimum_new_training_runs": 19,
+  "planned_new_training_runs": null,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "status": "running",
+  "step_id": "7",
+  "updated_at_utc": "2026-12-07T01:51:42.620182+00:00"
+}
+weight_id,weight_Normal,weight_CD,weight_STTC,weight_HYP,seed,best_validation_macro_f1,best_epoch,epochs_completed,origin,trained_in_this_search,run_fingerprint,selection_path,selection_sha256,checkpoint_path,best_checkpoint_sha256
+weights_5a508720514921fd,1.0,5.0,2.0,4.762615859938208,42,0.5116218679645401,19,31,this_loss_search,True,e15199404e4ce3a982bb58a3a2c93f75342a150e65c7e3cb341b985336f7b016,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/selection.json,d4e810e921cb99c3be2c8655fc65769b62881165f926510276c08c8362216c58,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_5a508720514921fd_seed42/best.pt,9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec
+weights_7971bb59f77e3be3,1.0,6.68763557483731,5.674233128834356,4.762615859938208,42,0.4913184113554533,23,35,frozen_reference,False,763965add440d9a739d29d404e59aa972af1e7c295898b9e77c18f5f6d1cecb1,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json,70cc5da03c0411c4be026091d619b7d20a9f670f814cdde9c6d710b17defd9e6,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/best.pt,7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc
+weights_c688691138e03db3,1.0,2.0,2.0,2.0,42,0.49081789513532664,8,20,this_loss_search,True,6e9d4f0cfe02367ce2bf483a6abd3d4ac22b6aa1d1d3144f773fefee91ce5f62,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_c688691138e03db3_seed42/selection.json,f0cc4aa7277ea66cdafaea346bdf34dfe6d18386c9caed57524794eed1c4b369,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_loss_weight_search/trials/weights_c688691138e03db3_seed42/best.pt,11ccc45a68b11088a57e3daf2581b1b0053419fc85f8f42522e4caf36860078e
+2026-12-07 01:51:31,727Z INFO EPOCH stage=weight_grid_seed42 trial=weights_8a8372b4f118ac6e_seed42 epoch=18 train_weighted_loss=0.755619 validation_loss=1.054132 validation_macro_f1=0.440862 seconds=3.3 best_epoch=16 patience=2/12
+2026-12-07 01:51:35,393Z INFO EPOCH stage=weight_grid_seed42 trial=weights_8a8372b4f118ac6e_seed42 epoch=19 train_weighted_loss=0.726857 validation_loss=1.048097 validation_macro_f1=0.443307 seconds=3.3 best_epoch=16 patience=3/12
+2026-12-07 01:51:39,048Z INFO EPOCH stage=weight_grid_seed42 trial=weights_8a8372b4f118ac6e_seed42 epoch=20 train_weighted_loss=0.718500 validation_loss=1.017453 validation_macro_f1=0.466420 seconds=3.3 best_epoch=20 patience=0/12
+2026-12-07 01:51:42,629Z INFO EPOCH stage=weight_grid_seed42 trial=weights_8a8372b4f118ac6e_seed42 epoch=21 train_weighted_loss=0.686204 validation_loss=1.045266 validation_macro_f1=0.446955 seconds=3.3 best_epoch=20 patience=1/12

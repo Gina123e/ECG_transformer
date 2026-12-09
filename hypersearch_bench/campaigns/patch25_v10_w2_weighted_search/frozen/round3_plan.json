@@ -1,0 +1,65 @@
+{
+  "configurations": [
+    {
+      "config_id": "cfg_18ca73bdd1124d02",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 512,
+        "lr": 0.0003,
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "config_id": "cfg_070397437a4852c6",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 1024,
+        "lr": 0.0003,
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "config_id": "cfg_8297a439ab5f4435",
+      "hyperparameters": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "config_id": "cfg_afff05395cea14c7",
+      "hyperparameters": {
+        "dropout": 0.4,
+        "feedforward": 512,
+        "lr": 0.0003,
+        "weight_decay": 0.05
+      }
+    },
+    {
+      "config_id": "cfg_f550bc21e54dbc56",
+      "hyperparameters": {
+        "dropout": 0.4,
+        "feedforward": 1024,
+        "lr": 0.0003,
+        "weight_decay": 0.05
+      }
+    },
+    {
+      "config_id": "cfg_5d2f90f38f0205cb",
+      "hyperparameters": {
+        "dropout": 0.4,
+        "feedforward": 2048,
+        "lr": 0.0003,
+        "weight_decay": 0.05
+      }
+    }
+  ],
+  "parent_selection_path": "/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/round2_selection.json",
+  "parent_selection_sha256": "1392b8b37112a7c86938617d9c7e7646fe8bb8cbc86860bd01fbaac410471da4",
+  "reuse_policy": "reuse completed identical configuration/seed from this search only",
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "seed": 42,
+  "selection_rule": "descending best fold-9 Macro-F1; ascending full configuration SHA256 breaks exact ties",
+  "stage": "round3"
+}

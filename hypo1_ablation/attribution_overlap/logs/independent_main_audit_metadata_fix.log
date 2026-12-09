@@ -1,0 +1,63 @@
+START_UTC=2026-12-08T06:35:53Z
+COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<PY; fix independent-audit per-class n metadata only
+import contextlib,datetime,hashlib,json,os,shutil
+from pathlib import Path
+root=Path('/Users/s441944/Documents/ChatGPT/ML_code/hypo1_ablation/attribution_overlap/logs')
+for name in ('independent_main_audit.json','independent_main_audit.log','independent_main_audit_summary.json'):
+    path=root/name
+    before=path.with_name(path.stem+'.before_metadata_fix'+path.suffix)
+    assert not before.exists(),before
+    shutil.copy2(path,before)
+before=json.loads((root/'independent_main_audit.before_metadata_fix.json').read_text())
+log=root/'independent_main_audit.log'
+text=log.read_text()
+old="'n':int(np.isfinite(values).sum())"
+new="'n':int(np.sum(np.isfinite(values) & np.isin(yy, labels)))"
+assert text.count(old)==1,text.count(old)
+text=text.replace(old,new)
+text+='\nMETADATA_FIX_UTC='+datetime.datetime.now(datetime.timezone.utc).isoformat()+'\nFIX=Per-class n now counts only finite values in the requested class; mean/CI code unchanged. Original complete evidence preserved in before_metadata_fix copies.\n'
+source=text.split('# BEGIN_EXECUTED_MAIN_AUDIT_SOURCE\n',1)[1].split('# END_EXECUTED_MAIN_AUDIT_SOURCE',1)[0]
+text+='CORRECTED_EXECUTED_SOURCE_SHA256='+hashlib.sha256(source.encode()).hexdigest()+'\n'
+log.write_text(text)
+with log.open('a') as output,contextlib.redirect_stdout(output):
+    exec(compile(source,'<independent-main-audit-metadata-fix>','exec'),{'__name__':'__main__'})
+after=json.loads((root/'independent_main_audit.json').read_text())
+changed_n=0
+for cohort,metrics in before['primary_conclusion_sensitivity'].items():
+    for metric,value in metrics.items():
+        fixed=after['primary_conclusion_sensitivity'][cohort][metric]
+        for direct in ('all_records','exclude_failed_related_pair'):
+            assert value[direct]==fixed[direct],(cohort,metric,direct)
+        for section in ('per_class_all','per_class_exclude_failed'):
+            for cls,stats in value[section].items():
+                actual=fixed[section][cls]
+                assert actual['mean']==stats['mean'] and actual['ci95']==stats['ci95'],(cohort,metric,section,cls)
+                assert actual['n'] in (127,128),(cohort,metric,section,cls,actual['n'])
+                changed_n+=int(actual['n']!=stats['n'])
+assert before['cohorts']==after['cohorts'],'Numerical/provenance checks changed'
+assert before['report_replay']==after['report_replay']
+# The compact report has no per-class fields; refresh only its detailed-audit
+# hash and root audit timestamps after successful regeneration.
+compact=json.loads((root/'independent_main_audit_summary.json').read_text())
+compact['detailed_audit']['sha256']=hashlib.sha256((root/'independent_main_audit.json').read_bytes()).hexdigest()
+compact['started_at_utc']=after['started_at_utc'];compact['ended_at_utc']=after['ended_at_utc']
+(root/'independent_main_audit_summary.json').write_text(json.dumps(compact,indent=2,sort_keys=True,allow_nan=False)+'\n')
+correction={'status':'passed','changed_per_class_n_fields':changed_n,'correct_n':'128 per class;127 for excluded failed record class',
+            'all_point_estimates_and_CIs_exactly_unchanged':True,'all_other_numerical_checks_unchanged':True,
+            'main_run_artifacts_modified':False,'before_json_sha256':hashlib.sha256((root/'independent_main_audit.before_metadata_fix.json').read_bytes()).hexdigest(),
+            'corrected_json_sha256':hashlib.sha256((root/'independent_main_audit.json').read_bytes()).hexdigest(),
+            'corrected_executed_source_sha256':hashlib.sha256(source.encode()).hexdigest()}
+with log.open('a') as output:output.write('METADATA_FIX_VALIDATION='+json.dumps(correction,sort_keys=True)+'\n')
+print('METADATA_FIX_VALIDATION='+json.dumps(correction,indent=2,sort_keys=True))
+METADATA_FIX_VALIDATION={
+  "all_other_numerical_checks_unchanged": true,
+  "all_point_estimates_and_CIs_exactly_unchanged": true,
+  "before_json_sha256": "7aba69228f97b14de637b7d8ed78a3d1934ce386d78cd56076aed5d50e2940cf",
+  "changed_per_class_n_fields": 624,
+  "correct_n": "128 per class;127 for excluded failed record class",
+  "corrected_executed_source_sha256": "0ddfa56e2953e3ed7d1ae878305471f26ef4d8269806ff8cb6c5c7d11d78dc2d",
+  "corrected_json_sha256": "e0e4058319b7270010a87dbf9a5c8420743b61ab52110702543282d02bc75715",
+  "main_run_artifacts_modified": false,
+  "status": "passed"
+}
+END_UTC=2026-12-08T06:35:57Z PIPELINE_STATUS=0 0 0 0

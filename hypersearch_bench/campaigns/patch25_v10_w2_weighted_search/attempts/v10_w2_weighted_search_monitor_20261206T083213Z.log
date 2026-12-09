@@ -1,0 +1,53 @@
+Sun Dec  6 08:32:28 UTC 2026
+              STEPID         TIME NODELIST
+           3646472.6        32:00 v330-001
+       3646472.batch      8:10:48 v330-001
+JobID|JobName|State|Start|End|Elapsed|ExitCode
+3646472.6|ecg_v10_w2_search|RUNNING|2026-12-06T02:00:29|Unknown|00:32:00|0:0
+{
+  "completed_training_runs": 19,
+  "completed_trials": [
+    "cfg_0001889c5faff33d_seed42",
+    "cfg_070397437a4852c6_seed42",
+    "cfg_18ca73bdd1124d02_seed42",
+    "cfg_1b7757e643a8da21_seed42",
+    "cfg_2ba4dec1c2cdb3bb_seed42",
+    "cfg_46768416a352e011_seed42",
+    "cfg_5d2f90f38f0205cb_seed42",
+    "cfg_5d69aec3a5765897_seed42",
+    "cfg_6235ae681436d78b_seed42",
+    "cfg_7d92c6e20a03a038_seed42",
+    "cfg_8297a439ab5f4435_seed42",
+    "cfg_90d228f2a98e462e_seed42",
+    "cfg_a0f2128be4fbc2ee_seed42",
+    "cfg_a5be217e74f4f281_seed42",
+    "cfg_afff05395cea14c7_seed42",
+    "cfg_c113a09539d6c0e3_seed42",
+    "cfg_ded915165ac8c627_seed42",
+    "cfg_e090e0f2fa1d0874_seed42",
+    "cfg_f550bc21e54dbc56_seed42"
+  ],
+  "current_bad_epochs": 6,
+  "current_best_epoch": 17,
+  "current_best_validation_macro_f1": 0.47090740123396185,
+  "current_epoch": 23,
+  "current_stage": "final_seeds",
+  "current_trial": "cfg_afff05395cea14c7_seed43",
+  "current_validation_macro_f1": 0.4232853871360337,
+  "job_id": "3646472",
+  "planned_training_runs": 23,
+  "search_fingerprint": "cc22c216268022f041dd2d1672e8bc6c1e59eba8f38dbd4204ab8dbba4aa06e4",
+  "status": "running",
+  "step_id": "6",
+  "updated_at_utc": "2026-12-06T08:32:26.272746+00:00"
+}
+trial,config_id,seed,lr,weight_decay,dropout,feedforward,best_validation_macro_f1,best_epoch,epochs_completed,best_checkpoint_sha256,selection_path
+cfg_afff05395cea14c7_seed42,cfg_afff05395cea14c7,42,0.0003,0.05,0.4,512,0.4918216596027322,18,30,dedb9bb978b30a2d970dd2d9957fba7e4023eab70e5cf72f01830c0cc631e97f,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_afff05395cea14c7_seed42/selection.json
+cfg_8297a439ab5f4435_seed42,cfg_8297a439ab5f4435,42,0.0003,0.01,0.3,2048,0.4913184113554533,23,35,7971cf15c1829186bbcaf91e42390cc85f2890d5a8d01d5ffcdbf91b3749edbc,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_8297a439ab5f4435_seed42/selection.json
+cfg_5d2f90f38f0205cb_seed42,cfg_5d2f90f38f0205cb,42,0.0003,0.05,0.4,2048,0.48743625145644165,23,35,0485e852efa43d6c3e1f80312240ff4396953cc5678a866e714bf969d639affb,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_5d2f90f38f0205cb_seed42/selection.json
+cfg_a0f2128be4fbc2ee_seed42,cfg_a0f2128be4fbc2ee,42,0.0003,0.05,0.3,2048,0.4861665235551216,20,32,4a18e68fb3afb020df490a437fb662fe1e37d5fbec259add7a1d1cb57ae9cb47,/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_weighted_search/trials/cfg_a0f2128be4fbc2ee_seed42/selection.json
+2026-12-06 08:32:12,362Z INFO EPOCH stage=final_seeds trial=cfg_afff05395cea14c7_seed43 epoch=19 train_weighted_loss=0.812514 train_f1=0.54851 validation_loss=1.034868 validation_macro_f1=0.453606 seconds=3.2 best_epoch=17 patience=2/12
+2026-12-06 08:32:15,882Z INFO EPOCH stage=final_seeds trial=cfg_afff05395cea14c7_seed43 epoch=20 train_weighted_loss=0.798792 train_f1=0.55529 validation_loss=1.081703 validation_macro_f1=0.454569 seconds=3.3 best_epoch=17 patience=3/12
+2026-12-06 08:32:19,348Z INFO EPOCH stage=final_seeds trial=cfg_afff05395cea14c7_seed43 epoch=21 train_weighted_loss=0.779010 train_f1=0.56559 validation_loss=1.094688 validation_macro_f1=0.455356 seconds=3.3 best_epoch=17 patience=4/12
+2026-12-06 08:32:22,812Z INFO EPOCH stage=final_seeds trial=cfg_afff05395cea14c7_seed43 epoch=22 train_weighted_loss=0.761450 train_f1=0.57377 validation_loss=1.184199 validation_macro_f1=0.443210 seconds=3.3 best_epoch=17 patience=5/12
+2026-12-06 08:32:26,281Z INFO EPOCH stage=final_seeds trial=cfg_afff05395cea14c7_seed43 epoch=23 train_weighted_loss=0.747826 train_f1=0.57471 validation_loss=1.121574 validation_macro_f1=0.423285 seconds=3.3 best_epoch=17 patience=6/12

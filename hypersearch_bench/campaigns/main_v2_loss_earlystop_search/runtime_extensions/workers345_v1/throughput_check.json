@@ -1,0 +1,38 @@
+{
+  "checked_at_chicago": "2026-12-07T02:49:08.087625-06:00",
+  "node": "v330-004",
+  "worker_pair": [
+    1,
+    4
+  ],
+  "steps": [
+    "3648681.14",
+    "3648681.17"
+  ],
+  "gpu_utilization_samples": [
+    89,
+    90,
+    86,
+    89,
+    88,
+    86,
+    89,
+    89
+  ],
+  "gpu_memory_used_mib": 1887,
+  "train_processes": [
+    {
+      "pid": 2606704,
+      "gpu_memory_mib": 918
+    },
+    {
+      "pid": 2606877,
+      "gpu_memory_mib": 958
+    }
+  ],
+  "single_old_seconds": 3.501829,
+  "pair_epochs_per_second": 0.5262406688744397,
+  "ratio_vs_prior_single": 1.8428048352439101,
+  "interpretation": "Short observed epoch-throughput comparison; architecture/FFN and stage timing must be considered; not a guaranteed total search speedup.",
+  "configuration_note": "Original worker1 FFN512/dropout0.2; added worker4 FFN1024/dropout0.3. Epoch-throughput comparison is a short operational observation, not a matched-model speed benchmark."
+}

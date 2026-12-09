@@ -1,0 +1,25 @@
+{
+  "started_at_utc": "2026-12-09T00:28:10.578737+00:00",
+  "task": "Redraw training/validation loss and macro-F1 learning curves",
+  "pre_edit_sha256": {
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "3378eb3e39b6847b52c2e729c549a4fe9f265ce250fe6cb4741497e0656b959c",
+    "hypersearch_bench/README.md": "7e51d6dd60c52df1434fea4c93567ceecdf5c6bbe11b71b0d2d5635b34c046ca"
+  },
+  "resources": "One local CPU; no training/inference; no scheduler job",
+  "render_command": "PYTHON_BIN=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 ECG_PDFTOPPM=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm bash hypersearch_bench/plot_best_ptbxl_loss.sh --paper --metrics",
+  "render_exit_status": 0,
+  "source_metric_audit": "Train macro-F1 is online pooled training-mode metric; no saved eval-mode training F1. Loss panel is eval-mode unweighted CE for both train and validation. Source audit completed by independent agent.",
+  "visual_review": "Root viewed the PNG rendered from vector PDF: both panels, legends and epoch markers clear; no overlapping or clipped labels.",
+  "updated_at_utc": "2026-12-09T00:30:36.787506+00:00",
+  "status": "local_completed_and_independently_verified",
+  "completed_at_utc": "2026-12-09T00:31:55.041290+00:00",
+  "qa_file": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper_qa.json",
+  "qa_sha256": "327727a84185df70f76d151b2bf1359d07a5dcad9653d40cb7130e642bf30d55",
+  "qa_checks_passed": 25,
+  "render_metadata": "hypersearch_bench/campaigns/main_v2_valf1_43_runs/reports/best_ptbxl_training_metrics_paper.json",
+  "final_render_log": "hypersearch_bench/logs/best_ptbxl_loss_20261209T003047Z_28806.log",
+  "revision": "Clarified caption note to training loss curve; final PNG/SVG unchanged. Initial render log retained.",
+  "prior_outputs_unchanged": true,
+  "remote_delivery_receipt": "hypersearch_bench/logs/main_v2_training_metrics_paper_20261208_sync_receipt.json",
+  "exit_status": 0
+}

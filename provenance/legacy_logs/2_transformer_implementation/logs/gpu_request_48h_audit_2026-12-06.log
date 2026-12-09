@@ -1,0 +1,27 @@
+TASK=User-authorized new 48h A100 Small interactive allocation; no training requested or launched
+LOCAL_ROOT=/Users/s441944/Documents/ChatGPT/ML_code
+INITIAL_INSPECTION=pwd; ls -la; rg --files for AGENTS README scripts logs; read existing allocation history and SSH host routing
+SOURCE=https://docs.tacc.utexas.edu/hpc/6lonestar/running/
+LIVE_LIMITS=qlimits: gpu-a100-small MinNode1 MaxNode1 MaxWall2-00:00:00 MaxJobsPU3
+EXISTING_JOB=3646472 RUNNING v330-001 approximately23h remaining; untouched
+NEW_JOB=3648681 ecg_idev_48h_dec06 MCB25081 gpu-a100-small nodes1 tasks1 cpus8 time48:00:00
+SUBMIT_LOCAL_TIME=2026-12-06T19:24:54-06:00
+SUBMIT_UTC=2026-12-07T01:24:54Z
+STATUS_AT_2026-12-06T19:25:01-06:00=PENDING(Resources); no actual start/end yet
+SCRIPT=models/request_a100_idev.sh
+SCRIPT_SHA256=daad5b0c546b067e169eb4886bc8547957271fc3de658b622edabbeb54e86ba8
+ORIGINAL_SCRIPT_SHA256=149bdbaa57e49e420ab1f7b5c65d05dbee662b730dba8dc2a557806e35be3b9b
+BACKUP_REMOTE=models/logs/request_a100_idev_before_20261206.sh
+RUNTIME=Bash4.4.20 Slurm23.11.11 tmux2.7; original Mosaic environment unchanged
+VALIDATION=bash -n local/remote passed; hashes match; scheduler job TimeLimit verified2-00:00:00
+ERROR_1=SSH255 sandbox control-socket denial and name-resolution failure; retained preflight log; escalated authorized retry completed0
+ERROR_2=Existing VSCode shell prompt hook missing; did not prevent script or scheduler submission; retained pane log
+LAUNCH_EXIT=0
+RESOURCE_JOB_EXIT=not completed; pending, eventual session exit logged by existing script EXIT trap
+REMOTE_SESSION=login1.ls6.tacc.utexas.edu:eeg_a100_48h_dec06
+REMOTE_LIVE_LOG=/work/11260/jiafeng24/ML.course/transformer.EEG/models/logs/idev_a100_48h_20261206.log
+DATA_INPUT=none
+DATA_SPLIT=N/A; allocation only
+PARAMETERS=idev -A MCB25081 -p gpu-a100-small -N 1 -n 1 -t 48:00:00 -r none -- --job-name=ecg_idev_48h_dec06 --cpus-per-task=8 --mail-type=NONE
+LOG_FILES=gpu_request_48h_preflight; preflight_retry; existing_script; deploy; submission; status
+LOG_DETAIL=Full tmux launch commands retained in submission log; script logs actual idev command, environment, checksum, UTC timestamps, progress, errors and exit

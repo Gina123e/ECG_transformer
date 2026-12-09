@@ -1,0 +1,130 @@
+{
+  "time_utc": "20261209T021418Z",
+  "changes": [
+    {
+      "path": ".gitignore",
+      "old_sha256": "d58264bbb4cb5969bfcb536fc98971c656b3dc086d75064bb3f18b13b25001b0",
+      "new_sha256": "7c4ac415b6c62de4b1ecb9256ba1ff1bbd1c1d707880de746f90091ee9f1607c"
+    },
+    {
+      "path": ".gitattributes",
+      "old_sha256": null,
+      "new_sha256": "d7b4283be839dfd295fa52002c4ae461208bbb6bbebc8d2811e78382acb51ac9"
+    },
+    {
+      "path": "pyproject.toml",
+      "old_sha256": "2fa732282cbf28fb5988012d2003597e2f06e8df017cee2ddd1a6dc4e0ac05ae",
+      "new_sha256": "bf939ab942ecab293e2b4ca6417e171496433bc031803966126d5f2edca185c4"
+    },
+    {
+      "path": "requirements.txt",
+      "old_sha256": null,
+      "new_sha256": "a8812338245477fae473cd1eeaba16c02a35a287702f2952aed298face12b3b2"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "old_sha256": "37ee9fe2f1bb0e9098af4e7ec7ec6d8b36b8995c9f762e5837eec0683e5dab45",
+      "new_sha256": "f5dafc6185d257ba280d411cf55bc1c72bc3dc8a208a042c8a2edd67df939645"
+    },
+    {
+      "path": "tests/test_v2_training_archive.py",
+      "old_sha256": "bac24c35577daf20b7119b47a4adac31f9a8275731f7d1c808e515a952715994",
+      "new_sha256": "33edfe900f1173c3a00e2a30c2be9f02e07e706e0e8a1078bb42f54a782c0d81"
+    },
+    {
+      "path": "subgroup_analysis/run_analysis.slurm",
+      "old_sha256": "72dd2601197b147a17867f3df97a456738306ef259bb5e27249c784d3a591926",
+      "new_sha256": "b326ed8ce697e90a91c4221f949a3215420d87fc2cd1eb5a56aa9ca4d0489e9c"
+    },
+    {
+      "path": "provenance/ENVIRONMENT.md",
+      "old_sha256": null,
+      "new_sha256": "5b0914d1b493e5294cc1beca5f4950142859ea9da45510dc8e737bcf3f60a649"
+    },
+    {
+      "path": "provenance/REPRODUCIBILITY.md",
+      "old_sha256": null,
+      "new_sha256": "f3df963aa14e8fc38fdf939bbd625c295ea04d4abd6521b366620d105d54920f"
+    },
+    {
+      "path": "provenance/audit_repository.py",
+      "old_sha256": null,
+      "new_sha256": "c89afe32a5cc51b7824652058291e58c630207752e3add54b2a7c47c149e3793"
+    },
+    {
+      "path": "provenance/audit_repository.sh",
+      "old_sha256": null,
+      "new_sha256": "7918af7212a2e419bd4a452233d63f929d74e3cce51e10e8a14ef67acc783664"
+    },
+    {
+      "path": "provenance/logs/github_clean_metadata_checkout_retry_20261209T020815Z.log",
+      "old_sha256": null,
+      "new_sha256": "a3aba8ac00406c514f21a54f3a360018ddeb728bcd43b48e89323a5bdc5d533f"
+    },
+    {
+      "path": "provenance/logs/github_metadata_tests_20261209T020624Z_43370.log",
+      "old_sha256": null,
+      "new_sha256": "e6634795053418b2a1ea7ae7d55adfba430a73bcf0bc89ab88649c1d35b2bd65"
+    },
+    {
+      "path": "provenance/logs/github_analysis_validation_20261208.log",
+      "old_sha256": null,
+      "new_sha256": "a9bdfc209ad297ff474bff8928023c3733f27f638125bb8640beb3b6b42a5e5c"
+    },
+    {
+      "path": "provenance/logs/github_clean_metadata_checkout_20261209T020735Z.log",
+      "old_sha256": null,
+      "new_sha256": "aa25cae0afb9c1792c3ede11c0048763f61ec2dd2d8dfe551e8b51f350615aac"
+    },
+    {
+      "path": "provenance/logs/github_existing_artifacts_retry_20261209T020843Z.log",
+      "old_sha256": null,
+      "new_sha256": "0af2b46ef32d263be56553f2dd4e2fa79a1504ba36a3d0e417b73358a16b1b94"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "git",
+        "init"
+      ],
+      "stdout": "Initialized empty Git repository in /work/11260/jiafeng24/ML.course/transformer.EEG/.git/\n",
+      "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "symbolic-ref",
+        "HEAD",
+        "refs/heads/codex/github-reproducibility"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/Gina123e/ECG_transformer.git"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "-v"
+      ],
+      "stdout": "origin\thttps://github.com/Gina123e/ECG_transformer.git (fetch)\norigin\thttps://github.com/Gina123e/ECG_transformer.git (push)\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "backup": "github_prepare_before_20261209T021418Z.tar.gz"
+}

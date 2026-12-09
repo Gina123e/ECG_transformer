@@ -1,0 +1,153 @@
+{
+  "arguments": {
+    "command": "verify-data",
+    "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "label_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels"
+  },
+  "bash_log": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/logs/reproduce_20261207T233550Z_2658132.log",
+  "command": [
+    "/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/reproduce.py",
+    "verify-data",
+    "--data-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "--label-dir",
+    "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels"
+  ],
+  "ended_at_utc": "2026-12-07T23:37:25.917074+00:00",
+  "exit_status": 0,
+  "packages": {
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.11.2",
+    "numpy": "2.2.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cu126"
+  },
+  "platform": "Linux-4.18.0-553.150.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "project_root": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "result": {
+    "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+    "files_checked": [
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/training_npz_manifest.json",
+        "sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+        "size_bytes": 9043
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/manifest.json",
+        "sha256": "c16f9dd6e6d85cc0525685d5d1aee285e29391241a424472edd084c342bc3aec",
+        "size_bytes": 5743
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/normalization_stats.json",
+        "sha256": "27aa936136ff664fdeb9154af7ad5916cf228c4157535daf2c775ba2972bc18f",
+        "size_bytes": 1672
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz.manifest.json",
+        "sha256": "cb36f868ff1edb2f77f799e72a5f50b48896c909a75352c7308d61e62206ce32",
+        "size_bytes": 2236
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz.manifest.json",
+        "sha256": "c65b9ec038abcc94aa1b01adf9ad022615be19d84fb3759175137841498f0424",
+        "size_bytes": 2235
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz.manifest.json",
+        "sha256": "efbab0cec2602f422d03daa0d3faaf73b0ddcca066b091798df65d7506f86515",
+        "size_bytes": 2229
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/train.npz",
+        "sha256": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "size_bytes": 1713178123
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/validation.npz",
+        "sha256": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a",
+        "size_bytes": 215546087
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz",
+        "sha256": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+        "size_bytes": 216800919
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json",
+        "sha256": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a",
+        "size_bytes": 2424
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia/offsets.npy",
+        "sha256": "6cd544cbe831fa07127e25c833bd4863f3f04e84d468bc498692773bd945798d",
+        "size_bytes": 360576
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl",
+        "sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116",
+        "size_bytes": 29823227
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia/signals.npy",
+        "sha256": "0523b8e9014c5f2978328bf65808ba846141382e3321e063f916336601347e99",
+        "size_bytes": 10813200128
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia/manifest.json",
+        "sha256": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1",
+        "size_bytes": 2423
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia/offsets.npy",
+        "sha256": "bcd89d043236c3f608554d29373f2a110a10da8542f5e21eac41de84fa01a3f8",
+        "size_bytes": 82840
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia/records.jsonl",
+        "sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01",
+        "size_bytes": 5696495
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia/signals.npy",
+        "sha256": "4ea5c63a76c3febab3e17b5449fc63fad4d694895fe1075d679793648e10dacc",
+        "size_bytes": 2474880128
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv",
+        "sha256": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9",
+        "size_bytes": 1737930
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv",
+        "sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9",
+        "size_bytes": 957465
+      },
+      {
+        "path": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv",
+        "sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a",
+        "size_bytes": 811585
+      }
+    ],
+    "label_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels",
+    "scope": "Full byte hashes of all training/test NPZ and external signals/offsets/metadata/label CSVs; no training or inference.",
+    "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+    "status": "passed"
+  },
+  "slurm_job_id": "3649318",
+  "slurm_step_id": "10",
+  "source_sha256": {
+    "reproduce.py": "039ce0d49447737d5efd225470b095b52dce879fb0236f294f6269ed7aed4e37",
+    "reproduce.sh": "908ceb0c92aa75acac095f5d1d4264ec311b4c71f10a122a5baf033d473cb560"
+  },
+  "started_at_utc": "2026-12-07T23:35:51.176926+00:00",
+  "verification": {
+    "bytes_checked": 258121718,
+    "expected_report_fingerprint": "db099405c8db4ee5a6c25d0cb7f47e6fb15a3af48f0feee71c459873afb0c71a",
+    "files_checked": 267,
+    "manifest_sha256": "8e916f2131889432113f2d443420e9aec37ea039a0d262672ac3c1f4fd1b1bf9",
+    "original_request_hash_checks": 55
+  }
+}

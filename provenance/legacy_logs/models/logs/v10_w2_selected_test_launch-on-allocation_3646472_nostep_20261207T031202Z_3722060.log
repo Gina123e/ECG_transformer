@@ -1,0 +1,172 @@
+START_UTC=2026-12-07T03:12:02Z HOST=login1.ls6.tacc.utexas.edu MODE=--launch-on-allocation ALLOCATION=3646472
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/evaluate_patch25_v10_w2_selected.slurm --launch-on-allocation 3646472 
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_selected_test
+SRUN_COMMAND=srun --partition=gpu-a100-small --account=MCB25081 --jobid=3646472 --nodelist=v330-001 --nodes=1 --ntasks=1 --cpus-per-task=8 --exact --time=00:30:00 --job-name=ecg_v10_w2_test --chdir=/work/11260/jiafeng24/ML.course/transformer.EEG/models bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/evaluate_patch25_v10_w2_selected.slurm 
+
+-----------------------------------------------------------------
+           Welcome to the Lonestar6 Supercomputer                
+-----------------------------------------------------------------
+
+No reservation for this job
+--> Verifying valid submit host (login1)...OK
+--> Verifying valid jobname...OK
+--> Verifying valid ssh keys...OK
+--> Verifying access to desired queue (gpu-a100-small)...OK
+--> Checking available allocation (MCB25081)...OK
+--> Verifying that quota for filesystem /home1/11260/jiafeng24 is at 78.42% allocated...OK
+--> Verifying that quota for filesystem /work/11260/jiafeng24/ls6 is at 81.45% allocated...OK
+START_UTC=2026-12-07T03:12:03Z HOST=v330-001.ls6.tacc.utexas.edu MODE=compute ALLOCATION=unset
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/models/evaluate_patch25_v10_w2_selected.slurm 
+PROJECT=/work/11260/jiafeng24/ML.course/transformer.EEG OUTPUT=/work/11260/jiafeng24/ML.course/transformer.EEG/models/results/patch25_v10_w2_selected_test
+RESOURCES=1_A100_GPU_8_CPUs_30minutes ENVIRONMENT=/work/11260/jiafeng24/miniconda3/envs/mosaic JOB_ID=3646472 STEP_ID=8
+Python 3.11.18
+name, uuid, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, GPU-a3f516c0-0ff7-5bcf-97d9-4631fc7e63ed, 570.195.03, 40960 MiB
+9f1bc83e8ce34e86958bd92f1e666d28306473ee6ef1b5f6dd92932d166a5277  evaluate_patch25_v10_w2_selected.py
+c23f5eb0df72d80e9f935c49fcf0437e9b9079835e20fc265963ff7297060849  evaluate_patch25_v10_w2_selected.slurm
+4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6  patch25_transformer_v10.py
+782d5883e97b508610cead7995b5464e5eb6900a1f8aec757cf4b100bc975441  train_cnn_transformer_nope.py
+7610181cb907178f07864d37a8b07abb597567281083608cfb8970c2cfb8bb29  cnn_transformer_nope.py
+PYTHON_COMMAND=/work/11260/jiafeng24/miniconda3/envs/mosaic/bin/python -u /work/11260/jiafeng24/ML.course/transformer.EEG/models/evaluate_patch25_v10_w2_selected.py --project-dir /work/11260/jiafeng24/ML.course/transformer.EEG --device cuda --batch-size 64 --precision bf16 --workers 0 --threads 8 
+2026-12-07 03:13:43,648Z INFO PLAN_FROZEN fingerprint=1aa8407742f290bf4e201eb813812c3c3a476d1c3726fc2fc30155bf86071125 seeds=(42, 43, 44) selected=weights_5a508720514921fd expected_primary={'test': 1798, 'chapman_shaoxing': 8795, 'georgia': 8486}
+2026-12-07 03:13:47,029Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-07 03:13:47,029Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 03:13:49,960Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 03:14:12,792Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=22.8
+2026-12-07 03:14:12,852Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=22.9
+2026-12-07 03:14:12,907Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=22.9
+2026-12-07 03:14:13,684Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=23.7
+2026-12-07 03:14:13,975Z INFO TEST_RESULT seed=42 cohort=test records=1798 macro_f1=0.4754154845
+2026-12-07 03:14:13,998Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 03:14:14,000Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 03:14:14,147Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 03:14:14,969Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.8
+2026-12-07 03:14:21,096Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=6.9
+2026-12-07 03:14:26,074Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=11.9
+2026-12-07 03:14:32,958Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=18.8
+2026-12-07 03:14:38,271Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=24.1
+2026-12-07 03:14:42,389Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=28.2
+2026-12-07 03:14:47,603Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=33.5
+2026-12-07 03:14:54,421Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=40.3
+2026-12-07 03:14:59,298Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=45.2
+2026-12-07 03:15:04,757Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=50.6
+2026-12-07 03:15:10,644Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=56.5
+2026-12-07 03:15:18,595Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=64.4
+2026-12-07 03:15:25,293Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=71.1
+2026-12-07 03:15:30,518Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=76.4
+2026-12-07 03:15:33,547Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=79.4
+2026-12-07 03:15:33,686Z INFO TEST_RESULT seed=42 cohort=chapman_shaoxing records=8795 macro_f1=0.4455433500
+2026-12-07 03:15:33,710Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-07 03:15:33,712Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-07 03:15:33,821Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-07 03:15:34,560Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.7
+2026-12-07 03:15:38,334Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=4.5
+2026-12-07 03:15:40,439Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=6.6
+2026-12-07 03:15:42,562Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=8.7
+2026-12-07 03:15:44,542Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=10.7
+2026-12-07 03:15:46,375Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=12.6
+2026-12-07 03:15:48,026Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=14.2
+2026-12-07 03:15:49,781Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=16.0
+2026-12-07 03:15:51,483Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=17.7
+2026-12-07 03:15:53,488Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=19.7
+2026-12-07 03:15:55,031Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=21.2
+2026-12-07 03:15:56,818Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=23.0
+2026-12-07 03:15:58,576Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=24.8
+2026-12-07 03:16:00,332Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=26.5
+2026-12-07 03:16:00,939Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=27.1
+2026-12-07 03:16:01,143Z INFO TEST_RESULT seed=42 cohort=georgia records=8486 macro_f1=0.4693344102
+2026-12-07 03:16:01,226Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-07 03:16:01,226Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 03:16:01,443Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 03:16:01,453Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=0.0
+2026-12-07 03:16:01,502Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=0.1
+2026-12-07 03:16:01,555Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=0.1
+2026-12-07 03:16:01,602Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=0.2
+2026-12-07 03:16:01,644Z INFO TEST_RESULT seed=43 cohort=test records=1798 macro_f1=0.4477977829
+2026-12-07 03:16:01,667Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 03:16:01,669Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 03:16:01,680Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 03:16:01,737Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.1
+2026-12-07 03:16:02,233Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=0.6
+2026-12-07 03:16:02,781Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=1.1
+2026-12-07 03:16:03,328Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=1.6
+2026-12-07 03:16:03,876Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=2.2
+2026-12-07 03:16:04,424Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=2.7
+2026-12-07 03:16:04,972Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=3.3
+2026-12-07 03:16:05,519Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=3.8
+2026-12-07 03:16:06,068Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=4.4
+2026-12-07 03:16:06,616Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=4.9
+2026-12-07 03:16:07,164Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=5.5
+2026-12-07 03:16:07,713Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=6.0
+2026-12-07 03:16:08,260Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=6.6
+2026-12-07 03:16:08,814Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=7.1
+2026-12-07 03:16:09,220Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=7.5
+2026-12-07 03:16:09,383Z INFO TEST_RESULT seed=43 cohort=chapman_shaoxing records=8795 macro_f1=0.4361958698
+2026-12-07 03:16:09,406Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-07 03:16:09,408Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-07 03:16:09,418Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-07 03:16:09,476Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.1
+2026-12-07 03:16:09,969Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=0.6
+2026-12-07 03:16:10,516Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=1.1
+2026-12-07 03:16:11,062Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=1.6
+2026-12-07 03:16:11,608Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=2.2
+2026-12-07 03:16:12,153Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=2.7
+2026-12-07 03:16:12,696Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=3.3
+2026-12-07 03:16:13,243Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=3.8
+2026-12-07 03:16:13,790Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=4.4
+2026-12-07 03:16:14,337Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=4.9
+2026-12-07 03:16:14,884Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=5.5
+2026-12-07 03:16:15,430Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=6.0
+2026-12-07 03:16:15,977Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=6.6
+2026-12-07 03:16:16,524Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=7.1
+2026-12-07 03:16:16,718Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=7.3
+2026-12-07 03:16:16,921Z INFO TEST_RESULT seed=43 cohort=georgia records=8486 macro_f1=0.4545583564
+2026-12-07 03:16:17,010Z INFO EVALUATION_START cohort=test records=1798; opening existing normalized inputs
+2026-12-07 03:16:17,010Z INFO Opening normalized NPZ for model input: /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/test.npz recorded_manifest_sha256=0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3; no waveform scan
+2026-12-07 03:16:17,219Z INFO Loaded test shape=(1798, 12, 2500) class_counts=[1139, 176, 226, 257]
+2026-12-07 03:16:17,227Z INFO EVALUATION_PROGRESS cohort=test batches=1/29 records=64/1798 elapsed_seconds=0.0
+2026-12-07 03:16:17,276Z INFO EVALUATION_PROGRESS cohort=test batches=10/29 records=640/1798 elapsed_seconds=0.1
+2026-12-07 03:16:17,328Z INFO EVALUATION_PROGRESS cohort=test batches=20/29 records=1280/1798 elapsed_seconds=0.1
+2026-12-07 03:16:17,375Z INFO EVALUATION_PROGRESS cohort=test batches=29/29 records=1798/1798 elapsed_seconds=0.2
+2026-12-07 03:16:17,417Z INFO TEST_RESULT seed=44 cohort=test records=1798 macro_f1=0.4669020137
+2026-12-07 03:16:17,439Z INFO EVALUATION_START cohort=chapman_shaoxing records=8795; opening existing normalized inputs
+2026-12-07 03:16:17,441Z INFO Opening normalized external input source=external1_ecg_arrhythmia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external1_ecg_arrhythmia; no waveform scan
+2026-12-07 03:16:17,452Z INFO Normalized external input ready source=external1_ecg_arrhythmia shape=(225275000, 12); reading selected crops during inference
+2026-12-07 03:16:17,508Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=1/138 records=64/8795 elapsed_seconds=0.1
+2026-12-07 03:16:18,002Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=10/138 records=640/8795 elapsed_seconds=0.5
+2026-12-07 03:16:18,553Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=20/138 records=1280/8795 elapsed_seconds=1.1
+2026-12-07 03:16:19,112Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=30/138 records=1920/8795 elapsed_seconds=1.7
+2026-12-07 03:16:19,665Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=40/138 records=2560/8795 elapsed_seconds=2.2
+2026-12-07 03:16:20,214Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=50/138 records=3200/8795 elapsed_seconds=2.8
+2026-12-07 03:16:20,765Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=60/138 records=3840/8795 elapsed_seconds=3.3
+2026-12-07 03:16:21,315Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=70/138 records=4480/8795 elapsed_seconds=3.9
+2026-12-07 03:16:21,864Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=80/138 records=5120/8795 elapsed_seconds=4.4
+2026-12-07 03:16:22,413Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=90/138 records=5760/8795 elapsed_seconds=5.0
+2026-12-07 03:16:22,962Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=100/138 records=6400/8795 elapsed_seconds=5.5
+2026-12-07 03:16:23,510Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=110/138 records=7040/8795 elapsed_seconds=6.1
+2026-12-07 03:16:24,057Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=120/138 records=7680/8795 elapsed_seconds=6.6
+2026-12-07 03:16:24,603Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=130/138 records=8320/8795 elapsed_seconds=7.2
+2026-12-07 03:16:25,014Z INFO EVALUATION_PROGRESS cohort=chapman_shaoxing batches=138/138 records=8795/8795 elapsed_seconds=7.6
+2026-12-07 03:16:25,155Z INFO TEST_RESULT seed=44 cohort=chapman_shaoxing records=8795 macro_f1=0.4440775829
+2026-12-07 03:16:25,180Z INFO EVALUATION_START cohort=georgia records=8544; opening existing normalized inputs
+2026-12-07 03:16:25,182Z INFO Opening normalized external input source=external2_georgia directory=/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz/external2_georgia; no waveform scan
+2026-12-07 03:16:25,191Z INFO Normalized external input ready source=external2_georgia shape=(51560000, 12); reading selected crops during inference
+2026-12-07 03:16:25,247Z INFO EVALUATION_PROGRESS cohort=georgia batches=1/134 records=64/8544 elapsed_seconds=0.1
+2026-12-07 03:16:25,742Z INFO EVALUATION_PROGRESS cohort=georgia batches=10/134 records=640/8544 elapsed_seconds=0.6
+2026-12-07 03:16:26,292Z INFO EVALUATION_PROGRESS cohort=georgia batches=20/134 records=1280/8544 elapsed_seconds=1.1
+2026-12-07 03:16:26,842Z INFO EVALUATION_PROGRESS cohort=georgia batches=30/134 records=1920/8544 elapsed_seconds=1.7
+2026-12-07 03:16:27,391Z INFO EVALUATION_PROGRESS cohort=georgia batches=40/134 records=2560/8544 elapsed_seconds=2.2
+2026-12-07 03:16:27,942Z INFO EVALUATION_PROGRESS cohort=georgia batches=50/134 records=3200/8544 elapsed_seconds=2.7
+2026-12-07 03:16:28,492Z INFO EVALUATION_PROGRESS cohort=georgia batches=60/134 records=3840/8544 elapsed_seconds=3.3
+2026-12-07 03:16:29,049Z INFO EVALUATION_PROGRESS cohort=georgia batches=70/134 records=4480/8544 elapsed_seconds=3.9
+2026-12-07 03:16:29,603Z INFO EVALUATION_PROGRESS cohort=georgia batches=80/134 records=5120/8544 elapsed_seconds=4.4
+2026-12-07 03:16:30,148Z INFO EVALUATION_PROGRESS cohort=georgia batches=90/134 records=5760/8544 elapsed_seconds=5.0
+2026-12-07 03:16:30,696Z INFO EVALUATION_PROGRESS cohort=georgia batches=100/134 records=6400/8544 elapsed_seconds=5.5
+2026-12-07 03:16:31,245Z INFO EVALUATION_PROGRESS cohort=georgia batches=110/134 records=7040/8544 elapsed_seconds=6.1
+2026-12-07 03:16:31,791Z INFO EVALUATION_PROGRESS cohort=georgia batches=120/134 records=7680/8544 elapsed_seconds=6.6
+2026-12-07 03:16:32,337Z INFO EVALUATION_PROGRESS cohort=georgia batches=130/134 records=8320/8544 elapsed_seconds=7.1
+2026-12-07 03:16:32,531Z INFO EVALUATION_PROGRESS cohort=georgia batches=134/134 records=8544/8544 elapsed_seconds=7.3
+2026-12-07 03:16:32,634Z INFO TEST_RESULT seed=44 cohort=georgia records=8486 macro_f1=0.4867797270
+2026-12-07 03:16:32,725Z INFO COMPLETE summary=[{"cohort":"test","dataset":"PTB-XL fold 10","mean_macro_f1":0.46337176036627425,"n_records":1798,"n_seeds":3,"sample_std_macro_f1":0.014143244933642793,"seed42_macro_f1":0.47541548454112675,"seed43_macro_f1":0.4477977828977888,"seed44_macro_f1":0.46690201365990724},{"cohort":"chapman_shaoxing","dataset":"Chapman-Shaoxing","mean_macro_f1":0.44193893420528774,"n_records":8795,"n_seeds":3,"sample_std_macro_f1":0.005027346219935252,"seed42_macro_f1":0.4455433499707648,"seed43_macro_f1":0.4361958697840182,"seed44_macro_f1":0.44407758286108023},{"cohort":"georgia","dataset":"Georgia","mean_macro_f1":0.47022416454422133,"n_records":8486,"n_seeds":3,"sample_std_macro_f1":0.01612910188011426,"seed42_macro_f1":0.4693344102048895,"seed43_macro_f1":0.4545583564283125,"seed44_macro_f1":0.48677972699946204}]
+END_UTC=2026-12-07T03:16:42Z EXIT_STATUS=0 JOB_ID=3646472 STEP_ID=8
+END_UTC=2026-12-07T03:16:42Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "model": "bilstm",
+  "run": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44",
+  "verified_at_chicago": "2026-12-07T14:25:37.535129-06:00",
+  "step": "3648681.29",
+  "run_fingerprint": "c551f76120ae4383606647326dc7a48138ac1b397398bc2a537bfca53b3dba1f",
+  "evaluation_fingerprint": "2f4ff51d64df5862c675b2c28fee4f3ff9f5fb86a13682d75cbc81b5f0125a3d",
+  "training_evaluation_completion_verified": true,
+  "independent_cache_metric_audit": "pending_separate_review",
+  "history_audit": {
+    "passed": true,
+    "epochs": 52,
+    "best_epoch": 40,
+    "stop_epoch": 52,
+    "best_validation_macro_f1": 0.4911180638690305,
+    "bad_epochs": 12,
+    "loss_fields": [
+      "train_loss",
+      "train_eval_loss",
+      "validation_loss",
+      "test_loss"
+    ],
+    "history_sha256": "2d19ce4cd4da62840f2fe8c5688ce401bb4ea3d85d8b45edc7ef921c6ef0102a"
+  },
+  "sacct": {
+    "exit": 0,
+    "stdout": "3648681.29|COMPLETED|0:0|v330-004\n",
+    "stderr": ""
+  },
+  "current_attempts": [
+    {
+      "path": "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/logs/attempt_20261207T191317Z_2615390/attempt.json",
+      "data": {
+        "command": "/work/11260/jiafeng24/ML.course/transformer.EEG/model/train.py train --config model/configs/baselines/bilstm_best_hyperpara_valf1.yaml --seed 44 --device cuda --run-dir model/runs/bilstm/matched_best_hyperpara_valf1_seed44 --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test --evaluate-after",
+        "ended_at_utc": "2026-12-07T20:22:31.999214+00:00",
+        "exit_code": 0,
+        "job_id": "3648681",
+        "mode": "train",
+        "started_at_utc": "2026-12-07T19:13:17.030713+00:00",
+        "status": "completed",
+        "step_id": "29"
+      }
+    }
+  ],
+  "files_sha256": {
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/manifest.json": "2c094e6df9805b9261d8ee0fbf7bf2e1a377b7123d02a87e7fae52ad2fb01641",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/config.resolved.yaml": "b4d657e7ca8af2fe899e90ded3c5b5e56254b7732d1cb68b9563ca86445c142d",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/history.csv": "2d19ce4cd4da62840f2fe8c5688ce401bb4ea3d85d8b45edc7ef921c6ef0102a",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/selection.json": "52056ef11f5051ea2038eb80c995ceea58760d74b6868110c476ad78e59708bb",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/checkpoints/best.pt": "6200a982b14c91a5242bc1c2552eb95ee0b9f1a053e0d0eca95ae1234a246088",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/manifest.json": "7bd97b44e9b159be4b62e610c1212ce7944a7174af9cc8cda0909077b7ca3d0c",
+    "model/runs/bilstm/matched_best_hyperpara_valf1_seed44/evaluations/frozen_test/metrics.json": "0e94e1d3a79dc08d523ac93584a100097a77e287c03e2a31c3be6d81d1c80a5a",
+    "model/logs/compute_3648681_29_20261207T191208Z_2615373.log": "fd2e02c4f751797572c2d3e7385b3a69a7de4d77a9d4f80f082f1afdb7724c45"
+  }
+}

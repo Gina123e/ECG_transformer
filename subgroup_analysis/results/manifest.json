@@ -1,0 +1,699 @@
+{
+  "arguments": {
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": 42,
+    "label_root": "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels",
+    "metadata_root": "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz",
+    "output_root": "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis",
+    "ptbxl_csv": "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/ptbxl_database.csv",
+    "validate_only": false
+  },
+  "bootstrap": "whole-cohort patient clusters for PTB; records for external cohorts; shared weights for subgroup differences",
+  "ended_at_utc": "2026-12-08T08:57:42.451617+00:00",
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]"
+  },
+  "groups": {
+    "chapman_shaoxing/primary": {
+      "bootstrap_seed": 10042,
+      "groups": [
+        {
+          "dimension": "overall",
+          "group": "All",
+          "n": 8795
+        },
+        {
+          "dimension": "age_group",
+          "group": "<40",
+          "n": 1246
+        },
+        {
+          "dimension": "age_group",
+          "group": "40-59",
+          "n": 3035
+        },
+        {
+          "dimension": "age_group",
+          "group": "60-79",
+          "n": 3604
+        },
+        {
+          "dimension": "age_group",
+          "group": ">=80",
+          "n": 910
+        },
+        {
+          "dimension": "age_group",
+          "group": "Unknown",
+          "n": 0
+        },
+        {
+          "dimension": "sex",
+          "group": "Male",
+          "n": 4852
+        },
+        {
+          "dimension": "sex",
+          "group": "Female",
+          "n": 3943
+        },
+        {
+          "dimension": "sex",
+          "group": "Unknown",
+          "n": 0
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "single_target",
+          "n": 5454
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "multiple_targets",
+          "n": 3341
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "zero_targets",
+          "n": 0
+        }
+      ]
+    },
+    "georgia/primary": {
+      "bootstrap_seed": 20042,
+      "groups": [
+        {
+          "dimension": "overall",
+          "group": "All",
+          "n": 8486
+        },
+        {
+          "dimension": "age_group",
+          "group": "<40",
+          "n": 961
+        },
+        {
+          "dimension": "age_group",
+          "group": "40-59",
+          "n": 2763
+        },
+        {
+          "dimension": "age_group",
+          "group": "60-79",
+          "n": 3900
+        },
+        {
+          "dimension": "age_group",
+          "group": ">=80",
+          "n": 804
+        },
+        {
+          "dimension": "age_group",
+          "group": "Unknown",
+          "n": 58
+        },
+        {
+          "dimension": "sex",
+          "group": "Male",
+          "n": 4517
+        },
+        {
+          "dimension": "sex",
+          "group": "Female",
+          "n": 3969
+        },
+        {
+          "dimension": "sex",
+          "group": "Unknown",
+          "n": 0
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "single_target",
+          "n": 4985
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "multiple_targets",
+          "n": 3501
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "zero_targets",
+          "n": 0
+        }
+      ]
+    },
+    "georgia/secondary_all": {
+      "bootstrap_seed": 120042,
+      "groups": [
+        {
+          "dimension": "overall",
+          "group": "All",
+          "n": 8544
+        }
+      ]
+    },
+    "test/primary": {
+      "bootstrap_seed": 42,
+      "groups": [
+        {
+          "dimension": "overall",
+          "group": "All",
+          "n": 1798
+        },
+        {
+          "dimension": "age_group",
+          "group": "<40",
+          "n": 268
+        },
+        {
+          "dimension": "age_group",
+          "group": "40-59",
+          "n": 553
+        },
+        {
+          "dimension": "age_group",
+          "group": "60-79",
+          "n": 744
+        },
+        {
+          "dimension": "age_group",
+          "group": ">=80",
+          "n": 233
+        },
+        {
+          "dimension": "age_group",
+          "group": "Unknown",
+          "n": 0
+        },
+        {
+          "dimension": "sex",
+          "group": "Male",
+          "n": 918
+        },
+        {
+          "dimension": "sex",
+          "group": "Female",
+          "n": 880
+        },
+        {
+          "dimension": "sex",
+          "group": "Unknown",
+          "n": 0
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "single_target",
+          "n": 827
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "multiple_targets",
+          "n": 971
+        },
+        {
+          "dimension": "label_multiplicity",
+          "group": "zero_targets",
+          "n": 0
+        },
+        {
+          "dimension": "quality",
+          "group": "no_artifact_annotation",
+          "n": 1393
+        },
+        {
+          "dimension": "quality",
+          "group": "artifact_annotated",
+          "n": 405
+        },
+        {
+          "dimension": "site",
+          "group": "0.0",
+          "n": 434
+        },
+        {
+          "dimension": "site",
+          "group": "1.0",
+          "n": 500
+        },
+        {
+          "dimension": "site",
+          "group": "10.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "11.0",
+          "n": 3
+        },
+        {
+          "dimension": "site",
+          "group": "12.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "13.0",
+          "n": 3
+        },
+        {
+          "dimension": "site",
+          "group": "14.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "15.0",
+          "n": 6
+        },
+        {
+          "dimension": "site",
+          "group": "16.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "17.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "18.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "19.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "2.0",
+          "n": 687
+        },
+        {
+          "dimension": "site",
+          "group": "20.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "21.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "24.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "25.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "26.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "27.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "28.0",
+          "n": 3
+        },
+        {
+          "dimension": "site",
+          "group": "29.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "3.0",
+          "n": 83
+        },
+        {
+          "dimension": "site",
+          "group": "30.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "31.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "32.0",
+          "n": 3
+        },
+        {
+          "dimension": "site",
+          "group": "33.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "36.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "38.0",
+          "n": 1
+        },
+        {
+          "dimension": "site",
+          "group": "4.0",
+          "n": 14
+        },
+        {
+          "dimension": "site",
+          "group": "45.0",
+          "n": 2
+        },
+        {
+          "dimension": "site",
+          "group": "5.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "6.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "7.0",
+          "n": 5
+        },
+        {
+          "dimension": "site",
+          "group": "8.0",
+          "n": 6
+        },
+        {
+          "dimension": "site",
+          "group": "9.0",
+          "n": 4
+        },
+        {
+          "dimension": "site",
+          "group": "Unknown",
+          "n": 1
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6     6",
+          "n": 205
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C",
+          "n": 76
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C 5.0",
+          "n": 9
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C 5.3",
+          "n": 7
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C 5.5",
+          "n": 312
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C 5.6",
+          "n": 7
+        },
+        {
+          "dimension": "device",
+          "group": "AT-6 C 5.8",
+          "n": 62
+        },
+        {
+          "dimension": "device",
+          "group": "AT-60    3",
+          "n": 134
+        },
+        {
+          "dimension": "device",
+          "group": "CS-12",
+          "n": 545
+        },
+        {
+          "dimension": "device",
+          "group": "CS-12   E",
+          "n": 397
+        },
+        {
+          "dimension": "device",
+          "group": "CS100    3",
+          "n": 44
+        },
+        {
+          "dimension": "quality_baseline_drift",
+          "group": "not_annotated",
+          "n": 1607
+        },
+        {
+          "dimension": "quality_baseline_drift",
+          "group": "annotated",
+          "n": 191
+        },
+        {
+          "dimension": "quality_static_noise",
+          "group": "not_annotated",
+          "n": 1559
+        },
+        {
+          "dimension": "quality_static_noise",
+          "group": "annotated",
+          "n": 239
+        },
+        {
+          "dimension": "quality_burst_noise",
+          "group": "not_annotated",
+          "n": 1771
+        },
+        {
+          "dimension": "quality_burst_noise",
+          "group": "annotated",
+          "n": 27
+        },
+        {
+          "dimension": "quality_electrodes_problems",
+          "group": "not_annotated",
+          "n": 1796
+        },
+        {
+          "dimension": "quality_electrodes_problems",
+          "group": "annotated",
+          "n": 2
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ChapmanShaoxing_splits.csv": {
+      "bytes": 957465,
+      "sha256": "b3ec97578d4f780c7f01c61383194a8780734b286523c8411e2c685795406be9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/Ga_splits.csv": {
+      "bytes": 811585,
+      "sha256": "6e47ca14de188d0a5086e2759f8019d5560a529516c39f1ad3183722c3ec306a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/provenance_manifest.json": {
+      "bytes": 12953,
+      "sha256": "f9b1a79866f3d8a0c0303d121fad2364d5d083bc1706186f5a228b42c232ba33"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/1_data_check/normalization_input_audit/benchmd_labels/ptbxl_splits.csv": {
+      "bytes": 1737930,
+      "sha256": "e48f07e91d6b2616707483bfff3863d4c3bd02866274ccf935d8363269713ba9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/manifest.json": {
+      "bytes": 2424,
+      "sha256": "286bf771c64f6569bafc3a70770f1fee187aa7efdb2d801f7b59c9affd47b71a"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external1_ecg_arrhythmia/records.jsonl": {
+      "bytes": 29823227,
+      "sha256": "cabcf1b68d23cdc2b0f76341cfa5bd10a21fc025708703a8c807308e9fd5c116"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/manifest.json": {
+      "bytes": 2423,
+      "sha256": "0c196fdb7ce952fad7cbd6c4bcc42e94d7c11c6ae28c3af181d7a6008e01c9f1"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/external2_georgia/records.jsonl": {
+      "bytes": 5696495,
+      "sha256": "6f8ae04bd3559338cbe522d1ac2b517945581fe67289ed388f3e8913c572fc01"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/original/data_normalized_500hz/training_npz_manifest.json": {
+      "bytes": 9043,
+      "sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/data/manifests/ptbxl_database.csv": {
+      "bytes": 6594879,
+      "sha256": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/model/configs/best_hyperpara.selection.json": {
+      "bytes": 3908,
+      "sha256": "11ca0c6ce287dcc87f6a04a5710c4d375eb3bbe546ef64fd924dcf1859375653"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/metrics.json": {
+      "bytes": 860,
+      "sha256": "f0af9cfa38ef4bc6b79c695667b2445f50708f93ff28eff813d5e07dcb28c44d"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/chapman_shaoxing_predictions.npz": {
+      "bytes": 195802,
+      "sha256": "9cc1531078cbf04c72f6962c6645b62825563b27d2997ca0415c6cfe7c17db71"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/georgia_predictions.npz": {
+      "bytes": 182181,
+      "sha256": "6e4f11eb031a3107ad5f7a5895306ee70d85a5c173e46625838cbf3f81ad0b40"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/model/runs/main_v2/main_v2_valf1_earlystop_seed44/evaluations/frozen_test/predictions/test_predictions.npz": {
+      "bytes": 42215,
+      "sha256": "82bfe72cd1b7790c1955a0887166deaf4db42648fedb59704941168f3095e374"
+    },
+    "/Users/s441944/Documents/ChatGPT/ML_code/subgroup_analysis/results/subgroup_metadata_audit_20261208.json": {
+      "bytes": 17250,
+      "sha256": "2eba551fd9a7f897eb11043a8784466bd76211a4fb581739c810ce3aa2c81b93"
+    }
+  },
+  "model_selection": {
+    "best_epoch": 11,
+    "checkpoint_path": "model/hyper_best_checkpoint.pt",
+    "checkpoint_sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+    "checkpoint_use": "Use this config and checkpoint with training_selection_path above. The separate promotion record does not replace the original training selection or run fingerprint.",
+    "class_order": [
+      "Normal",
+      "CD",
+      "STTC",
+      "HYP"
+    ],
+    "config_path": "model/configs/best_hyperpara.yaml",
+    "config_sha256": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+    "created_at_chicago": "2026-12-07T12:48:21.077361-06:00",
+    "data_split_sha256": {
+      "test": "0323505abc81281b2eadff6242ce23ea3380c8d046ee00940895d14e5cbd9cf3",
+      "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+      "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+    },
+    "early_stopping": {
+      "delta_threshold": null,
+      "initial_best": -1.0,
+      "max_epochs": 100,
+      "mode": "max",
+      "monitor": "validation_macro_f1",
+      "patience": 12,
+      "restore_best": true,
+      "strict_improvement": true
+    },
+    "export_kind": "byte-identical copies of executable config and complete best checkpoint; original run identity is retained",
+    "hyperparameters": {
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "model_id": "main_v2",
+    "role": "user_designated_current_v2_best",
+    "schema_version": 1,
+    "selected_seed": 44,
+    "selection_basis": "User explicitly designated the verified historical 0.4954673944381526 configuration and its checkpoint as best_hyperpara and hyper_best_checkpoint after reviewing all42fresh search results. This is a separate current-best registration, not a rewrite of either campaign.",
+    "source_artifacts_sha256": {
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/config.resolved.yaml": "4b9702113083db05da3ae0e3c46d6822063dd59c571863209479418373e4049c",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/history.csv": "33390df2aecbb67506f3dd72abf8051e07b93edc3ad9bc6c5967f72b236adcb9",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/manifest.json": "8792d16d9c3bb4b1442da9c42e446c50386f37f558ae83bc48fbe0fe7d998405",
+      "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0"
+    },
+    "source_checkpoint_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
+    "source_config_path": "model/configs/main_v2_valf1_earlystop.yaml",
+    "source_run_dir": "model/runs/main_v2/main_v2_valf1_earlystop_seed44",
+    "source_run_fingerprint": "90243dd5e7be1edfb2ca2e797a2a774cb912535f5c8742d41d36f4092f7fbadc",
+    "stop_epoch": 23,
+    "test_used_for_selection": false,
+    "training_selection_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/selection.json",
+    "training_selection_sha256": "70987cca81790a8975203ebc1d52b7c07190263fb4148fb75478e1045c74c9e0",
+    "training_sources_sha256": {
+      "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+      "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+    },
+    "validation_macro_f1": 0.4954673944381526
+  },
+  "outputs": {
+    "REPORT.md": "309b368e9cdebb84938f1075f9a0c72da4aec1494ae0a151a9505a90c5f88455",
+    "figures/01_cohort_confusion.pdf": "1cd9403c35faf89814387562aae839e94925fd04df46b580f90eb559cc0c58d6",
+    "figures/01_cohort_confusion.png": "1bac03665f3a45594a8c274a23d308cb8c99a7a61e46e7f761cc30fee7db0dcc",
+    "figures/02_age_error.pdf": "39485285c7cde8920b9de99604781a642f1c3190ed96c497855137690b6c16eb",
+    "figures/02_age_error.png": "a63346507fe77ac73a31fec5d7089751a85d4746ea7f66099cc787dca4cc2930",
+    "figures/03_age_recall.pdf": "878eb2983ac83f1cc63311aba8f41aba83598c5f831069bd14d5cfa4bf8c6a61",
+    "figures/03_age_recall.png": "91289eaa5f889bdb9d52f6c50f69165a049805a88cda30c76f175917e3e99c5c",
+    "figures/04_sex_error.pdf": "87a86f50581bc34b72d02c528e8db1401fea395af385b46088b7440df5cea45e",
+    "figures/04_sex_error.png": "29a3ce66dbd85f30c33f4e6845b31310cf0b04a64b599b935208a893d064a9da",
+    "figures/05_sex_recall.pdf": "0b6f0182b0d2e901fc9081ee3773aabd4140b10b4c9ffe64f54015ffa3b8a5f6",
+    "figures/05_sex_recall.png": "a0c6ff0303b98010ee86d79a1cec6540d5e2df33d4b37eae8668abcbee476e20",
+    "figures/06_quality_annotations.pdf": "f72b5e1212a00f7df9966ceae0e8a73431fc131fd3ca9ffbc8978b7e73c89e37",
+    "figures/06_quality_annotations.png": "9a0658427d66c860a45f631306233443d61bdf7865979cd8d232f59d1a857120",
+    "figures/07_site.pdf": "75de4aada9e50d1e9222180e1d9cce8d867114573f1edf93627e2a5498730641",
+    "figures/07_site.png": "7a2dc0f8479d15569a6e09a9f561d7cad5cba0db836a88770d6d2c762865e85f",
+    "figures/08_device.pdf": "2f7d759a5e9aa395f593945ff4b29a12cf16b6cfcb0bc276adc33538a9dfafd7",
+    "figures/08_device.png": "017f5a1f696d978c3292c306682bdfa3519f7f0bc8b7dbd19b897a0ca0e91490",
+    "figures/09_label_multiplicity.pdf": "c176b46087286e0a6a77e4566f99d6006b5db14897fcad18f5147308c0497443",
+    "figures/09_label_multiplicity.png": "dc6615524e2b5cb9088691ba5c812d222e96869bc3ed025e61535ef2eb6d38f9",
+    "figures/plot_manifest.json": "e24cb6b3d6684f46451a2d4ee75745dc43e3d47be25d62ed82d0d2a9d7cb53bc",
+    "results/class_distribution.csv": "3f50d0e54502b5adb111d3f6d8d6e0683bf474f3c2daff32a932175f087e5ca1",
+    "results/confusion_matrices.json": "3afc00ffa797a36e7202b86f5d9698b4850a0dd1b0419770ccabc4480460e67b",
+    "results/confusion_rates.csv": "9fee2119ee92194f27bb9424e1ec632ed3c62e9122d5d942bae6398920ae2aed",
+    "results/joined_records.csv": "3eaa13384dd8df3d09f42308482793ce85c051b7a79eb03156ad6d46b7d4d774",
+    "results/label_difference_summary.csv": "503f73aa13d80ac59831c6c30d47db3d902e099f4e23c9f95e5dafe7bf1e9d24",
+    "results/representative_errors.csv": "7f5b596bb77437c5a7e024946a5cbf329863397fcce37cb9c4bae6c3c46be129",
+    "results/subgroup_differences.csv": "9e5af2781305215effc8f1c6e09d2dc481b0549e1da7cd5a4303832c8545fb8d",
+    "results/subgroup_metrics.csv": "7b2e357e66038ec0d2ba3727cc9f58d1ca6b7930fd844993ae1e5a5645137dac",
+    "results/subgroup_support.csv": "4136115526f604cade096b71f148218265dce6201766568ab96a268ca5188a90",
+    "results/training_metadata_coverage.csv": "f45d56c5dc4a633ca1c52b968aade05914b038617b6ad53f52b1c64726dbccab"
+  },
+  "sources": {
+    "baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "subgroup_analysis/PLAN.md": "f132c6f8de25a2a1db219548e189647f0ad0cb3aa527e85b645e3d165b27c4d2",
+    "subgroup_analysis/analyze.py": "d364db89476d34da71519654ba2ed6a9c56bae2933f4219a5960258fc59dd545",
+    "subgroup_analysis/run_analysis.slurm": "72dd2601197b147a17867f3df97a456738306ef259bb5e27249c784d3a591926"
+  },
+  "started_at_utc": "2026-12-08T08:57:31.304286+00:00",
+  "status": "complete",
+  "validation": [
+    "frozen input hashes",
+    "unique exact ID joins",
+    "reference labels/primary masks",
+    "true PTB patient ID and fold",
+    "training class count reconstruction",
+    "subgroup partition sums",
+    "engine metric crosschecks",
+    "frozen overall metrics",
+    "synthetic absent-class/weighted tests"
+  ]
+}

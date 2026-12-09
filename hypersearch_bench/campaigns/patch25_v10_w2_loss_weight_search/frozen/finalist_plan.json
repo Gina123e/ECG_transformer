@@ -1,0 +1,78 @@
+{
+  "additional_training_runs": [
+    {
+      "loss_weights": [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      "seed": 43,
+      "weight_id": "weights_5a508720514921fd"
+    },
+    {
+      "loss_weights": [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      "seed": 44,
+      "weight_id": "weights_5a508720514921fd"
+    }
+  ],
+  "baseline_always_in_mean_comparison": true,
+  "baseline_in_top_two": true,
+  "mean_candidates": [
+    {
+      "loss_weights": [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      "weight_id": "weights_5a508720514921fd"
+    },
+    {
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "weight_id": "weights_7971bb59f77e3be3"
+    }
+  ],
+  "planned_new_training_runs": 19,
+  "planned_total_result_records": 22,
+  "reused_baseline_runs": 3,
+  "search_fingerprint": "8179c26430e8d9d10a372714d87cdbf1f29903df24bb9ca2f413e49b2c9ea571",
+  "seed42_selection_sha256": "92c1f385ca18baec1e42f3e52f8f25f1ff8663e02dcbb865fc56c4736cd39e8f",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_rule": "descending mean fold-9 Macro-F1 over seeds42/43/44, then ascending weight-vector SHA256; never select a best seed",
+  "top_two": [
+    {
+      "loss_weights": [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      "weight_id": "weights_5a508720514921fd"
+    },
+    {
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "weight_id": "weights_7971bb59f77e3be3"
+    }
+  ],
+  "validation_only": true
+}

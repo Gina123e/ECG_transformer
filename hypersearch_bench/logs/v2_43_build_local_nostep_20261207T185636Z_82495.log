@@ -1,0 +1,58 @@
+START_UTC=2026-12-07T18:56:36Z START_CHICAGO=2026-12-07T12:56:36-0600 MODE=build HOST=hgd-587610 JOB=unset STEP=unset
+COMMAND=bash /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/reproduce_v2_43.slurm --archive /tmp/ecg_v2_43_archive_review build --checkpoints available 
+PROJECT=/Users/s441944/Documents/ChatGPT/ML_code ARCHIVE=/tmp/ecg_v2_43_archive_review LOG=/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/logs/v2_43_build_local_nostep_20261207T185636Z_82495.log
+Python 3.12.14
+ENVIRONMENT python=3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ] platform=macOS-26.7.3-arm64-arm-64bit
+SOURCE_SHA256 1cfec8cf60bda1aae23bd8721df9fcd6c99d50035e8d588f27abe3e05b2b3a5e /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/reproduce_v2_43.slurm
+SOURCE_SHA256 09feaa5f48d4ab7aed0965601118782f7284402479b23d25c7626a9d6290aacd /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py
+PYTHON_COMMAND=/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 /Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py --project-dir /Users/s441944/Documents/ChatGPT/ML_code --archive /tmp/ecg_v2_43_archive_review build --checkpoints available 
+ARCHIVE_OPERATION {"mode": "build", "started_at_chicago": "2026-12-07T12:56:36.957222-06:00", "argv": ["/Users/s441944/Documents/ChatGPT/ML_code/hypersearch_bench/v2_training_archive.py", "--project-dir", "/Users/s441944/Documents/ChatGPT/ML_code", "--archive", "/tmp/ecg_v2_43_archive_review", "build", "--checkpoints", "available"], "program_sha256": "09feaa5f48d4ab7aed0965601118782f7284402479b23d25c7626a9d6290aacd", "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]", "archive": "/private/tmp/ecg_v2_43_archive_review"}
+ARCHIVED run_001 fresh_hpo val_f1=0.4717678172653372
+ARCHIVED run_002 fresh_hpo val_f1=0.4796148121417213
+ARCHIVED run_003 fresh_hpo val_f1=0.47863921285677175
+ARCHIVED run_004 fresh_hpo val_f1=0.4813847384305181
+ARCHIVED run_005 fresh_hpo val_f1=0.47654281144739863
+ARCHIVED run_006 fresh_hpo val_f1=0.474852667646689
+ARCHIVED run_007 fresh_hpo val_f1=0.47286039945416014
+ARCHIVED run_008 fresh_hpo val_f1=0.45997960653656467
+ARCHIVED run_009 fresh_hpo val_f1=0.454786244573253
+ARCHIVED run_010 fresh_hpo val_f1=0.4699617343309234
+ARCHIVED run_011 fresh_hpo val_f1=0.4828551891221139
+ARCHIVED run_012 fresh_hpo val_f1=0.4790594343390648
+ARCHIVED run_013 fresh_hpo val_f1=0.4752637297141109
+ARCHIVED run_014 fresh_hpo val_f1=0.47760315790087654
+ARCHIVED run_015 fresh_hpo val_f1=0.47286924225283317
+ARCHIVED run_016 fresh_hpo val_f1=0.47532891254232523
+ARCHIVED run_017 fresh_hpo val_f1=0.47066037881615624
+ARCHIVED run_018 fresh_hpo val_f1=0.4768453749102318
+ARCHIVED run_019 fresh_hpo val_f1=0.4632968207290116
+ARCHIVED run_020 fresh_hpo val_f1=0.47412799420826396
+ARCHIVED run_021 fresh_hpo val_f1=0.4803832885216247
+ARCHIVED run_022 fresh_hpo val_f1=0.4816085441445599
+ARCHIVED run_023 fresh_hpo val_f1=0.48143753342921436
+ARCHIVED run_024 fresh_hpo val_f1=0.47344453628835076
+ARCHIVED run_025 fresh_hpo val_f1=0.45572292520270263
+ARCHIVED run_026 fresh_hpo val_f1=0.4713557945413926
+ARCHIVED run_027 fresh_hpo val_f1=0.429166421405638
+ARCHIVED run_028 fresh_hpo val_f1=0.4661119609145841
+ARCHIVED run_029 fresh_hpo val_f1=0.4388352704062445
+ARCHIVED run_030 fresh_hpo val_f1=0.46540108333171926
+ARCHIVED run_031 fresh_hpo val_f1=0.4621497850688542
+ARCHIVED run_032 fresh_hpo val_f1=0.44846652538361265
+ARCHIVED run_033 fresh_hpo val_f1=0.4876561625628975
+ARCHIVED run_034 fresh_hpo val_f1=0.450653856464949
+ARCHIVED run_035 fresh_hpo val_f1=0.4776050085648487
+ARCHIVED run_036 fresh_hpo val_f1=0.45613089475613533
+ARCHIVED run_037 fresh_hpo val_f1=0.45696415479681607
+ARCHIVED run_038 fresh_hpo val_f1=0.4607644787025826
+ARCHIVED run_039 fresh_hpo val_f1=0.47943959246104306
+ARCHIVED run_040 fresh_hpo val_f1=0.4533967208570025
+ARCHIVED run_041 fresh_hpo val_f1=0.47896078143038145
+ARCHIVED run_042 fresh_hpo val_f1=0.48617445451458774
+ARCHIVED run_043 prior_compatible_retraining val_f1=0.4954673944381526
+{"artifact_manifest_sha256": "e67c32c0f273b7b4dca1b2ad0f06aa8acb4922c8a84dacc18a2463855e568d44", "checkpoint_payloads_verified": 3, "checkpoint_policy": "available", "counts": {"origins": {"fresh_hpo": 42, "prior_compatible_retraining": 1}, "parameter_weight_configurations": 37, "recorded_epochs": 890, "runs": 43, "seed_counts": {"42": 36, "43": 3, "44": 4}}, "history_audits_passed": 43, "metadata_artifacts_verified": 1099, "missing_checkpoint_payloads": ["runs/run_001/checkpoints/best.pt", "runs/run_002/checkpoints/best.pt", "runs/run_003/checkpoints/best.pt", "runs/run_004/checkpoints/best.pt", "runs/run_005/checkpoints/best.pt", "runs/run_006/checkpoints/best.pt", "runs/run_007/checkpoints/best.pt", "runs/run_008/checkpoints/best.pt", "runs/run_009/checkpoints/best.pt", "runs/run_010/checkpoints/best.pt", "runs/run_011/checkpoints/best.pt", "runs/run_012/checkpoints/best.pt", "runs/run_013/checkpoints/best.pt", "runs/run_014/checkpoints/best.pt", "runs/run_015/checkpoints/best.pt", "runs/run_016/checkpoints/best.pt", "runs/run_017/checkpoints/best.pt", "runs/run_018/checkpoints/best.pt", "runs/run_019/checkpoints/best.pt", "runs/run_020/checkpoints/best.pt", "runs/run_021/checkpoints/best.pt", "runs/run_022/checkpoints/best.pt", "runs/run_023/checkpoints/best.pt", "runs/run_024/checkpoints/best.pt", "runs/run_025/checkpoints/best.pt", "runs/run_026/checkpoints/best.pt", "runs/run_027/checkpoints/best.pt", "runs/run_028/checkpoints/best.pt", "runs/run_029/checkpoints/best.pt", "runs/run_030/checkpoints/best.pt", "runs/run_031/checkpoints/best.pt", "runs/run_032/checkpoints/best.pt", "runs/run_034/checkpoints/best.pt", "runs/run_035/checkpoints/best.pt", "runs/run_036/checkpoints/best.pt", "runs/run_037/checkpoints/best.pt", "runs/run_038/checkpoints/best.pt", "runs/run_039/checkpoints/best.pt", "runs/run_040/checkpoints/best.pt", "runs/run_041/checkpoints/best.pt", "runs/run_042/checkpoints/best.pt"], "status": "passed", "unique_training_checkpoints_verified": 2}
+{"artifact_manifest_sha256": "e67c32c0f273b7b4dca1b2ad0f06aa8acb4922c8a84dacc18a2463855e568d44", "checkpoint_payloads_verified": 3, "checkpoint_policy": "available", "counts": {"origins": {"fresh_hpo": 42, "prior_compatible_retraining": 1}, "parameter_weight_configurations": 37, "recorded_epochs": 890, "runs": 43, "seed_counts": {"42": 36, "43": 3, "44": 4}}, "history_audits_passed": 43, "metadata_artifacts_verified": 1099, "missing_checkpoint_payloads": ["runs/run_001/checkpoints/best.pt", "runs/run_002/checkpoints/best.pt", "runs/run_003/checkpoints/best.pt", "runs/run_004/checkpoints/best.pt", "runs/run_005/checkpoints/best.pt", "runs/run_006/checkpoints/best.pt", "runs/run_007/checkpoints/best.pt", "runs/run_008/checkpoints/best.pt", "runs/run_009/checkpoints/best.pt", "runs/run_010/checkpoints/best.pt", "runs/run_011/checkpoints/best.pt", "runs/run_012/checkpoints/best.pt", "runs/run_013/checkpoints/best.pt", "runs/run_014/checkpoints/best.pt", "runs/run_015/checkpoints/best.pt", "runs/run_016/checkpoints/best.pt", "runs/run_017/checkpoints/best.pt", "runs/run_018/checkpoints/best.pt", "runs/run_019/checkpoints/best.pt", "runs/run_020/checkpoints/best.pt", "runs/run_021/checkpoints/best.pt", "runs/run_022/checkpoints/best.pt", "runs/run_023/checkpoints/best.pt", "runs/run_024/checkpoints/best.pt", "runs/run_025/checkpoints/best.pt", "runs/run_026/checkpoints/best.pt", "runs/run_027/checkpoints/best.pt", "runs/run_028/checkpoints/best.pt", "runs/run_029/checkpoints/best.pt", "runs/run_030/checkpoints/best.pt", "runs/run_031/checkpoints/best.pt", "runs/run_032/checkpoints/best.pt", "runs/run_034/checkpoints/best.pt", "runs/run_035/checkpoints/best.pt", "runs/run_036/checkpoints/best.pt", "runs/run_037/checkpoints/best.pt", "runs/run_038/checkpoints/best.pt", "runs/run_039/checkpoints/best.pt", "runs/run_040/checkpoints/best.pt", "runs/run_041/checkpoints/best.pt", "runs/run_042/checkpoints/best.pt"], "status": "passed", "unique_training_checkpoints_verified": 2}
+REPORT_COMPLETED {"reports/SUMMARY.md": "fe9c891ccedb57bb387e32b57f66d089f3e2113c38ce2ec83fb4414f574e990b", "reports/leaderboard.csv": "d1e2f91cd426488c89498c9b539055cc60558e46215f08f110fe81967caacd38"}
+BUILD_COMPLETED /private/tmp/ecg_v2_43_archive_review
+END_CHICAGO=2026-12-07T12:56:37.856675-06:00 EXIT_STATUS=0
+END_UTC=2026-12-07T18:56:37Z END_CHICAGO=2026-12-07T12:56:37-0600 EXIT_STATUS=0

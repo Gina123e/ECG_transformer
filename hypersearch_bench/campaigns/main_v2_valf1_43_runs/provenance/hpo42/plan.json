@@ -1,0 +1,404 @@
+{
+  "adapter_default_equivalence": "The configurable adapter preserves original constructor order/RNG and default state tensors; adapter tests are recorded separately.",
+  "adapter_training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "base_config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "dropout": 0.3,
+        "feedforward": 2048,
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2_search"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "epoch_loss_diagnostics": {
+      "enabled": true,
+      "purpose": "observation_only",
+      "test_split": "test",
+      "train_eval": true
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "ratio_baseline": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "scope": "Training-fold class-count ratio for initial optimizer screening; adaptive weight grid declared in search protocol.",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      },
+      "weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ]
+    },
+    "model_id": "main_v2",
+    "protocol_id": "main_v2_validation_f1_search_v1",
+    "schema_version": 1,
+    "seed": 42,
+    "seeds": [
+      42
+    ],
+    "source_note": "Fresh V2 patch25 adaptive HPO with strict global validation Macro-F1 early stopping and checkpoint selection; patience12/max100/no delta; restore best. Seed is a candidate parameter. Rank individual runs only; no seed means or seed comparison. Every epoch logs PTB train_eval/validation/test loss for observation; test never affects ranking, early stopping, or checkpoint selection.",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_monitor": {
+        "mode": "max",
+        "monitor": "validation_macro_f1"
+      },
+      "checkpoint_selection": "Highest fold-9 validation Macro-F1; keep earlier epoch on ties. The same strict global improvement resets early-stopping patience and saves the best checkpoint. Restore best after stopping.",
+      "device": "cuda",
+      "drop_last": false,
+      "early_stopping": {
+        "mode": "max",
+        "monitor": "validation_macro_f1"
+      },
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch per candidate and seed; no warm start or imported result",
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "lr": 0.0003,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "Initialize best_validation_macro_f1=-1 and bad_epochs=0. If current fold9 validation Macro-F1 is strictly greater than the global best, update best, save its checkpoint and reset bad_epochs=0; otherwise increment bad_epochs. Stop at 12 consecutive non-improvements or epoch100, then restore best. No min_delta. At patience stopping best_epoch=stop_epoch-12; at the epoch100 limit use the recorded best_epoch.",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 42,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); explicit frozen candidate class weights",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.001,
+      "workers": 0
+    },
+    "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+  },
+  "base_config_path": "model/configs/main_v2_valf1_search.yaml",
+  "base_config_sha256": "8493d96af8c2f41795d2c2970b7aba5e53c11aeed2f2e8e53ef26e2609ebc55e",
+  "campaign": "hypersearch_bench/campaigns/main_v2_valf1_earlystop_search",
+  "created_at_utc": "2026-12-07T17:57:26.253841+00:00",
+  "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+  "fresh_r1": true,
+  "frozen_sources": {
+    "hypersearch_bench/sequential_search.py": "7f492f86abd39bf73ea4b54ee1bf3ea7414235cbe59180bfa8795d3a5a7fe150",
+    "hypersearch_bench/sequential_search.slurm": "806e9a23b7de908b9e544ae1280f0d2dc5c1477852abcd428adb076a0885517a",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/main_v2_valf1_search.yaml": "8493d96af8c2f41795d2c2970b7aba5e53c11aeed2f2e8e53ef26e2609ebc55e",
+    "model/train.py": "454db6a9afd2334e4307effda9c58c91094d920ea07ba7310a6eb23790807e03",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "native_six_workers": true,
+  "protocol": {
+    "checkpoint_monitor": {
+      "mode": "max",
+      "monitor": "validation_macro_f1"
+    },
+    "early_stopping": {
+      "epochs": 100,
+      "initial_best": -1.0,
+      "mode": "max",
+      "monitor": "validation_macro_f1",
+      "patience": 12,
+      "patience_reset": "validation_macro_f1 > global best; ties are non-improvements; restore best"
+    },
+    "epoch_selection": "earliest strict global maximum validation Macro-F1; same decision resets patience; no delta",
+    "expected_totals": {
+      "additional_fits_after_R1": [
+        33,
+        35
+      ],
+      "distinct_config_seed_runs": [
+        42,
+        44
+      ],
+      "fresh_R1_fits": 9,
+      "imported_R1_results": 0,
+      "new_training_fits": [
+        42,
+        44
+      ],
+      "unique_configurations": 36
+    },
+    "heldout_metadata_policy": "PTB-XL train/fold9/fold10 loss is observed each epoch; test loss never participates in ranking, stopping or checkpoint selection. No external cohort inference during HPO.",
+    "historical_deviation": "None: every configuration/seed result is newly fitted in this campaign; no earlier R1 results or checkpoints are imported.",
+    "hp_grid": {
+      "dropouts": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "feedforwards": [
+        512,
+        1024,
+        2048
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "weight_decays": [
+        0.001,
+        0.01,
+        0.05
+      ]
+    },
+    "hp_tie_rule": "ascending task_key",
+    "native_six_workers": true,
+    "ranking": "descending full-precision single-run best fold9 Macro-F1, then ascending task_key; seed is a candidate parameter",
+    "ratio_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "schema_version": 1,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection_scope": "all fresh audited configuration/weight/seed runs in this campaign",
+    "stages": [
+      "R1: train all nine optimizer-grid seed42 configurations afresh within this campaign",
+      "R2: R1 top two x four dropouts; eight references, six new configurations",
+      "R3: R2 top two x three FFN widths; six references, four new configurations",
+      "HP seed expansion: top two across all19 seed42 configurations x seeds43/44; best single run across all23 selects HP",
+      "Weights: fix selected HP; 18 vectors at seed42, reuse selected ratio baseline",
+      "Weight seed expansion: seed42 top two union ratio baseline x seeds43/44; best single run across all42/44 selects full parameters plus seed"
+    ],
+    "test_access_for_selection": false,
+    "test_evaluation_performed": true,
+    "validation_only": true,
+    "weight_tie_rule": "ascending task_key",
+    "weight_vectors": [
+      [
+        1.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        2.0,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ]
+    ],
+    "workers": 6
+  },
+  "r1_candidates": [],
+  "schema_version": 1,
+  "selection_test_access": false,
+  "training_protocol_id": "main_v2_strict_valf1_search_v1",
+  "worker_placements": {
+    "0": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-001",
+      "job_id": "3646472"
+    },
+    "1": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-004",
+      "job_id": "3648681"
+    },
+    "2": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-008",
+      "job_id": "3649318"
+    },
+    "3": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-001",
+      "job_id": "3646472"
+    },
+    "4": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-004",
+      "job_id": "3648681"
+    },
+    "5": {
+      "cpu_policy": "shared_os_scheduling_8_threads_each",
+      "cpu_threads_per_worker": 8,
+      "hostname": "v330-008",
+      "job_id": "3649318"
+    }
+  },
+  "worker_placements_sha256": "96acd54f4cb83412df155192e822586e6a5c2075571c361029e53b8f639e0a84"
+}

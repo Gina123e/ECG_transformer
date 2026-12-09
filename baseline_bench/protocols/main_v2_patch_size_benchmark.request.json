@@ -1,0 +1,107 @@
+{
+  "authorization": "User requested adding a benchmark that changes the V2 patch size from25 to5 time points.",
+  "changes": {
+    "attention_window_tokens": 2,
+    "fusion_kernel_tokens": 7,
+    "input_timepoints": 2500,
+    "new_fit_count": 1,
+    "patch_count": [
+      100,
+      500
+    ],
+    "patch_points": [
+      25,
+      5
+    ],
+    "preserve_common_training_data_and_seed": true,
+    "reference_fit_reused": true,
+    "sample_rate_hz": 500
+  },
+  "config": "model/configs/main_v2_patch5.yaml",
+  "files_sha256": {
+    "baseline_bench/benchmark.py": "453c68edad214fb30b2915b739973eec4db23ab83129fe03af60129a049e0bd2",
+    "baseline_bench/benchmark.slurm": "e8146a64baa721bc5be0196f5eb467c3a868447aa0097a88c2891139dddd0782",
+    "baseline_bench/protocols/main_v2_patch_size_benchmark.yaml": "b24c53fd92d894f6616e79a4a93ff3abfa3f6ac4d13097ba1b99e90ccf12f8f8",
+    "baseline_bench/protocols/main_v2_patch_size_benchmark_runs.json": "5f85b51bace074ad1f3f524d0bf91b9206cfa2d87141145676186353fa82e8a5",
+    "baseline_bench/protocols/matched_main_v2_trainloss_best.selection.json": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+    "baseline_bench/run_main_v2_patch_size_benchmark.sh": "a0d7ac3b7fe1d14c9afa6c19467fe00596fa95a5001f4d9c5a5e0781b8acb2c3",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_patch_size.py": "a7423d079c5bb4adf958fc4fcf288dce2855093aed7f8cf03b852aef5a89fa6d",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/main_v2_patch5.yaml": "ec8d70e34d0594141d8895c9cd76d27c7b342fe6599e396cd0f6ac49959a2366",
+    "model/configs/main_v2_trainloss_best.selection.json": "9f5c0e24a91de18070e81669ddccc4ce95f6538e8b33cfa584bff8a63a98f2ef",
+    "model/configs/main_v2_trainloss_best.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "model/reports/validation/main_v2_patch_size_2026-12-07.json": "44cfbd6c39dfc7bc422bfd66ee21455ab7f3524ae6b81d0fb65b9807524d3f83",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/config.resolved.yaml": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/manifest.json": "5ff9e636ad70cf36304eb9ecc3096f02e9aeebe9d450ba8e74dca95ca18c046a",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/evaluations/frozen_test/metrics.json": "a82236b6c99d320588bd5be4fb21c1957469e2ab226d7cdd4ae0ca8f75a9c19a",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/history.csv": "83e553f380c2561df081c6359a7cab85f771708f22b4021f391ea898effdc1cb",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/initialization.json": "5995f8e528a96772d7c80381b40eedc7361886786429cfe08b373b784cdc6d06",
+    "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/selection.json": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1",
+    "model/train.py": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90",
+    "tests/test_main_v2_patch_size.py": "640590723d359cb0e140839d17dd9bbc47617f228bd6ac8351381cef57aa2940",
+    "tests/validate.slurm": "f9de54daa2261879831053cd28b22e1fad915859215ebbaa5661d067b4437383"
+  },
+  "limitations": [
+    "Exploratory comparison requested after reviewing existing test results; not an untouched confirmatory test.",
+    "Physical convolution/attention durations shrink when the token size shrinks; not a matched-physical-duration experiment.",
+    "Same seed does not imply identical initial shared weights because RNG consumption changes with the first convolution shape."
+  ],
+  "protocol_id": "main_v2_patch_size_benchmark",
+  "reference_config": "model/configs/main_v2_trainloss_best.yaml",
+  "reference_run": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44",
+  "reference_selected_trial": {
+    "best_epoch": 11,
+    "best_train_loss": 0.04592168346452708,
+    "checkpoint_path": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44/checkpoints/best.pt",
+    "checkpoint_sha256": "9787f1036e7634081ebd9a57f182a84a462cfffbf13fc77e9bdbd324fefa99c6",
+    "config_path": "hypersearch_bench/campaigns/main_v2_loss_earlystop_search/configs/trial_640073218b9217635774.yaml",
+    "config_sha256": "5be40fbe9bac7065ee1ce61a48f4df9dca4a878f6152b1fc6d31b8f563d138e0",
+    "early_stopping_monitor": "train_loss",
+    "epochs_completed": 100,
+    "history_sha256": "83e553f380c2561df081c6359a7cab85f771708f22b4021f391ea898effdc1cb",
+    "hp_sha256": "7d92c6e20a03a0380735631c8253dda9ba5d9cf67f147d47dcdc452bd804f031",
+    "hyperparameters": {
+      "dropout": 0.3,
+      "feedforward": 2048,
+      "lr": 0.0003,
+      "weight_decay": 0.001
+    },
+    "loss_weights": [
+      1.0,
+      2.0,
+      5.0,
+      2.0
+    ],
+    "origin": "new_sequential_fit",
+    "run_dir": "model/runs/main_v2/main_v2_trainloss_v1_388e5b48_trial_640073218b9217635774_seed44",
+    "run_fingerprint": "4f2b79e043de900803fbef3d7c386a2af53b35f4e677b1a78059e11d25d08bf0",
+    "seed": 44,
+    "selected_validation_loss": 0.9577554755192198,
+    "selection_metric": "validation_macro_f1",
+    "selection_mode": "max",
+    "selection_sha256": "62e4c0c5a9222d930d19e2a67939d1b28159c201b460a00113a85f9f6f6ee8a1",
+    "task_key": "trial_640073218b9217635774",
+    "test_access_for_selection": false,
+    "training_index": 43,
+    "training_sources": {
+      "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+      "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+      "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+      "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+      "model/train.py": "4145a392e2ecd813929b9856448009eabb9bd113eae8b44a594fa78d1fc9fa3c",
+      "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+    },
+    "validation_macro_f1": 0.4954673944381526,
+    "weight_list_sha256": "bcc41a18502cfadf25289f0f5c6d402542af5573a5391dc7d21c42880507e6a5",
+    "worker_index": 1
+  },
+  "requested_at_chicago": "2026-12-07T04:49:15.121541-06:00",
+  "run_dir": "model/runs/main_v2_patch5/main_v2_trainloss_best_patch5_seed44",
+  "schema_version": 1,
+  "validation_record": "model/reports/validation/main_v2_patch_size_2026-12-07.json"
+}

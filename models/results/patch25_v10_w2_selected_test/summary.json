@@ -1,0 +1,171 @@
+{
+  "class_names": [
+    "Normal",
+    "CD",
+    "STTC",
+    "HYP"
+  ],
+  "complete": true,
+  "completed_at_utc": "2026-12-07T03:16:32.700919+00:00",
+  "ensemble_performed": false,
+  "evaluation_fingerprint": "1aa8407742f290bf4e201eb813812c3c3a476d1c3726fc2fc30155bf86071125",
+  "fixed_hyperparameters": {
+    "dropout": 0.3,
+    "feedforward": 2048,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "historical_test_exposure": "These cohorts were used in earlier architecture exploration; not claimed to be previously unseen holdouts.",
+  "n_evaluations": 9,
+  "per_seed": [
+    {
+      "accuracy": 0.585650723025584,
+      "best_epoch": 19,
+      "checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "cohort": "test",
+      "dataset": "PTB-XL fold 10",
+      "macro_f1": 0.47541548454112675,
+      "n_records": 1798,
+      "prediction_sha256": "368080db4b310f57f2f1faeec22e68215f16539e750f3353346f7414b9ed7a2e",
+      "seed": 42
+    },
+    {
+      "accuracy": 0.5763501989766913,
+      "best_epoch": 19,
+      "checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "cohort": "chapman_shaoxing",
+      "dataset": "Chapman-Shaoxing",
+      "macro_f1": 0.4455433499707648,
+      "n_records": 8795,
+      "prediction_sha256": "cf003b3849b64da9f2d2c79fc14b1613bdad6d131fd1dce615a825ec3963cf0a",
+      "seed": 42
+    },
+    {
+      "accuracy": 0.49752533584727787,
+      "best_epoch": 19,
+      "checkpoint_sha256": "9ef22be7e2e2b77914d0a50ec8d9a153c7626988a6d22b00ecea8a41301b1fec",
+      "cohort": "georgia",
+      "dataset": "Georgia",
+      "macro_f1": 0.4693344102048895,
+      "n_records": 8486,
+      "prediction_sha256": "21d6b7f7df4e2e362ec6b556624d6f09ca75c65c569a15040f8c86b2235f002d",
+      "seed": 42
+    },
+    {
+      "accuracy": 0.5450500556173526,
+      "best_epoch": 9,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "cohort": "test",
+      "dataset": "PTB-XL fold 10",
+      "macro_f1": 0.4477977828977888,
+      "n_records": 1798,
+      "prediction_sha256": "cd2fa9fd8e8f7696de4bfaf76772c68b756113a3f5783650ff9693405a4d2c1a",
+      "seed": 43
+    },
+    {
+      "accuracy": 0.5630471859010802,
+      "best_epoch": 9,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "cohort": "chapman_shaoxing",
+      "dataset": "Chapman-Shaoxing",
+      "macro_f1": 0.4361958697840182,
+      "n_records": 8795,
+      "prediction_sha256": "24293976ca9e2c12e5f87714226ce889cb7f994c5c599ffa6aca9cc60de9d272",
+      "seed": 43
+    },
+    {
+      "accuracy": 0.4799670044779637,
+      "best_epoch": 9,
+      "checkpoint_sha256": "1e152076101c1a696956ffaa44cea31005f6cd2995cb8da7d643a344f10fcadb",
+      "cohort": "georgia",
+      "dataset": "Georgia",
+      "macro_f1": 0.4545583564283125,
+      "n_records": 8486,
+      "prediction_sha256": "4ea03c3737eece9e2be786840d5d3357bd9127e4feba8842d658ac2020a09e4f",
+      "seed": 43
+    },
+    {
+      "accuracy": 0.6184649610678532,
+      "best_epoch": 3,
+      "checkpoint_sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "cohort": "test",
+      "dataset": "PTB-XL fold 10",
+      "macro_f1": 0.46690201365990724,
+      "n_records": 1798,
+      "prediction_sha256": "75e807de18e357e8eb2d5e38edc50c7f9e80640008af87a475a988e1a7016bed",
+      "seed": 44
+    },
+    {
+      "accuracy": 0.6203524729960205,
+      "best_epoch": 3,
+      "checkpoint_sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "cohort": "chapman_shaoxing",
+      "dataset": "Chapman-Shaoxing",
+      "macro_f1": 0.44407758286108023,
+      "n_records": 8795,
+      "prediction_sha256": "7d5bd6563fb50845c526573eae313e0c627dde8b44719c3485122503de484664",
+      "seed": 44
+    },
+    {
+      "accuracy": 0.5357058684892765,
+      "best_epoch": 3,
+      "checkpoint_sha256": "53f35eaaec30f01999cfbd58235763ee6cbb0d855f7356cbc6c8fbd508619004",
+      "cohort": "georgia",
+      "dataset": "Georgia",
+      "macro_f1": 0.48677972699946204,
+      "n_records": 8486,
+      "prediction_sha256": "d3dbdac6231d46a84604d3a5b62c8d89e1311a3b61b0af76cb899d1ec2baae39",
+      "seed": 44
+    }
+  ],
+  "retraining_performed": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_weight_id": "weights_5a508720514921fd",
+  "std_definition": "sample SD across three training seeds (ddof=1), not a confidence interval",
+  "summary": [
+    {
+      "cohort": "test",
+      "dataset": "PTB-XL fold 10",
+      "mean_macro_f1": 0.46337176036627425,
+      "n_records": 1798,
+      "n_seeds": 3,
+      "sample_std_macro_f1": 0.014143244933642793,
+      "seed42_macro_f1": 0.47541548454112675,
+      "seed43_macro_f1": 0.4477977828977888,
+      "seed44_macro_f1": 0.46690201365990724
+    },
+    {
+      "cohort": "chapman_shaoxing",
+      "dataset": "Chapman-Shaoxing",
+      "mean_macro_f1": 0.44193893420528774,
+      "n_records": 8795,
+      "n_seeds": 3,
+      "sample_std_macro_f1": 0.005027346219935252,
+      "seed42_macro_f1": 0.4455433499707648,
+      "seed43_macro_f1": 0.4361958697840182,
+      "seed44_macro_f1": 0.44407758286108023
+    },
+    {
+      "cohort": "georgia",
+      "dataset": "Georgia",
+      "mean_macro_f1": 0.47022416454422133,
+      "n_records": 8486,
+      "n_seeds": 3,
+      "sample_std_macro_f1": 0.01612910188011426,
+      "seed42_macro_f1": 0.4693344102048895,
+      "seed43_macro_f1": 0.4545583564283125,
+      "seed44_macro_f1": 0.48677972699946204
+    }
+  ],
+  "test_used_for_selection": false,
+  "training_loss_weights": [
+    1.0,
+    5.0,
+    2.0,
+    4.762615859938208
+  ]
+}

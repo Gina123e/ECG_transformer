@@ -1,0 +1,446 @@
+{
+  "adapter_default_equivalence": "The configurable adapter preserves original constructor order/RNG and default state tensors; adapter tests are recorded separately.",
+  "adapter_training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "base_config": {
+    "architecture": {
+      "factory": "build_model",
+      "kwargs": {
+        "window_patches": 2
+      },
+      "module": "model.architectures.main_model_v2"
+    },
+    "data": {
+      "class_names": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "folds": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "validation": [
+          9
+        ]
+      },
+      "manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "patient_counts": {
+        "train": 12685,
+        "validation": 1632
+      },
+      "patient_splits_disjoint": true,
+      "recorded_split_sha256": {
+        "train": "8e0a57af1f33c1ecba6f27128c24db8072d83104d037369c1f53c24f8184563a",
+        "validation": "65879164b1a3ce88ca3afb208b2739e7146aed2730063132d9598792f8c8e54a"
+      },
+      "split_counts": {
+        "train": 14204,
+        "validation": 1787
+      },
+      "stats_id": "3c968356da643758c816f492c758e79d733870e91532f570ed00354acc3ee4d5",
+      "validation_labels_sha256": "97d08ae84120cbb0cfea92eb528a8478f1a752756e3be4751cba2c7211387769"
+    },
+    "loss_weighting": {
+      "class_order": [
+        "Normal",
+        "CD",
+        "STTC",
+        "HYP"
+      ],
+      "formula": "N_train_Normal / N_train_class; Normal=1; no clipping, no fold-count multiplier",
+      "scope": "PTB-XL training folds1-8 only; no validation/test counts",
+      "source_manifest": "data/manifests/original/data_normalized_500hz/training_npz_manifest.json",
+      "source_manifest_sha256": "63a4089b714c371cb4a2899f60b59b3b7d80db044a451b618606639ce8d380e9",
+      "training_counts": {
+        "CD": 1383,
+        "HYP": 1942,
+        "Normal": 9249,
+        "STTC": 1630
+      }
+    },
+    "model_id": "main_v2",
+    "protocol_id": "main_v2_user_v1",
+    "schema_version": 1,
+    "seeds": [
+      42
+    ],
+    "source_note": "User-specified V2 training: seed42, AdamW lr0.001, batch64, patience12, min_delta0.0001, max100epochs, Normal-relative inverse training-frequency class weights. Other existing defaults retained, including weight_decay0.01 and BF16. This is not matched_main_v1 and no historical checkpoint/score belongs to V2; initialize from scratch.",
+    "training": {
+      "augmentation": null,
+      "batch_size": 64,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "checkpoint_selection": "strictly highest fold-9 Macro-F1; keep earlier epoch on ties",
+      "device": "cuda",
+      "drop_last": false,
+      "epochs": 100,
+      "eps": 1e-08,
+      "grad_clip": null,
+      "initialization": "from scratch for every configuration/seed; reset all RNGs; no warm start between trials",
+      "loss_weights": [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      "lr": 0.001,
+      "metric": "Macro-F1 over four fixed classes; argmax; zero division=0",
+      "min_delta": 0.0001,
+      "optimizer": "AdamW",
+      "patience": 12,
+      "patience_rule": "reset only when fold-9 Macro-F1 > patience_reference + min_delta, else increment",
+      "precision": "bf16",
+      "sampling": "ordinary shuffle",
+      "scheduler": null,
+      "seed": 42,
+      "shuffle": true,
+      "threads": 8,
+      "training_loss": "weighted CE mean: sum(w[y]*NLL)/sum(w[y]); w[c]=training_Normal_count/training_class_count[c], no cap",
+      "validation_loss": "ordinary unweighted CE",
+      "weight_decay": 0.01,
+      "workers": 0
+    },
+    "variant_note": "Full main model V2: CNN fusion is the first fusion stage; Transformer provides the second fusion stage. The initial patch encoder and Transformer both use 256 dimensions, keeping their feature interface compatible for future experiments."
+  },
+  "base_config_path": "model/configs/main_v2.yaml",
+  "base_config_sha256": "02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721",
+  "campaign": "hypersearch_bench/campaigns/main_v2_sequential_search",
+  "created_at_utc": "2026-12-07T06:25:24.952537+00:00",
+  "data_dir": "/work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz",
+  "frozen_sources": {
+    "hypersearch_bench/sequential_search.py": "5822b67da749aea2ccb8b4c479cd6abed926d091b7724103e7e64c6193923d05",
+    "hypersearch_bench/sequential_search.slurm": "bb3360520ad3cdfb68ae4b046d578811c25928218802b93a2d2771798233d23a",
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/main_model_v2_search.py": "b3e65487181130c1bf4218b5ae15dc9f21ce17268d959d4ebed4b3a18cd90c61",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/configs/main_v2.yaml": "02105a110ed492dff8dae18d8a0c7ad7ca62db262bda42a2cf9bada21db0c721",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "protocol": {
+    "epoch_selection": "earliest strict maximum, independent of patience min_delta",
+    "expected_totals": {
+      "additional_fits_beyond_external_R1": [
+        33,
+        35
+      ],
+      "distinct_config_seed_runs": [
+        42,
+        44
+      ],
+      "new_search_fits_excluding_original_V2_reference": [
+        41,
+        43
+      ],
+      "unique_configurations": 36
+    },
+    "heldout_metadata_policy": "No test waveforms, labels, predictions, or metrics are read for training/selection. Unchanged common trainer inspects heldout identifiers/provenance for split-leakage checks.",
+    "historical_deviation": "Completed external V2 R1 runs are reused rather than re-fitting them; their original source/config identities remain separate from the equivalent configurable adapter.",
+    "hp_grid": {
+      "dropouts": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "feedforwards": [
+        512,
+        1024,
+        2048
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "weight_decays": [
+        0.001,
+        0.01,
+        0.05
+      ]
+    },
+    "hp_tie_rule": "ascending full SHA256 of canonical four-key HP dictionary",
+    "ranking": "descending full-precision best fold9 Macro-F1; final descending arithmetic mean across42/43/44",
+    "ratio_weights": [
+      1.0,
+      6.68763557483731,
+      5.674233128834356,
+      4.762615859938208
+    ],
+    "schema_version": 1,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "stages": [
+      "R1: import nine optimizer-grid seed42 runs, including one original reference",
+      "R2: R1 top two x four dropouts; eight references, six new configurations",
+      "R3: R2 top two x three FFN widths; six references, four new configurations",
+      "HP confirmation: top two across all 19 seed42 configurations x seeds43/44; select three-seed mean",
+      "Weights: fix selected HP; 18 vectors at seed42, reuse selected ratio baseline",
+      "Weight confirmation: seed42 top two union ratio baseline; reuse ratio seeds42/43/44; select three-seed mean"
+    ],
+    "test_evaluation_performed": false,
+    "validation_only": true,
+    "weight_tie_rule": "ascending full SHA256 of canonical raw weight LIST, not named weight-ID object",
+    "weight_vectors": [
+      [
+        1.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        2.0,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        2.0,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        2.0,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        5.0,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        5.0,
+        5.674233128834356,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        2.0,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        2.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.0,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.0,
+        4.762615859938208
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        2.0
+      ],
+      [
+        1.0,
+        6.68763557483731,
+        5.674233128834356,
+        4.762615859938208
+      ]
+    ],
+    "workers": 2
+  },
+  "r1_candidates": [
+    {
+      "candidate_id": "cfg_dd8d9e56adcf",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_dd8d9e56adcf.yaml",
+      "config_sha256": "45cd7085f93291fd287075594fa1820307c2c4b4f77de0c1b3a1593dbc25e845",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_dd8d9e56adcf_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_1893e0d3d111",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_1893e0d3d111.yaml",
+      "config_sha256": "a335fc63649b7bbf338dbfc5e1c3543c6d03c4b8997fd293921d82c3007c3911",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_1893e0d3d111_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_394d828eff58",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_394d828eff58.yaml",
+      "config_sha256": "c27479e0321548103d50bad31d2b93d65456a2375fa7af7ee9fdbe07d47e002f",
+      "lr": 0.0001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_394d828eff58_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_223a4641f349",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_223a4641f349.yaml",
+      "config_sha256": "d9700ce97ca5bfbb4ba61b6c646fa10eda5a18fff741de1d94b2c7d6a6c4470b",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_223a4641f349_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_de5257d22117",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_de5257d22117.yaml",
+      "config_sha256": "45b6e707fff5b0d727514e3e96f8e8f13f18e9723501a5b41087d9fbf7d142eb",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_de5257d22117_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_5a08dfddabdf",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_5a08dfddabdf.yaml",
+      "config_sha256": "5eeff1b8fc37072363cbbaeab393ec12c6e67c18c2e27f0425624d88c71e1201",
+      "lr": 0.0003,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_5a08dfddabdf_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 1
+    },
+    {
+      "candidate_id": "cfg_c68c85f4ad39",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_c68c85f4ad39.yaml",
+      "config_sha256": "a2a2f683e7ab629ce6dd5d2c925455ebe520775115992c558d41840eee2f2716",
+      "lr": 0.001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_c68c85f4ad39_seed42",
+      "seed": 42,
+      "weight_decay": 0.001,
+      "worker_index": 0
+    },
+    {
+      "candidate_id": "cfg_cd321e0714a7",
+      "config_path": "model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml",
+      "config_sha256": "fa087d9d3e1fe1cc83feb9dc3117c71815e28b6e14aa88bad80bfccbd150b42f",
+      "lr": 0.001,
+      "origin": "reused_reference",
+      "reference_evidence": {
+        "best_epoch": 12,
+        "candidate_id": "cfg_cd321e0714a7",
+        "checkpoint_sha256": "f75b63b4325a24dd5ac29d27c1a17b5f9b4e6563790a57d508c8d061163d6ba3",
+        "config_path": "model/runs/main_v2/main_v2_user_v1_seed42/config.resolved.yaml",
+        "config_sha256": "fa087d9d3e1fe1cc83feb9dc3117c71815e28b6e14aa88bad80bfccbd150b42f",
+        "epochs_completed": 24,
+        "lr": 0.001,
+        "origin": "reused_reference",
+        "run_dir": "model/runs/main_v2/main_v2_user_v1_seed42",
+        "run_fingerprint": "5b02f1563f0a1c50fa2d13970cd33dbfc65a93d3e7f7b18725c594f450e87405",
+        "seed": 42,
+        "selection_sha256": "e53abab7ef01f11187b117a9fe5e948b1958d1e11e543f6d1ef604a3742f9caa",
+        "validation_macro_f1": 0.45997960653656467,
+        "weight_decay": 0.01,
+        "worker_index": null
+      },
+      "run_dir": "model/runs/main_v2/main_v2_user_v1_seed42",
+      "seed": 42,
+      "weight_decay": 0.01,
+      "worker_index": null
+    },
+    {
+      "candidate_id": "cfg_114c26234080",
+      "config_path": "hypersearch_bench/campaigns/main_v2_optimizer_search/configs/cfg_114c26234080.yaml",
+      "config_sha256": "0453d401864ebb9ba0277198b347fc181e78c7ce33830543e025a25fe6e7e907",
+      "lr": 0.001,
+      "origin": "new_fit",
+      "run_dir": "model/runs/main_v2/main_v2_optimizer_v1_cfg_114c26234080_seed42",
+      "seed": 42,
+      "weight_decay": 0.05,
+      "worker_index": 1
+    }
+  ],
+  "r1_plan": "hypersearch_bench/campaigns/main_v2_optimizer_search/plan.json",
+  "r1_plan_sha256": "67df6699ec17da6b22c07925ebe157cb56e109956735fd3719dca7e51b00a30c",
+  "r1_training_sources": {
+    "model/architectures/main_model_v2.py": "3acf8f59d82b07f7364d2e3943c03ad3b1fd2b602e05cd72aed58592345801c8",
+    "model/architectures/patch25_transformer_v10.py": "4c067cb7eff68b72f1048698de83f7ebeb381182d7ae55f0242da56119cc48b6",
+    "model/common/protocol.py": "26afa8713eb6801e253025f822c3bfd00f1c7e78eb5b2dad9507591041d59e2e",
+    "model/train.py": "4d17b828219cdf6aa3c2036df2eef1b5b6197d2b761a81bf75702018d28f55c1",
+    "model/train.slurm": "472045625fe454bbda9c4819a7bcc139f58ae1c0b66c76895b431a5c75db9f90"
+  },
+  "schema_version": 1,
+  "selection_test_access": false
+}

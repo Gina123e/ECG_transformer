@@ -1,0 +1,999 @@
+{
+  "gradient_checks": [
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 4.686415195465088e-05,
+          "epsilon": 0.01,
+          "expected": 0.217873677611351,
+          "observed": 0.21792054176330566
+        },
+        {
+          "absolute_error": 7.832050323486328e-05,
+          "epsilon": 0.001,
+          "expected": 0.217873677611351,
+          "observed": 0.21779535710811615
+        },
+        {
+          "absolute_error": 0.0002793222665786743,
+          "epsilon": 0.0001,
+          "expected": 0.217873677611351,
+          "observed": 0.2181529998779297
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ptbxl/6174",
+        "ptbxl/9823"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        1,
+        1
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 6.258487701416016e-06,
+          "epsilon": 0.01,
+          "expected": 0.6585481762886047,
+          "observed": 0.6585419178009033
+        },
+        {
+          "absolute_error": 0.0002149343490600586,
+          "epsilon": 0.001,
+          "expected": 0.6585481762886047,
+          "observed": 0.6583332419395447
+        },
+        {
+          "absolute_error": 0.0017049908638000488,
+          "epsilon": 0.0001,
+          "expected": 0.6585481762886047,
+          "observed": 0.6568431854248047
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ptbxl/12033",
+        "ptbxl/12577"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        3,
+        3
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 4.038214683532715e-05,
+          "epsilon": 0.01,
+          "expected": 0.4909588396549225,
+          "observed": 0.4909992218017578
+        },
+        {
+          "absolute_error": 0.00018340349197387695,
+          "epsilon": 0.001,
+          "expected": 0.4909588396549225,
+          "observed": 0.49114224314689636
+        },
+        {
+          "absolute_error": 0.0025676190853118896,
+          "epsilon": 0.0001,
+          "expected": 0.4909588396549225,
+          "observed": 0.4935264587402344
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ptbxl/13887",
+        "ptbxl/15101"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        0,
+        0
+      ]
+    },
+    {
+      "batch_independence": true,
+      "directional_finite_difference": [
+        {
+          "absolute_error": 1.7344951629638672e-05,
+          "epsilon": 0.01,
+          "expected": 0.34173184633255005,
+          "observed": 0.3417491912841797
+        },
+        {
+          "absolute_error": 0.0003164708614349365,
+          "epsilon": 0.001,
+          "expected": 0.34173184633255005,
+          "observed": 0.3414153754711151
+        },
+        {
+          "absolute_error": 0.0015909075736999512,
+          "epsilon": 0.0001,
+          "expected": 0.34173184633255005,
+          "observed": 0.34332275390625
+        }
+      ],
+      "forward_max_abs_difference": 0.0,
+      "record_ids": [
+        "ptbxl/15800",
+        "ptbxl/19328"
+      ],
+      "repeat_gradient_bitwise": true,
+      "targets": [
+        2,
+        2
+      ]
+    }
+  ],
+  "map_convergence": [
+    {
+      "absolute_patch_spearman": 0.9999883263807822,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0032227039337158203,
+      "fine_completeness_tolerance": 0.04109093174338341,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999868869781494,
+      "signed_raw_relative_l1": 0.005888942629098892,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999926805504726,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0048160552978515625,
+      "fine_completeness_tolerance": 0.0333966389298439,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999938607215881,
+      "signed_raw_relative_l1": 0.003961965441703796,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999812360980807,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004398345947265625,
+      "fine_completeness_tolerance": 0.0315362811088562,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999566078186035,
+      "signed_raw_relative_l1": 0.00782081950455904,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999808124866754,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005404353141784668,
+      "fine_completeness_tolerance": 0.019123632460832596,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999912977218628,
+      "signed_raw_relative_l1": 0.004727696999907494,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.999990194437635,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.012645244598388672,
+      "fine_completeness_tolerance": 0.058288946747779846,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.999994158744812,
+      "signed_raw_relative_l1": 0.003921677824109793,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999806110976466,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0017626285552978516,
+      "fine_completeness_tolerance": 0.03266136348247528,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999802112579346,
+      "signed_raw_relative_l1": 0.006644294131547213,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999943072877036,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0068160295486450195,
+      "fine_completeness_tolerance": 0.02011778950691223,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999943375587463,
+      "signed_raw_relative_l1": 0.004394825082272291,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999833124884114,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002697467803955078,
+      "fine_completeness_tolerance": 0.04026523977518082,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999908804893494,
+      "signed_raw_relative_l1": 0.004353730008006096,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999819097096595,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002946138381958008,
+      "fine_completeness_tolerance": 0.04401085525751114,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999751448631287,
+      "signed_raw_relative_l1": 0.006752709858119488,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999924652725454,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00012230873107910156,
+      "fine_completeness_tolerance": 0.03160688653588295,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999960064888,
+      "signed_raw_relative_l1": 0.003365833079442382,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999902361043306,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.006050586700439453,
+      "fine_completeness_tolerance": 0.031474314630031586,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999909400939941,
+      "signed_raw_relative_l1": 0.0053886547684669495,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999740624819878,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0034263134002685547,
+      "fine_completeness_tolerance": 0.04390445351600647,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999927878379822,
+      "signed_raw_relative_l1": 0.004640963859856129,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999825763767891,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0064220428466796875,
+      "fine_completeness_tolerance": 0.06033783406019211,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999909400939941,
+      "signed_raw_relative_l1": 0.005610540974885225,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999841180445265,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0011868476867675781,
+      "fine_completeness_tolerance": 0.031067728996276855,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999773502349854,
+      "signed_raw_relative_l1": 0.0069071282632648945,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999911527716339,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0038232803344726562,
+      "fine_completeness_tolerance": 0.015016084536910057,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999513030052185,
+      "signed_raw_relative_l1": 0.005804296582937241,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999811041535446,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0038112401962280273,
+      "fine_completeness_tolerance": 0.01918157748878002,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999881982803345,
+      "signed_raw_relative_l1": 0.0053354776464402676,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999910902715905,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.006064653396606445,
+      "fine_completeness_tolerance": 0.02361411042511463,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999952912330627,
+      "signed_raw_relative_l1": 0.0035311237443238497,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999923333280093,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0034780502319335938,
+      "fine_completeness_tolerance": 0.038895219564437866,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999960660934448,
+      "signed_raw_relative_l1": 0.0034408478531986475,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999899097152151,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0037865638732910156,
+      "fine_completeness_tolerance": 0.018334291875362396,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999942779541016,
+      "signed_raw_relative_l1": 0.0034660189412534237,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999755208163339,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.006137847900390625,
+      "fine_completeness_tolerance": 0.06487105041742325,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999863505363464,
+      "signed_raw_relative_l1": 0.005319367162883282,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999911527716339,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.01296234130859375,
+      "fine_completeness_tolerance": 0.06192582845687866,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999960660934448,
+      "signed_raw_relative_l1": 0.00329875061288476,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999907569380256,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0019725561141967773,
+      "fine_completeness_tolerance": 0.017407279461622238,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999850392341614,
+      "signed_raw_relative_l1": 0.005024489481002092,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999950833299189,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.002154618501663208,
+      "fine_completeness_tolerance": 0.013513335958123207,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999945759773254,
+      "signed_raw_relative_l1": 0.0036278478801250458,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999984340266903,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.000751495361328125,
+      "fine_completeness_tolerance": 0.038349397480487823,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999927878379822,
+      "signed_raw_relative_l1": 0.004278299864381552,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999991388882909,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.001194000244140625,
+      "fine_completeness_tolerance": 0.03133147582411766,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999915957450867,
+      "signed_raw_relative_l1": 0.004943495150655508,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999889999923611,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.000645756721496582,
+      "fine_completeness_tolerance": 0.01526288315653801,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999929666519165,
+      "signed_raw_relative_l1": 0.004211059305816889,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999876805470004,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.00469052791595459,
+      "fine_completeness_tolerance": 0.019992653280496597,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999703168869019,
+      "signed_raw_relative_l1": 0.006767673883587122,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999696249789063,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.004700064659118652,
+      "fine_completeness_tolerance": 0.023514384403824806,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999852776527405,
+      "signed_raw_relative_l1": 0.005827840883284807,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999800138750097,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0031044483184814453,
+      "fine_completeness_tolerance": 0.0327063649892807,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999889135360718,
+      "signed_raw_relative_l1": 0.006452989764511585,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999801388750964,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0009448379278182983,
+      "fine_completeness_tolerance": 0.011129078455269337,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999857544898987,
+      "signed_raw_relative_l1": 0.006355438847094774,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999945069406299,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "mean",
+      "fine_completeness_error": 0.005167901515960693,
+      "fine_completeness_tolerance": 0.017492322251200676,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999956488609314,
+      "signed_raw_relative_l1": 0.0034078829921782017,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999808124866754,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "mean",
+      "fine_completeness_error": 0.0011616945266723633,
+      "fine_completeness_tolerance": 0.015396051108837128,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999809861183167,
+      "signed_raw_relative_l1": 0.0066629983484745026,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999938263846017,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0018918514251708984,
+      "fine_completeness_tolerance": 0.02112387865781784,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999950528144836,
+      "signed_raw_relative_l1": 0.0030050761997699738,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999881944362461,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.011812210083007812,
+      "fine_completeness_tolerance": 0.03318651765584946,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999907612800598,
+      "signed_raw_relative_l1": 0.00420380849391222,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999931805508199,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.006163120269775391,
+      "fine_completeness_tolerance": 0.018988989293575287,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999955296516418,
+      "signed_raw_relative_l1": 0.002500102622434497,
+      "steps_fine": 512,
+      "steps_original": 256,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999986319434944,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0018607378005981445,
+      "fine_completeness_tolerance": 0.012792805209755898,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999997615814209,
+      "signed_raw_relative_l1": 0.0005863374681212008,
+      "steps_fine": 2048,
+      "steps_original": 1024,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999650902535349,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.03708791732788086,
+      "fine_completeness_tolerance": 0.05485931783914566,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999587535858154,
+      "signed_raw_relative_l1": 0.009725317358970642,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999802708196325,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.005295872688293457,
+      "fine_completeness_tolerance": 0.02518431469798088,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.999963641166687,
+      "signed_raw_relative_l1": 0.00707942945882678,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999556458025318,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.016560077667236328,
+      "fine_completeness_tolerance": 0.01677122712135315,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999867081642151,
+      "signed_raw_relative_l1": 0.005588003899902105,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999940555514275,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.011464118957519531,
+      "fine_completeness_tolerance": 0.03273896872997284,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999932050704956,
+      "signed_raw_relative_l1": 0.002788107143715024,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "Normal"
+    },
+    {
+      "absolute_patch_spearman": 0.9999908402714168,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.009995222091674805,
+      "fine_completeness_tolerance": 0.042336225509643555,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999771118164062,
+      "signed_raw_relative_l1": 0.00539609557017684,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999913194384162,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0020372867584228516,
+      "fine_completeness_tolerance": 0.015377558767795563,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999960660934448,
+      "signed_raw_relative_l1": 0.0031608103308826685,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999878124915365,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.003071308135986328,
+      "fine_completeness_tolerance": 0.03552226722240448,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999948143959045,
+      "signed_raw_relative_l1": 0.0031329100020229816,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999803888752701,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.03617072105407715,
+      "fine_completeness_tolerance": 0.03867388516664505,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.999977171421051,
+      "signed_raw_relative_l1": 0.005517454352229834,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999605017086132,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.012883663177490234,
+      "fine_completeness_tolerance": 0.04262235760688782,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999910593032837,
+      "signed_raw_relative_l1": 0.005728479940444231,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999730347034963,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.005723476409912109,
+      "fine_completeness_tolerance": 0.04700160026550293,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999359846115112,
+      "signed_raw_relative_l1": 0.007889500819146633,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999820485986448,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.007685184478759766,
+      "fine_completeness_tolerance": 0.04229948669672012,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.999985933303833,
+      "signed_raw_relative_l1": 0.004620757885277271,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999880694361594,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.007180690765380859,
+      "fine_completeness_tolerance": 0.01238920632749796,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999808669090271,
+      "signed_raw_relative_l1": 0.004838110879063606,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "CD"
+    },
+    {
+      "absolute_patch_spearman": 0.9999947569408034,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.000125885009765625,
+      "fine_completeness_tolerance": 0.04862159490585327,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999969601631165,
+      "signed_raw_relative_l1": 0.0025953559670597315,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999912152716772,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.015163183212280273,
+      "fine_completeness_tolerance": 0.015818769112229347,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999951124191284,
+      "signed_raw_relative_l1": 0.003367133205756545,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999920347166907,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.003284931182861328,
+      "fine_completeness_tolerance": 0.06789803504943848,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999938011169434,
+      "signed_raw_relative_l1": 0.003160604741424322,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999719027582658,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.009265422821044922,
+      "fine_completeness_tolerance": 0.07726094126701355,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999895691871643,
+      "signed_raw_relative_l1": 0.005787910893559456,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999804583197627,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.03922843933105469,
+      "fine_completeness_tolerance": 0.06767334789037704,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999868273735046,
+      "signed_raw_relative_l1": 0.005797652527689934,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.999977576373317,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.002586841583251953,
+      "fine_completeness_tolerance": 0.05896501988172531,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999639391899109,
+      "signed_raw_relative_l1": 0.0072416942566633224,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999932291619646,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.006190776824951172,
+      "fine_completeness_tolerance": 0.05646864324808121,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.999997079372406,
+      "signed_raw_relative_l1": 0.0028217476792633533,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999906458268374,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.007653236389160156,
+      "fine_completeness_tolerance": 0.026272766292095184,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999876022338867,
+      "signed_raw_relative_l1": 0.0037851298693567514,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "STTC"
+    },
+    {
+      "absolute_patch_spearman": 0.9999772569286507,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.011329412460327148,
+      "fine_completeness_tolerance": 0.03901538997888565,
+      "record_id": "ptbxl/6174",
+      "signed_raw_cosine": 0.9999668002128601,
+      "signed_raw_relative_l1": 0.006383002735674381,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.99998465276712,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.002835988998413086,
+      "fine_completeness_tolerance": 0.03345687314867973,
+      "record_id": "ptbxl/9823",
+      "signed_raw_cosine": 0.9999933242797852,
+      "signed_raw_relative_l1": 0.003992874175310135,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.999989701381737,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.0012302398681640625,
+      "fine_completeness_tolerance": 0.04539622366428375,
+      "record_id": "ptbxl/12033",
+      "signed_raw_cosine": 0.9999842643737793,
+      "signed_raw_relative_l1": 0.004335816018283367,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999758055387539,
+      "absolute_patch_top10_overlap": 0.9916666666666667,
+      "baseline": "zero",
+      "fine_completeness_error": 0.024381399154663086,
+      "fine_completeness_tolerance": 0.02809489518404007,
+      "record_id": "ptbxl/12577",
+      "signed_raw_cosine": 0.9999863505363464,
+      "signed_raw_relative_l1": 0.005340661387890577,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999636249747396,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.008993864059448242,
+      "fine_completeness_tolerance": 0.01748506724834442,
+      "record_id": "ptbxl/13887",
+      "signed_raw_cosine": 0.9999873638153076,
+      "signed_raw_relative_l1": 0.007925358600914478,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999829166548032,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.006020545959472656,
+      "fine_completeness_tolerance": 0.03668968752026558,
+      "record_id": "ptbxl/15101",
+      "signed_raw_cosine": 0.9999864101409912,
+      "signed_raw_relative_l1": 0.005669860634952784,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999912291605758,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.019300460815429688,
+      "fine_completeness_tolerance": 0.03600672632455826,
+      "record_id": "ptbxl/15800",
+      "signed_raw_cosine": 0.9999966621398926,
+      "signed_raw_relative_l1": 0.003126853844150901,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    },
+    {
+      "absolute_patch_spearman": 0.9999909652715037,
+      "absolute_patch_top10_overlap": 1.0,
+      "baseline": "zero",
+      "fine_completeness_error": 0.014635860919952393,
+      "fine_completeness_tolerance": 0.01796269416809082,
+      "record_id": "ptbxl/19328",
+      "signed_raw_cosine": 0.9999824166297913,
+      "signed_raw_relative_l1": 0.0047851246781647205,
+      "steps_fine": 256,
+      "steps_original": 128,
+      "target_class": "HYP"
+    }
+  ],
+  "prediction_precision": {
+    "argmax_changes": 0,
+    "cached_logits_available": false,
+    "changed_record_ids": [],
+    "max_abs_probability_difference": 0.008633553981781006,
+    "mean_abs_probability_difference": 0.0005474767531268299
+  },
+  "showcase_verification": {
+    "files_verified": {
+      "examples/test.npz": {
+        "bytes": 4243370,
+        "sha256": "4aabe54a11b045eea27c767f52904eebe5f7634f22d2f82e1937fc2ad2e2f834"
+      },
+      "manifest.json": {
+        "bytes": 5666,
+        "sha256": "ec530fe735ff1f5a0ec5f63bf60054850943f5c2695ea35d9d28af5fea2d7bff"
+      },
+      "plan.json": {
+        "bytes": 4057,
+        "sha256": "360ae3a5cd539c1a350b76a265245ceeb5c7645f23894ef66ae2dbad71d46da3"
+      },
+      "results/test.npz": {
+        "bytes": 16391242,
+        "sha256": "ebebf18cd2926640ccd7fc57e8282d46f934b575ae0c48389569718e160175a4"
+      }
+    },
+    "original_selection_seed": 44,
+    "run": "/work/11260/jiafeng24/ML.course/transformer.EEG/hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic"
+  }
+}

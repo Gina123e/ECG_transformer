@@ -1,0 +1,4 @@
+START_UTC=2026-12-07T22:46:06Z HOST=login1.ls6.tacc.utexas.edu MODE=--on-allocation
+COMMAND=bash /work/11260/jiafeng24/ML.course/transformer.EEG/model/train.slurm --on-allocation 3648681 train --config model/configs/ablations/main_v2_no_cnn_fusion.yaml --seed 44 --device cuda --run-dir model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44 --evaluate-after --data-dir /work/11260/jiafeng24/ML.course/transformer.EEG/data_normalized_500hz --label-dir /work/11260/jiafeng24/ML.course/transformer.EEG/1_data_check/normalization_input_audit/benchmd_labels --evaluation-id frozen_test 
+QUEUED_UTC=2026-12-07T22:46:06Z TMUX=ecg_matched_3648681 ALLOCATION=3648681 NODE=v330-004
+END_UTC=2026-12-07T22:46:06Z EXIT_STATUS=0 JOB_ID=unset STEP_ID=unset

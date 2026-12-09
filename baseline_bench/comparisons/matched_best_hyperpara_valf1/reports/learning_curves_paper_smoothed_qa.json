@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "audited_at_utc": "2026-12-09T00:56:26.839958+00:00",
+  "auditor": "independent audit_main_loss subagent",
+  "audit_scope": "Focused smoothing/display audit against previously verified stacked raw metadata; no source/protocol training audit repeated. Verifies all345raw values,345centered means,690SVGcoordinates,96hollow smoothed markers,3filled raw-best markers, unchanged stops and PDF/PNG/visual presentation. Only this QA JSON is written.",
+  "checks": {
+    "raw_reference_previously_audited": true,
+    "all345_raw_values_identities_epochs_and_selection_unchanged": true,
+    "all345_centered_three_epoch_means_correct": true,
+    "all18_boundary_means_use_two_observations": true,
+    "345raw345smooth690vertices115epochs": true,
+    "no_epoch_extension_or_truncation": true,
+    "smoothing_explicitly_visual_only": true,
+    "hollow_markers_every_four_plus_stop": true,
+    "three_loss_panels_identical_axes": true,
+    "wide_lower_valF1_only": true,
+    "split_colors_above_model_colors_below": true,
+    "all18_svg_polylines690points_match_raw_and_means": true,
+    "raw_faint_smoothed_bold_and_correct_colors_dashes": true,
+    "all96_hollow_markers_on_smoothed_values": true,
+    "three_filled_best_markers_use_original_raw_f1": true,
+    "raw_best_labels_explicit": true,
+    "actual_stop_epochs_unchanged_in_all_panels": true,
+    "caption_discloses_smoothing_boundaries_raw_selection": true,
+    "pdf_single_page7p2x6p4": true,
+    "pdf_vector_embedded_ttf": true,
+    "png4320x3840_600dpi": true,
+    "current_output_hashes_match": true,
+    "current_input_hashes_match": true,
+    "visual_legible_no_collision_or_clipping": true
+  },
+  "failures": [],
+  "raw_values_verified": 345,
+  "smoothed_means_verified": 345,
+  "svg_curves": 18,
+  "svg_polyline_points_verified": 690,
+  "smoothed_hollow_markers_verified": 96,
+  "raw_best_markers_verified": 3,
+  "max_svg_coordinate_rounding_error_pt": 4.999640088954038e-05,
+  "pdf": {
+    "pages": 1,
+    "size_pt": [
+      518.4,
+      460.8
+    ],
+    "size_inches": [
+      7.199999999999999,
+      6.4
+    ],
+    "fonts": {
+      "/F1": {
+        "base_font": "/Times-Roman",
+        "subtype": "/Type1",
+        "embedded_ttf": false
+      },
+      "/F2+0": {
+        "base_font": "/AAAAAA+TimesNewRomanPSMT",
+        "subtype": "/TrueType",
+        "embedded_ttf": true
+      }
+    },
+    "drawn_font_ids": [
+      "/F2+0"
+    ],
+    "raster_image_count": 0
+  },
+  "png": {
+    "dimensions": [
+      4320,
+      3840
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ]
+  },
+  "visual_review": "Viewed full PNG. Three loss panels have common axes and clear split colors; lower wide validationF1 panel uses distinct model colors/shapes. Raw traces remain faintly visible behind bold means. Explicit Raw best markers remain separate from smoothed curves. Titles, legends, axis labels and all stop/best annotations are legible, without collisions or clipping.",
+  "source_sha256": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked.json": "7dc9165ffe72577e0d5774936542e07cc06a02c97c3bc514e082342fb18a45b0",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_stacked_qa.json": "2e73e217a9693b778471241f165697f697dbac0e61c6f843d46388afc16c442f",
+    "hypersearch_bench/plot_best_ptbxl_loss.sh": "02c443db0f9c92550b293f9a5608f16f7a2464a991dc6dd16c405d746d6cc7e4"
+  },
+  "output_sha256": {
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed.png": "eac843304905ef823238605ff85853739be2ae350a183f6553ab5716f1053498",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed.pdf": "d4d4978d77eb80a39e4400ad720950660535ee08323fcf3d0c606636d5afa30b",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed.svg": "7dd9b6cbf45175d33924d7c0113fd08c3fd8657e1e960d83cf49952d04d3512e",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed.json": "36986ce232797f2e5a2053d0dd5d59680b4a6b32dc7f97ffa8c4e0fd8aeb20ab",
+    "baseline_bench/comparisons/matched_best_hyperpara_valf1/reports/learning_curves_paper_smoothed_caption.md": "112e4cd63c05f5ea74bccbb408dfb293664f2a17c151a681d9a65c129d381b07"
+  },
+  "python_executable": "/Users/s441944/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "initial_check_revisions": {
+    "initial_qa_sha256": "a884fda317ab02e4193f9a0099d6e7fcb5973cd0402df226d327ce35c75fe689",
+    "initial_status": "failed",
+    "initial_failed_checks": [
+      "all345_centered_three_epoch_means_correct",
+      "raw_faint_smoothed_bold_and_correct_colors_dashes"
+    ],
+    "resolution": "QA assumptions corrected; artifact files were not changed. Direct chained floating-point addition differed from Python3.12 compensated sum by at most2.220446049250313e-16. Rechecked all345means independently with math.fsum and tolerance1e-15. SVGpercent color serialization truncates channels to integer percentages; pale green87% is correct rather than rounded88%. Rechecked all18line colors/widths/dashes from hexadecimal channels and declared blend."
+  },
+  "arithmetic_qa": {
+    "method": "Independent math.fsum of each centered window divided by its actual count",
+    "number_of_means": 345,
+    "absolute_tolerance": 1e-15,
+    "max_absolute_difference": 0.0
+  }
+}

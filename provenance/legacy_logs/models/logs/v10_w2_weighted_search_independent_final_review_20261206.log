@@ -1,0 +1,39 @@
+Independent read-only final review
+started_at_utc=2026-12-06T08:44:00.250519+00:00
+scope=local synchronized source, plans, all 23 histories/configurations/selections, final summary; no training or test inference
+TRIAL_PASS cfg_0001889c5faff33d_seed42 epochs=34 best_epoch=22 best_validation_macro_f1=0.48023032003060079 final_bad_epochs=12
+TRIAL_PASS cfg_070397437a4852c6_seed42 epochs=23 best_epoch=11 best_validation_macro_f1=0.4709814052607762 final_bad_epochs=12
+TRIAL_PASS cfg_18ca73bdd1124d02_seed42 epochs=17 best_epoch=5 best_validation_macro_f1=0.4810248904256485 final_bad_epochs=12
+TRIAL_PASS cfg_1b7757e643a8da21_seed42 epochs=30 best_epoch=18 best_validation_macro_f1=0.48600856944748994 final_bad_epochs=12
+TRIAL_PASS cfg_2ba4dec1c2cdb3bb_seed42 epochs=20 best_epoch=8 best_validation_macro_f1=0.46550784540141305 final_bad_epochs=12
+TRIAL_PASS cfg_46768416a352e011_seed42 epochs=18 best_epoch=6 best_validation_macro_f1=0.46445092314468017 final_bad_epochs=12
+TRIAL_PASS cfg_5d2f90f38f0205cb_seed42 epochs=35 best_epoch=23 best_validation_macro_f1=0.48743625145644165 final_bad_epochs=12
+TRIAL_PASS cfg_5d69aec3a5765897_seed42 epochs=23 best_epoch=11 best_validation_macro_f1=0.47573458088782911 final_bad_epochs=12
+TRIAL_PASS cfg_6235ae681436d78b_seed42 epochs=31 best_epoch=19 best_validation_macro_f1=0.48389751054633623 final_bad_epochs=12
+TRIAL_PASS cfg_7d92c6e20a03a038_seed42 epochs=23 best_epoch=11 best_validation_macro_f1=0.48483533425138359 final_bad_epochs=12
+TRIAL_PASS cfg_8297a439ab5f4435_seed42 epochs=35 best_epoch=23 best_validation_macro_f1=0.49131841135545329 final_bad_epochs=12
+TRIAL_PASS cfg_8297a439ab5f4435_seed43 epochs=18 best_epoch=6 best_validation_macro_f1=0.4757783691146984 final_bad_epochs=12
+TRIAL_PASS cfg_8297a439ab5f4435_seed44 epochs=24 best_epoch=12 best_validation_macro_f1=0.4728899130180107 final_bad_epochs=12
+TRIAL_PASS cfg_90d228f2a98e462e_seed42 epochs=21 best_epoch=9 best_validation_macro_f1=0.48158907754813629 final_bad_epochs=12
+TRIAL_PASS cfg_a0f2128be4fbc2ee_seed42 epochs=32 best_epoch=20 best_validation_macro_f1=0.48616652355512158 final_bad_epochs=12
+TRIAL_PASS cfg_a5be217e74f4f281_seed42 epochs=30 best_epoch=18 best_validation_macro_f1=0.47577071424368828 final_bad_epochs=12
+TRIAL_PASS cfg_afff05395cea14c7_seed42 epochs=30 best_epoch=18 best_validation_macro_f1=0.49182165960273222 final_bad_epochs=12
+TRIAL_PASS cfg_afff05395cea14c7_seed43 epochs=29 best_epoch=17 best_validation_macro_f1=0.47090740123396185 final_bad_epochs=12
+TRIAL_PASS cfg_afff05395cea14c7_seed44 epochs=18 best_epoch=6 best_validation_macro_f1=0.47441332250334833 final_bad_epochs=12
+TRIAL_PASS cfg_c113a09539d6c0e3_seed42 epochs=32 best_epoch=20 best_validation_macro_f1=0.48559298203254286 final_bad_epochs=12
+TRIAL_PASS cfg_ded915165ac8c627_seed42 epochs=30 best_epoch=18 best_validation_macro_f1=0.47008513142977715 final_bad_epochs=12
+TRIAL_PASS cfg_e090e0f2fa1d0874_seed42 epochs=23 best_epoch=11 best_validation_macro_f1=0.48551585323269297 final_bad_epochs=12
+TRIAL_PASS cfg_f550bc21e54dbc56_seed42 epochs=17 best_epoch=5 best_validation_macro_f1=0.46670991619606755 final_bad_epochs=12
+ROUND1_PASS candidates=9 cumulative_unique=9 top2=['cfg_8297a439ab5f4435', 'cfg_a0f2128be4fbc2ee']
+ROUND2_PASS candidates=8 cumulative_unique=15 top2=['cfg_8297a439ab5f4435', 'cfg_5d2f90f38f0205cb']
+ROUND3_PASS candidates=6 cumulative_unique=19 top2=['cfg_afff05395cea14c7', 'cfg_8297a439ab5f4435']
+FINALIST_PASS cfg_8297a439ab5f4435 seeds=[0.4913184113554533, 0.4757783691146984, 0.4728899130180107] mean=0.47999556449605413 sample_sd=0.0099116567942336038
+FINALIST_PASS cfg_afff05395cea14c7 seeds=[0.4918216596027322, 0.47090740123396185, 0.47441332250334833] mean=0.47904746111334745 sample_sd=0.011200802706566787
+BASELINE_REPLAY_PASS all 35 epochs exact-equal numeric train/validation metrics excluding timings; same best epoch23 and validation Macro-F10.4913184113554533; checkpoint bytes differ due to new provenance/run ID
+RESULT=PASS no correctness defects found in requested scope
+TOTAL_TRAINED_EPOCHS=593
+WINNER={"dropout": 0.3, "feedforward": 2048, "lr": 0.0003, "weight_decay": 0.01}
+WINNER_VALIDATION_MEAN=0.47999556449605413 SAMPLE_SD=0.009911656794233604
+LIMITATION=metadata/history review; no new inference, no external/test data loaded; only 3 winner checkpoint files are local and their byte hashes verified. Parent verifies remote remaining checkpoint hashes.
+INTERPRETATION=adaptive fold9 search; small three-seed mean gap is descriptive, not statistical evidence of superiority; baseline recovered as winner.
+ended_at_utc=2026-12-06T08:44:00.290148+00:00
