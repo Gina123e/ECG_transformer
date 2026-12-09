@@ -1,5 +1,5 @@
 {
-  "status": "verified_release_candidate",
+  "status": "published_verified",
   "started_at_utc": "2026-12-09T03:17:16.562490+00:00",
   "ended_at_utc": "2026-12-09T03:17:18.047654+00:00",
   "command": "python provenance/reproducibility_audit/publish_scope/check_checkpoints.py",
@@ -274,46 +274,51 @@
   },
   "publication_target": "Gina123e/ECG_transformer",
   "publication_method": "six unique final checkpoints plus five regular-file compatibility paths in ordinary Git; full current-V2 archive in GitHub Release",
-  "upload_performed": false,
+  "upload_performed": true,
   "planned_compatibility_aliases": [
     {
       "path": "model/hyper_best_checkpoint.pt",
       "canonical_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
       "method": "byte-identical regular file; Git deduplicates identical blob content",
-      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7"
+      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "status": "published_as_byte_identical_regular_file"
     },
     {
       "path": "hypo1_ablation/model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
       "canonical_path": "model/runs/main_v2/main_v2_valf1_earlystop_seed44/checkpoints/best.pt",
       "method": "byte-identical regular file; Git deduplicates identical blob content",
-      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7"
+      "sha256": "6b814eab3d147f32ac5967f529929d50a88682e04702a315ae0bd8549d1f21d7",
+      "status": "published_as_byte_identical_regular_file"
     },
     {
       "path": "hypo1_ablation/model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "canonical_path": "model/runs/main_v2_no_positional/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "method": "byte-identical regular file; Git deduplicates identical blob content",
-      "sha256": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f"
+      "sha256": "2031ba01bed094d9115e31113f98943d63c878f5f88e8b1985a8faedde08937f",
+      "status": "published_as_byte_identical_regular_file"
     },
     {
       "path": "hypo1_ablation/model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "canonical_path": "model/runs/main_v2_no_cnn_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "method": "byte-identical regular file; Git deduplicates identical blob content",
-      "sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e"
+      "sha256": "70ff8952449cef1e29e89a17b03348110d6bd2c109e2cbfe86648a0dacdd864e",
+      "status": "published_as_byte_identical_regular_file"
     },
     {
       "path": "hypo1_ablation/model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "canonical_path": "model/runs/main_v2_no_transformer_fusion/main_v2_ablation_v1_seed44/checkpoints/best.pt",
       "method": "byte-identical regular file; Git deduplicates identical blob content",
-      "sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092"
+      "sha256": "13e879b029a335ee0ef2fd387dedb1b66af708c9ba560278a2a578782bc7d092",
+      "status": "published_as_byte_identical_regular_file"
     }
   ],
   "hpo_archive": {
-    "status": "verified_pending_publication",
+    "status": "published_and_server_sha256_verified",
     "archive_path": "hypersearch_bench/campaigns/main_v2_valf1_43_runs",
     "publication_method": "GitHub Release attachment with frozen archive paths and bytes",
     "proposed_asset_name": "main_v2_valf1_43_runs.tar.gz",
     "published_url": "https://github.com/Gina123e/ECG_transformer/releases/download/v2-artifacts-20261208/main_v2_valf1_43_runs.tar.gz",
-    "upload_performed": false,
+    "upload_performed": true,
     "started_at_utc": "2026-12-09T03:25:21.205626+00:00",
     "ended_at_utc": "2026-12-09T03:25:47.503046+00:00",
     "command": "python provenance/reproducibility_audit/publish_scope/check_checkpoints.py --hpo",
@@ -9347,8 +9352,10 @@
       "expanded_bytes": 569255356,
       "status": "packed_and_all_members_verified",
       "asset_name": "main_v2_valf1_43_runs.tar.gz",
-      "validation_job": "3649318.33"
-    }
+      "validation_job": "3649318.33",
+      "server_digest": "sha256:cfba38c42cd6740247d356c7f462e53e1632d8dae759c1c927adc239903608ce"
+    },
+    "release_tag": "v2-artifacts-20261208"
   },
   "publication_scope_totals": {
     "unique_checkpoint_count": 48,
@@ -9356,7 +9363,7 @@
     "final_checkpoints_in_git": 6,
     "hpo_unique_checkpoints_in_release": 43,
     "shared_checkpoint_count": 1,
-    "upload_performed": false
+    "upload_performed": true
   },
-  "publication_note": "These URLs identify the authorized release target; upload status is recorded in publication_receipt.json after remote verification."
+  "publication_note": "Publication verified against remote main and GitHub server asset SHA256; see publication_receipt.json for code commit, URLs and CI evidence."
 }

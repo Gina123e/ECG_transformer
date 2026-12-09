@@ -1,5 +1,7 @@
 # GitHub publication scope
 
+**Published and verified on main; complete V2 archive uploaded to the Release.** See [publication_receipt.json](publication_receipt.json) for the exact code commit, asset digests and CI results.
+
 The user authorized publication to `Gina123e/ECG_transformer` on `main`, including the current V2 collection of 43 training checkpoints. The repository remains private. The existing `main` history and `Transformer model.md` are retained; the earlier broad `codex/github-reproducibility` branch is not merged into `main`.
 
 ## Ordinary Git contents
@@ -41,7 +43,7 @@ The complete historical ablation bundle and external subgroup inputs are not sup
 
 ## Validation and publication records
 
-Six final checkpoints were SHA256-verified against original selections in Slurm `3649318.31`. The original complete V2 archive passed all 1,153 metadata checks, 44 weight-path checks, and 43 history audits in `3649318.32`. Package creation and readback passed in `3649318.33`. Candidate checkout test results are recorded in `PUBLICATION_VALIDATION.json` when validation completes.
+Six final checkpoints were SHA256-verified against original selections in Slurm `3649318.31`. The original complete V2 archive passed all 1,153 metadata checks, 44 weight-path checks, and 43 history audits in `3649318.32`. Package creation and readback passed in `3649318.33`. Candidate checkout test results are recorded in `PUBLICATION_VALIDATION.json`; all checks passed with explicitly documented archival skips.
 
 Publication status, exact code commit, uploaded asset URLs, and GitHub's server-side asset digests are recorded in `publication_receipt.json` after the remote publication is verified. A manifest URL identifies its intended destination; it is not by itself proof of upload. Tests and integrity checks are not a claim that all training or data-dependent analyses have been rerun.
 
