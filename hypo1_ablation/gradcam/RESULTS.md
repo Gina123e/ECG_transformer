@@ -1,98 +1,98 @@
-# CNN 与 Transformer Grad-CAM：通道矩阵与已完成的一维归因结果
+# CNN and Transformer Grad-CAM: channel matrices and completed one-dimensional attribution results
 
-> 发布说明：本文保留原实验的方法、数值和结论。标注为外部 artifact 的文件未随 Git 发布；历史“已完成”状态不表示新 checkout 已包含这些产物。运行或重绘前须恢复相应输入，见 [复现与恢复范围](../../provenance/REPRODUCIBILITY.md)。
+> Release note: This document preserves the original experiment methods, values, and conclusions. Files marked as external artifacts are not included in the Git release; historical "Completed" statuses do not mean that a fresh checkout contains those artifacts. Restore the required inputs before running or redrawing results; see [Reproduction and restoration scope](../../provenance/REPRODUCIBILITY.md).
 
-## 当前要求：256×100通道矩阵
+## Current requirement: 256×100 channel matrices
 
-用户要求保留每层的 **256个特征通道 × 100个patch**。之前展示的100位置热图已经对256个通道求和，不能替代通道矩阵。新增矩阵输出已完成，使用原固定的24条示例（每测试集8条），直接读取已保存激活、梯度和alpha，不重新推理、不重选示例。输出目录为`channel_features/`；CPU步骤3649318.16正常退出，生成24张PNG、3份多页PDF和3个数值文件，38文件运行清单校验通过。三测试集各检查一张完整图片，坐标、矩阵、色条和脚注均可见。
+The requested output retains **256 feature channels × 100 patches** per layer. Earlier 100-position heatmaps sum over 256 channels and cannot replace channel matrices. New matrix outputs are complete, using the original 24 fixed examples (8 per test set) and directly reading saved activations, gradients, and alpha without new inference or reselection. Outputs are in `channel_features/`; CPU step 3649318.16 exited normally, producing 24 PNGs, 3 multipage PDFs, and 3 numeric files, with successful verification of the 38-file run manifest. One complete image per test set was inspected; axes, matrices, color bars, and footnotes are visible.
 
-每格保存“Grad-CAM通道权重alpha × 该位置的激活值”，即**通道求和前的有符号加权特征项**。不逐格ReLU；先按通道求和再ReLU，可还原标准一维Grad-CAM。这不是逐元素gradient × activation，也不是未加权的原始激活，更不是精确因果贡献或贡献百分比。
+Each cell stores the Grad-CAM channel weight alpha multiplied by the activation at that position: a **signed weighted feature term before channel summation**. There is no elementwise ReLU; summing over channels and then applying ReLU recovers standard one-dimensional Grad-CAM. This is not elementwise gradient × activation, an unweighted raw activation, an exact causal contribution, or a contribution percentage.
 
-显示时每个完整矩阵除以自身最大绝对值，使用正负色图；不逐行归一化，原始值另存。两层通道未经语义对齐，相同的行号不保证同一种特征，颜色也不能用于比较两层绝对贡献。最终Transformer图仍只包含patch/max-pooling路径；CNN图的梯度包含下游CLS与max两条路径。
+For display, each complete matrix is divided by its own maximum absolute value and shown with a diverging color map; there is no row normalization, and raw values are saved separately. Channels in the two layers are not semantically aligned, so identical row indices need not denote the same feature, and colors cannot compare absolute contributions across layers. Final Transformer maps still include only the patch/max-pooling path; CNN gradients include both downstream CLS and max paths.
 
-新增产物入口：
+New artifact entry points:
 
-- 通道矩阵说明与图像索引（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/channel_features/README.md`）、摘要（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/channel_features/summary.json`）、逐记录索引（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/channel_features/index.csv`）。
-- 数值矩阵（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/channel_features/results`）：每条示例、每层的256×100原始加权项及必要来源字段。
-- 图片目录（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/channel_features/figures`）：逐示例PNG，以及三个测试集各一份PDF。
-- 独立矩阵复核（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/logs/channel_result_audit.json`）：48张256×100矩阵（共1,228,800个数值）、24条记录与目标、38文件校验和均通过；与冻结alpha×激活重建的最大差4.19e-9，对通道求和再ReLU与原CAM最大差1.86e-8。3份PDF均为8页，记录顺序正确。
+- Channel-matrix description and figure index (external artifact, not included in the Git release: `hypo1_ablation/gradcam/channel_features/README.md`), summary (external artifact, not included in the Git release: `hypo1_ablation/gradcam/channel_features/summary.json`), and per-record index (external artifact, not included in the Git release: `hypo1_ablation/gradcam/channel_features/index.csv`).
+- Numeric matrices (external artifact, not included in the Git release: `hypo1_ablation/gradcam/channel_features/results`): raw 256×100 weighted terms and necessary provenance fields for every example and layer.
+- Figure directory (external artifact, not included in the Git release: `hypo1_ablation/gradcam/channel_features/figures`): per-example PNGs and one PDF per test set.
+- Independent matrix verification (external artifact, not included in the Git release: `hypo1_ablation/gradcam/logs/channel_result_audit.json`): all 48 matrices of size 256×100 (1,228,800 values), 24 records/targets, and 38 file checksums passed; maximum difference from frozen alpha×activation reconstruction was 4.19e-9, and maximum difference after channel summation and ReLU from original CAM was 1.86e-8. All 3 PDFs have 8 pages with the correct record order.
 
-**以下19,079条记录的相关性、置信区间和前10位置重合率仅针对通道汇总后的100位置向量；它们不是256×100矩阵相似性的统计证据。** 当前完整通道矩阵重绘范围仅为24条已保存示例。
+**For 19,079 records, the correlations, confidence intervals, and top-10 position overlaps below concern only channel-summed 100-position vectors, not statistical evidence of similarity between 256×100 matrices.** Complete channel-matrix rendering currently covers only the 24 saved examples.
 
-## 已完成的全测试集一维归因
+## Completed one-dimensional attribution across all test sets
 
-已使用完整 best V2（seed44、epoch11）完成全部 **19,079** 条测试记录的类别相关归因。目标类别固定为原评估缓存的预测类别；模型参数没有更新。成功作业步骤 **3649318.14**，2026-12-08 05:24:10–05:25:35 UTC，退出状态0。
+Using the full best V2 (seed44, epoch11), class-specific attribution is complete for all **19,079** test records. Targets are fixed to the predicted classes in the original evaluation cache; model parameters were not updated. Successful job step **3649318.14**, 2026-12-08 05:24:10–05:25:35 UTC, exit status 0.
 
-## 已有100位置汇总图（补充）
+## Existing 100-position summary figures (supplementary)
 
-- PTB-XL：ECG + CNN/Transformer 热图（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_test.png`） · 矢量PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_test.pdf`）
-- Chapman：ECG + CNN/Transformer 热图（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_chapman_shaoxing.png`） · 矢量PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_chapman_shaoxing.pdf`）
-- Georgia：ECG + CNN/Transformer 热图（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_georgia.png`） · 矢量PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/examples_georgia.pdf`）
-- 三个测试集按预测类别汇总的位置分布（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/mean_location_by_target_class.png`） · 矢量PDF（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/mean_location_by_target_class.pdf`）
+- PTB-XL: ECG + CNN/Transformer heatmaps (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_test.png`) · Vector PDF (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_test.pdf`)
+- Chapman: ECG + CNN/Transformer heatmaps (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_chapman_shaoxing.png`) · Vector PDF (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_chapman_shaoxing.pdf`)
+- Georgia: ECG + CNN/Transformer heatmaps (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_georgia.png`) · Vector PDF (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/examples_georgia.pdf`)
+- Positional distributions grouped by predicted class across three test sets (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/mean_location_by_target_class.png`) · Vector PDF (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/mean_location_by_target_class.pdf`)
 
-以上链接指向`gradcam/figures/`展示版：只缩短Lead II纵轴标题，全部数值仍来自同一冻结运行的保存数组。CPU重绘步骤3649318.15已完成（退出状态0），三组示例图均通过布局检查。原运行33文件及其原图、manifest均保持不变；输入校验和、绘图源码及输出来源见render_manifest.json（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/figures/render_manifest.json`）。
+The links above point to presentation versions in `gradcam/figures/`: only the Lead II y-axis title was shortened, and all values still come from saved arrays in the same frozen run. CPU redraw step 3649318.15 completed (exit status 0), and all three example figures passed layout checks. The original run's 33 files, figures, and manifest remain unchanged; input checksums, plotting source, and output provenance are in render_manifest.json (external artifact, not included in the Git release: `hypo1_ablation/gradcam/figures/render_manifest.json`).
 
-每条ECG下方的三条热图依次为：CNN fusion完整输出、Transformer最终patch输出、最后一个Transformer编码层输入（补充）。同一条记录使用同一个目标类别。每张图独立除以其最大正值，颜色仅表示该图内部的相对强度。24条示例按真实类别×正确/错误分层，通过记录ID哈希固定选择，没有按热图相似程度筛选。
+The three heatmaps beneath each ECG show, in order: full CNN-fusion output, final Transformer-patch output, and final Transformer encoder-layer input (supplementary). Each record uses the same target class across maps. Each map is divided independently by its maximum positive value; colors indicate only relative intensity within that map. The 24 examples were stratified by true class × correct/incorrect prediction and fixed by record-ID hash, without selection based on heatmap similarity.
 
-## 100位置汇总向量的相似性结果
+## Similarity of 100-position summary vectors
 
-下表先在每条ECG内计算两条100位置Grad-CAM向量的Spearman相关系数，再对有效记录求均值；**不是先平均全部ECG的热图再求相关**。常量图的相关性未定义，明确排除并报告数量。95% CI为1000次cluster bootstrap，PTB/Chapman按患者，Georgia按记录，仅反映本次固定checkpoint的抽样不确定性。
+The table first computes Spearman correlation between two 100-position Grad-CAM vectors within each ECG, then averages over valid records; **it does not correlate heatmaps averaged across all ECGs**. Correlation is undefined for constant maps, which are explicitly excluded and counted. The 95% CIs use 1000 cluster-bootstrap resamples, by patient for PTB/Chapman and by record for Georgia, reflecting only sampling uncertainty for this fixed checkpoint.
 
-| 测试集 | 总记录 | 有效Spearman记录 | CNN vs Transformer最终输出：均值 [95% CI] | 前10位置重合率（有效记录数） |
+| Test set | Total records | Valid Spearman records | CNN vs final Transformer output: mean [95% CI] | Top-10 position overlap (valid records) |
 |---|---:|---:|---|---|
 | PTB-XL fold10 | 1798 | 1769 | 0.439 [0.428, 0.450] | 31.7% (1575) |
 | Chapman | 8795 | 8700 | 0.423 [0.417, 0.428] | 30.8% (7784) |
 | Georgia | 8486 | 8318 | 0.392 [0.386, 0.397] | 30.0% (6942) |
 
-前10重合率只对两图各至少有10个正值且非常量的记录计算；平分位置采用固定索引顺序。因此它与Spearman的有效样本数不同。归一化不改变非恒定图的排名。
+Top-10 overlap is computed only for records where both maps contain at least 10 positive values and are nonconstant; ties follow a fixed index order. Its valid sample count therefore differs from Spearman's. Normalization does not change rankings of nonconstant maps.
 
-结果显示位置有部分重合，但不支持“所有位置一样”。按固定预测类别分层，Normal/HYP的平均相关性约0.49–0.54，CD约0.43–0.49，STTC约0.19–0.20；完整分层CI见summary.json。**这不是模块等效性或冗余的证明。**
+The results show partial positional overlap, not identical positions throughout. Grouped by fixed predicted class, mean correlations are approximately 0.49–0.54 for Normal/HYP, 0.43–0.49 for CD, and 0.19–0.20 for STTC; complete stratified CIs are in summary.json. **This is not evidence of module equivalence or redundancy.**
 
-补充的CNN vs 最后编码层输入相关性：
-- PTB-XL: 0.481 [0.469, 0.492]；有效记录 1771。
-- Chapman: 0.460 [0.455, 0.465]；有效记录 8706。
-- Georgia: 0.429 [0.423, 0.433]；有效记录 8331。
+Supplementary correlations of CNN versus final encoder-layer input:
+- PTB-XL: 0.481 [0.469, 0.492]; valid records 1771.
+- Chapman: 0.460 [0.455, 0.465]; valid records 8706.
+- Georgia: 0.429 [0.423, 0.433]; valid records 8331.
 
-## 必须保留的解释范围
+## Required interpretation scope
 
-最终Transformer的patch输出只通过max-pooling分支进入分类头；CNN输出的梯度包含后续CLS和max两条路径。因此主图不是两种独立模块完整贡献的公平比较。CLS的256维激活、梯度及signed activation×gradient内积单独保存；该内积不冒称空间Grad-CAM，也不转为模块贡献百分比。补充输入层包含最后一层patch→CLS路径，但不是最终输出。
+Final Transformer-patch outputs reach the classification head only through max pooling, whereas CNN-output gradients include both subsequent CLS and max paths. The main figure therefore does not fairly compare the complete contributions of two independent modules. The 256-dimensional CLS activations, gradients, and signed activation×gradient inner product are saved separately; the inner product is not called spatial Grad-CAM or converted into module contribution percentages. The supplementary input layer includes the final-layer patch→CLS path but is not the final output.
 
-卷积k7和SE已混合局部与全局信息。图上每个50ms显示槽对应输出位置，不意味着原始25采样点的独立因果贡献。标准Grad-CAM的ReLU隐藏负向证据，因此同时保存signed CAM。全零CAM不意味着模块无用。
+Convolution k7 and SE already mix local and global information. Each 50ms display slot denotes an output position, not an independent causal contribution from 25 raw samples. Standard Grad-CAM ReLU hides negative evidence, so signed CAM is also saved. An all-zero CAM does not imply that a module is useless.
 
-## 验证与执行记录
+## Validation and execution records
 
-- 原复现包270文件与20个冻结数据/标签文件SHA256全部通过。
-- 三测试集BF16预测重放与原缓存逐值一致：最大概率差均为0，类别变化均为0。
-- FP32相对原BF16预测发生变化的记录数：PTB 1、Chapman 11、Georgia 21；归因目标仍固定原缓存类别，没有随层或精度改变。
-- 解析可解CAM公式、批次/单样本一致性、六项目标激活有限差分、普通forward一致性均通过；同一批次重复logits与三类CAM逐位相同。
-- 普通forward与归因forward的最大logit差为 0.0；有限差分最大绝对误差 3.51e-05。
-- 每批均验证Transformer最终patch梯度只在max-pool获胜位置出现。
-- 独立保存结果复核（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/logs/independent_result_audit.json`）通过：33文件SHA256全部匹配；19079条记录的ID、标签、分组、主分析索引、缓存概率和固定目标逐值一致；24例×3个节点从保存激活/梯度重建CAM通过。最大差：alpha 2.33e-9、signed/ReLU 9.31e-9、归一化CAM 3.87e-7。三个测试集的Spearman均值独立重算一致。审计日志（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/logs/independent_result_audit.log`）保留实际命令、环境、源码及校验结论；此复核不重复bootstrap CI或远端原始波形读取。
-- 首次Slurm资源参数被拒绝，未启动计算；随后3649318.13因快速推理与梯度路径的数值差异未通过预检。修正为确定性、统一FP32数学后端后，3649318.14成功。失败目录、源代码快照及日志均保留。
+- All 270 original reproducibility-bundle files and 20 frozen data/label files passed SHA256 checks.
+- BF16 replay matched the original caches elementwise for all three test sets: maximum probability difference 0 and class changes 0 in each.
+- FP32 predictions differed from original BF16 predictions for PTB 1, Chapman 11, and Georgia 21 records; attribution targets remained fixed to original cached classes across layers and precision.
+- Checks passed for an analytically solvable CAM formula, batch/single-sample consistency, finite differences at six target activations, and ordinary-forward agreement; repeated logits and three CAM types were bitwise identical within the same batch.
+- Maximum logit difference between ordinary and attribution forward passes was 0.0; maximum absolute finite-difference error was 3.51e-05.
+- Every batch verified that final Transformer-patch gradients occur only at max-pool winning positions.
+- Independent saved-result verification (external artifact, not included in the Git release: `hypo1_ablation/gradcam/logs/independent_result_audit.json`) passed: all 33 files matched SHA256; IDs, labels, groups, primary-analysis indices, cached probabilities, and fixed targets matched elementwise for 19079 records; CAM reconstruction from saved activations/gradients passed for 24 examples × 3 nodes. Maximum differences: alpha 2.33e-9, signed/ReLU 9.31e-9, normalized CAM 3.87e-7. Mean Spearman values for all three test sets were independently recomputed and matched. The audit log (external artifact, not included in the Git release: `hypo1_ablation/gradcam/logs/independent_result_audit.log`) retains actual commands, environment, source, and findings; this verification did not repeat bootstrap CIs or remote raw-waveform reads.
+- The initial Slurm resource request was rejected before computation began; then 3649318.13 failed preflight because fast-inference and gradient paths differed numerically. After using deterministic computation with a common FP32 mathematical backend, 3649318.14 succeeded. Failed directories, source snapshots, and logs are retained.
 
-## 文件和复现入口
+## Files and reproduction entry points
 
-- [运行说明、源码与命令](README.md)；成功运行索引（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/README.md`）。
-- 逐记录结果CSV（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/per_record.csv`）；完整汇总及CI（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/summary.json`）。
-- 数值数组（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/results`）：每条记录的100位置CAM、signed CAM、归一化CAM、256个alpha、CLS向量、logit、固定目标类别和记录ID。
-- 24例原始激活/梯度与ECG（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/examples`）；这些是绘图所需的已归一化12导联波形。
-- 梯度校验（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/gradient_validation.json`）、运行日志（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/run.log`）、SHA256清单（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/manifest.json`）。
-- Slurm最终状态（外部 artifact，未随 Git 发布：`hypo1_ablation/gradcam/logs/slurm_completion.txt`）；完整提交命令和失败日志在logs/。
+- [Instructions, source, and commands](README.md); successful-run index (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/README.md`).
+- Per-record result CSV (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/per_record.csv`); complete summary and CIs (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/summary.json`).
+- Numeric arrays (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/results`): per-record 100-position CAM, signed CAM, normalized CAM, 256 alpha weights, CLS vectors, logits, fixed target class, and record ID.
+- Raw activations/gradients and ECGs for 24 examples (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/examples`); these are normalized 12-lead waveforms needed for plotting.
+- Gradient checks (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/gradient_validation.json`), run log (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/run.log`), SHA256 manifest (external artifact, not included in the Git release: `hypo1_ablation/gradcam/runs/main_v2_predicted_class_20261208_deterministic/manifest.json`).
+- Final Slurm status (external artifact, not included in the Git release: `hypo1_ablation/gradcam/logs/slurm_completion.txt`); complete submission commands and failure logs are in logs/.
 
-在`hypo1_ablation/`下设置环境后，可从保存结果重绘，无需重新推理：
+After configuring the environment under `hypo1_ablation/`, redraw saved results without new inference:
 
 ```bash
-# 当前要求：256×100通道矩阵，24条固定示例。
+# Current requirement: 256×100 channel matrices for 24 fixed examples.
 bash gradcam/run.slurm channels \
   --output "$PWD/gradcam/runs/main_v2_predicted_class_20261208_deterministic" \
   --figure-output "$PWD/gradcam/channel_features_new"
 
-# 保留的补充展示：通道汇总后的100位置图。
+# Retained supplementary display: channel-summed 100-position maps.
 bash gradcam/run.slurm figures \
   --output "$PWD/gradcam/runs/main_v2_predicted_class_20261208_deterministic" \
   --figure-output "$PWD/gradcam/replot_new"
 ```
 
-两条命令的`--figure-output`目录均必须不存在。`channels`创建矩阵、图片、记录索引与来源校验；`figures`创建原一维展示图及绘图来源清单。环境设置与完整训练/归因复现入口见[README](README.md)。
+Both commands require a nonexistent `--figure-output` directory. `channels` creates matrices, figures, record indices, and provenance verification; `figures` creates the original one-dimensional display and rendering manifest. See [README](README.md) for environment setup and complete training/attribution reproduction entry points.
 
-原训练和消融结果未更改。本新增分析使用独立的运行manifest；整个gradcam目录的交付清单另见delivery_manifest.json。
+Original training and ablation results remain unchanged. This added analysis uses independent run manifests; delivery_manifest.json provides the delivery manifest for the entire gradcam directory.

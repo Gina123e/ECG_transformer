@@ -1,6 +1,6 @@
 # Failure modes under distribution shift, class imbalance, and label differences
 
-> 发布说明：本文保留原实验的方法、数值和结论。标注为外部 artifact 的文件未随 Git 发布；历史“已完成”状态不表示新 checkout 已包含这些产物。运行或重绘前须恢复相应输入，见 [复现与恢复范围](../provenance/REPRODUCIBILITY.md)。
+> Publication note: This document preserves the original experiment's methods, values, and conclusions. Files marked as external artifacts were not published in Git; historical "completed" statuses do not mean that a fresh checkout includes those outputs. Restore the required inputs before running the analysis or redrawing figures; see [Reproducibility and restoration scope](../provenance/REPRODUCIBILITY.md).
 
 Fixed V2, seed 44, epoch 11. This reassessment follows the user's definitions: label differences mean cross-dataset diagnosis-to-class mapping differences, rather than within-record label overlap. Results are exploratory associations, not controlled causal estimates.
 
@@ -20,7 +20,7 @@ Interpretation: training coverage of CD-labeled records carrying this code is li
 
 ## 2. Label differences: the same diagnosis maps to different benchmark classes
 
-A focused report and separate figure are available in LABEL_DIFFERENCES.md（外部 artifact，未随 Git 发布：`subgroup_analysis/LABEL_DIFFERENCES.md`）. Numeric figure data and source hashes are saved in results/label_differences_figure_data.json.
+A focused report and separate figure are available in LABEL_DIFFERENCES.md (external artifact, not published in Git: `subgroup_analysis/LABEL_DIFFERENCES.md`). Numeric figure data and source hashes are saved in results/label_differences_figure_data.json.
 
 | Diagnosis code | PTB mapping | External mapping | Corresponding error |
 |---|---|---|---|

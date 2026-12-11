@@ -10,7 +10,7 @@ Challenge 2. **Class imbalance.** ECG datasets often contain substantially fewer
 
 Challenge 3. **Subtle morphological differences.** Some cardiac rhythms exhibit similar waveform patterns, while recordings within the same class can vary considerably. The combination of inter-class similarity and intra-class variability complicates the learning of discriminative ECG representations ([[#^mantravadi2024|Mantravadi et al., 2024]]).
 
-**需要改**。 To improve ECG representation learning and address class imbalance, we propose a CNN–Transformer with two stages of temporal feature fusion. The model first embeds non-overlapping signal patches and adds positional information. A CNN then extracts local waveform patterns and combines neighboring patch features to provide broader temporal context. Local self-attention further refines these features within fixed two-token windows using input-dependent attention weights. A classification token aggregates information across all tokens, and its representation is concatenated with max-pooled patch features to combine a global summary with prominent local responses. Class-weighted cross-entropy reduces the dominance of frequent classes during training. We evaluate the model on PTB-XL and two external datasets, Chapman–Shaoxing and Georgia, using macro-F1 to assess performance across classes and examine cross-dataset generalization. 
+**Needs revision**. To improve ECG representation learning and address class imbalance, we propose a CNN–Transformer with two stages of temporal feature fusion. The model first embeds non-overlapping signal patches and adds positional information. A CNN then extracts local waveform patterns and combines neighboring patch features to provide broader temporal context. Local self-attention further refines these features within fixed two-token windows using input-dependent attention weights. A classification token aggregates information across all tokens, and its representation is concatenated with max-pooled patch features to combine a global summary with prominent local responses. Class-weighted cross-entropy reduces the dominance of frequent classes during training. We evaluate the model on PTB-XL and two external datasets, Chapman–Shaoxing and Georgia, using macro-F1 to assess performance across classes and examine cross-dataset generalization.
  
  
  what did our model evaluate?
@@ -251,7 +251,7 @@ We follow BenchMD’s single-label mapping and retain four target categories: **
 **A. PTB-XL.** The Word document lists 21,837 records from an older version. Version 1.0.3 contains 38 fewer records following duplicate removal. In our local copy, 30 records have missing header or waveform files. Another 4,006 records fall outside the four target classes: Normal, CD, STTC, and HYP. Therefore, the retained count is **21,837 − 38 − 30 − 4,006 = 17,763**.
 **B. Georgia ECG.** The Word document lists 10,344 records. In our local copy, 225 records have missing header files. Among the remaining 10,119 records, 1,758 have labels outside the four target classes. Therefore, the retained count is **10,344 − 225 − 1,758 = 8,361**.
 
-**C. Chapman-Shaoxing.** All 10,247 records listed in the Word document have paired header and waveform files in our local copy. Of these, 1,452 have labels outside the four target classes. Therefore, the retained count is **10,247 − 1,452 = 8,795**. 放在附录里。
+**C. Chapman-Shaoxing.** All 10,247 records listed in the Word document have paired header and waveform files in our local copy. Of these, 1,452 have labels outside the four target classes. Therefore, the retained count is **10,247 − 1,452 = 8,795**. Move this to the appendix.
 
 ###  PTB-Xl Dataset Split
 
@@ -374,11 +374,11 @@ Macro F1 is main metric. PTB
 1) Attention. which correlation is maxim. Add ablation.  mask one patch; 
 2) Which temporal patch is important. Use Gad to find which temporal and ablation to find most important. Use a score ranking. What's meaning of this temporal positional embedding? Biological activity
 3) ablation one lead. 
-4) 4 classes relationship. early diagnose,  不同的异常状态，哪个patch相对于normal最重要。
+4) 4 classes relationship. early diagnose,  For different abnormal conditions, which patch is most important relative to normal?
 # Conclusion
 
 # Discussion
-1) Model 可扩展性
+1) Model scalability
 2) 
 **2. Why did Transformer fusion not consistently improve Macro-F1?**
 The module ablations showed no consistent Macro-F1 benefit from retaining Transformer fusion. We consider two possible explanations, although the current experiments do not establish their causal effects.

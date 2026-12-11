@@ -19,9 +19,11 @@ run_033, the best fresh-search run, and run_043, the highest-scoring run in the
 single-run validation results, not test performance or averages across seeds.
 Six decimal places are displayed; the source CSV retains full precision.
 
-**中文说明：** 保留全部43次训练，按每组从上到下、再从左到右阅读。
-编号不是排名。加粗的run_033是本轮42次搜索最佳；run_043为此前兼容重训练，
-也是当前子组分析使用的模型。分数均为fold 9验证集macro-F1。
+**Explanatory note:** All 43 training runs are retained; read down each block,
+then from left to right. Identifiers are not ranks. Bold run_033 is the best
+of the 42 fresh-search runs; run_043 is the earlier compatible retraining and
+the model used for the current subgroup analysis. All scores are fold 9
+validation macro-F1.
 
 ## Table 2
 
@@ -46,6 +48,9 @@ Training uses PTB-XL folds 1-8, AdamW, batch size 64, BF16, maximum 100 epochs,
 and patience 12 based on strict global improvement of fold 9 validation
 macro-F1. Fold 10 loss was observed but did not control selection or stopping.
 
-**中文说明：** 图中保留43行完整超参组合。Changed列简写相对run_004变化的
-字段，加粗数值标出具体变化；这仅是统一展示基准，不表示实际搜索父子关系。
-Stage为原搜索阶段。四个权重列顺序为Normal/CD/STTC/HYP；完整精度保留在CSV。
+**Explanatory note:** The figure retains all 43 rows of complete hyperparameter
+configurations. Changed abbreviates the fields differing from run_004, and bold
+values identify the specific changes. This common presentation reference does
+not represent actual parent–child search relations. Stage denotes the original
+search stage. The four weight columns are ordered Normal/CD/STTC/HYP; the CSV
+retains full precision.

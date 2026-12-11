@@ -1,25 +1,25 @@
-# V2 超参数搜索：模型结果与参数组合
+# V2 hyperparameter search: model results and configurations
 
-生成日期：2026-12-08（America/Chicago）。档案：`hypersearch_bench/campaigns/main_v2_valf1_43_runs`。
+Generated: 2026-12-08 (America/Chicago). Archive: `hypersearch_bench/campaigns/main_v2_valf1_43_runs`.
 
-## 范围与定义
+## Scope and definitions
 
-- 保留原始编号 run_001–run_043，按编号排序。run_001–run_042 为本轮 fresh HPO；run_043 是此前兼容的 seed44 重训，不能称为本轮新增第 43 个 HPO trial。
-- 表 1 的 Macro-F1 是 PTB-XL fold 9 验证集、该次训练最佳 epoch 的四类宏平均 F1（argmax，zero_division=0，范围 0–1）。每个 seed 是独立记录，未计算多 seed 均值或 CI。
-- 训练使用 folds 1–8（14,204 条记录），验证使用 fold 9（1,787 条）。fold 10 的每 epoch loss 仅被观测，未用于早停、排序或 checkpoint 选择。这里未将验证 F1 当作测试 F1。
-- 全部使用同一 V2 模型家族和相同代码：CNN fusion 后接 Transformer fusion，256 维接口，window_patches=2。表 2 的“模型变化”表示 dropout、FFN 宽度、优化器超参数、类别损失权重或 seed 的变化，未做架构家族消融。
-- 固定设置：AdamW，batch size=64，BF16，最多 100 epochs，patience=12。严格创新高的验证 Macro-F1 同时保存 checkpoint 并重置 patience；相同 F1 保留较早 epoch，结束后恢复最佳 checkpoint。
-- 表 2 统一使用 run_004 作为差异比较基准，这是报告约定，不代表真实的搜索父子关系。完整数值保留在数字列，变化列用于阅读。权重顺序为 Normal、CD、STTC、HYP。
-- 阶段取自各 stage plan 的 `new_task_keys`，避免把后续阶段复用的任务错误归到多个阶段。新增数：r1_fresh=9；r2_dropout=6；r3_feedforward=4；hp_confirmation=4；weight_grid=17；weight_confirmation=2。
-- Excel 与本报告中 Macro-F1 显示 6 位小数；CSV 与 Excel 底层数值保留来源精度。权重在本报告中最多显示 6 位小数，复现以 CSV 或冻结 config 为准。
+- Original IDs run_001–run_043 are retained and sorted by ID. run_001–run_042 are fresh HPO runs; run_043 is an earlier compatible seed44 retraining, not a new 43rd HPO trial in this campaign.
+- Table 1 Macro-F1 is four-class macro-averaged F1 on PTB-XL fold 9 at the best epoch of each run (argmax, zero_division=0, range 0–1). Seeds are separate records; no multi-seed mean or CI is calculated.
+- Training uses folds 1–8 (14,204 records), and validation uses fold 9 (1,787 records). Per-epoch fold 10 loss was observed but not used for stopping, ranking, or checkpoint selection. Validation F1 is not reported as test F1.
+- All runs use the same V2 model family and code: CNN fusion followed by Transformer fusion, a 256-dimensional interface, and window_patches=2. “Model variation” in Table 2 means changes to dropout, FFN width, optimizer hyperparameters, class-loss weights, or seed; it is not an architectural-family ablation.
+- Fixed settings: AdamW, batch size=64, BF16, maximum 100 epochs, patience=12. A strictly higher validation Macro-F1 saves the checkpoint and resets patience; ties retain the earlier epoch, and the best checkpoint is restored after training.
+- Table 2 uses run_004 as the common comparison reference; this reporting convention does not represent actual parent–child search relations. Numeric columns retain complete values, while change columns aid reading. Weight order is Normal, CD, STTC, HYP.
+- Stages are taken from each stage plan using `new_task_keys`, avoiding multiple-stage assignments for tasks reused later. New-run counts: r1_fresh=9; r2_dropout=6; r3_feedforward=4; hp_confirmation=4; weight_grid=17; weight_confirmation=2.
+- Macro-F1 is displayed to 6 decimal places in Excel and this report; CSV and underlying Excel values retain source precision. Weights are displayed to at most 6 decimal places here; use CSV or frozen configs for reproduction.
 
-## 结果
+## Results
 
-43 次训练中最高：**run_043，0.495467**（此前兼容重训）。仅本轮 42 次 HPO 中最高：**run_033，0.487656**。
+Highest among 43 training runs: **run_043, 0.495467** (earlier compatible retraining). Highest among the 42 fresh HPO runs: **run_033, 0.487656**.
 
-### 表 1：模型编号与 Macro-F1
+### Table 1: Model IDs and Macro-F1
 
-| 模型编号 | 验证集 Macro-F1 | Seed | 来源 | Best epoch | Stop epoch |
+| Model ID | Validation Macro-F1 | Seed | Source | Best epoch | Stop epoch |
 | --- | --- | --- | --- | --- | --- |
 | run_001 | 0.471768 | 42 | Fresh HPO | 5 | 17 |
 | run_002 | 0.479615 | 42 | Fresh HPO | 7 | 19 |
@@ -65,9 +65,9 @@
 | run_042 | 0.486174 | 44 | Fresh HPO | 4 | 16 |
 | run_043 | 0.495467 | 44 | Prior retraining | 11 | 23 |
 
-### 表 2：模型变化与超参数组合
+### Table 2: Model variations and hyperparameter configurations
 
-| 模型编号 | 搜索阶段 | 比较基准 | 相对基准的变化 | Seed | Learning rate | Weight decay | Dropout | FFN dim | w Normal | w CD | w STTC | w HYP |
+| Model ID | Search stage | Reference | Changes from reference | Seed | Learning rate | Weight decay | Dropout | FFN dim | w Normal | w CD | w STTC | w HYP |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | run_001 | R1 LR/WD | run_004 | LR: 0.0003 to 0.0001 | 42 | 0.0001 | 0.001 | 0.3 | 2048 | 1 | 6.687636 | 5.674233 | 4.762616 |
 | run_002 | R1 LR/WD | run_004 | LR: 0.0003 to 0.0001; WD: 0.001 to 0.01 | 42 | 0.0001 | 0.01 | 0.3 | 2048 | 1 | 6.687636 | 5.674233 | 4.762616 |
@@ -113,18 +113,18 @@
 | run_042 | Weight seed confirmation | run_004 | Dropout: 0.3 to 0.2; Weights: (1, 6.687636, 5.674233, 4.762616) to (1, 5, 5, 4.762616); Seed: 42 to 44 | 44 | 0.0003 | 0.001 | 0.2 | 2048 | 1 | 5 | 5 | 4.762616 |
 | run_043 | Prior retraining | run_004 | Weights: (1, 6.687636, 5.674233, 4.762616) to (1, 2, 5, 2); Seed: 42 to 44 | 44 | 0.0003 | 0.001 | 0.3 | 2048 | 1 | 2 | 5 | 2 |
 
-## 来源与核对
+## Sources and checks
 
-主来源为档案中的 `run_index.json`、每个 `runs/run_NNN/config.resolved.yaml`、`selection.json`、`history.csv`、`manifest.json`，以及 `provenance/hpo42/stages/*_plan.json`。完整输入 SHA256、原训练作业号、每行 provenance 和输出 SHA256 见 `results/hyperparameter_tables_manifest.json`。本次运行日志保存在 `logs/hyperparameter_tables_*.log`。
+Primary sources in the archive are `run_index.json`, each `runs/run_NNN/config.resolved.yaml`, `selection.json`, `history.csv`, `manifest.json`, and `provenance/hpo42/stages/*_plan.json`. Complete input SHA256 hashes, original training job IDs, row-level provenance, and output SHA256 hashes are in `results/hyperparameter_tables_manifest.json`. Logs for this export are in `logs/hyperparameter_tables_*.log`.
 
-复核覆盖 43 条记录与 890 个 epoch：配置、索引、selection、history 的 F1 和最佳/停止 epoch 一致，验证分数最大值与最早平分规则一致，严格 patience 轨迹通过，阶段无重复归属，输出重新导入后 817 个数据单元格与输入一致（559 个数字单元格）。现有 Python archive verifier 另外校验冻结档案元数据哈希。此表导出不加载或重算模型权重。
+Checks cover 43 records and 890 epochs: config, index, selection, and history agree on F1 and best/stopping epochs; the maximum validation F1 score and earliest-tie rule agree; strict patience trajectories pass; stages have no duplicate assignments. Reimported outputs contain 817 data cells matching inputs (559 numeric cells). The existing Python archive verifier additionally checks frozen archive metadata hashes. This export does not load or recalculate model weights.
 
-## 复现
+## Reproduction
 
-从项目根目录执行：
+Run from the project root:
 
 ```bash
 bash subgroup_analysis/run_hyperparameter_tables.sh
 ```
 
-默认使用已安装的 Codex bundled Node 和 artifact-tool；可用 `NODE_BIN`、`PYTHON_BIN`、`ARTIFACT_MODULE_PATH`、`HPO_ARCHIVE` 指定已有环境与档案。1 个 CPU 进程，建议 4 GB RAM、10 分钟，无 GPU，无新训练、数据划分、bootstrap 或模型选择。输出复用 `subgroup_analysis/results/`，原始训练与子组分析产物保持不变。
+Uses the installed Codex bundled Node and artifact-tool by default; use `NODE_BIN`, `PYTHON_BIN`, `ARTIFACT_MODULE_PATH`, `HPO_ARCHIVE` to specify the existing environment and archive. 1 CPU process; suggested 4 GB RAM and 10 minutes; no GPU, training, splitting, bootstrap, or model selection. Outputs reuse `subgroup_analysis/results/`; original training and subgroup-analysis artifacts remain unchanged.
